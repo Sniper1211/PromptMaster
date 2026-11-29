@@ -19,6 +19,16 @@
       "source": "/zh/discover",
       "destination": "/zh",
       "permanent": true
+    },
+    {
+      "source": "/prompt/1768753870717307",
+      "destination": "/prompt/1768753866882212",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/prompt/1768753870717307",
+      "destination": "/zh/prompt/1768753866882212",
+      "statusCode": 301
     }
   ],
   "rewrites": [
