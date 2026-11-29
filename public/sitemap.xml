@@ -289,6 +289,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/prompt-engineering-workflow"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/guides/image-prompt-anatomy</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-prompt-anatomy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-prompt-anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-prompt-anatomy"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/image-prompt-anatomy</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-prompt-anatomy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-prompt-anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-prompt-anatomy"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/video-prompt-timeline</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-prompt-timeline"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-prompt-timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-prompt-timeline"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/video-prompt-timeline</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-prompt-timeline"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-prompt-timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-prompt-timeline"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/prompt/1</loc>
     <lastmod>2025-01-02</lastmod>
     <changefreq>monthly</changefreq>
