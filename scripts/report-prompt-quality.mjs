@@ -21,7 +21,7 @@ const WORKSPACE = fs.existsSync(path.join(os.homedir(), 'dsh')) ? path.join(os.h
 const OUT_CSV = path.join(WORKSPACE, 'PromptMaster-低质量提示词清单.csv');
 const OUT_JSON = path.join(WORKSPACE, 'PromptMaster-低质量提示词清单.json');
 
-const IP_RE = /\b(dragon ball|naruto|one piece|harry potter|zelda|pokemon|marvel|disney|pixar|spider-man|batman|superman|star wars|lego|the nun|conjuring|south park|stranger things|sailor moon|demon slayer|jujutsu|transformers|optimus prime|game of thrones|minecraft|fortnite|barbie|hello kitty|sanrio|paw patrol|mickey|elsa|frozen)\b/i;
+const IP_RE = /\b(dragon ball|naruto|one piece|harry potter|zelda|pokemon|marvel|disney|pixar|spider-man|batman|superman|star wars|lego|the nun|conjuring|south park|stranger things|sailor moon|demon slayer|jujutsu|transformers|optimus prime|game of thrones|minecraft|fortnite|barbie|hello kitty|sanrio|paw patrol|mickey|elsa)\b/i;
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
 const rows = (await pool.query(`
