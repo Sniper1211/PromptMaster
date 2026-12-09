@@ -207,6 +207,7 @@ const PromptDetailPage: React.FC = () => {
                 image={getImageUrl(prompt.previewImageUrl)}
                 url={`https://pentaprompt.com/prompt/${prompt.id}`}
                 type="article"
+                noindex={Boolean(prompt.sourceLink)}
                 structuredData={jsonLd}
             />
 
@@ -354,58 +355,12 @@ const PromptDetailPage: React.FC = () => {
                             )}
 
                             <section className="space-y-5">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-3 h-6 bg-[#2DD4BF]"></div>
-                                    <h3 className="text-xl font-black uppercase italic tracking-tight">
-                                        {t('promptDetail.editorial.title')}
-                                    </h3>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                    {editorialSections.map((section) => (
-                                        <article
-                                            key={section.key}
-                                            className="bg-white border-[3px] border-black p-5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
-                                        >
-                                            <h4 className="text-sm font-black uppercase tracking-widest text-slate-500">
-                                                {t(`promptDetail.editorial.${section.key}`)}
-                                            </h4>
-                                            <p className="mt-3 text-sm md:text-base font-medium leading-relaxed text-slate-800">
-                                                {section.content}
-                                            </p>
-                                        </article>
-                                    ))}
-
-                                    <article className="bg-[#FEF9C3] border-[3px] border-black p-5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                                        <h4 className="text-sm font-black uppercase tracking-widest text-slate-500">
-                                            {t('promptDetail.editorial.notes')}
-                                        </h4>
-                                        <div className="mt-3 space-y-3">
-                                            {editorialNotes.map((note: string, index: number) => (
-                                                <div key={index} className="flex items-start gap-3">
-                                                    <Info size={16} strokeWidth={2.5} className="mt-0.5 shrink-0" />
-                                                    <p className="text-sm md:text-base font-medium leading-relaxed text-slate-800">{note}</p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </article>
-                                </div>
-
                                 <div className="bg-white border-[3px] border-black p-5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                                     <h4 className="text-sm font-black uppercase tracking-widest text-slate-500">
                                         {t('promptDetail.categoryContext')}
                                     </h4>
                                     <p className="mt-3 text-sm md:text-base font-medium leading-relaxed text-slate-800">
                                         {categoryContext}
-                                    </p>
-                                </div>
-
-                                <div className="bg-black text-white border-[3px] border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                                    <p className="text-xs font-black uppercase tracking-[0.3em] text-white/60">
-                                        {t('promptDetail.editorial.editorNote')}
-                                    </p>
-                                    <p className="mt-3 text-sm md:text-base font-medium leading-relaxed text-white/90">
-                                        {t('promptDetail.editorial.editorNoteText')}
                                     </p>
                                 </div>
                             </section>

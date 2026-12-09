@@ -189,7 +189,7 @@ function buildMeta(lang, meta) {
     const tags = [
         `<title data-prerender="1">${esc(meta.title)}</title>`,
         `<meta data-prerender="1" name="description" content="${esc(meta.description)}">`,
-        `<meta data-prerender="1" name="robots" content="index, follow, max-image-preview:large">`,
+        `<meta data-prerender="1" name="robots" content="${esc(meta.robots || 'index, follow, max-image-preview:large')}">`,
         `<link data-prerender="1" rel="canonical" href="${canonical}">`,
         `<link data-prerender="1" rel="alternate" hreflang="en" href="${enUrl}">`,
         `<link data-prerender="1" rel="alternate" hreflang="zh" href="${zhUrl}">`,
@@ -383,6 +383,7 @@ async function main() {
                 description: description || '',
                 image: row.preview_image_url || undefined,
                 type: 'article',
+                robots: row.source_link ? 'noindex, follow' : 'index, follow, max-image-preview:large',
                 body: renderPromptBody(row, lang, prompts),
                 schemas: [
                     {

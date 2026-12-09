@@ -43,7 +43,7 @@ const generateSitemap = async () => {
     let promptRows = [];
     try {
         console.log('Fetching prompts from database...');
-        const res = await pool.query('SELECT id, created_at FROM prompts ORDER BY id ASC');
+        const res = await pool.query('SELECT id, created_at, source_link FROM prompts ORDER BY id ASC');
         promptRows = res.rows;
         console.log(`Found ${promptRows.length} prompts in database.`);
     } catch (e) {
@@ -62,6 +62,7 @@ const generateSitemap = async () => {
     COLLECTION_SLUGS.forEach((slug) => addEntry(`/collections/${slug}`, null));
     getPublishedGuides().forEach((guide) => addEntry(`/guides/${guide.slug}`, null));
     promptRows.forEach((row) => {
+        if (row.source_link) return;
         const lastmod = row.created_at ? new Date(row.created_at).toISOString().slice(0, 10) : null;
         addEntry(`/prompt/${row.id}`, lastmod);
     });
