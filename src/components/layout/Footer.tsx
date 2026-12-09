@@ -4,6 +4,7 @@ import Link from '../common/LocalizedLink';
 import { useTranslation } from 'react-i18next';
 import { Layers } from 'lucide-react';
 import { fetchStaticCategories } from '../../lib/staticData';
+import { categoryHubs } from '../../data/categoryHubs.js';
 
 interface FooterProps {
     onContribute?: () => void;
@@ -36,7 +37,18 @@ const fetchLibraryStats = () => {
 
 const Footer: React.FC<FooterProps> = ({ onContribute }) => {
     const { t, i18n } = useTranslation();
-    const guidesLabel = i18n.language.startsWith('zh') ? '指南' : 'Guides';
+    const isZh = i18n.language.startsWith('zh');
+    const guidesLabel = isZh ? '指南' : 'Guides';
+    const hubLabels: Record<string, { en: string; zh: string }> = {
+        photography: { en: 'Photography', zh: '摄影' },
+        video: { en: 'Video', zh: '视频' },
+        coding: { en: 'Coding', zh: '编程' },
+        writing: { en: 'Writing', zh: '写作' },
+        commercial: { en: 'Commercial', zh: '商业视觉' },
+        art: { en: 'Art', zh: '艺术' },
+        business: { en: 'Business', zh: '商业' },
+        fun: { en: 'Fun', zh: '娱乐' }
+    };
     const [stats, setStats] = useState<{ total: number } | null>(null);
 
     useEffect(() => {
@@ -81,6 +93,16 @@ const Footer: React.FC<FooterProps> = ({ onContribute }) => {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            {/* Category hubs: internal links for readers and crawlers */}
+            <div className="border-t-[3px] border-black px-4 py-3 bg-[#F8FAFC] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <span>{isZh ? '分类' : 'Categories'}</span>
+                {categoryHubs.map((hub: any) => (
+                    <Link key={hub.slug} to={`/categories/${hub.slug}`} className="hover:text-black transition-colors">
+                        {isZh ? (hubLabels[hub.slug]?.zh || hub.slug) : (hubLabels[hub.slug]?.en || hub.slug)}
+                    </Link>
+                ))}
             </div>
 
             {/* Copyright / Brand */}

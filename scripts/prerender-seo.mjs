@@ -17,6 +17,7 @@ import pg from 'pg';
 import dotenv from 'dotenv';
 import { getPublishedGuides } from '../src/data/guides.js';
 import { categoryEditorial, categoryEditorialFallback, categoryTitle } from '../src/data/categoryEditorial.js';
+import { categoryHubs } from '../src/data/categoryHubs.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,6 +162,24 @@ const renderGuideArticleBody = (guide, lang) => {
 
 const renderStaticBody = (page, lang, copy) =>
     bodyShell(`<h1 style="font-size:30px">${esc(copy.title)}</h1><p style="font-size:16px;color:#374151">${esc(copy.description)}</p><p style="font-size:14px;color:#6b7280;margin-top:24px">${lang === 'zh' ? '完整内容由交互页面呈现。' : 'The full interactive version of this page is available on the site.'}</p><p><a href="${hrefFor(lang, '/')}" style="color:#0f766e">${lang === 'zh' ? '返回提示词库' : 'Back to the prompt library'}</a></p>`);
+
+const renderHubBody = (hub, lang, allPrompts) => {
+    const zh = lang === 'zh';
+    const title = localized(lang, hub.title);
+    const description = localized(lang, hub.description);
+    const related = allPrompts
+        .filter((row) => !row.source_link && String(row.category) === String(hub.category))
+        .slice(0, 20);
+    return bodyShell(`
+<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${zh ? '首页' : 'Home'}</a> / ${esc(title)}</nav>
+<h1 style="font-size:30px;line-height:1.3;margin:0 0 12px">${esc(title)}</h1>
+<p style="font-size:16px;color:#374151;margin:0 0 22px">${esc(description)}</p>
+${(hub.intro || []).map((paragraph) => `<p style="font-size:16px;color:#374151;line-height:1.8;margin:12px 0">${esc(localized(lang, paragraph))}</p>`).join('')}
+${(hub.sections || []).map((section) => `<section style="margin:24px 0"><h2 style="font-size:21px">${esc(localized(lang, section.heading))}</h2>${(section.paragraphs || []).map((paragraph) => `<p style="font-size:16px;color:#374151;line-height:1.8;margin:12px 0">${esc(localized(lang, paragraph))}</p>`).join('')}${(section.bullets || []).length ? `<ul style="padding-left:20px">${section.bullets.map((bullet) => `<li style="margin:6px 0">${esc(localized(lang, bullet))}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+${related.length ? `<h2 style="font-size:21px;margin-top:28px">${zh ? '精选提示词' : 'Selected prompts'}</h2><ul style="padding-left:20px">${related.map((row) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${row.id}`)}">${esc(promptTitle(row, lang))}</a><div style="font-size:13px;color:#6b7280">${esc(promptDescription(row, lang))}</div></li>`).join('')}</ul>` : ''}
+<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280"><a href="${hrefFor(lang, '/')}" style="color:#111827">${zh ? '浏览全部提示词' : 'Browse all prompts'}</a> · <a href="${hrefFor(lang, '/guides')}" style="color:#111827">${zh ? '阅读指南' : 'Read guides'}</a></footer>
+`);
+};
 
 const urlsFor = (routePath) => {
     const enUrl = `${BASE_URL}${routePath === '/' ? '' : routePath}`;
@@ -359,6 +378,26 @@ async function main() {
                         '@type': 'CollectionPage',
                         name: seo.title || collection.slug,
                         description: seo.description || ''
+                    }
+                ]
+            });
+        }
+
+
+        // Category hubs
+        for (const hub of categoryHubs) {
+            pages.push({
+                path: `/categories/${hub.slug}`,
+                title: `${localized(lang, hub.title)} | PentaPrompt`,
+                description: localized(lang, hub.description),
+                type: 'article',
+                body: renderHubBody(hub, lang, prompts),
+                schemas: [
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'CollectionPage',
+                        name: localized(lang, hub.title),
+                        description: localized(lang, hub.description)
                     }
                 ]
             });

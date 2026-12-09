@@ -14,6 +14,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const GuidesPage = lazy(() => import('./pages/GuidesPage'));
 const GuideArticlePage = lazy(() => import('./pages/GuideArticlePage'));
+const CategoryHubPage = lazy(() => import('./pages/CategoryHubPage'));
 const EditorialPolicyPage = lazy(() => import('./pages/EditorialPolicyPage'));
 const CopyrightPage = lazy(() => import('./pages/CopyrightPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -34,6 +35,7 @@ const App: React.FC = () => {
             {/* English (default, no prefix) */}
             <Route path="/" element={<HomePage />} />
             <Route path="/collections/:slug" element={<CollectionPage />} />
+            <Route path="/categories/:slug" element={<CategoryHubPage />} />
             <Route path="/prompt/:id" element={<PromptDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -48,6 +50,7 @@ const App: React.FC = () => {
             {/* Chinese (/zh prefix) */}
             <Route path="/zh" element={<HomePage />} />
             <Route path="/zh/collections/:slug" element={<CollectionPage />} />
+            <Route path="/zh/categories/:slug" element={<CategoryHubPage />} />
             <Route path="/zh/prompt/:id" element={<PromptDetailPage />} />
             <Route path="/zh/about" element={<AboutPage />} />
             <Route path="/zh/contact" element={<ContactPage />} />

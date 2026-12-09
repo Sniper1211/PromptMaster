@@ -1,4 +1,5 @@
 import { newGuides } from './guidesNew.js';
+import { expansionGuides } from './guidesExpansion.js';
 
 const l = (en, zh) => ({ en, zh });
 
@@ -530,7 +531,7 @@ const baseGuideArticles = [
   }
 ];
 
-export const guideArticles = [...baseGuideArticles, ...newGuides];
+export const guideArticles = [...baseGuideArticles, ...newGuides, ...expansionGuides];
 
 export const guidesBySlug = Object.fromEntries(
   guideArticles.map((guide) => [guide.slug, guide])

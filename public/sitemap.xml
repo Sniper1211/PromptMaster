@@ -209,6 +209,134 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/collections/video-prompts"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/categories/photography</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/photography"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/photography"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/photography"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/photography</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/photography"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/photography"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/photography"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/video</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/video"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/video"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/video"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/video</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/video"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/video"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/video"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/coding</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/coding"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/coding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/coding"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/coding</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/coding"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/coding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/coding"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/writing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/writing"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/writing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/writing"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/writing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/writing"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/writing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/writing"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/commercial</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/commercial"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/commercial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/commercial"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/commercial</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/commercial"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/commercial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/commercial"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/art</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/art"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/art"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/art"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/art</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/art"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/art"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/art"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/business</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/business"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/business"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/business</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/business"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/business"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/categories/fun</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/fun"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/fun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/fun"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/categories/fun</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/categories/fun"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/categories/fun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/categories/fun"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/guides/how-to-write-better-ai-prompts</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -479,6 +607,326 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/ai-image-copyright-likeness"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/ai-image-copyright-likeness"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-image-copyright-likeness"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/negative-prompts-explained</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/negative-prompts-explained"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/negative-prompts-explained"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/negative-prompts-explained"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/negative-prompts-explained</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/negative-prompts-explained"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/negative-prompts-explained"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/negative-prompts-explained"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/seed-and-variation-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/seed-and-variation-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/seed-and-variation-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/seed-and-variation-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/seed-and-variation-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/seed-and-variation-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/seed-and-variation-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/seed-and-variation-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/reference-image-prompting</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/reference-image-prompting"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/reference-image-prompting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/reference-image-prompting"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/reference-image-prompting</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/reference-image-prompting"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/reference-image-prompting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/reference-image-prompting"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/image-aspect-ratio-composition</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-aspect-ratio-composition"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-aspect-ratio-composition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-aspect-ratio-composition"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/image-aspect-ratio-composition</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-aspect-ratio-composition"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-aspect-ratio-composition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-aspect-ratio-composition"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/text-rendering-ai-images</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/text-rendering-ai-images"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/text-rendering-ai-images"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/text-rendering-ai-images"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/text-rendering-ai-images</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/text-rendering-ai-images"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/text-rendering-ai-images"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/text-rendering-ai-images"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/lighting-direction-cheatsheet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/lighting-direction-cheatsheet"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/lighting-direction-cheatsheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/lighting-direction-cheatsheet"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/lighting-direction-cheatsheet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/lighting-direction-cheatsheet"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/lighting-direction-cheatsheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/lighting-direction-cheatsheet"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/color-grading-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/color-grading-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/color-grading-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/color-grading-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/color-grading-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/color-grading-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/color-grading-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/color-grading-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/product-background-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-background-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-background-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-background-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/product-background-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-background-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-background-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-background-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/video-camera-movement-vocabulary</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-camera-movement-vocabulary"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-camera-movement-vocabulary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-camera-movement-vocabulary"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/video-camera-movement-vocabulary</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-camera-movement-vocabulary"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-camera-movement-vocabulary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-camera-movement-vocabulary"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/first-last-frame-continuity</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/first-last-frame-continuity"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/first-last-frame-continuity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/first-last-frame-continuity"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/first-last-frame-continuity</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/first-last-frame-continuity"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/first-last-frame-continuity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/first-last-frame-continuity"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/image-to-video-vs-text-to-video</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-to-video-vs-text-to-video"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-to-video-vs-text-to-video"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-to-video-vs-text-to-video"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/image-to-video-vs-text-to-video</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/image-to-video-vs-text-to-video"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/image-to-video-vs-text-to-video"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/image-to-video-vs-text-to-video"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/video-continuity-mistakes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-continuity-mistakes"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-continuity-mistakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-continuity-mistakes"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/video-continuity-mistakes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/video-continuity-mistakes"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/video-continuity-mistakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/video-continuity-mistakes"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/product-description-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-description-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-description-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-description-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/product-description-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-description-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-description-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-description-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/seo-topic-cluster-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/seo-topic-cluster-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/seo-topic-cluster-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/seo-topic-cluster-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/seo-topic-cluster-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/seo-topic-cluster-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/seo-topic-cluster-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/seo-topic-cluster-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/marketing-campaign-angles</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/marketing-campaign-angles"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/marketing-campaign-angles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/marketing-campaign-angles"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/marketing-campaign-angles</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/marketing-campaign-angles"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/marketing-campaign-angles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/marketing-campaign-angles"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/customer-support-reply-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/customer-support-reply-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/customer-support-reply-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/customer-support-reply-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/customer-support-reply-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/customer-support-reply-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/customer-support-reply-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/customer-support-reply-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/coding-refactor-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/coding-refactor-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/coding-refactor-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/coding-refactor-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/coding-refactor-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/coding-refactor-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/coding-refactor-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/coding-refactor-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/data-analysis-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/data-analysis-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/data-analysis-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/data-analysis-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/data-analysis-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/data-analysis-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/data-analysis-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/data-analysis-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/art-direction-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/art-direction-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/art-direction-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/art-direction-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/art-direction-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/art-direction-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/art-direction-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/art-direction-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/lesson-plan-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/lesson-plan-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/lesson-plan-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/lesson-plan-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/lesson-plan-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/lesson-plan-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/lesson-plan-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/lesson-plan-prompts"/>
   </url>
   <url>
     <loc>https://pentaprompt.com/prompt/1</loc>

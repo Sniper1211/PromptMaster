@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import pg from 'pg';
 import dotenv from 'dotenv';
 import { getPublishedGuides } from '../src/data/guides.js';
+import { categoryHubs } from '../src/data/categoryHubs.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -60,6 +61,7 @@ const generateSitemap = async () => {
 
     staticPaths.forEach((routePath) => addEntry(routePath, null));
     COLLECTION_SLUGS.forEach((slug) => addEntry(`/collections/${slug}`, null));
+    categoryHubs.forEach((hub) => addEntry(`/categories/${hub.slug}`, null));
     getPublishedGuides().forEach((guide) => addEntry(`/guides/${guide.slug}`, null));
     promptRows.forEach((row) => {
         if (row.source_link) return;
