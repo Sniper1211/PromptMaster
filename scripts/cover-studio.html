@@ -29,6 +29,23 @@
   .status { font-size:11px; color:#475569; min-height:16px; margin-top:6px; word-break:break-word; }
   .note { background:#fff7ed; border:1px solid #fdba74; padding:10px 12px; font-size:12px; margin-bottom:14px; }
   .footer { margin:24px 0 8px; font-size:12px; color:#64748b; }
+  .card { position:relative; }
+  .card.generating { border-color:var(--teal); box-shadow:0 0 0 3px rgba(45,212,191,.35), 4px 4px 0 rgba(0,0,0,.12); }
+  .loading-overlay { position:absolute; inset:0; z-index:3; background:rgba(255,255,255,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; font-weight:800; color:#0f766e; }
+  .spinner { width:30px; height:30px; border:4px solid #111; border-top-color:transparent; border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .batch-panel { position:fixed; right:16px; bottom:16px; z-index:30; width:min(360px, calc(100vw - 32px)); background:#fff; border:3px solid var(--ink); box-shadow:6px 6px 0 rgba(0,0,0,.18); padding:12px; }
+  .batch-panel h3 { margin:0 0 8px; font-size:13px; }
+  .batch-panel ul { list-style:none; margin:0; padding:0; max-height:220px; overflow:auto; }
+  .batch-panel li { display:flex; gap:8px; justify-content:space-between; align-items:flex-start; padding:5px 0; border-top:1px dashed var(--line); font-size:11px; }
+  .batch-panel li:first-child { border-top:0; }
+  .batch-panel li span { flex:1; }
+  .batch-panel li b { white-space:nowrap; }
+  .batch-panel li b.ok { color:#166534; } .batch-panel li b.fail { color:#b91c1c; }
+  .toast { position:fixed; left:50%; top:16px; transform:translate(-50%,-160%); z-index:50; background:#111; color:#fff; border:2px solid #111; padding:10px 16px; font-weight:800; font-size:13px; transition:transform .2s ease; max-width:min(680px,calc(100vw - 24px)); }
+  .toast.show { transform:translate(-50%,0); }
+  .toast.success { background:#166534; border-color:#166534; }
+  .toast.warn { background:#9a3412; border-color:#9a3412; }
 </style>
 </head>
 <body>
@@ -55,16 +72,24 @@
       <option value="all">全部</option>
     </select></label>
     <button id="generateSelected" class="primary" type="button">生成选中（≤<span id="maxBatch2">5</span>）</button>
+    <button id="autoSelectBtn" type="button">自动选 5 张</button>
     <span class="muted" id="stats">加载中…</span>
   </div>
   <div id="list" class="grid"></div>
   <div class="footer">候选图存于 ~/pm-images/pending/；通过后复制到 ~/pm-images/&lt;id&gt;.jpg，现有 publish:covers 会读取该目录。</div>
 </main>
+<div id="batchPanel" class="batch-panel" hidden>
+  <h3 id="batchTitle">正在生成</h3>
+  <ul id="batchList"></ul>
+</div>
+<div id="toast" class="toast" role="status"></div>
 <script>
 const token = document.querySelector('meta[name="pp-token"]')?.content || '';
 const $ = (s) => document.querySelector(s);
 let items = [];
 let maxBatch = 5;
+let batchRunning = false;
+let toastTimer = null;
 
 async function api(path, method = 'GET', body) {
   const res = await fetch(path, {
@@ -111,29 +136,107 @@ function bind() {
   document.querySelectorAll('[data-reject]').forEach((btn) => btn.addEventListener('click', () => rejectOne(btn.dataset.reject, btn)));
 }
 
-async function generateOne(id, btn) {
+function addOverlay(card, text) {
+  if (!card) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'loading-overlay';
+  overlay.innerHTML = `<div class="spinner"></div><div>${escapeHtml(text)}</div>`;
+  card.appendChild(overlay);
+}
+
+function removeOverlay(card) {
+  card?.querySelector('.loading-overlay')?.remove();
+}
+
+function updateCard(id, imageUrl) {
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  if (!card) return;
+  let img = card.querySelector('img.preview');
+  if (!img) {
+    const holder = card.querySelector('.preview');
+    if (holder) {
+      img = document.createElement('img');
+      img.className = 'preview';
+      img.dataset.img = id;
+      holder.replaceWith(img);
+    }
+  }
+  if (img) img.src = `${imageUrl}&t=${Date.now()}`;
+  const approve = card.querySelector('[data-approve]');
+  if (approve) approve.disabled = false;
+  const reject = card.querySelector('[data-reject]');
+  if (reject) reject.disabled = false;
+  const gen = card.querySelector('[data-generate]');
+  if (gen) gen.textContent = '重新生成';
+  const badgeEl = card.querySelector('.badge');
+  if (badgeEl) { badgeEl.className = 'badge pending'; badgeEl.textContent = '待审核'; }
+}
+
+async function generateOne(id, btn, { batch = false } = {}) {
+  if (batchRunning && !batch) return false;
   const card = document.querySelector(`.card[data-id="${id}"]`);
   const prompt = card?.querySelector(`[data-prompt="${id}"]`)?.value || '';
   const status = card?.querySelector(`[data-status="${id}"]`);
-  btn.disabled = true;
+  if (btn) btn.disabled = true;
+  if (card) { card.classList.add('generating'); addOverlay(card, 'Seedream 生成中…'); }
   if (status) status.textContent = '生成中，通常 10–40 秒…';
   try {
     const data = await api('/api/covers/generate', 'POST', { id, prompt });
+    const item = items.find((it) => it.id === id);
+    if (item) { item.status = 'pending'; item.imageUrl = data.imageUrl; }
+    updateCard(id, data.imageUrl);
     if (status) status.textContent = `已生成 ${(data.bytes/1024).toFixed(0)} KB，待审核`;
-    await refreshOne(id, data.imageUrl);
+    if (!batch) render();
+    return true;
   } catch (error) {
     if (status) status.textContent = `失败：${error.message}`;
+    return false;
   } finally {
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
+    if (card) { card.classList.remove('generating'); removeOverlay(card); }
   }
 }
 
-async function refreshOne(id, imageUrl) {
-  const item = items.find((it) => it.id === id);
-  if (!item) return;
-  item.status = 'pending';
-  item.imageUrl = imageUrl;
+function showToast(message, type = '') {
+  const el = $('#toast');
+  el.textContent = message;
+  el.className = `toast show ${type}`.trim();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 5000);
+}
+
+function autoSelectFive() {
+  if (batchRunning) return;
+  $('#filter').value = 'missing';
   render();
+  const boxes = [...document.querySelectorAll('[data-select]')].filter((cb) => !cb.disabled);
+  boxes.forEach((cb) => { cb.checked = false; });
+  boxes.slice(0, maxBatch).forEach((cb) => { cb.checked = true; });
+  showToast(`已自动选中 ${Math.min(boxes.length, maxBatch)} 个缺图`, boxes.length ? 'success' : 'warn');
+}
+
+function showBatchPanel(ids) {
+  const panel = $('#batchPanel');
+  panel.hidden = false;
+  $('#batchTitle').textContent = `正在生成 0/${ids.length}`;
+  $('#batchList').innerHTML = ids.map((id) => {
+    const it = items.find((x) => x.id === id);
+    return `<li data-batch="${id}"><span>${escapeHtml(it?.title || id)}</span><b>等待</b></li>`;
+  }).join('');
+}
+
+function setBatchRow(id, text, cls = '') {
+  const row = document.querySelector(`[data-batch="${id}"] b`);
+  if (row) { row.textContent = text; row.className = cls; }
+}
+
+function setBatchBusy(busy) {
+  batchRunning = busy;
+  $('#generateSelected').disabled = busy;
+  $('#autoSelectBtn').disabled = busy;
+  $('#reloadBtn').disabled = busy;
+  $('#filter').disabled = busy;
+  document.querySelectorAll('[data-generate]').forEach((b) => { b.disabled = busy; });
 }
 
 async function approveOne(id, btn) {
@@ -164,15 +267,32 @@ async function rejectOne(id, btn) {
 }
 
 async function generateSelected() {
+  if (batchRunning) return;
   const checks = [...document.querySelectorAll('[data-select]:checked')];
   if (!checks.length) return alert('先勾选要生成的提示词');
   if (checks.length > maxBatch) return alert(`一次最多 ${maxBatch} 个不同提示词`);
   if (!confirm(`将依次生成 ${checks.length} 张图，会消耗 ${checks.length} 张 Seedream 额度，继续？`)) return;
-  for (const check of checks) {
-    const id = check.dataset.select;
+
+  const ids = checks.map((check) => check.dataset.select);
+  setBatchBusy(true);
+  showBatchPanel(ids);
+  let ok = 0;
+  let failed = 0;
+  for (let index = 0; index < ids.length; index++) {
+    const id = ids[index];
+    $('#batchTitle').textContent = `正在生成 ${index + 1}/${ids.length}`;
+    setBatchRow(id, '生成中');
     const btn = document.querySelector(`[data-generate="${id}"]`);
-    if (btn) await generateOne(id, btn);
+    const success = await generateOne(id, btn, { batch: true });
+    if (success) { ok++; setBatchRow(id, '完成', 'ok'); }
+    else { failed++; setBatchRow(id, '失败', 'fail'); }
   }
+  setBatchBusy(false);
+  render();
+  $('#batchTitle').textContent = '生成完成';
+  showToast(`生成完成：${ok}/${ids.length} 张${failed ? `，失败 ${failed} 张` : ''}，可以开始审核`, failed ? 'warn' : 'success');
+  setTimeout(() => { $('#batchPanel').hidden = true; }, 6000);
+  document.querySelector('.card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function escapeHtml(value) {
@@ -195,6 +315,7 @@ async function load() {
 $('#reloadBtn').addEventListener('click', load);
 $('#filter').addEventListener('change', render);
 $('#generateSelected').addEventListener('click', generateSelected);
+$('#autoSelectBtn').addEventListener('click', autoSelectFive);
 load();
 </script>
 </body>
