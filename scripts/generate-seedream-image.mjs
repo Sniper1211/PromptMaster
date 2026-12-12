@@ -33,7 +33,7 @@ const hasFlag = (name) => argv.includes(`--${name}`);
 
 const promptFile = getArg('prompt-file');
 const prompt = promptFile ? fs.readFileSync(path.resolve(ROOT, promptFile), 'utf8').trim() : getArg('prompt');
-const aspect = getArg('aspect', '4:3');
+const aspect = getArg('aspect', '16:9');
 const model = getArg('model', process.env.ARK_IMAGE_MODEL || '');
 const apiKey = process.env.ARK_API_KEY || '';
 const baseUrl = (process.env.ARK_BASE_URL || 'https://ark.cn-beijing.volces.com/api/v3').replace(/\/$/, '');
