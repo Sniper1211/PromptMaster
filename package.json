@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "publish:covers": "node scripts/publish-generated-images.mjs --apply --archive",
     "tracker": "node scripts/tracker-server.mjs",
-    "lint:prompts": "node scripts/lint-prompts.mjs"
+    "lint:prompts": "node scripts/lint-prompts.mjs",
+    "image:seedream": "node scripts/generate-seedream-image.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.969.0",
