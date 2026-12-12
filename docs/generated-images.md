@@ -6,7 +6,7 @@ Covers generated with 即梦 (Jimeng) to fill prompts that had no preview image 
 
 Convention:
 
-- local file: `<promptId>.<png|jpg|jpeg|webp|avif>` (recommended 4:3, e.g. 1024×768 or 1728×1296)
+- local file: `<promptId>.<png|jpg|jpeg|webp|avif>` (recommended 16:9, e.g. 1600×900 or 2048×1152 (cards crop to 4:3 via CSS))
 - R2 key: `pentaprompt/prompts/<promptId>-<sha256(webp):8>.webp`
 - DB: `prompts.preview_image_url = https://img.ok9981.com/pentaprompt/prompts/<...>.webp`
 - image is converted to WebP (max width 1200, q82) and served with a 1-year immutable cache

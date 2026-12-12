@@ -428,7 +428,7 @@ const csvHeaders = ['priority', 'id', 'category', 'prompt_type', 'suggested_file
 const csvLines = [csvHeaders.join(',')];
 for (const item of pendingSorted) {
     csvLines.push([
-        PRIORITY[item.category] || 3, item.id, item.category, item.prompt_type || 'text', `${item.id}.png`, '4:3 (1024x768 recommended)',
+        PRIORITY[item.category] || 3, item.id, item.category, item.prompt_type || 'text', `${item.id}.png`, '16:9 (1600x900 or 2048x1152 recommended)',
         item.title_zh, item.title_en, item.description_zh, item.description_en, item.content, item.source_link, item.author_name
     ].map(esc).join(','));
 }
