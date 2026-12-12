@@ -231,3 +231,6 @@ if (!NO_DEPLOY && !SKIP_VERIFY) log(`部署验收: ${verify.deployed ? '通过' 
 if (verify.images.length) log(`图片: ${verify.images.filter((item) => item.status === 200 && item.type.startsWith('image/')).length}/${verify.images.length} 正常 200 + image/*`);
 if (remaining !== null) log(`剩余无图: ${remaining} 条（本地追踪表: ${TRACKER_PATH}，不提交/不部署）`);
 log(`耗时: ${seconds}s`);
+
+// Explicit exit on the normal path too: undici keep-alive sockets can keep Node alive.
+process.exit(0);
