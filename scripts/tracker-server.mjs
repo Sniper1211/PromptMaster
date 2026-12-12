@@ -21,6 +21,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { spawn, execFileSync } from 'child_process';
+import { createCoverStudio } from './cover-studio.mjs';
 
 const ROOT = path.resolve(process.cwd());
 const HOST = '127.0.0.1';
@@ -28,6 +29,7 @@ const PORT = Number(process.env.TRACKER_PORT || 7788);
 const TRACKER_PATH = path.join(ROOT, 'local/cover-tracker.html');
 const PUBLISH_SCRIPT = path.join(ROOT, 'scripts/publish-generated-images.mjs');
 const TOKEN = crypto.randomBytes(24).toString('hex');
+const coverStudio = createCoverStudio({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
 const MAX_LOG = 200 * 1024;
 
 let child = null;
@@ -106,9 +108,11 @@ const startPublish = () => {
     return true;
 };
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${HOST}:${PORT}`);
     const pathname = url.pathname;
+
+    if (await coverStudio.handle(req, res, url)) return;
 
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
         servePage(res);
@@ -157,6 +161,7 @@ const shutdown = () => {
     if (child) {
         try { child.kill('SIGTERM'); } catch { /* ignore */ }
     }
+    coverStudio.close().catch(() => {});
     server.close(() => process.exit(0));
     setTimeout(() => process.exit(0), 1500).unref();
 };

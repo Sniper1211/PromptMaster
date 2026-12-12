@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PentaPrompt · Seedream 补图工作台</title>
+<style>
+  :root { --ink:#111; --paper:#f8fafc; --line:#d7dde5; --teal:#2dd4bf; --yellow:#facc15; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef2f7; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:3px solid var(--ink); padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  h1 { font-size:18px; margin:0; font-weight:900; letter-spacing:-.02em; }
+  .muted { color:#64748b; font-size:12px; }
+  a { color:var(--ink); }
+  button { border:2px solid var(--ink); background:#fff; padding:7px 10px; font-weight:700; cursor:pointer; }
+  button.primary { background:var(--teal); }
+  button.warn { background:#fee2e2; }
+  button:disabled { opacity:.5; cursor:wait; }
+  main { max-width:1180px; margin:0 auto; padding:18px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; }
+  .card { background:#fff; border:2px solid var(--ink); padding:12px; box-shadow:4px 4px 0 rgba(0,0,0,.12); }
+  .card h2 { font-size:14px; margin:0 0 4px; line-height:1.35; }
+  .badge { display:inline-block; font-size:10px; font-weight:800; padding:2px 6px; border:1px solid var(--ink); text-transform:uppercase; letter-spacing:.08em; }
+  .badge.approved { background:#dcfce7; } .badge.pending { background:#fef9c3; } .badge.missing { background:#e2e8f0; }
+  textarea { width:100%; min-height:92px; font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; margin:8px 0; padding:8px; border:1px solid var(--line); resize:vertical; }
+  .preview { width:100%; aspect-ratio:16/9; object-fit:cover; background:#f1f5f9; border:1px solid var(--line); display:block; }
+  .ops { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .status { font-size:11px; color:#475569; min-height:16px; margin-top:6px; word-break:break-word; }
+  .note { background:#fff7ed; border:1px solid #fdba74; padding:10px 12px; font-size:12px; margin-bottom:14px; }
+  .footer { margin:24px 0 8px; font-size:12px; color:#64748b; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Seedream 补图工作台</h1>
+    <div class="muted">只在本机运行 · 生成结果先放 <code>~/pm-images/pending/</code> · 通过后复制到 <code>~/pm-images/</code></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button id="reloadBtn" type="button">刷新</button>
+    <a href="/" style="align-self:center">返回 tracker</a>
+  </div>
+</header>
+<main>
+  <div class="note">
+    生成不发布；点「通过」只是把图放进 <code>~/pm-images/</code>，你之后在 tracker 页点「发布新图」才会统一上传/部署。
+    批量生成每次最多 <b id="maxBatch">5</b> 个不同提示词。
+  </div>
+  <div class="toolbar">
+    <label>筛选 <select id="filter">
+      <option value="missing">仅缺图</option>
+      <option value="pending">已生成待审</option>
+      <option value="approved">已通过</option>
+      <option value="all">全部</option>
+    </select></label>
+    <button id="generateSelected" class="primary" type="button">生成选中（≤<span id="maxBatch2">5</span>）</button>
+    <span class="muted" id="stats">加载中…</span>
+  </div>
+  <div id="list" class="grid"></div>
+  <div class="footer">候选图存于 ~/pm-images/pending/；通过后复制到 ~/pm-images/&lt;id&gt;.jpg，现有 publish:covers 会读取该目录。</div>
+</main>
+<script>
+const token = document.querySelector('meta[name="pp-token"]')?.content || '';
+const $ = (s) => document.querySelector(s);
+let items = [];
+let maxBatch = 5;
+
+async function api(path, method = 'GET', body) {
+  const res = await fetch(path, {
+    method,
+    headers: { 'x-pp-token': token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function badge(status) {
+  const label = status === 'approved' ? '已通过' : status === 'pending' ? '待审核' : '缺图';
+  return `<span class="badge ${status}">${label}</span>`;
+}
+
+function render() {
+  const filter = $('#filter').value;
+  const shown = items.filter((it) => filter === 'all' || it.status === filter);
+  $('#stats').textContent = `缺图 ${items.filter(i=>i.status==='missing').length} · 待审核 ${items.filter(i=>i.status==='pending').length} · 已通过 ${items.filter(i=>i.status==='approved').length} · 当前显示 ${shown.length}`;
+  $('#list').innerHTML = shown.map((it) => `
+    <article class="card" data-id="${it.id}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+        <div><h2>${escapeHtml(it.title)}</h2><div class="muted">${escapeHtml(it.category)} · ${it.id}</div></div>
+        <label><input type="checkbox" data-select="${it.id}" ${it.status==='approved'?'disabled':''} /> 选</label>
+      </div>
+      <div style="margin-top:6px">${badge(it.status)}</div>
+      <textarea data-prompt="${it.id}" spellcheck="false">${escapeHtml(it.prompt)}</textarea>
+      ${it.imageUrl ? `<img class="preview" data-img="${it.id}" src="${it.imageUrl}&t=${Date.now()}" alt="generated cover" />` : `<div class="preview" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px">还没有图</div>`}
+      <div class="ops">
+        <button type="button" class="primary" data-generate="${it.id}">${it.imageUrl ? '重新生成' : '生成'}</button>
+        <button type="button" data-approve="${it.id}" ${it.imageUrl?'':'disabled'}>通过</button>
+        <button type="button" class="warn" data-reject="${it.id}" ${it.status==='pending'?'':'disabled'}>不通过</button>
+      </div>
+      <div class="status" data-status="${it.id}"></div>
+    </article>`).join('');
+  bind();
+}
+
+function bind() {
+  document.querySelectorAll('[data-generate]').forEach((btn) => btn.addEventListener('click', () => generateOne(btn.dataset.generate, btn)));
+  document.querySelectorAll('[data-approve]').forEach((btn) => btn.addEventListener('click', () => approveOne(btn.dataset.approve, btn)));
+  document.querySelectorAll('[data-reject]').forEach((btn) => btn.addEventListener('click', () => rejectOne(btn.dataset.reject, btn)));
+}
+
+async function generateOne(id, btn) {
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  const prompt = card?.querySelector(`[data-prompt="${id}"]`)?.value || '';
+  const status = card?.querySelector(`[data-status="${id}"]`);
+  btn.disabled = true;
+  if (status) status.textContent = '生成中，通常 10–40 秒…';
+  try {
+    const data = await api('/api/covers/generate', 'POST', { id, prompt });
+    if (status) status.textContent = `已生成 ${(data.bytes/1024).toFixed(0)} KB，待审核`;
+    await refreshOne(id, data.imageUrl);
+  } catch (error) {
+    if (status) status.textContent = `失败：${error.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function refreshOne(id, imageUrl) {
+  const item = items.find((it) => it.id === id);
+  if (!item) return;
+  item.status = 'pending';
+  item.imageUrl = imageUrl;
+  render();
+}
+
+async function approveOne(id, btn) {
+  btn.disabled = true;
+  try {
+    await api('/api/covers/approve', 'POST', { id });
+    const item = items.find((it) => it.id === id);
+    if (item) item.status = 'approved';
+    render();
+  } catch (error) {
+    alert(`通过失败：${error.message}`);
+    btn.disabled = false;
+  }
+}
+
+async function rejectOne(id, btn) {
+  if (!confirm('删除这张候选图并重新生成？')) return;
+  btn.disabled = true;
+  try {
+    await api('/api/covers/reject', 'POST', { id });
+    const item = items.find((it) => it.id === id);
+    if (item) { item.status = 'missing'; item.imageUrl = null; }
+    render();
+  } catch (error) {
+    alert(`删除失败：${error.message}`);
+    btn.disabled = false;
+  }
+}
+
+async function generateSelected() {
+  const checks = [...document.querySelectorAll('[data-select]:checked')];
+  if (!checks.length) return alert('先勾选要生成的提示词');
+  if (checks.length > maxBatch) return alert(`一次最多 ${maxBatch} 个不同提示词`);
+  if (!confirm(`将依次生成 ${checks.length} 张图，会消耗 ${checks.length} 张 Seedream 额度，继续？`)) return;
+  for (const check of checks) {
+    const id = check.dataset.select;
+    const btn = document.querySelector(`[data-generate="${id}"]`);
+    if (btn) await generateOne(id, btn);
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+async function load() {
+  try {
+    const data = await api('/api/covers/list');
+    items = data.items || [];
+    maxBatch = data.maxBatch || 5;
+    $('#maxBatch').textContent = maxBatch;
+    $('#maxBatch2').textContent = maxBatch;
+    render();
+  } catch (error) {
+    $('#stats').textContent = `加载失败：${error.message}`;
+  }
+}
+
+$('#reloadBtn').addEventListener('click', load);
+$('#filter').addEventListener('change', render);
+$('#generateSelected').addEventListener('click', generateSelected);
+load();
+</script>
+</body>
+</html>
