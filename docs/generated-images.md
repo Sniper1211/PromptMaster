@@ -95,3 +95,14 @@ Convention:
 | 2026-11-30 | 1768753983904326 | PHOTOGRAPHY | https://img.ok9981.com/pentaprompt/prompts/1768753983904326-4221f271.webp | generated with 即梦, published via publish script |
 | 2026-11-30 | 1768753989665488 | PHOTOGRAPHY | https://img.ok9981.com/pentaprompt/prompts/1768753989665488-664816e9.webp | generated with 即梦, published via publish script |
 | 2026-11-30 | 461 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/461-d6471b1a.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 1768753993672306 | PHOTOGRAPHY | https://img.ok9981.com/pentaprompt/prompts/1768753993672306-a5890c51.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 1768753998654146 | PHOTOGRAPHY | https://img.ok9981.com/pentaprompt/prompts/1768753998654146-66bd9300.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 1 | CODING | https://img.ok9981.com/pentaprompt/prompts/1-5f8c5485.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 34 | ART | https://img.ok9981.com/pentaprompt/prompts/34-b13e25ab.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 19 | ART | https://img.ok9981.com/pentaprompt/prompts/19-5d704b55.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 5 | CODING | https://img.ok9981.com/pentaprompt/prompts/5-5e19c879.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 40 | COMMERCIAL | https://img.ok9981.com/pentaprompt/prompts/40-5d6c91eb.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 4 | BUSINESS | https://img.ok9981.com/pentaprompt/prompts/4-e71ca3d9.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 8 | COMMERCIAL | https://img.ok9981.com/pentaprompt/prompts/8-588dc28f.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 9 | BUSINESS | https://img.ok9981.com/pentaprompt/prompts/9-d6e22e35.webp | generated with 即梦, published via publish script |
+| 2026-12-12 | 7 | CODING | https://img.ok9981.com/pentaprompt/prompts/7-8932a8d0.webp | generated with 即梦, published via publish script |
