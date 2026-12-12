@@ -17,9 +17,8 @@ Authorization: Bearer $ARK_API_KEY
 
 1. 登录火山方舟控制台 → API Key，创建一个 key；
 2. 开通/确认可用的 Seedream 模型（示意 ID，以控制台实际为准）：
-   - `doubao-seedream-5-0-pro-260628`
-   - `doubao-seedream-5-0-260128`
-   - `doubao-seedream-4-0-250828`
+   - `doubao-seedream-4-0-20260415`（当前账号已激活，实测可用）
+   - `doubao-seedream-5-5-261028` / `doubao-seedream-5-0-pro-260628`（需先在方舟控制台开通）
 3. 在 `/Users/lxx/coding/PromptMaster/.env` 加：
 
 ```bash
@@ -86,7 +85,13 @@ npm run image:seedream -- \
 - 生成图先放 `local/generated/`，人工选中后再走封面/入库流程；
 - 不要把 API key 发到聊天里；只写本机 `.env`。
 
-## 6. 当前状态
+## 6. 本次实测
+
+- 2026-12-12：使用 `doubao-seedream-4-0-20260415` 生成 C16 测试图，尺寸 **2304×1728（4:3）**，输出为 JPEG；
+- 5.5 / 5.0 返回 `ModelNotOpen`，当前账号只激活了 4.0；
+- 4.0 不支持 `output_format` 参数，脚本已移除该字段。
+
+## 7. 当前状态
 
 - 脚本已经接入并通过 **dry-run**（无 key 时只打印提示，不调用 API）；
 - 本机 `.env` 目前没有 `ARK_API_KEY`，所以**尚未做真实生图测试**；

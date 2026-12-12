@@ -67,7 +67,6 @@ const buildBody = (useSize) => ({
     prompt: prompt.includes('aspect ratio') ? prompt : `${prompt}${aspectHint}`,
     size: useSize,
     response_format: 'url',
-    output_format: 'png',
     watermark: false,
     sequential_image_generation: 'disabled'
 });
@@ -142,8 +141,13 @@ if (item.b64_json) {
 }
 
 fs.mkdirSync(path.dirname(path.resolve(ROOT, out)), { recursive: true });
-fs.writeFileSync(path.resolve(ROOT, out), buffer);
-const metaPath = path.resolve(ROOT, out).replace(/\.[^.]+$/, '.json');
+const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8;
+const isPng = buffer.subarray(1, 4).toString() === 'PNG';
+const finalOut = /\.(png|jpe?g)$/i.test(out)
+    ? out.replace(/\.(png|jpe?g)$/i, isJpeg ? '.jpg' : isPng ? '.png' : '.bin')
+    : out;
+fs.writeFileSync(path.resolve(ROOT, finalOut), buffer);
+const metaPath = path.resolve(ROOT, finalOut).replace(/\.[^.]+$/, '.json');
 fs.writeFileSync(metaPath, JSON.stringify({
     generatedAt: new Date().toISOString(),
     model,
@@ -153,5 +157,5 @@ fs.writeFileSync(metaPath, JSON.stringify({
     request_size: size,
     response_usage: response?.usage || null
 }, null, 2));
-console.log(`saved ${out} (${buffer.length} bytes)`);
+console.log(`saved ${finalOut} (${buffer.length} bytes)`);
 console.log(`meta  ${metaPath}`);
