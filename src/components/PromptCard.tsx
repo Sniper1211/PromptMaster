@@ -93,9 +93,13 @@ const PromptCard: React.FC<PromptCardProps> = ({ prompt, onTry: _onTry }) => {
 
         {/* Overlay actions (hover + keyboard focus) */}
         <div className="absolute inset-0 z-20 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center justify-center gap-4">
-          <span className="p-3 bg-white border-[2.5px] border-black rounded-xl brutal-shadow-sm">
+          <Link
+            to={`/prompt/${prompt.id}`}
+            aria-label={t('promptDetail.viewPrompt', { defaultValue: 'View prompt' })}
+            className="p-3 bg-white border-[2.5px] border-black rounded-xl brutal-shadow-sm hover:-translate-x-[2px] hover:-translate-y-[2px] transition-all"
+          >
             <Eye size={26} className="text-black" strokeWidth={2.5} />
-          </span>
+          </Link>
           <button
             type="button"
             onClick={handleCopy}
