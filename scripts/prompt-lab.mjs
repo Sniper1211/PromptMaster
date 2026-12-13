@@ -33,12 +33,20 @@ const fillTemplate = (template, fixtures) => Object.entries(fixtures).reduce(
 export const createPromptLab = ({ root, token, authorized }) => {
     dotenv.config({ path: path.join(root, '.env') });
     const draftsPath = path.join(root, 'local/prompt-lab/drafts.json');
+    const resultsPath = path.join(root, 'local/prompt-lab/results.json');
     const statePath = path.join(root, 'local/prompt-lab/state.json');
     const htmlPath = path.join(root, 'scripts/prompt-lab.html');
 
     const readDrafts = () => {
         if (!fs.existsSync(draftsPath)) return [];
         return JSON.parse(fs.readFileSync(draftsPath, 'utf8'));
+    };
+    const readResults = () => {
+        try { return JSON.parse(fs.readFileSync(resultsPath, 'utf8')); } catch { return []; }
+    };
+    const writeResults = (results) => {
+        fs.mkdirSync(path.dirname(resultsPath), { recursive: true });
+        fs.writeFileSync(resultsPath, JSON.stringify(results, null, 2));
     };
     const readState = () => {
         try { return JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch { return {}; }
@@ -60,7 +68,8 @@ export const createPromptLab = ({ root, token, authorized }) => {
                 model,
                 messages: [{ role: 'user', content: prompt.slice(0, MAX_CHARS) }],
                 temperature: 0.2,
-                max_tokens: 3000
+                max_tokens: 3000,
+                thinking: { type: 'disabled' }
             }),
             signal: AbortSignal.timeout(180_000)
         });
@@ -93,6 +102,7 @@ export const createPromptLab = ({ root, token, authorized }) => {
             const items = readDrafts().map((draft) => ({
                 ...draft,
                 testPrompt: fillTemplate(draft.prompt, draft.fixtures || {}),
+                results: readResults().filter((item) => item.draftId === draft.id).slice(0, 4),
                 status: state[draft.id]?.status || 'pending'
             }));
             json(res, 200, { items, models: MODELS });
@@ -108,6 +118,9 @@ export const createPromptLab = ({ root, token, authorized }) => {
                 if (!model) { json(res, 400, { error: 'unsupported model' }); return true; }
                 const prompt = String(body.prompt || fillTemplate(draft.prompt, draft.fixtures || '')).slice(0, MAX_CHARS);
                 const result = await runModel(model.id, prompt);
+                const results = readResults().filter((item) => !(item.draftId === draft.id && item.model === model.id));
+                results.unshift({ draftId: draft.id, model: model.id, modelLabel: model.label, prompt, content: result.content, latencyMs: result.latencyMs, usage: result.usage, generatedAt: new Date().toISOString() });
+                writeResults(results.slice(0, 30));
                 json(res, 200, { ...result, modelLabel: model.label, prompt });
             } catch (error) {
                 json(res, 500, { error: error.message });

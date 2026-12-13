@@ -83,7 +83,7 @@ function cardHtml(draft) {
       <button type="button" class="warn" data-reject>不通过</button>
     </div>
     <div class="status" data-run-status></div>
-    <div class="results" data-results></div>
+    <div class="results" data-results>${(draft.results||[]).map((r)=>`<div class="result"><h3><span>${escapeHtml(r.modelLabel||r.model)}</span><span>${((r.latencyMs||0)/1000).toFixed(1)}s</span></h3><pre>${escapeHtml(r.content||'')}</pre></div>`).join('')}</div>
   </article>`;
 }
 
