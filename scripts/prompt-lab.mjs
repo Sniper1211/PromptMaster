@@ -8,8 +8,7 @@ import dotenv from 'dotenv';
 
 const MAX_CHARS = 20000;
 const MODELS = [
-    { id: 'deepseek-v4-1-flash-261017', label: 'DeepSeek V4.1 Flash' },
-    { id: 'glm-5-4-261123', label: 'GLM-5.4' }
+    { id: process.env.ARK_TEXT_MODEL || 'ep-m-20261213212230-xvcpz', label: 'DeepSeek V4.1 Flash 经济版' }
 ];
 
 const json = (res, status, payload) => {

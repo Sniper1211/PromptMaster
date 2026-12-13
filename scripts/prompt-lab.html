@@ -41,7 +41,7 @@
   <div style="display:flex;gap:8px"><a href="/studio" style="align-self:center">补图工作台</a><a href="/" style="align-self:center">tracker</a></div>
 </header>
 <main>
-  <div class="note">默认已把变量替换成测试样例，你可以直接改测试输入再运行。每个提示词会分别用 DeepSeek V4.1 Flash 和 GLM-5.4 各跑一次，方便对比。</div>
+  <div class="note">默认已把变量替换成测试样例，你可以直接改测试输入再运行。当前模型为 DeepSeek V4.1 Flash 经济版（Ark 接入点）。如果运行返回 403，通常是 API key 与接入点不在同一个项目。</div>
   <div id="cards"></div>
 </main>
 <script>
@@ -79,7 +79,6 @@ function cardHtml(draft) {
     <textarea data-prompt>${escapeHtml(draft.testPrompt || '')}</textarea>
     <div class="ops">
       ${models.map((m) => `<button type="button" class="primary" data-run="${m.id}">运行 ${escapeHtml(m.label)}</button>`).join('')}
-      <button type="button" data-compare>两者对比</button>
       <button type="button" data-approve>通过</button>
       <button type="button" class="warn" data-reject>不通过</button>
     </div>
