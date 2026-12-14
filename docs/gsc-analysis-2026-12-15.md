@@ -211,3 +211,85 @@ So the 810 duplicates are historical: mostly imported/thin pages crawled before 
 2. Export Performance → Queries CSV for 28 days (contains position) or screenshot pages 2–3; and filter by `/zh/prompt/114` to see its queries.
 3. For the remaining flagship duplicate example, inspect `https://pentaprompt.com/prompt/1768754127973529` → "Google 选择的规范网页" after recrawl.
 4. Content opportunities (can do next): Chinese dashboard-review prompt/guide; on-page SEO prompt guide/section; product retouching prompt; support "predict next question" prompt; brand spelling FAQ. Do not reapply AdSense until traffic/CTR data improves.
+
+---
+
+# Fourth analysis — full CSV export (2026-12-15)
+
+Files parsed from `/Users/lxx/Downloads/pentaprompt.com-Performance-on-Search-2026-12-15/`: `查询数.csv` (74 rows), `网页.csv` (331 rows), `国家_地区.csv` (190), `设备.csv`, `图表.csv`, `过滤器.csv`.
+
+Filter: web/text search, past 28 days (Nov 15 – Dec 12).
+
+## A. Impressions are almost entirely two noindexed video pages
+
+| Page | Clicks | Impressions | CTR | Avg position | Current state |
+|---|---:|---:|---:|---:|---|
+| `/zh/prompt/160` | 0 | **19,057** | 0% | 5.35 | imported VIDEO, noindex |
+| `/zh/prompt/114` | 0 | **7,161** | 0% | 4.59 | imported VIDEO, noindex |
+| `/` | 9 | 199 | 4.52% | 6.25 | index |
+| `/zh/prompt/368` | 0 | 134 | 0% | 6.05 | imported VIDEO, noindex |
+| `/guides/seo-prompts-that-convert` | 0 | 84 | 0% | 59 | index |
+| `/prompt/515` | 3 | 65 | 4.62% | 6.32 | imported VIDEO, noindex |
+| `/about` | 0 | 65 | 0% | 3.03 | index |
+| `/prompt/168` | 14 | 54 | 25.93% | 6.98 | imported VIDEO, noindex |
+| `/prompt/253?lng=zh` | 0 | 50 | 0% | 6.28 | legacy/imported, noindex |
+| `/guides` | 0 | 49 | 0% | 12.76 | index |
+
+- `/zh/prompt/160` + `/zh/prompt/114` = **26,218 / 28,035 = 93.5%** of all page impressions, with **0 clicks**.
+- Excluding these two: ~1,817 impressions / 36 clicks ≈ **2.0% CTR** (still includes other noindex/legacy pages).
+- The query CSV sums to only **5 clicks / 339 impressions** (74 rows) — GSC is hiding/anonymising most queries (page CSV has 28,035 impressions). Do not diagnose query mix from the query table alone; page CSV is authoritative for the impression denominator.
+- Devices: desktop 12 clicks / 25,323 impressions (0.05% CTR, pos 5.49); mobile 24 / 2,511 (0.96% CTR, pos 6.79); tablet 0/14. The desktop denominator is inflated by the two video pages.
+- Countries: India 15/612 (2.45%), US 6/2,215 (0.27%), Pakistan 3/403 (0.74%), China 2/106 (1.89%).
+
+## B. Click concentration and noindex tradeoff
+
+- `/prompt/168` (South Indian Movie Scene Prompt, imported VIDEO, noindex) delivered **14 clicks / 54 impressions (25.93% CTR)** — 39% of all clicks. It will drop after recrawl.
+- `/prompt/515` (Gojo vs Sukuna, imported VIDEO, noindex) 3 clicks / 65; `/prompt/107` 1 click; several `?lng=` legacy pages 1 click each.
+- Homepage: 9 clicks / 199 (4.52%). Indexable flagship/guides earned **0 clicks** in the 28-day window; guide pages rank poorly:
+  - seo-prompts-that-convert: pos 59 (84 imp)
+  - prompt-engineering-workflow: pos 41.55 (33 imp)
+  - how-to-write-better-ai-prompts: pos 56.92 (26 imp; query pos 67.75)
+  - reference-image-prompting: pos 22.44 (9 imp)
+- Consequence: after the noindex/recrawl, total clicks may fall first (168/515/legacy pages removed); this is expected. The real work is making flagship + guides rank (internal links, depth, time).
+
+## C. Query opportunities (with average positions from CSV)
+
+| Query | Clicks | Impressions | Avg position | Comment |
+|---|---:|---:|---:|---|
+| pentaprompt | 1 | 81 | 2.04 | brand |
+| 我想让ai帮我检查我做的看板，我需要给他什么提示词 | 0 | 41 | 7.41 | **Chinese content gap; no DB page matches 看板** |
+| pata prompt | 0 | 19 | 6.00 | brand misspelling |
+| how to write better ai prompts | 0 | 16 | **67.75** | guide exists but not ranking |
+| category,keyword/prompt | 0 | 12 | **63.67** | SEO prompt cluster; low rank |
+| on page seo prompt | 0 | 11 | **51.36** | low rank |
+| prompt-driven seo | 0 | 11 | **75.00** | low rank |
+| 精修产品提示词 | 0 | 10 | **2.30** | ranking well but no matching content; 0 CTR |
+| on page seo prompts | 0 | 9 | 49.56 | low rank |
+| taylor swift latex | 0 | 8 | 9.00 | imported/noindex long-tail |
+| seo prompts | 0 | 6 | 49.00 | low rank |
+| seo prompt engineering | 0 | 6 | 67.67 | low rank |
+| gojo vs sukuna ai animation | 0 | 5 | 6.40 | imported video/noindex |
+| 我想做一个记账本… | 0 | 4 | 9.00 | Chinese gap; no DB match 记账 |
+| 预判用户下一步可能问什么并拟好回复 | 0 | 3 | 9.33 | Chinese gap; no DB match 预判 |
+| 土豆姐提示词 | 0 | 2 | 6.50 | niche creator |
+
+## D. Checks for `/prompt/1768754127973529` (Solarpunk product page)
+
+Current production checks:
+- EN: 200; `robots=index, follow, max-image-preview:large`; canonical self; hreflang en/zh/x-default; article 1,103 EN words; in sitemap.
+- ZH: 200; index; canonical self; hreflang same set; in sitemap; Chinese article content present.
+- It was crawled 2026-11-16 as a thin page (before editorial); sample duplicate URL is historical. No page change needed now.
+
+What to check in GSC (URL Inspection, not just "page opens"):
+1. Run URL Inspection on **both** `https://pentaprompt.com/prompt/1768754127973529` and `/zh/prompt/1768754127973529`.
+2. Under "索引" check **Google-selected canonical** vs **user-declared canonical**; both should be the page itself. If Google chose the other language or a legacy URL, screenshot it.
+3. Check "上次抓取时间": if still before 2026-12-15, click **请求编入索引** once, then wait.
+4. Live test: confirm "已允许编入索引" and canonical self (matches our checks).
+5. Wait 2–4 weeks; only if Google still picks a different canonical after recrawl should we investigate duplicate content further.
+
+## E. Recommended next actions
+
+1. User: remove old `www.pentaprompt.com/sitemap.xml` from GSC (if not already); no need to resubmit sitemap repeatedly.
+2. User: URL Inspection on the two Solarpunk URLs; optionally filter Performance by `/zh/prompt/160` and `/zh/prompt/114` to see if queries appear (likely hidden).
+3. Agent (next content sprint, on confirmation): Chinese "AI 看板审查" guide + prompt (41 imp, pos 7.4), "精修产品提示词" page (pos 2.3, 0 CTR, no matching content), on-page SEO / prompt-driven SEO guide (positions 49–75), and internal links from prompt pages to guides to lift guides out of positions 40–75.
+4. Consider whether to rewrite `/prompt/168` into a proper flagship video page to preserve its 14 clicks/54 impressions, or accept losing a thin imported page; do not do this just to chase clicks — only if editorial quality can be added.
