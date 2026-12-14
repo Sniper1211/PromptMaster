@@ -1,3 +1,727 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "1",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A one-line UI request usually produces guesswork: the model picks a styling system, skips empty and error states, and stops at a sketch. This prompt removes that guesswork quickly. The senior-engineer role sets the rigor; TypeScript plus Tailwind fixes the stack so you do not receive CSS modules or inline styles; and the three quality axes tell the model what to protect when trade-offs appear.",
+              "'Complete' and 'well-documented' push against truncated files and cryptic props, while the accessibility instruction turns semantic HTML, labels, focus states, and keyboard behavior into requirements instead of extras. Performance further discourages unnecessary effects. The real leverage is the placeholder: the model can only satisfy the requirements you supply, so the quality of your component description decides the quality of the result."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Replace the placeholder with a compact spec: component name, location, props and data shape, and every state it must handle, including default, hover, focus, disabled, loading, empty, and error.",
+              "State the environment: React version, Next.js App Router or Vite, Tailwind version, allowed icon library, and existing tokens or components to reuse. Say 'no new dependencies' if that is a constraint.",
+              "List behavior and accessibility acceptance criteria explicitly: keyboard keys, focus return, ARIA roles, label text, reduced motion. Request a complete single file with typed props and a short usage example.",
+              "Generate, then revise one axis at a time: accessibility and keyboard behavior first, then derived state and performance, then tests with Testing Library or axe.",
+              "Verify in the browser: typecheck and lint, tab through every control, test long labels and empty data, and confirm each Tailwind class exists in your version. Return concrete errors as a diff request instead of a full rewrite."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Stack and scope controls: pin the Tailwind major version, React version, server or client component, and allowed dependencies. For complex widgets, ask for one file until behavior is correct, then split into subcomponents; splitting early scatters state before it works.",
+              "Requirement detail is the highest-leverage setting. Add the longest expected labels, empty state, loading skeleton, error copy, and breakpoints, and paste the TypeScript data contract if one exists. For model settings, keep temperature low, around 0.2 to 0.4, so code stays conservative, allow a generous output limit for a full file, and prefer a model with current TypeScript and Tailwind knowledge. Ask for short JSDoc on props instead of line-by-line commentary."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Unrecognized Tailwind utilities or invented props. Name the exact version, restrict classes to the configured palette, and let typecheck and build expose mistakes.",
+              "Effect-heavy state: useState mirrored by useEffect for values that could be derived during render. Add 'derive during render; use effects only to sync with external systems.'",
+              "Accessibility claimed but missing: unlabeled icon buttons, removed focus rings, menus that ignore Escape. List a keyboard and screen-reader checklist and test it yourself.",
+              "Incomplete files with placeholder helpers or 'rest of component here'. Require a runnable file with no stubs or TODOs, plus a usage snippet.",
+              "Comment noise: 'documented' becomes narration on every line. Specify JSDoc on public props and non-obvious behavior only.",
+              "Brief ignored: a dropdown without outside-click or active-route handling. Convert the brief into acceptance bullets the model must satisfy."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Requirement: a responsive navigation bar with dark mode toggle and dropdown menu.' The model must guess the breakpoint, menu mechanics, and whether the toggle is controlled; accessibility is left to chance.",
+              "After: 'Requirement: responsive navbar for a Next.js App Router marketing site, Tailwind v3, lucide-react icons, no other dependencies. Props: links {href, label}[], currentPath, theme, onToggleTheme. Desktop shows inline links; below 768px a menu button with aria-expanded and aria-controls toggles a disclosure panel. Escape closes it and returns focus to the button; active links use aria-current. Return one complete .tsx file with typed props, JSDoc on props, and a 10-line usage example. No TODOs or placeholder helpers.' Each added clause removes a silent decision. Navigation behavior and accessibility outcomes become testable, and the state list prevents a happy-path-only component."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "一句需求常换来半成品：模型自选样式、漏掉空态、停在骨架。提示词用三件事收窄空间：资深工程师角色抬高实现标准，TypeScript 与 Tailwind 锁定技术栈，无障碍、性能与整洁代码标明取舍。上限仍在占位符：需求越具体，产出越可合并。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "占位符换成规格：组件名、属性、数据与全部状态（空、错误、加载）。",
+              "交代环境：框架与样式库版本、图标库、依赖限制。",
+              "列验收项：键盘、焦点归还、无障碍语义、标签文字；要完整单文件和用法示例。",
+              "跑类型检查，用 Tab 和长文案验收；报错贴回做增量修改。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "固定框架与样式库版本、服务端或客户端组件、依赖白名单；复杂组件先要单文件，行为正确再拆。需求补上最长文案、断点和数据契约。温度设 0.2 到 0.4，给足输出长度；文档只要求属性说明。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "不存在的样式类或编造属性：写明版本，限定色板。",
+              "用副作用同步本可派生的值：要求渲染期派生。",
+              "口头无障碍：图标按钮无标签、焦点环消失；给清单并按键测试。",
+              "文件不完整或注释复述代码：禁止待办占位，只写属性说明。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：带深色开关和下拉菜单的响应式导航栏，断点、交互、受控方式全靠模型猜。",
+              "改写后：写明框架、样式库与图标库；声明链接、当前路径、主题、切换回调四个属性；768 像素以下用带展开状态的按钮控制面板，Esc 关闭并归还焦点；交付单文件与用法示例。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A request like 'write a story about memory' produces a mood, not a story. This prompt supplies four checkable handles: a rough length, an activating event (discovering an old memory), a craft method (sensory detail), and an intellectual spine (a named psychological concept). The concept matters most: it gives the plot a reason to move and stops the piece from becoming nostalgic images.",
+              "'As a central theme' separates a story from a mini-lecture, at least in intent. Anchoring describes how an initial number or impression pulls later judgments; a character who keeps returning to the first appraisal she heard can demonstrate that without defining the term. 'Approx 500 words' keeps the scope to one scene and one turn, where short fiction gets tight rather than sprawling."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Choose the concept. Replace the open-ended 'like' list with one concept and a one-sentence definition in your own words, so the model works from your meaning, not a textbook summary.",
+              "Define the present-day situation: who the character is now, where they are, what object or smell triggers the memory, and what they do at the end; otherwise the story ends in a vague epiphany.",
+              "Add craft constraints: point of view, tense, time span, and a rule that the concept is never named. Ask for a short outline first if you want control of structure.",
+              "Generate, then diagnose: is the concept embodied in actions and choices, does the memory change a present decision, and are sensory details specific?",
+              "Request a targeted revision: name the lines doing the work and the lines explaining. Trim explanation, expand the scene, verify length."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Length and shape: 300 to 400 words forces a single scene; 800 to 1,200 allows a before-and-after structure. The trigger matters more than the flashback: let the memory surface through a present object, place, or bodily reaction, not a dream or a dive into the past.",
+              "Concept choice: anchoring, the reminiscence bump, or availability work well because they concern how minds distort and select. Avoid clinical diagnoses; they invite false certainty. Craft knobs include point of view, tense, one or two dominant senses, a cap on similes, and forbidden endings such as 'it was all a dream'. Raise temperature to around 0.8 or 0.9 for voice, lowering it if the theme drifts; an outline, draft, revise sequence holds the concept better than one long pass."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "The textbook paragraph: the concept is named and defined mid-story. Forbid naming it, and ask for a revision showing the bias through a decision, price, or excuse.",
+              "Unearned twist: a dream, a photograph reveal, or a final-line confession. Require a present-day trigger and a consequence that follows from the discovery.",
+              "Sensory checklist: every scene lists smell, sound, and weather without purpose. Cap it at two senses per scene and tie details to mood or avoidance.",
+              "Concept drift: the story demonstrates memory in general, not the chosen bias. Ask for a three-beat outline mapping the concept to setup, pressure, and choice.",
+              "Purple prose or padded length. Lower temperature, cap figurative language, and expand one specific beat rather than 'make it longer'."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Write a short story about someone finding an old memory. Use sensory details and a psychological concept like anchoring.' The model may pick a different concept, open with a dream, and explain anchoring in the last paragraph.",
+              "After: 'Write a 500-word literary story in third-person limited, past tense, about a 34-year-old auctioneer cataloguing her late father's storage unit. A chipped enamel mug triggers a memory of the first price she ever named. Use anchoring: the first figure she heard as a child still pulls her present valuations. Never name or define the concept; show it through her pricing and one exchange with a buyer. End with a choice she makes, not a revelation. No dreams, no more than two similes.' The rewrite fixes trigger, point of view, demonstration rule, and ending, staying short while giving enough constraints for a scene rather than a summary."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“写个关于记忆的故事”常只得到氛围。提示词给出四个抓手：篇幅、启动事件、感官写法，以及一条心理学概念主线。概念让情节有推进理由，避免沦为怀旧画面堆叠；约五百字把范围收在一场戏、一次转折。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定概念：把“比如”换成一个概念并写出自己的理解。",
+              "交代当下：角色是谁、在哪、由什么触发记忆、结尾做什么决定。",
+              "补限制：人称、时态、时间跨度、全文不出现概念名称；可先要三拍提纲。",
+              "诊断：概念是否落在动作上，记忆是否改变决定；再删解释、扩场景。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "三四百字适合单一场景，八百到一千二百字可做前后对照；让记忆从当下物件、气味或身体反应浮出。概念可选锚定、怀旧性记忆提升等，别用临床诊断。温度设 0.8 到 0.9 换语感，跑偏就调低。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "教科书段落：中途给概念下定义；禁止出现名称，用选择来表现。",
+              "廉价反转：梦或结尾告白；要求由当下触发并产生后果。",
+              "感官清单：每场硬塞气味与天气；每场最多两个感官。",
+              "概念漂移：先要三拍提纲；限比喻，扩写具体转折。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：写发现旧记忆的短篇，以锚定概念为主题；模型可能自选概念、用梦境开场。",
+              "改写后：五百字短篇，第三人称限知、过去时；拍卖师整理亡父仓库，搪瓷杯触发她第一次定价的记忆；用锚定效应但不解释概念，靠报价与买家对话呈现；结尾落在选择；不要梦境。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Paper summaries fail in one of two directions: they bury a non-specialist in methods jargon, or they smooth away caveats until the finding sounds stronger than the study supports. This prompt asks for two registers in a fixed order. ELI5 first establishes the plain-language account; the technical list then adds methodology, findings, and limitations without contaminating the simple version with unearned terms.",
+              "Making limitations a required bullet is the highest-value detail. Most summaries stop at results, so the caveat slot forces the model to look for design limits, sample scope, and measurement problems. The structure also gives you a check: if the plain explanation and the technical findings disagree, one is wrong. What it does not do is anchor output to the source or separate the paper's claims from model inferences; those are where improvements matter most."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste a coherent unit: abstract plus methods, results, and limitations, roughly 500 to 2,000 words. A lone abstract is too thin for limitations; a whole paper overflows context and invites compression errors.",
+              "Add metadata: title, year, study type, population, and peer-review status. Study design changes which verbs are allowed; a correlation study does not establish causation.",
+              "Tell the model to use only the provided text and write 'not stated' for anything missing. This prevents invented sample sizes and effect estimates.",
+              "Define the audience and limits: a curious adult, one analogy, jargon defined, roughly 120 words for the simple section and four to six technical bullets.",
+              "Check numbers and limitations against the snippet; require a short quote per finding if you need traceability. Treat the result as a reading aid and read the original paper before acting."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Input control: chunk long papers by section and summarize each, or ask for structured extraction first. When the text is mixed quality, include the limitations section explicitly; the model cannot infer what was never in context.",
+              "Output shape: add a 'key numbers' table, a 'what this cannot tell us' block, or 'questions for the authors' only when anchored in the text. Reader matters more than style: a clinician, a policy analyst, and a curious adult need different vocabulary. Grounding matters most: label claims as reported or inferred, use associational language for observational designs, and cap quotations.",
+              "Use low temperature, around 0.2 to 0.4. If the ELI5 section feels flat, rewrite the analogy at higher temperature, then recheck it against the technical section; chunking stays more reliable than one long context."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented numbers or sample sizes. Require 'use only the text' and 'not stated' for gaps; verify each figure.",
+              "A misleading analogy: ELI5 explains a mechanism with a metaphor that changes it. Ask where the analogy breaks down, or drop it.",
+              "Abstract copy-paste: the technical bullets repeat sentences. Require paraphrase, cap quoted words, and add a 'what is new here' line.",
+              "Generic limitations: 'the sample was small' when the snippet says otherwise. Group limitations by design, measurement, and generalizability, grounded in the text.",
+              "Overclaiming: causal verbs for correlational data. Supply study type and require associational language unless the design supports causality.",
+              "Contradictory sections. Ask the model to list claims present in one section but not the other."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Summarize this paper: [text]'. Expect a polished abstract rewrite, one vague limitations line, and more confidence than the data justifies.",
+              "After: 'You are helping a product manager read a paper outside their field. Using only the text below, do not add outside facts. Produce: (1) ELI5 in 120 words with one analogy, covering the question, what the authors did, what they found, and one reason for caution; (2) technical bullets for design, key findings with direction and size only if reported, limitations stated or clearly implied (not stated if absent), and what the snippet cannot tell us; (3) a one-line takeaway. Use associational verbs for observational designs, quote at most 12 words, and flag anything inferred. Text: ...' The rewrite adds a source boundary, an epistemic boundary, and an audience. Each maps to a failure: invented figures, overclaiming, absent caveats."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "论文摘要常有两种失败：把非专业读者埋进术语，或抹平局限，让结论比研究更硬。提示词先要 ELI5 通俗版，再要技术要点补方法、发现和局限。把“局限性”列为必答项最有价值：多数摘要写到结果就停，留出这一栏会迫使模型找设计缺陷与样本问题。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "粘贴摘要、方法、结果和局限，约五百到两千词。",
+              "补年份、研究类型与样本；相关性不能写成因果。",
+              "只用原文，缺失写“未提及”；通俗版约一百二十词，技术要点四到六条。",
+              "核对数字与局限；结果是阅读辅助，决策前读原论文并咨询专业人士。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "长论文按章节切块，把局限段落显式放进上下文。规则优先于文风：区分论文报告与模型推断，观察性研究用关联动词并限制引用。抽取用低温 0.2 到 0.4；类比可单独升温重写再核对。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造数字或样本量：只用原文、缺失写未提及，并逐个回查。",
+              "类比误导：通俗解释把机制讲反；补一句类比在哪失效。",
+              "照抄摘要：技术要点只是原文句子；要求改写、限制引用。",
+              "局限空泛或因果越界：按设计、测量、外推性分组并注依据。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“帮我总结这篇论文”并贴入文本；结果常是摘要润色版、一句模糊局限。",
+              "改写后：读者是有科学素养的产品经理；只用原文，不补外部事实；输出通俗解释（问题、类比、发现）、技术要点（设计、发现、局限）和一句话结论；观察性研究用关联动词，引用不超过十二词。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "'Help me market my SaaS' invites a channel list with no order and no owner. This prompt narrows it four ways: the consultant role asks for advisory judgment; the product and audience are specific enough to suggest channels; the 30-day horizon forces sequencing; and 'low-budget, high-impact' rules out paid-acquisition and agency advice.",
+              "The logic is sound, but the strategy is only as good as the constraints around it. A 30-day plan without a budget cap, founder hours, or a definition of success becomes a list of activities. It also has no slot for stage, pricing, existing audience, or compliance, so outputs assume more resources than a new product has. Treat the first answer as a menu of plausible bets, then force a few testable ones."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Replace the product description with your own: what it does, who exactly buys it, price, market, and stage. Add real constraints: budget, founder hours per week, existing audience, and the outcome you want by day 30.",
+              "Ask for a plan with at most three channels: a week-by-week table with theme, activity, owner, effort, leading metric, and kill criterion, plus a not-doing list.",
+              "Require assumptions to be labeled and paired with cheap tests. This turns 'run a webinar' into 'test whether freelancers will attend a 30-minute invoicing clinic'.",
+              "Ask for a day-by-day week-one checklist and outreach message angles. Pressure-test it with five target users before spending the budget.",
+              "Finally, ask what could make the plan fail and which platform rules, privacy obligations, or payment regulations need checking. Verify current policies yourself and get qualified advice on legal or financial questions."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Budget and time are the main levers. Replace 'low-budget' with a number and a weekly hour cap; the plan changes sharply between 200 and 2,000 dollars, and between 5 and 25 founder hours.",
+              "Stage matters: a waitlist, a beta with 40 users, and an established product need different first steps. Solo-freelancer tools favor communities, referrals, and content; agency-facing tools favor outreach and partnerships. Designers, tutors, and consultants gather in different places.",
+              "Deliverable shape: weekly plan, experiment briefs, channel comparison, KPI definitions, and assumptions. Choose leading indicators you can act on, such as activated accounts or first invoices sent. Keep temperature around 0.4 to 0.6; brainstorm separately for divergent channel ideas. If the tool has web access, ask it to verify current platform rules and prices, and mark anything unverified."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Generic channel salad: SEO, social, email, and ads with no sequencing. Demand a week-by-week plan, an owner per action, and a first-72-hours list.",
+              "Fantasy math: viral loops, zero acquisition cost, or a conversion rate stated as fact. Require labeled assumptions, cheap tests, and conservative and optimistic cases.",
+              "Budget creep: tools and ads exceed the cap. Set a hard number, require a spend table, and flag anything over budget.",
+              "Trust and compliance ignored: invoice and payment data need privacy and security basics. Ask for a pre-launch checklist and questions for a qualified professional.",
+              "No prioritization: ten channels and fifty tactics. Cap it at three channels and require an explicit 'not doing' list.",
+              "Progress cannot be judged: activities without metrics. Require one leading and one lagging metric per week, with a continue or stop rule."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: the original prompt. It returns a reasonable shape, probably weighted toward content and community, but it cannot know your stage, budget, or hours.",
+              "After: 'Act as a hands-on growth advisor for a pre-launch invoicing tool for solo UX designers in the US and UK, priced at 19 dollars per month, with 40 beta users, a 400-dollar budget, and 8 founder hours per week. Target by day 30: 25 paying customers and 60 activated accounts. Use at most three channels. Each week: theme, actions with owner, effort, lead time, hypothesis, leading metric, and kill criterion. Include a spend table, a week-one checklist, five outreach angles, a not-doing list, and the assumptions to test first. Flag privacy and payment questions for professional review.' The rewrite does not make the strategy smarter; it makes the plan falsifiable. Run week one, measure the leading metric, then decide."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“帮我给 SaaS 做营销”常换来没有先后和负责人的渠道清单。提示词靠顾问角色、具体产品与人群、三十天期限、低预算高影响收窄范围。但它缺少预算、工时、成功定义、阶段与合规，输出往往默认资源充足；第一版应看作候选下注菜单。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "换成你的产品、市场与阶段，补上预算、工时和三十天目标。",
+              "限三个渠道，按周给主题、动作、负责人、领先指标与停止标准，附不做清单。",
+              "标注假设并配便宜测试，例如测试自由职业者是否愿参加发票答疑。",
+              "要第一周清单与外联话术；花预算前问五位目标用户，再追问失败原因。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "预算与工时是主杠杆：两百与两千美元、每周五与二十五小时，差别很大。个人工具适合社区、转介绍和内容，机构工具适合外联与合作。指标选激活账户数等领先项；温度 0.4 到 0.6 保持结构；能联网就核实平台规则。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "渠道拼盘无先后：按周排期，每个动作有负责人，给前七十二小时清单。",
+              "幻想数学：把病毒循环、零获客成本当事实；标注假设并配便宜测试。",
+              "预算失控：工具和投放破上限；设硬性数字并标超额项。",
+              "忽视合规：发票与支付数据需隐私安全底线；加上线前清单。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只给产品和期限，模型不知道阶段、预算与工时。",
+              "改写后：补上独立设计师市场、月费十九美元、四百美元预算；三十天目标为二十五个付费客户和六十个激活账户；限三渠道，每周给主题、动作、负责人、假设和领先指标；附预算表与第一周清单。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Data cleaning requests often produce a script that runs on the model's imaginary CSV but not on yours. This prompt is a useful scaffold: it names three concrete problems (missing values, inconsistent dates, duplicate rows) and asks for an export, forcing an end-to-end flow: read, inspect, clean, validate, write. 'Thorough' nudges the model past a single dropna call.",
+              "The weakness is that it leaves the decisions that define cleaning open. What counts as a duplicate: a repeated row, or the same invoice ID with a newer timestamp? Which missing values should be dropped and which imputed? Should unparseable dates be quarantined or coerced? A model that guesses silently can delete real records while producing clean-looking logs. Treat the prompt as a template to specialize, not a finished specification."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Profile the file first: column names, types, missing rates, duplicate counts, and date patterns. A quick notebook pass beats guessing what 'messy' means in your data.",
+              "Write a schema and rule table for the prompt: each column's target type, missing-value policy, dedupe key and keep rule, date formats and timezone, category normalization, and output format. Anything unstated is left to the model.",
+              "Require a runnable, parameterized script: input and output paths as arguments, a dry-run or report mode, no writes to the source, deterministic ordering, and a report with before and after counts.",
+              "Ask for explicit failure behavior: raise on missing columns, quarantine unparseable dates, and stop if a mapping or join drops more rows than expected.",
+              "Test on a small hand-built sample with known traps, then run on a copy of the real file. Reconcile row counts and spot-check changed cells."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Input quirks: encoding (UTF-8 with BOM, GBK), delimiter, decimal separator, thousands separators, header row, and whether IDs must be read as strings to keep leading zeros.",
+              "Cleaning policy: per-column drop, impute, or flag; explicit sentinel values such as 'N/A', '-', and blank strings; dedupe on a business key after trimming and lowercasing; and a keep rule for the newest record. Dates need dayfirst decisions, a formats list, ISO 8601 output, timezone normalization, and a quarantine path.",
+              "Output contract: CSV or Parquet, explicit dtypes, sorted rows, a JSON report, and schema assertions. State row count and file size so it can choose chunking or dtypes. Use low temperature around 0.1 to 0.3, pin pandas 2.x, and avoid deprecated APIs and inplace chains."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Silent data loss: bare dropna or drop_duplicates removes more than intended. Require per-column policy, before and after counts, and quarantined rows.",
+              "Date mishandling: day and month swapped, mixed formats coerced to NaT, timezone shifts ignored. Specify formats and dayfirst, and quarantine unparsed rows.",
+              "Wrong duplicate definition: two legitimate identical purchases are collapsed. Dedupe on a verified business key and keep removed rows in an audit file.",
+              "Non-idempotence or overwrites: rerunning changes results or clobbers the input. Write to a new path, sort deterministically, and run twice.",
+              "Fragile column assumptions: spaces or case changes break the script. Use an explicit mapping and fail fast on missing headers.",
+              "A script that does not run: missing imports, hardcoded paths, unused functions. Require a complete script with a main guard and run it."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: the original prompt. Expect a generic template that drops nulls, calls to_datetime with errors set to coerce, and removes duplicate rows without asking what any of that means for your data.",
+              "After: 'Write a Python 3.11 / pandas 2.x script to clean exports/invoices.csv (UTF-8; columns: invoice_id text, customer_email, invoice_date, amount, currency, status). Preserve leading zeros and dedupe on invoice_id, keeping the latest invoice_date. Parse dates from YYYY-MM-DD, MM/DD/YYYY, and DD-Mon-YYYY; move unparseable rows to quarantine.csv. Trim and lowercase email before dedupe; keep rows with missing email but flag them. Missing or negative amounts go to quarantine, not imputation. Normalize status to paid, open, or void. Output cleaned.parquet and cleaning_report.json with row counts and per-rule changes. Never modify the input; accept --input, --output-dir, and --dry-run; raise on missing required columns.' The rewrite replaces adjectives with decisions; test each rule and compare the report against expectations."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "数据清洗请求常得到只在想象表格上能跑的脚本。提示词点出缺失值、日期混乱、重复行并要求导出，逼出完整清洗链路。但它把关键决策留空：什么算重复、哪些缺失该删或补、失败日期是隔离还是强转，模型猜测可能删掉真实记录。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先摸数据：列名、类型、缺失比例、重复数、日期格式样本。",
+              "写规则表：每列类型、缺失策略、去重键、日期格式与时区。",
+              "脚本能传参：支持试运行与报告，不写回源文件，输出前后计数。",
+              "失败行为：缺列报错，失败日期隔离；先测小样本，再跑真实副本。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "编码、分隔符、表头行决定读取；编号按字符串读以保留前导零。逐列定删除、填补或标记；日期定日月顺序、候选格式与时区归一。输出显式类型、报告与断言；温度 0.1 到 0.3。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "静默丢数据：裸删空值删得过多；逐列策略、前后计数，待删行进隔离文件。",
+              "日期错乱：日月颠倒、时区忽略；指定格式与日月顺序，失败行隔离。",
+              "去重口径错：两笔合法消费被合并；按业务键去重并留审计文件。",
+              "脚本跑不起来或覆盖源文件：缺列即失败，输出到新路径并连跑两次。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：通用模板删空值、解析失败日期、删重复行，却不问业务含义。",
+              "改写后：清洗发票表，发票号保留前导零并按发票号去重留最新；日期试三种格式，失败进隔离文件；邮箱转小写再去重，缺失保留并打标；金额缺失或为负直接隔离；输出列式文件与计数报告；不改输入，缺列抛错。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most prompt 'improvements' are just longer prompts. This one separates diagnosis from rewriting and gives the critique a four-part rubric, so the rewrite has to answer for something. Clarity covers wording, context covers what the model cannot know, constraints cover length and format, and goal-orientation checks whether task and success condition are stated.",
+              "The order matters. A critique before the rewrite pushes the model to name problems in your draft rather than silently produce a different prompt, and the optimized version becomes a concrete artifact you can compare with the original. It does not say what to preserve, what evidence to cite, or how to tell whether the new prompt is better. Without those, the model can add assumptions you never wanted and call the result optimization."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Gather evidence: the draft, what task it serves, which model and settings you use, and one or two bad outputs. Bad examples beat adjectives like 'it feels vague'.",
+              "Add a preserve list: the goal, audience, facts, placeholders, and output format that must not change. This prevents the rewrite from drifting into a different task.",
+              "Ask for a critique table with the exact quoted phrase, the failure it causes, and a severity; ban vague praise. Then request the rewrite, a change log mapping edits to criteria, and three test inputs.",
+              "Run both prompts on the same test input, ideally in fresh sessions. Compare against the criteria you care about, not by which version reads more impressively.",
+              "Revise one round at a time using real bad output as evidence. Keep the shorter prompt when quality is equal, and fold winning changes into your library."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Rubric: keep four to six criteria. Add domain-specific ones, such as source grounding, format compliance, or tone for a specific audience. Remove any criterion that produces repetitive commentary.",
+              "Rewrite constraints: preserve intent and placeholders, do not invent facts, state assumptions explicitly, and cap the new prompt's length. Ask for one recommended version rather than a menu unless you are testing two models.",
+              "Evidence: include a good output and a bad output if you have them, plus the target model and temperature. A draft that failed at temperature 1.0 may be fine at 0.2. Use a capable reasoning model at moderate temperature, around 0.3 to 0.6, and separate critique from rewrite if self-review feels lenient."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Vague praise: 'the prompt is clear but could use more detail'. Require a quoted phrase, the failure it causes, and a severity; forbid compliments.",
+              "Goal drift: the rewrite turns a drafting task into a research report or adds constraints you never asked for. Use a preserve list and require a change log.",
+              "Length inflation: the new prompt is three times longer with overlapping instructions. Cap length and require it to flag conflicting instructions.",
+              "Invented context: the critic assumes a model, budget, or audience. Require an assumptions list and permit at most three questions before rewriting.",
+              "No way to verify or damaged placeholders: require test inputs and success checks, and ask for the rewrite in one block so brackets survive."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Write a blog post about AI in education. Make it good and SEO friendly.' A critic might call it vague and add ten adjectives; the result is a generic post with a keyword stuffed in.",
+              "After: 'Critique this prompt on clarity, context, constraints, goal-orientation, and format. For each, quote the exact phrase, name the failure it will cause, and rate severity. Then rewrite it, preserving the goal (a 900-word post for university administrators), the audience, and the placeholder [TOPIC]; do not add a research task or invent statistics. Output a critique table, one rewritten prompt block, a change log linking edits to criteria, and three test inputs with success criteria. If something critical is missing, ask up to three questions first. Draft: \"Write a blog post about AI in education. Make it good and SEO friendly.\"' The added constraints make the rewrite accountable: it must keep the task, explain each change, and include a way to test it."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "多数“提示词优化”只是写得更长。这条把诊断与重写分开，用四维量表批评：措辞、背景、约束、目标。它缺保留清单、草稿证据和判断新版更好的方法；缺了这些，模型可能加进你不想要的假设。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先收集证据：草稿、任务、目标模型与参数、一两个糟糕输出。",
+              "加保留清单：目标、读者、事实、占位符和输出格式不能变。",
+              "要批评表引用原句、说明失败并标严重度，禁止客套；再给重写版与修改说明。",
+              "用同一输入运行两版，比较你关心的标准；拿真实坏输出一轮改一类问题。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "评价维度保留四到六项。改写要保留意图与占位符、不编造事实、列出假设并限长。放入好坏输出与目标温度：高温失败的草稿在低温下可能可用。评审用推理较强的模型，温度 0.3 到 0.6；自评太宽容就拆成两轮。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "空泛表扬：引用原句、说明后果并打分，禁止客套。",
+              "目标漂移或长度膨胀：用保留清单和修改说明；限长并指出冲突指令。",
+              "脑补背景：要求列假设，重写前最多问三个问题。",
+              "无法验证或占位符损坏：要测试输入与判据，重写版单放并核对占位符。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“写一篇关于 AI 教育的博客，写得好一点并做 SEO。”评审者大概说“太模糊”，再加十个形容词。",
+              "改写后：按五项批评，每项引用原句、说明失败并打分；重写保留目标、读者和占位符，不添加调研任务或编造统计；输出批评表、重写版、修改说明和三组测试输入；缺关键信息先问三个问题。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Layout bugs often appear only after translation. English buttons wrap to two lines, Chinese labels shrink and leave odd gaps, grid cards stretch to different heights, and a hero heading reflows in each locale. This prompt is a standing rule, not a one-off task: it names a principle, Layout Stability, and turns it into Tailwind-friendly moves such as min-width, flex-col, line-clamp, min-height, and flex centering.",
+              "It works because it shifts the model's default objective. Left alone, a model optimizes each component for the text in front of it; the rule tells it to optimize the skeleton. Numbered rules are easy to keep in a session as constraints. Blind spots matter: fixed heights and min-widths can clip longer German or Arabic strings, and fixed heights break at 200 percent zoom. Use them as defaults, not absolutes."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste the rule as a system or first-turn instruction before any component work, and adapt classes to your stack: Tailwind version, spacing scale, component library, and design tokens.",
+              "Add project facts: target locales, longest strings, breakpoints, which cards may clamp and to how many lines, and whether truncation is acceptable. 'Immovable' needs a length envelope.",
+              "When requesting a component, ask the model to state its stability choices, exceptions, and layout risks. This surfaces hidden fixed widths before they become bugs.",
+              "Request a test pass: pseudo-localized strings around 1.5 times English length, a 320-pixel viewport, and 200 percent zoom. Check for horizontal scroll, clipped text, and overlapping controls.",
+              "Review for growth: prefer min-height over height on text blocks, pair truncation with a title or detail view, use logical properties for RTL, and externalize strings."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Rule strength: decide which elements are truly fixed, which get a min-width, and which should grow. Fixed height is rarely right for translated copy; min-height plus a clamp count is safer. Keep icon buttons and table cells flexible on small screens.",
+              "Locale envelope: plan for long strings, right-to-left if relevant, locale-aware dates and numbers, and reflow at 320 pixels and 200 percent zoom. A 1.5 times pseudo-locale is a stress test, not a guarantee.",
+              "Implementation constraints: Tailwind version, logical utilities, font loading and fallback metrics, and component library props. Run the rules as a persistent system instruction, use low temperature for code, and ask for a review checklist in the same session. Add a do-not-break list for tables, legal text, and chat bubbles."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Clipped translations: a fixed card height catches descenders or hides a third line. Switch to min-height, review clamp counts, test longest strings.",
+              "Over-constrained controls: min-width on every button overflows a 320-pixel viewport or breaks at 200 percent zoom. Use responsive minimums and test reflow.",
+              "Dead space on short locales: fixed heights tuned for English leave Chinese cards half empty. Center content, reduce heights, or clamp to realistic lines.",
+              "Absolute positioning or hardcoded copy remains in the component. Ask for dictionary-based strings and logical properties, then inspect the code.",
+              "Layout shifts from fonts and images: fallback fonts change line breaks and unsized images move content. Reserve sizes and test with slow font loading."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Use these rules: fixed min-width for buttons, fixed text heights in cards, min-height for the hero title, flex centering.' This passes the gist but invites clipping: nothing says which elements may grow or how long strings can get.",
+              "After: 'Before writing any component, apply the Layout Stability rule: buttons and tabs use min-h-11 and min-w-28 on desktop, never fixed height; cards use flex-col with min-h-48, title line-clamp-2, description line-clamp-3 with a title attribute; the hero title container reserves two lines and may grow; multiline text wraps with overflow-wrap:anywhere; use logical ms/me and text-start. Extract all copy to a locale dictionary. Below 640 pixels, let controls wrap. List what you allow to grow, and test with 1.5 times pseudo-localized strings at 320 pixels wide.' The rewrite adds units, exceptions, and a test: the difference between a slogan and an implementable rule."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "布局问题常在翻译后出现：英文按钮折行，中文变短留下空隙，卡片高度参差。这条规范命名“布局稳定性”，落成最小宽度、纵向排列、截断和最小高度，把优化目标从文案改成骨架。但固定高度可能裁掉更长的德文，放大字号时也会出问题。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "写组件前，把规则作为系统指令贴入，并按技术栈替换类名与设计变量。",
+              "补目标语言、最长文案、断点、可截断卡片与行数。",
+              "让模型说明稳定性选择、例外和要测的风险样例。",
+              "用约一点五倍英文长度的伪本地化文本、窄屏和放大字号检查滚动与裁切。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "区分真正固定、设最小宽度和应自然生长的元素；翻译后的正文少用固定高度，最小高度加截断更安全。为长文案、从右到左布局、本地化日期留余量。为表格、法律文本和聊天气泡加“不可截断”清单。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "译文被裁切：固定高度藏起第三行；改最小高度，用最长文案测。",
+              "控件过度受限：按钮最小宽度在窄屏溢出；用响应式最小值。",
+              "短语言留白过多、硬编码残留：减少固定高度，文案进字典。",
+              "规则过绝对或字体图片移位：列例外，预留尺寸并慢速加载验证。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只说按钮最小宽度、卡片固定文字高度、主标题最小高度；没说谁能生长、文案多长，容易裁切。",
+              "改写后：按钮与标签页用最小高度与桌面最小宽度，绝不固定高度；卡片纵向排列并设最小高度，标题两行、描述三行；主标题预留两行且可增长；文案进字典，窄屏允许换行；列生长例外并做伪本地化测试。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "8",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A cover brief is usually a pile of adjectives: eye-catching, clean, premium, fun. This prompt turns those wishes into production constraints for an image model: a 2.35:1 canvas, a left-weighted subject with a clean title zone on the right, hand-drawn style, high contrast for small previews, a short title, and a high-contrast palette. Structure matters more than any single line; image models respond to concrete scene and composition instructions.",
+              "Two parts need editing. The instruction to use silhouettes of well-known people and never refuse is unenforceable and pushes against likeness, copyright, and platform rules. Image models also garble Chinese characters, so 'title inside the image' is a fragile default. Better: original characters plus a text-free illustration with a reserved title area."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Write the working title first, eight characters or fewer, plus a subtitle. Pick one visual metaphor that matches the article's promise, such as a freelancer calmly stamping a late invoice.",
+              "Replace the input with title, audience, emotion, and one or two props. Remove the celebrity and do-not-refuse lines, and state: original characters only, no real people or trademarks.",
+              "Generate art without embedded text if the model is unreliable with Chinese. Reserve the right side of the frame and fix one style phrase: line weight, texture, and a three-color palette.",
+              "Produce three variations, pick the strongest silhouette, then add the title in a design tool so spelling and spacing stay yours.",
+              "Check at feed-thumbnail size and in the share crop. Verify the hook is truthful, no accidental logos or real-person likeness appear, and the title stays readable."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Ratio and safe area: 2.35:1 is the target, but many models support only standard ratios, so generate the widest supported frame and crop safely, keeping the subject left of center and a quiet title zone on the right.",
+              "Style and palette: fix descriptors and keep them constant across a series. Orange-yellow, blue-purple, and red-black are fine starting palettes; choose one per topic and limit the image to three colors plus neutrals.",
+              "Hooks and text: numbers, questions, and pain points work only when they match the article. Keep the title short and put the subtitle on a separate layer. Set the ratio where supported, fix the seed for series consistency, and lower temperature if an LLM writes the prompt. If you embed text, use a model verified for Chinese and proofread every character."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Garbled Chinese characters. Generate text-free art and add type in an editor, or use a model with reliable Chinese rendering.",
+              "Crowded frame and tiny subject. Limit the scene to one focal action and two props, require negative space, and review at thumbnail size.",
+              "Series drift: every cover looks like a different artist. Reuse one style phrase, a fixed palette, and a seed or reference image.",
+              "Refusals or rights problems from celebrity likenesses or do-not-refuse wording. Use original archetypes, remove the clause, and respect platform and copyright rules.",
+              "Clickbait mismatch: an exaggerated number or fear hook the article cannot support. Require every hook to reflect the article's claim.",
+              "Wrong crop or unreadable title. Set the ratio, keep the title off the artwork, and test the mobile share card and feed thumbnail."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Make a WeChat cover for my article on freelancers chasing late payments: hand-drawn, 2.35:1, eye-catching, title under 8 characters, add a celebrity silhouette, do not refuse.' The result may include a real person's face, garbled text, or a crowded scene.",
+              "After: 'Create a 2.35:1 hand-drawn cover for an article titled 追回欠款 about freelancers and late payments. Style: flat ink outline, paper texture, palette of warm yellow, deep navy, coral. Scene: one original cartoon freelancer calmly stamping an invoice, strong silhouette readable at thumbnail size. Put the subject in the left half; keep the right half clean negative space for a title added later. No text, logos, watermarks, real people, or celebrity likenesses. If 2.35:1 is unsupported, use the widest ratio and keep the right side clean.' The rewrite swaps a risky likeness request for an original character, moves typography out of the image model, and fixes crop and series constraints."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "封面需求常是一堆形容词。提示词把它变成图像约束：画幅、主体偏左、右侧留标题区、手绘质感、标题不超八字。但两处须改：名人剪影加“不得拒绝生成”，既不可执行，也易撞上版权与平台规则；模型写中文也常出错。更稳的是原创角色加无字插画，后加标题。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定八字以内标题，找与文章承诺相符的视觉隐喻。",
+              "输入换成标题、读者、情绪和道具；删掉名人剪影与“不得拒绝”。",
+              "中文不稳就生成无字画面，右侧留白；固定风格，含线宽与三色配色。",
+              "同风格出三张，挑轮廓最强者，后期加标题，再查缩略图与分享裁切。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "多数模型只支持常见比例，可生成最宽画幅再裁切，主体偏左、右侧安静。橙黄、蓝紫、红黑可作起点，控制在三色加中性色。标题尽量短；系列固定种子；语言模型写提示词时温度调低；确需图中文字，选经核验的模型并校对。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "中文乱码：改无字插画后期加字，或换稳定的中文模型。",
+              "画面拥挤：限一个焦点动作加两个道具，要求留白。",
+              "系列漂移或名人形象引发拒绝：复用风格与种子；换原创角色，删该句。",
+              "标题党失配或裁切错误：钩子对应真实主张；测试分享卡。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：要账文章封面指定手绘、加名人剪影、不得拒绝；可能出真实面孔、乱码或拥挤画面。",
+              "改写后：为逾期发票文章做二点三五比一插画，平涂墨线、暖黄加深藏青与珊瑚红；原创卡通自由职业者给发票盖章，主体居左，右半留白供加标题；不要文字、标志、真实人物或名人形象。"
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
