@@ -23,6 +23,7 @@ import crypto from 'crypto';
 import { spawn, execFileSync } from 'child_process';
 import { createCoverStudio } from './cover-studio.mjs';
 import { createPromptLab } from './prompt-lab.mjs';
+import { createDraftsPublisher } from './drafts-publish.mjs';
 
 const ROOT = path.resolve(process.cwd());
 const HOST = '127.0.0.1';
@@ -32,6 +33,7 @@ const PUBLISH_SCRIPT = path.join(ROOT, 'scripts/publish-generated-images.mjs');
 const TOKEN = crypto.randomBytes(24).toString('hex');
 const coverStudio = createCoverStudio({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
 const promptLab = createPromptLab({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
+const draftsPublisher = createDraftsPublisher({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
 const MAX_LOG = 200 * 1024;
 
 let child = null;
@@ -116,6 +118,7 @@ const server = http.createServer(async (req, res) => {
 
     if (await coverStudio.handle(req, res, url)) return;
     if (await promptLab.handle(req, res, url)) return;
+    if (await draftsPublisher.handle(req, res, url)) return;
 
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
         servePage(res);
@@ -165,6 +168,7 @@ const shutdown = () => {
         try { child.kill('SIGTERM'); } catch { /* ignore */ }
     }
     coverStudio.close().catch(() => {});
+    draftsPublisher.close().catch(() => {});
     server.close(() => process.exit(0));
     setTimeout(() => process.exit(0), 1500).unref();
 };

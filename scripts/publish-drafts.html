@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PentaPrompt · 入库审核</title>
+<style>
+  :root { --ink:#111; --line:#d7dde5; --teal:#2dd4bf; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef2f7; color:var(--ink); font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:3px solid var(--ink); padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  h1 { font-size:18px; margin:0; font-weight:900; }
+  .muted { color:#64748b; font-size:12px; }
+  a { color:var(--ink); }
+  button { border:2px solid var(--ink); background:#fff; padding:8px 12px; font-weight:800; cursor:pointer; }
+  button.primary { background:var(--teal); }
+  button:disabled { opacity:.5; cursor:wait; }
+  main { max-width:1100px; margin:0 auto; padding:18px; }
+  .note { background:#fff7ed; border:1px solid #fdba74; padding:10px 12px; font-size:12px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+  .card { background:#fff; border:2px solid var(--ink); box-shadow:5px 5px 0 rgba(0,0,0,.12); padding:12px; }
+  .card h2 { font-size:15px; margin:0 0 3px; }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line); display:block; margin:8px 0; }
+  .badge { display:inline-block; font-size:10px; font-weight:800; border:1px solid var(--ink); padding:2px 6px; text-transform:uppercase; letter-spacing:.06em; }
+  .badge.pending { background:#fef9c3; } .badge.approved { background:#dcfce7; } .badge.rejected { background:#fee2e2; } .badge.inserted { background:#dbeafe; }
+  textarea { width:100%; min-height:120px; font:12px/1.5 ui-monospace,Menlo,monospace; border:1px solid var(--line); padding:8px; }
+  .ops { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .result { margin-top:14px; padding:12px; border:2px solid var(--ink); background:#f0fdfa; display:none; }
+  .result.show { display:block; }
+  .footer { margin:24px 0; font-size:12px; color:#64748b; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>入库审核 · 从 Lab 到网站</h1>
+    <div class="muted">勾选后插入数据库；图片先留空，入库后会出现在 /studio 的缺图列表，生成并审核后再发布。</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="/lab" style="align-self:center">返回 Prompt Lab</a>
+    <a href="/studio" style="align-self:center">去 Studio</a>
+  </div>
+</header>
+<main>
+  <div class="note">
+    入库不会上传图片、不会部署网站；只是写入提示词记录。随后请到 <b>/studio</b> 生成并审核封面，最后回 tracker 点「发布新图」。
+  </div>
+  <div class="ops">
+    <label><input type="checkbox" id="selectAll" checked /> 全选</label>
+    <button id="insertBtn" class="primary" type="button">插入数据库</button>
+    <span class="muted" id="status">加载中…</span>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="result" class="result"></div>
+  <div class="footer">入库后：/studio → 生成封面 → 通过 → tracker 发布新图 → 部署。</div>
+</main>
+<script>
+const token = document.querySelector('meta[name="pp-token"]')?.content || '';
+const $ = (s) => document.querySelector(s);
+let items = [];
+
+async function api(path, method = 'GET', body) {
+  const res = await fetch(path, {
+    method,
+    headers: { 'x-pp-token': token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function card(item) {
+  const selected = item.status === 'approved' || item.status === 'pending' ? 'checked' : '';
+  return `<article class="card" data-id="${item.id}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+      <div><h2>${escapeHtml(item.title)}</h2><div class="muted">${escapeHtml(item.titleZh || '')} · ${escapeHtml(item.category)}</div></div>
+      <label><input type="checkbox" data-select="${item.id}" ${selected} ${item.insertedId ? 'disabled' : ''} /> 选</label>
+    </div>
+    <div style="margin-top:6px"><span class="badge ${item.insertedId ? 'inserted' : item.status}">${item.insertedId ? '已入库' : item.status === 'approved' ? '已通过' : item.status === 'pending' ? '待审核' : item.status === 'rejected' ? '已拒绝' : item.status}</span></div>
+    ${item.previewUrl ? `<img src="${item.previewUrl}&t=${Date.now()}" alt="preview" />` : ''}
+    <details><summary class="muted" style="cursor:pointer;margin:4px 0">查看英文/中文提示词</summary>
+      <p class="muted" style="margin:6px 0 2px">English</p>
+      <textarea readonly>${escapeHtml(item.content || '')}</textarea>
+      <p class="muted" style="margin:8px 0 2px">中文</p>
+      <textarea readonly>${escapeHtml(item.chinese_content || '')}</textarea>
+    </details>
+    ${item.insertedId ? `<div class="muted" style="margin-top:6px">已入库 ID: ${escapeHtml(item.insertedId)}</div>` : ''}
+  </article>`;
+}
+
+function render() {
+  $('#grid').innerHTML = items.map(card).join('');
+  $('#selectAll').checked = items.some((item) => !item.insertedId && item.status !== 'rejected');
+}
+
+async function load() {
+  const data = await api('/api/publish/drafts');
+  items = data.items || [];
+  $('#status').textContent = `已通过 ${items.filter(i=>i.status==='approved').length} · 已入库 ${items.filter(i=>i.insertedId).length}`;
+  render();
+}
+
+async function insertSelected() {
+  const ids = [...document.querySelectorAll('[data-select]:checked')].map((el) => el.dataset.select);
+  if (!ids.length) return alert('先勾选要入库的草稿');
+  if (!confirm(`将把 ${ids.length} 条提示词写入数据库。入库后图片为空，需要去 /studio 生成。继续？`)) return;
+  $('#insertBtn').disabled = true;
+  try {
+    const data = await api('/api/publish/insert', 'POST', { ids });
+    const box = $('#result');
+    box.classList.add('show');
+    box.innerHTML = `<b>入库完成</b><br/>新增：${data.inserted.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/>跳过（已存在）：${data.skipped.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 生成图片 →</button></a>`;
+    await load();
+  } catch (error) {
+    alert(`入库失败：${error.message}`);
+  } finally {
+    $('#insertBtn').disabled = false;
+  }
+}
+
+$('#selectAll').addEventListener('change', (event) => {
+  document.querySelectorAll('[data-select]').forEach((el) => { if (!el.disabled) el.checked = event.target.checked; });
+});
+$('#insertBtn').addEventListener('click', insertSelected);
+load().catch((error) => { $('#status').textContent = `加载失败：${error.message}`; });
+</script>
+</body>
+</html>
