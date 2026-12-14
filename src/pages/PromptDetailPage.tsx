@@ -158,7 +158,7 @@ const PromptDetailPage: React.FC = () => {
     });
     const tagSummary = safeTags.slice(0, 3).join(', ') || t('promptDetail.editorial.generalTagFallback');
     const promptEditorial = (promptEditorials.items as Array<{ id: string; en?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> }; zh?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> } }>).find((item) => String(item.id) === String(prompt.id));
-    const editorialSections = (i18n.language.startsWith('zh') ? promptEditorial?.zh : promptEditorial?.en)?.sections || [];
+    const promptEditorialSections = (i18n.language.startsWith('zh') ? promptEditorial?.zh : promptEditorial?.en)?.sections || [];
     const editorialSections: Array<{ key: 'scenario' | 'sampleInput' | 'sampleOutput'; content: string }> = [
         {
             key: 'scenario',
@@ -440,7 +440,7 @@ const PromptDetailPage: React.FC = () => {
                                 );
                             })()}
 
-                            {editorialSections.length > 0 && (
+                            {promptEditorialSections.length > 0 && (
                                 <section className="mt-10 space-y-5">
                                     <div className="bg-white border-[3px] border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                                         <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
@@ -450,7 +450,7 @@ const PromptDetailPage: React.FC = () => {
                                             {i18n.language.startsWith('zh') ? '为什么这样写，以及怎么把它用好' : 'Why it is written this way, and how to use it well'}
                                         </h2>
                                         <div className="mt-5 space-y-6">
-                                            {editorialSections.map((section, index) => (
+                                            {promptEditorialSections.map((section, index) => (
                                                 <div key={index}>
                                                     <h3 className="text-lg font-black tracking-tight">{section.heading}</h3>
                                                     {(section.paragraphs || []).map((paragraph, pIndex) => (
