@@ -1449,6 +1449,723 @@
           }
         ]
       }
+    },
+    {
+      "id": "1768753813700719",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Four elements, one table, one light. Each quadrant gets the same four slots: the photo inside the frame, the spill crossing the paper edge, the material's physical behaviour, and what it does on landing. That repetition keeps water, lava, sand, and snow distinct instead of one colourful blur, while a shared wooden table and golden-hour backlight make the four panels read as one installation.",
+              "The physics cues do the heavy lifting: caustics and wet darkening for water, heat haze and charred edges for lava, granular flow and a conical pile for sand, clumping powder and a soft mound for snow. Each gives the model a visible consequence instead of an adjective. Uppercase labels then turn a surreal illustration into an infographic: the eye reads the word, follows the spill, and learns the material. Remove them and it is wallpaper."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Choose four materials viewers can identify at a glance; state the 2x2 grid and the 1:1 frame in the first sentence. Keep each label to one uppercase word.",
+              "Describe each quadrant in four short lines: photo subject, spill detail, physics cue, surface contact. Five to ten words per line stops the canvas from becoming over-described.",
+              "State shared constants once: one warm wooden table, white instant-photo frames, golden-hour backlight and rim light, streams crossing the bottom edge.",
+              "Generate at 1:1 and inspect each quadrant separately. Regenerate or inpaint only the weak panel; re-rolling the whole grid usually breaks the panels that already worked.",
+              "Add labels last. If the model garbles them, generate a label-free image and set clean uppercase type in an editor, keeping size and position identical in all four corners."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Layout first: 1:1 for an even four-panel grid; 2:1 or 3:1 for two or three wider panels with more room per spill. Keep stylize low to middling, roughly 100–350, when labels and frame borders matter; 500–700 buys surreal drama and often loses text and layout. Prefer a model with reliable layout and short-text rendering, and translate Midjourney flags such as --ar, --v, or --style raw into plain sentences for natural-language or reference-image models.",
+              "Lighting consistency outranks any single effect: the same warm backlight and rim light on every panel holds the collage together, and one table surface gives every spill somewhere to land. For cleaner borders, trade golden hour for soft studio light."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Materials bleed into each other: water turns to slush, lava to orange sand. Name one material per quadrant and add 'no mixed elements'.",
+              "Labels come out garbled, duplicated, or floating far from their panel. Use one short word, lower stylize, or set type in post.",
+              "Quadrants look like four separate photos. Repeat the shared table, frames, and lighting, and let spills cross the frame edge.",
+              "Spills flood the label or the neighbouring panel. Give each spill a direction and a margin, and reserve a clear corner for the label.",
+              "Physics reads wrong: sand pours like water, snow looks like foam. Replace adjectives with behaviour: granular flow, clumping powder, thick molten drip with cooling black crust."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A 2x2 collage of water, lava, sand and snow spilling out of photos, with labels, realistic, 8k.' The model picks its own framing, invents text, and has no reason to share one surface.",
+              "After: 'Square 1:1 infographic, 2x2 grid of white instant-photo frames on one warm wooden table, golden-hour backlight and rim light across every panel. Top left WATER: ocean photo, clear stream breaching the bottom edge, caustics, wet darkening, spreading puddle. Top right LAVA: magma photo, thick molten drip, smoke wisps, heat haze, charred wood, floating black crust. Bottom left SAND: dune photo, macro grains pouring like an hourglass into a conical pile. Bottom right SNOW: snowfield photo, tumbling clumps settling into a mound. One clean white uppercase sans-serif label in each frame's top corner; no other text, no mixed elements.' The rewrite supplies shared surface and light, four checkable cues per panel, and a fixed home for the typography."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "固定四格：框内照片、越纸溢出、物理行为、落桌结果。同一张暖木桌、同一束黄金时刻逆光，让四个象限连成一个装置；水、熔岩、沙、雪因此各有边界。焦散浸湿、热浪焦痕、锥形沙堆、结块粉雪给出可见后果，大写标签再把插画变成信息图。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "定四种一眼可辨的材料；首句写 2x2 网格与 1:1 方幅，标签一词。",
+              "每格四行：照片主体、溢出细节、物理线索、表面接触。",
+              "共用常量说一次：暖木桌、白框、逆光与轮廓光、溢流越底边。",
+              "逐格检查，只修最弱一格；标签放最后，乱码就出无字版后期排字。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "1:1 均分四格；2:1 或 3:1 给宽格留细节。标签与边框要紧时 stylize 压到 100–350；500–700 换戏剧感但常丢字。自然语言或参考图模型要把 --ar、--v 改成句子。四格统一暖逆光与桌面。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "材料串味：水变冰沙、熔岩变橙沙；一格一材料。",
+              "标签乱码或飘远：一词一标，压低 stylize 或后期排字。",
+              "四格像无关照片：重复共用桌面、边框与光线。",
+              "溢出盖住标签或邻格：给方向和边距，标签留固定角。",
+              "物理不对：沙像水、雪像泡沫；用行为词替换形容词。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：水、熔岩、沙、雪从照片溢出的 2x2 拼贴，带标签，写实，8k；模型自定构图，文字乱编。",
+              "改写后：方形 1:1，暖木桌上一组白框，四格同一逆光。WATER 清流越框成水洼；LAVA 熔滴、烟丝、焦木、黑壳；SAND 微距颗粒落成沙堆；SNOW 雪团堆成雪丘。每框顶角一个白色大写标签，别无文字，不混材料。改写补上共用桌面、每格线索与标签位。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753816708416",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "The prompt splits one deliverable into three linked jobs: a reference-preserving hero photo, an exploded recipe diagram, and an optional motion clip. The reference image anchors the food across views; an ingredient manifest with bottom-to-top order anchors the diagram.",
+              "The diagram rules read like a layout spec rather than a description: four ingredients, no additions, evenly spaced, floating on one vertical axis, labels in colour blocks with connector lines. Separating appetite appeal (Image 1) from clarity (Image 2) stops the two goals fighting. Even '5 to 6 garnish cubes' earns its place: countable detail is easier to verify than 'a sprinkle of herbs'."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Upload the reference first and write an ingredient manifest, bottom to top, with exact names, colours, and countable quantities. Lock the count in one sentence.",
+              "Generate the hero photo first: keep the reference's structure, filling, and proportions, and change only angle, light, and background. Say 'no added or removed ingredients'.",
+              "Generate the exploded view from the same manifest as a vertical stack with clear gaps and one centred axis. Set annotation rules separately: short labels, colour blocks, thick lines, labels outside the food.",
+              "Spell out label copy, one or two words each, and judge legibility at feed size. If text garbles, generate a clean label-free diagram and set type in an editor.",
+              "For video, animate the hero image: slow rotation, gentle separation, fixed camera, no extra effects. Check that layers keep their order and never morph into each other."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Aspect ratio follows the channel: 16:9 for a video frame with label columns at the sides, 4:5 or 1:1 for social posts where a tall stack reads better. Use a reference-image model when product consistency matters, and a text-strong model or editor typography for the annotations. Keep stylize low to moderate, around 100–300, on the diagram; high stylize helps the hero photo but distorts lettering and connector lines.",
+              "Derive label-block colours from the actual ingredients rather than copying a palette from another recipe; the source prompt's tomato, lettuce, and pita colours contradict its red cabbage, chicken, and tortilla layers. Keep the diagram background neutral and softly graded, and leave room around the stack for labels and connectors."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "The hero and exploded view disagree: cheese appears, fillings swap, proportions shift. Reuse the reference, lock the manifest, and inspect layer by layer.",
+              "Labels are misspelled, or colour blocks point at the wrong layer. Shorten copy, match block colours to real ingredients, or typeset in post.",
+              "The stack collapses into a deconstructed plate or a pile. Specify gaps, one vertical axis, floating in place, no plate, no crumbs.",
+              "Extra ingredients appear or layers get swapped. State the exact count and bottom-to-top order, and add 'no substitutions, no reinterpretation'.",
+              "The video makes ingredients wobble, merge, or fly off. Slow the separation, fix the camera, and hold the count constant across frames.",
+              "The annotation layer covers the food. Require labels in side columns and connector lines that stop at the ingredient edge."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Make a commercial photo and an exploded view of my taco with labels.' The model invents fillings, returns mismatched views, and writes random annotation text.",
+              "After: 'Use the attached photo as reference. Image 1: the same two soft-wheat tacos, three-quarter close-up, soft cinematic key with warm rim light, blurred warm restaurant background, shallow depth of field, no added or removed fillings. Image 2: exploded view of one taco, four layers bottom to top: soft wheat tortilla, shredded red cabbage, grilled chicken, sauce topped with five or six small cubes of diced onion, tomato, and parsley; equal gaps, centred vertical axis, floating, no plate; each layer labelled in bold sans-serif, one or two words, in a rounded colour block matched to that ingredient, thick connector line, placed in side columns, no transparency; neutral warm-grey gradient background; no extra ingredients.' The rewrite fixes the manifest, the layer order, the annotation system, and the negatives."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "一条提示拆成三件事：参考图成品照、爆炸分解图、可选运动片段。参考图锁两视图一致，配料清单与自下而上顺序锁分解图；标注是版式规范：四种配料、不加料、等距、中轴悬浮，色块标签配连接线。可数的“五到六块洋葱番茄欧芹丁”比“撒点香草”好验收。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "上传参考图，按自下而上写配料清单：名称、颜色、数量，锁定种类数。",
+              "先出成品照：保留结构与比例，只改机位、灯光、背景，写明不增删配料。",
+              "同一清单出分解图：垂直堆叠、留间隙、居中轴；标签放侧栏。",
+              "标签每层一到两词并拼对；乱码就出无字版排字。视频慢旋转、固定机位。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "16:9 给标注留侧栏，4:5 或 1:1 适合高堆叠。产品一致性用参考图模型，标注靠文字能力或后期。分解图 stylize 压到 100–300，过高会毁字和连接线；色块颜色按实际配料取，原提示的番茄、生菜、皮塔色就与紫甘蓝、鸡块、玉米饼对不上。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "两图不一致、多出芝士：复用参考图、锁清单、逐层核对。",
+              "标签拼错或指错层：缩短文案、色块对应配料，或后期排字。",
+              "堆叠塌成拼盘：要求留间隙、单轴、悬浮、无盘无碎屑。",
+              "配料多出：写明四种、禁止替换；视频乱飞就放慢动作。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：给玉米饼拍商业照与分解图；模型自编配料，两图对不上，标注乱写。",
+              "改写后：用附图。图一保留两只软麦饼，四分之三特写、暖轮廓光、虚化背景，不增删馅料。图二分解单只：自下而上软麦饼、紫甘蓝丝、烤鸡块、酱料加五到六块洋葱番茄欧芹丁；等距、中轴悬浮、不用盘子；每层一两词粗体标注，圆角色块对应本层，粗线放侧栏。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753834423213",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is a template, not a single scene. 'Forensic analysis' turns a title into four reusable slots: biome, antagonist, vessel or hero, and materiality. Every later step points back to those slots, so the book's pages, the 3D title, the miniature models, and the lighting all describe the same world. The typography rule is the sharpest idea: the title is built from the story's own materials and physically interacts with the landscape, so it belongs to the scene instead of floating over it.",
+              "Scale cues (1:87 model kit, macro lens, desk lamp) and one motivated warm light source make a tabletop diorama feel photographed rather than illustrated. The sample title mixes recognizable franchise characters; swap in an original story, creature, and vessel."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Write your own original title, two to five words, and fill the four analysis slots yourself: biome, antagonist, hero or vessel, materiality. If you leave them to the model, it reaches for clichés.",
+              "Replace the sample's franchise references with original designs. A tiny boat and a breaching leviathan can be archetypes; keep the names, shapes, and details yours.",
+              "Define the 3D title's material, position, and one interaction: driftwood and salt-stained brass letters rising from the pages, waves breaking over the lower third.",
+              "Place hero and threat by relative scale: the vessel in the foreground, smaller than the creature's eye; the antagonist looming behind the title. Add the lamp and shallow depth of field.",
+              "Generate one 16:9 frame, then judge title legibility, scale consistency, and whether the pages look physical. Fix the weakest element with a targeted revision, not a full reroll."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Small titles render better than long ones; two or three words with clear letterforms, and lower stylize when lettering matters. Midjourney-style flags (--ar 16:9, --v 6.0, --stylize) only apply to models that read them; natural-language image models need the same ideas in sentences. This item is tagged 'Nano Banana' yet its tips carry Midjourney flags, so pick the syntax your model reads. Choose materiality to constrain the palette: driftwood, bone, stone, wet canvas, or brass.",
+              "Scale language matters more than the number: '1:87 model kit' plus 'the boat is smaller than the creature's eye' is more reliable. '8k' is a quality cue, not output resolution. The brass desk lamp is the visible key; cool ambient fill adds depth."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Franchise bleed: recognizable characters come out off-model, or the request is refused. Use an original title, creature, and vessel, and name the archetype instead of the IP.",
+              "Title is gibberish or floats as a separate caption. Shorten it, specify 3D block letters standing in the landscape and built from a named material, lower stylize, or composite type in post.",
+              "The book shows a flat picture instead of a pop-up. Ask for layered pages rising into terrain, resin water, and miniature models standing on the page.",
+              "Scale collapses: the ship looks giant, the monster toy-sized. Add relative comparisons and keep one 1:87 model-kit reference throughout.",
+              "The room or desk overwhelms the book. Make the lamp the only visible prop, darken the desk, and blur its edges with shallow depth of field."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Make a pop-up book diorama for a Terminator and Moby Dick crossover, 8k, cinematic.' The model has to guess the world, drags in protected characters, and usually garbles the title.",
+              "After: 'One 16:9 macro photograph of a pop-up book diorama on a dark walnut desk. An open vintage leather-bound book; its middle pages rise into layered resin waves and torn-paper foam. The title THE LANTERN SEA stands as 3D letters of salt-crusted driftwood in the waves; a tiny 1:87-scale fishing boat rides the foreground, and an original lantern-eyed leviathan breaches behind the letters, its eye larger than the boat. Materiality: driftwood, wet canvas, tarnished brass. Warm brass desk lamp at frame left, cool blue fill, shallow depth of field, glistening water, low fog. No franchise characters or logos.' The rewrite swaps IP for an original world, shortens the title, anchors scale with a comparison, and gives the lamp a job."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "这是模板而非单场景。“取证分析”把标题拆成四槽：群落、对手、主角或船只、材质；书页、立体字、微缩模型与灯光才统一。标题用故事材料构成并与地形互动，属于场景。1:87 比例、微距与台灯让桌面像实拍。示例混用知名 IP，应换成原创。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "自拟原创标题并亲手填四槽：群落、对手、主角或船只、材质。",
+              "把示例 IP 换成原创造型；小船与巨兽可作原型，名字与细节自己定。",
+              "给立体字定材料与互动，如浮木字从书页升起；再加台灯与浅景深。",
+              "出一张 16:9，只查标题可读、比例自洽、书页立体，局部修最弱项。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "标题越短越稳，要字就压低 stylize；--ar、--v 只对认参数的模型有效，自然语言模型要写成句子。材质定色板：浮木、骨头、石头、湿帆布或黄铜。比例写比较，如“船比巨兽眼睛小”；“8k”只是质感提示。台灯做主光，冷色补光。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "IP 残留或角色走形：改用原创标题、怪物与船。",
+              "标题乱码：缩短标题、写明立体字材质，或后期合成。",
+              "书里只有平面插画：要求书页立起成树脂浪与纸雕地形。",
+              "比例崩坏：船像巨轮、巨兽像玩具；补相对比较、锚定 1:87。",
+              "房间抢戏：台灯作唯一道具，压暗桌面并虚化。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：做终结者与白鲸联动的立体书，8k 电影感；模型靠猜，易带出受保护角色，标题多半乱码。",
+              "改写后：16:9 微距照，深胡桃木桌上的立体书。旧皮面书摊开，中页立起树脂海浪与撕纸浪沫；标题《THE LANTERN SEA》由盐蚀浮木立体字立在浪中，一艘 1:87 小渔船在前景，原创灯眼巨兽在字后跃起，眼睛比船大。左侧黄铜台灯暖主光，冷蓝补光，浅景深，低雾，不要既有 IP 与标志。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753876419715",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A structured prompt reads like a photo recipe: subject, environment, lighting, style, texture. What makes it feel like a real phone snap is the lighting conflict: warm orange-red neon behind, a hard direct phone flash in front. The flash freezes a few falling popcorn kernels and flattens the face just enough; the neon supplies colour and depth. Candid cues do the rest: caught mid-laugh, looking off-camera, eyes crinkled, slouched on a velvet bench.",
+              "Listing imperfections such as high-ISO noise, out-of-focus kernels, and uneven skin gives the model permission to be imperfect. One safety note: rewrite the subject as an adult original character, drop youth-coded styling, and keep the scene non-sexualised; background posters should be original, blurred designs."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Rewrite the subject first: an adult in their late twenties, an original character, not a real person's likeness. Keep wardrobe casual and the mood playful rather than body-focused.",
+              "Choose the frame for the destination: 9:16 for Shorts or Reels, 16:9 for a long-form thumbnail. Put the face in the upper middle and leave room for a title added later in an editor.",
+              "Define action and light separately. Action: laughing, one kernel near the lips, looking off-camera. Light: direct on-camera flash as key, warm neon as back and rim light.",
+              "Describe the background as blurred shapes and original poster art, never readable titles or logos. Add glow on the reflective floor and an out-of-focus neon sign.",
+              "Inspect hands, teeth, eyes, bucket, and reflections at full size. Keep grain and soft background, but fix extra fingers or a fused bucket; simplify the pose if it keeps failing."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Stylize should be low, roughly 50–150, on photo models that accept it; high stylize turns the frame glossy and editorial, killing the snapshot illusion. 'Snapshot realism' comes from the flash mix, not film-stock words. Tune the ratio in words: flash as front key, neon as back light; too much ambient washes out the flash, too much flash flattens the neon.",
+              "Aspect ratio changes the job: 9:16 vertical feed versus 16:9 thumbnail, where the crop must keep the head and bucket inside the safe area. The 'red-eye reduction glitch' is optional and can read as a defect. Leave text, titles, and logos out of generation; add captions in an editor."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Studio polish: glossy skin, perfect bokeh, posed smile. Lower stylize, add off-camera gaze and phone-camera cues, and remove 'cinematic'.",
+              "Flat or muddy orange lighting. Assign roles: hard front flash for the subject and kernels, warm neon behind for rim and background colour.",
+              "Hand and bucket errors: extra fingers, bucket fused to the lap, kernels floating in front of the face. Simplify to pinching one kernel and let the bucket rest on the lap; then inpaint.",
+              "Unlikely youth styling or real-person likeness. Use an adult original character, no celebrity names, no photos of real people without consent.",
+              "Readable film titles or invented logos on the posters. Ask for blurred original poster shapes with no readable text."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Candid night photo of a young woman eating popcorn in a retro cinema lobby, warm neon, phone flash, 9:16.' The result is usually a posed model in orange light with no snapshot texture.",
+              "After: '9:16 candid phone snapshot in a retro cinema lobby. An adult woman in her late twenties, original character, sits on a red velvet bench, a plain oversized popcorn bucket on her lap, laughing as she holds one kernel near her lips and looks off-camera, eyes crinkled. Warm orange-red neon glows behind her; original movie posters in lightboxes are fully blurred; red and yellow neon reflects on the polished floor. A direct on-camera flash is the front key and freezes a few falling kernels; high-ISO noise sits in the shadows, the background falls soft, and the look is an unposed lifestyle dump. No readable text, logos, or celebrity likeness.' The rewrite makes the subject an adult original, assigns each light a job, and keeps typography out of the image."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示按主体、环境、灯光与质感分栏。抓拍感来自灯光冲突：身后暖橙红霓虹，正面直打手机闪光；闪光冻结落下的爆米花，霓虹给纵深。抓拍靠笑到一半、看画外、眼角起皱。主动列高感噪点、失焦爆米花等瑕疵，允许不完美。安全上写成成年原创角色，去幼态穿搭，海报用原创图形。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "主体写成成年原创角色，不用真人肖像；服装日常，不凝视身体。",
+              "画幅按投放定：短视频 9:16，长视频 16:9；脸放上中部，为标题留空。",
+              "动作与灯光分开：笑到一半、捏爆米花、看画外；闪光做主光，霓虹做轮廓光。",
+              "背景只写原创虚化海报；放大查手指、眼睛与倒影，修多指或粘连。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "stylize 压到 50–150，过高会变光鲜棚拍。真实感来自闪光与环境光的配比：正面闪光为主、霓虹为背光；环境光太强冲掉闪光，闪光太强压平霓虹。缩略图要把头和桶留在安全区；“红眼消除故障”可选。文字与标志后期再加。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "棚拍感：皮肤发亮、姿势摆拍；压低 stylize，加画外视线，去掉 cinematic。",
+              "灯光糊成橙色：硬闪光打主体，霓虹在身后勾边。",
+              "手与桶出错：多指、桶粘腿、爆米花挡脸；简化姿势再局部重绘。",
+              "人物显幼态或像真人：写明成年、原创、无名人姓名。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：复古影院大厅里年轻女性吃爆米花，暖霓虹、手机闪光、9:16；多半是橙色光下的摆拍模特。",
+              "改写后：9:16 手机抓拍，复古影院大厅。成年女性原创角色坐在红丝绒长椅上，笑到一半，手捏一粒爆米花看向画外。身后暖橙红霓虹，灯箱海报完全虚化；正面闪光做主光，冻结几粒下落的爆米花，阴影有高感噪点。无可读文字、标志或名人肖像。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753942769179",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Three constraints make the illusion hold: fixed screen geography (giant profile right, open palm entering left), one shared focal plane, and a photographic camera recipe. The miniature stands on palm skin instead of floating, so the scale difference has a contact point; the giant's downward gaze and slack jaw give the scene a believable reaction. An 85mm portrait lens and warm tungsten interior tell the model to shoot straight, not as fantasy.",
+              "The reference face is the identity lock; the tiny figure gets distinct wardrobe and a crouched, balancing pose so it reads as a separate person, not a clone. 'Man should be fully visible' patches a framing problem better solved where the shot is defined. The prompt also wants shallow depth of field and both subjects sharp; resolve that tension explicitly."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Use your own face or a consented adult subject; never a celebrity or a stranger's photo. Decide whether the miniature is the same person or a different character.",
+              "Write geometry before adjectives: vertical 2:3, giant's full head and shoulders in the right half, open palm entering lower left at chest height, tiny full-body figure on the palm.",
+              "Resolve focus: 'both faces sharp, palm and miniature in the same focal plane, background falls into bokeh'. If one face still blurs, generate two passes or stop down.",
+              "Give each figure a reaction and wardrobe: giant slack-jawed, eyes on the palm; miniature in black tee and loose beige khakis, slightly crouched, one hand raised for balance.",
+              "Review at full size for finger count, feet-to-skin contact, scale cues, and crop. Add 'full head visible' if the giant keeps getting cut off; fix small defects with inpainting."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Vertical 2:3 or 3:4 suits the two-figure stack; 16:9 only if the room should dominate. Reference strength matters more than stylize: high adherence holds the face, lower lets pose and light rebuild around the palm. Keep stylize low, around 50–200, for photographic realism. '8k' is a quality cue, not resolution; 'Octane Render' pulls toward CG gloss, so drop it or pair it with 'natural skin texture, photographic realism'.",
+              "Warm tungsten key, a practical lamp behind, and cool fill are enough. Ban extra hands, floating feet, and duplicated figures."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "The giant is cropped at forehead or chin. Put headroom and 'full head and shoulders visible' in the framing sentence, not as an afterthought.",
+              "Scale reads wrong: the tiny man looks like a doll or the hand like a prop. Anchor size to palm landmarks: whole body fits in the palm, head near thumb-tip size.",
+              "The miniature floats or sinks into the skin. Ask for feet in direct contact with the palm and a small contact shadow; no glow or portal.",
+              "One face loses sharpness. Contradictory shallow focus is the cause; put both subjects on one focal plane or composite two exposures.",
+              "It looks like a 3D render, or the hand grows six fingers. Remove render-brand words, lower stylize, and inpaint the hand."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A surreal forced perspective photo of a giant man looking at a tiny man standing on his hand, uploaded face reference, 85mm, 8k.' The model equalises sizes, crops the giant, or merges the figures.",
+              "After: 'Vertical 2:3 hyper-realistic composite. Right half: extreme close-up profile of an adult man from the attached face reference, full head visible with headroom, slack-jawed, eyes looking down-left. Left half: his open palm enters from lower left at chest height, holding a tiny full-body man who stands directly on the palm in a crouched, balancing stance, one hand raised, black tee and loose beige khakis; the whole figure fits inside the palm. Both faces sharp in the same focal plane; 85mm portrait perspective; warm tungsten interior with reddish-brown cabinets and vague blue shapes falling into creamy bokeh. Natural skin, faint facial hair, contact shadow under the tiny feet; no extra fingers, no floating, no text.' The rewrite fixes framing, gives scale landmarks, resolves the focus contradiction, and swaps render cues for photographic realism."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "固定方位（巨人在右、手掌从左伸入）、同一焦平面、相机配方，缺一不可。小人站在掌纹而非漂浮，比例差有接触点；巨人低头张嘴，反应可信。85mm 与钨丝暖光让它像照片。参考脸锁身份，小人服装与蹲姿另设。“人物要完整可见”在补构图漏洞；浅景深与双人清晰本矛盾。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "用本人或同意的成年模特，不用名人照；先定小人是同一人还是另一角色。",
+              "方位先写：竖幅 2:3，巨人完整头肩在右，手掌从左下伸入，小人站掌心。",
+              "两人同焦平面、背景虚化；仍糊就分两次生成。小人黑 T 恤卡其裤、微蹲。",
+              "放大查手指、脚掌接触与裁切；被切头就写明“完整头部可见”。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "竖幅 2:3 或 3:4 适合上下构图；16:9 只在房间该占主导时用。参考强度比 stylize 关键：高一点锁脸，低一点让姿势与光重建。stylize 压到 50–200 保摄影感。“8k”只是质感提示；“Octane Render”拉向 CG，可删掉或改摄影写实。负面项写多手、悬浮脚、重复人物。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "巨人被切头：把“完整头部与肩可见”写进取景句。",
+              "比例不对：小人像玩偶、手像道具；用掌心地标锚定，如头约拇指大。",
+              "一张脸发虚：浅景深与双人清晰矛盾；同焦平面，或合成两次曝光。",
+              "像渲染或多指：删渲染品牌词、压低 stylize、局部修手。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：超现实强制透视，巨人看手上的小人，用上传脸，85mm；模型常把两人等大或切头。",
+              "改写后：竖幅 2:3 超写实合成。右半是成年男子极近侧脸，用所附脸部参考，完整头部加留白；左半是张开手掌，掌心站着全身微缩男子，黑 T 恤卡其裤，整个人能放进掌心。两人都清晰、同焦平面；85mm 透视；暖钨丝室内，蓝色块化成奶油散景。小脚有接触阴影；不许多指、悬浮或文字。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753953011829",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "'A quiet moment that feels remembered rather than photographed' is the whole brief, and the five-shot list engineers it. No shot gives a clear, frontal, posed face: fingers on a bench, a warped reflection, a back, a profile through grass, a distant wide. The viewer assembles a person from fragments, which is how memory works; the wide shot supplies scale and emptiness.",
+              "The grade reinforces it: residual dusk before blue hour, washed-out tones, very low contrast, lifted shadows, scanned-film grain. 'Non-linear storytelling' frees the grid from storyboard order, and 'atmosphere over sharpness' tells the model not to chase crispness. Uneven skin, cracked concrete, faded signage, and worn props make the place feel used. 'No AI distortions' is a wish, not a setting; check artifacts yourself."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Decide the deliverable: one five-panel sheet or five separate stills. For a sheet, state the grid (16:9, three panels above two, thin white gutters) and panel order; for control, generate five frames and assemble them.",
+              "Cast an original young adult and fix three anchors: coat, backpack, hair. Repeat them in every panel, and use one character reference or the same seed for all five.",
+              "Write each panel as one sentence: distance and angle, subject position, foreground obstruction, focus. Keep the no-frontal-face pattern unless you want a portrait.",
+              "Lock light and grade once: last dusk light, soft and flat, desaturated cool blue with warm decay, lifted blacks, low contrast, organic film grain, 40–58mm documentary feel.",
+              "Check consistency panel by panel: same person, weather, grade, no readable signage. Fix one panel at a time; add captions in the editor, never inside the frame."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "One image with five panels is the hardest path: models miscount panels, invent captions, and drift in style between quadrants. A 16:9 or 4:5 sheet can work if you give the layout, but separate stills plus an editorial collage are more controllable. For the single-sheet route, keep stylize low, around 50–100, so the washed-out, off-centre look survives; high stylize pushes dramatic contrast and beauty, contradicting the concept.",
+              "Time of day is a subtle lever: 'last residual dusk' yields low, soft light, while 'blue hour' turns everything cold and saturated. '4K' and 'crisp' fight 'atmosphere over sharpness', so ask for organic grain and selective focus instead."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Posed stock-photo look: the subject smiles at camera with crisp contrast. Remove portrait cues, keep the face obscured or turned away, lower stylize.",
+              "The grid fails: four or six panels, uneven gutters, invented captions. Specify the layout and panel order, or assemble five stills yourself.",
+              "The person changes between panels: different coat, hair, or age. Repeat anchors and use one reference or seed.",
+              "Reflections and grass create artifacts: extra faces, a blade across the eye. Keep the reflection simple and warped, grass to the bottom third, then inpaint.",
+              "Over-grading: teal-orange skies or crushed blacks contradict the washed-out brief. Name lifted blacks, low saturation, gentle separation, and avoid 'cinematic' alone.",
+              "The wide shot is not empty: the subject is too large. Require the figure to occupy under one-tenth of the frame, with negative space dominating."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A 5-panel comic about a young man at an abandoned bus stop, nostalgic, low contrast, film grain, 16:9.' The model returns five similar portraits, adds a title, and grades crisply.",
+              "After: 'One 16:9 sheet of five film stills, thin white gutters, three panels above two, non-linear. The same original young adult man in every panel, olive jacket, worn canvas backpack: macro of fingers resting on a weathered bench slat; scratched metal timetable case holding a warped reflection, no readable text; medium shot from behind, slouched; side profile framed through out-of-focus grass stems; wide static shot with the figure tiny in the lower third. Last residual dusk, soft flat light, desaturated cool blue with warm decay, lifted blacks, low contrast, scanned-film grain, 40–58mm documentary lens. No frontal posed face, no title or captions, no crisp HDR.' The rewrite specifies layout, anchors, the fragment sequence, the grade, and the prohibitions."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“像被记住而非被拍下”是全部要求。五镜都不给清晰正脸：手指、扭曲倒影、背影、草丛侧脸、大远景，观众用碎片拼人。调色压到残余暮光、褪色、极低对比、抬黑位与胶片颗粒；非线性脱离分镜顺序，氛围优先于锐度；“无 AI 失真”只是愿望。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定交付：五格拼版或五张独立画面；拼版写明布局，可控就分开生成。",
+              "选成年原创角色，固定外套、背包、发型；五格共用参考图，每格不露正脸。",
+              "光线调色锁定：最后暮光、冷蓝带暖衰败、抬黑位、低对比、颗粒、40–58mm。",
+              "逐格查同一人、同天气、同调色与无可读标牌，倒影别多出人脸；一次修一格。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "一图五格最易数错、自编字幕、调色漂移；分开生成再拼更可控。单张把 stylize 压到 50–100 保住褪色与平对比。“最后暮光”给柔光，“蓝调时刻”偏冷饱和；“4K”与氛围优先冲突，改要颗粒。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "摆拍感：对镜头微笑、对比锐利；让脸被遮挡，压低 stylize。",
+              "网格失败：格数错、缝不齐、自编字幕；写明布局，或自己拼五张。",
+              "人物漂移：外套、发型、年龄变了；重复锚点，共用参考图。",
+              "调色过头：青橙天空或死黑；写明抬黑位、低饱和，别只写 cinematic。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：五格漫画，废弃公交站的年轻人，怀旧低对比、胶片颗粒，16:9；模型给五张相似肖像。",
+              "改写后：16:9 五格胶片静帧，细白缝，上三下二。同一成年原创男子，橄榄外套、旧帆布包：手指搭长椅的微距；刮痕金属箱里的扭曲倒影；背影中景；草丛后的侧脸；大远景，人物缩在下三分之一。最后暮光，柔平光，褪色冷蓝，抬黑位，低对比，胶片颗粒，40–58mm。不露正脸，不要标题字幕。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754003597312",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is an edit brief, not a scene brief. It separates invariants (shape, proportions, main colour) from variables (texture, atmosphere, background), what a reference-image model needs: the product stays recognisable while everything around it is rebuilt. A 4:5 frame, large neutral negative space, at most one simple geometric support, and a single focal point produce the expensive restraint that 'luxury' alone never delivers.",
+              "The material vocabulary is concrete: frosted glass with soft matte diffusion, glazed ceramic, polished metal with clean specular highlights, liquid with visible viscosity. A two-light recipe (large diffused key plus precise rim) and soft, clean shadows give shading targets. Banning price text, labels, and cartoon graphics blocks the default e-commerce look; negative space also leaves room for ad copy. Keep the design original, not a real brand's bottle or trade dress."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Start with a clean reference: sharp, evenly lit, product large enough to read. Blank existing labels, and use your own product or a licensed reference.",
+              "Write the invariants: silhouette, wall thickness, cap shape, colour, proportions. Add 'do not redesign, add parts, or change material class' unless changing material is intended.",
+              "Choose one backdrop and one support: warm off-white, cool grey, or light beige sweep; one matte cube, cylinder, or thin acrylic panel. State which side stays empty for copy.",
+              "Assign materials part by part and light them: large softbox key from upper left, precise rim on the right edge, clean soft shadow. Near-macro three-quarter view, sharp focus on the hero detail.",
+              "Review for product drift, invented logos, muddy shadows, and extra props. Lower edit strength or restate invariants if the product changes; clean remaining text in post."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Reference adherence is the main dial: high to hold the silhouette, lower if you want new lighting and surface treatment. On flag-based models, keep stylize low (around 50–150) and use a raw or photographic style; high stylize adds glossy colour and editorial props.",
+              "Background value is a temperature control: off-white feels clean and cosmetic, cool grey reads clinical or electronic, beige reads warm and premium. Light for the material: stronger rim for glass and metal, broader fill for matte ceramics. Keep the palette neutral and let product colour be the only saturated accent. Check shadows at 100% for banding and noise."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Product drift: the product becomes a generic shape in the right palette. Raise reference adherence, restate invariants, and name silhouette features that must survive.",
+              "Invented labels, prices, or logos appear. Ask for a completely blank unbranded surface with no text, inspect at full size, and retouch if needed.",
+              "E-commerce look: coloured spotlight, gradient backdrop, floating podium, sparkle. Ban coloured gels and gradient backgrounds, lower stylize, keep one neutral backdrop.",
+              "Clutter: pebbles, leaves, fabric, glass shards. Permit one support only and add an explicit no-props negative.",
+              "Material lies: metal reads as plastic, frosted glass as clear. Name the surface response (soft matte diffusion, crisp specular edge, visible meniscus) and move closer.",
+              "Dirty shadows or halos. Ask for clean, soft shadow gradients with no noise, and check after upscaling."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Make my product photo look like a luxury brand ad, minimal, 4:5, high-end.' The model may redesign the product, add gradient light, props, and text, and land in e-commerce territory.",
+              "After: 'Edit the attached product photo, 4:5 studio still life. Preserve the exact silhouette, wall thickness, cap shape, and colour; do not redesign or add parts. Replace the background with a seamless warm off-white sweep, right third empty. It rests on one low matte white cube; no other props. Materials: frosted glass with soft diffusion, glazed ceramic lid with a small highlight, brushed metal collar with a crisp specular rim, liquid with visible viscosity. Lighting: large softbox from upper left, a precise rim along the right edge, clean soft shadow, no coloured gels. Near-macro three-quarter view, product left of centre, colour the only saturated accent. No text, logos, price tags, watermark, gradient backdrop, or decoration.' The rewrite states invariants, allows one prop, assigns materials and light, and reserves space for copy."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "编辑简报先分不变量（轮廓、比例、主色）与变量（质感、氛围、背景）。4:5、中性负空间、一个支撑、单一焦点，做出“奢华”给不了的克制。材质要具体：磨砂玻璃漫射、釉面陶瓷、干净高光的金属、可见黏度的液体；柔光箱加轮廓光与干净阴影。禁文字标签，设计保持原创。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "干净参考图：清晰、光匀、产品够大；留白标签；用自有产品。",
+              "不变量先写：轮廓、壁厚、瓶盖形状、颜色；加“不重新设计、不加部件”。",
+              "背景与支撑各一：暖白无缝背景配哑光方块；说明哪侧留空。",
+              "按部件给材质并打光：左上柔光箱、右缘轮廓光、干净阴影。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "参考依从度是主旋钮：高则锁轮廓，低则允许新光与表面。stylize 压到 50–150，用 raw 或摄影风格。暖白偏美妆，冷灰偏科技，米色偏高端。玻璃金属多轮廓光，哑光陶瓷多柔光。整体中性，只让产品色饱和。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "产品漂移：变成配色相近的通用款；提高参考权重，点名保留轮廓。",
+              "冒出标签或标志：要求空白无品牌表面、无文字，放大检查。",
+              "电商感或杂物：彩色射灯、渐变背景、石子叶片；禁彩色光与道具。",
+              "材质说谎：金属像塑料、玻璃变透明；写出表面反应。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：把产品照拍成奢侈品牌广告，极简 4:5；模型可能重做产品、加渐变光与道具。",
+              "改写后：编辑所附产品照，4:5 棚拍静物。保留轮廓、壁厚、瓶盖形状与颜色。背景换无缝暖白，右侧留空；产品只放一个矮哑光白方块。材质：磨砂玻璃漫射、釉面陶瓷盖带小高光、拉丝金属环带清晰高光边、液体可见黏度。布光：左上柔光箱、右缘轮廓光、干净阴影。无文字或标志。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "17687540091283",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "The prompt defines a closed visual system: a palette (coffee brown, warm cream, espresso black) on deep black, a lighting recipe (high-contrast key, glossy speculars, deep shadows), and texture contrasts: glossy milk and espresso against matte beans and smooth bonbons, crema micro-bubbles against fine grounds. Those contrasts create separation and appetite appeal even in a dark scene; without them, coffee and chocolate collapse into a brown blur.",
+              "The camera block fixes where the sharp plane sits: 105mm macro, f/4.0, background falloff. The mid-air list creates an exploded hero frame, and 'frozen action' selects high-speed flash over long-exposure smear. The list is also the weak point: six moving elements compete, so pick one hero first. 'Nikon D850' and 'f/4.0' are style cues, not real metadata, and 'frozen' plus 'cascading' needs care so streaks do not soften the splash."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Pick one hero: the cup, the milk crown, or the espresso splash. Support it with two or three elements (beans, bonbons, grounds); cut the rest.",
+              "Build the vertical stack with directions: beans cascading from upper left, splash arcing from the cup, bonbons floating at different depths, some behind the cup and slightly out of focus.",
+              "Lock light and material: deep black ground, rim or back key so liquid edges glow, glossy highlights, deep shadows; name viscosity and bubbles. Keep beans matte, bonbons smooth.",
+              "State the camera and motion: vertical 2:3, 105mm macro feel, shallow focus on the cup rim and front splash, high-speed flash freeze with no blur on the hero.",
+              "Reserve dark copy space, usually the top third, and add headline or price in an editor. Check deformed handles, fake latte art, merged splashes, logos, stray hands."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Aspect ratio changes the job: 2:3 for a poster, 4:5 for feed, 9:16 for stories, 16:9 for a banner. Element count is the biggest risk; four strong elements beat six weak ones. Keep stylize low to moderate, around 150–350, so listed objects survive; 750 adds drama but often adds props or distorts the cup.",
+              "Tune depth of field deliberately: f/4.0 keeps the hero sharp and lets background beans fall off, but if splash and cup sit at different distances, name one focus target. Keep warm highlights, cream milk, espresso brown, and true black, with no orange cast or smoky residue. Negatives: no hands, text, logos, extra cups, or smoke-like steam."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Brown mush: low separation and muddy shadows. Raise rim-light contrast, keep the background deep black, and use cream milk and glossy speculars to separate layers.",
+              "The splash reads as a blob or smoke. Ask for thin sheets, a crown splash, and individual droplets frozen in air; split milk from espresso by colour.",
+              "The cup deforms or sports impossible latte art. Describe a plain, unbranded cup at a slight tilt, with latte art inside it; simplify or inpaint.",
+              "Floating elements look pasted on. Vary depth, put some beans in front and some behind the cup, and specify highlights on the beans.",
+              "Motion blur contradicts the freeze. Require 'high-speed flash freeze, crisp droplets' and allow slight blur only on fine grounds."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Coffee and chocolate splash, cinematic, black background, 2:3, hyper-detailed.' The result is a brown blurry mass with random objects and no clear hero.",
+              "After: 'Vertical 2:3 editorial splash photograph on deep black. Hero: a plain white cup tilted mid-air at centre-right, espresso with a crema rosette. Milk arcs from the cup as a frozen crown with separate droplets; espresso splashes upward at lower left. Beans cascade from upper left, some in front and some behind the cup; three or four dark bonbons float at different depths; fine grounds drift as dust. Palette: coffee brown, warm cream, espresso black. Rim-lit high-contrast studio light from behind-left, glossy highlights, deep shadows, matte beans, crema bubbles. 105mm macro look, shallow depth of field, sharp focus on the cup rim and front milk splash, high-speed flash freeze. Top third stays black for a headline; no hands, text, or logos.' The rewrite picks a hero, fixes the stack and palette, and reserves copy space."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示定义封闭视觉系统：咖啡棕、暖奶油、浓缩黑压在深黑上，高对比棚灯、深阴影与质感对比：光亮牛奶对哑光豆，crema 微气泡对细咖啡渣。相机段定焦平面：105mm 微距、f/4.0；“冻结”选高速闪光。六个运动元素互相抢戏，先定主角；“D850”只是风格词。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定主角：杯子、牛奶皇冠或浓缩飞溅；再配两三个元素，其余删掉。",
+              "纵向堆叠：豆从左上倾泻，飞溅从杯口扬起，巧克力悬浮在不同深度。",
+              "锁光与材质：深黑背景，逆光让液体边缘发亮；豆哑光、巧克力光滑。",
+              "竖幅 2:3，105mm 微距感，焦点落在杯口与前侧奶花，高速闪光冻结。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "2:3 海报、4:5 信息流、9:16 竖屏。元素少而强，四强胜六弱。stylize 保持 150–350 保住物体；750 更戏剧，也常加道具。f/4.0 让主角清晰、背景豆衰减；前后距离大时指定唯一焦点。暖高光、奶油牛奶、浓缩棕、真正的黑；负面词禁手、文字、标志、多余杯与烟。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "棕糊：层次不清、阴影发脏；提高轮廓光，用奶油牛奶与高光分层。",
+              "飞溅成团或像烟：要薄液膜、皇冠飞溅与独立液滴。",
+              "杯子变形或拉花怪：写素色无品牌杯、略倾斜，拉花在杯内液面。",
+              "悬浮物贴上去或主角失焦：变景深、点名焦点，给豆加高光。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：咖啡与巧克力飞溅，电影感，黑背景，2:3；多半是棕色糊团，主角不明。",
+              "改写后：竖幅 2:3 飞溅照，深黑背景。素白陶瓷杯在中右倾斜，液面有 crema 拉花；牛奶从杯口弧起成带液滴的皇冠；左下另一道浓缩飞溅。豆从左上倾泻，部分在杯前、部分在杯后；巧克力悬浮在不同深度。左后方逆光棚灯，油亮高光、深阴影。105mm 微距，焦点在杯口与前侧奶花，高速闪光冻结。留黑给标题，无手、无文字、无标志。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
