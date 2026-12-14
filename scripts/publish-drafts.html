@@ -14,6 +14,7 @@
   a { color:var(--ink); }
   button { border:2px solid var(--ink); background:#fff; padding:8px 12px; font-weight:800; cursor:pointer; }
   button.primary { background:var(--teal); }
+  button.warn { background:#fee2e2; }
   button:disabled { opacity:.5; cursor:wait; }
   main { max-width:1100px; margin:0 auto; padding:18px; }
   .note { background:#fff7ed; border:1px solid #fdba74; padding:10px 12px; font-size:12px; margin-bottom:14px; }
@@ -30,7 +31,7 @@
   .footer { margin:24px 0; font-size:12px; color:#64748b; }
 </style>
 </head>
-<body>
+<body><nav style="background:#111;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:9px 18px;font:12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;position:sticky;top:0;z-index:100"><b style="letter-spacing:.12em;font-size:11px">PENTAPROMPT 后台</b><a href="/" style="color:#fff;text-decoration:none">Tracker</a><a href="/studio" style="color:#fff;text-decoration:none">补图工作台</a><a href="/lab" style="color:#fff;text-decoration:none">Prompt Lab</a><a href="/publish-drafts" style="color:#fff;text-decoration:none">入库审核</a></nav>
 <header>
   <div>
     <h1>入库审核 · 从 Lab 到网站</h1>
@@ -48,6 +49,7 @@
   <div class="ops">
     <label><input type="checkbox" id="selectAll" checked /> 全选</label>
     <button id="insertBtn" class="primary" type="button">插入数据库</button>
+    <label><input type="checkbox" id="useExisting" checked /> 插入时使用已有测试图</label>
     <span class="muted" id="status">加载中…</span>
   </div>
   <div id="grid" class="grid"></div>
@@ -89,7 +91,8 @@ function card(item) {
       <p class="muted" style="margin:8px 0 2px">中文</p>
       <textarea readonly>${escapeHtml(item.chinese_content || '')}</textarea>
     </details>
-    ${item.insertedId ? `<div class="muted" style="margin-top:6px">已入库 ID: ${escapeHtml(item.insertedId)}</div>` : ''}
+    ${item.insertedId ? `<div class="muted" style="margin-top:6px">已入库 ID: ${escapeHtml(item.insertedId)}</div><button type="button" data-attach="${item.id}">关联已有测试图</button>` : ''}
+    ${!item.insertedId ? `<div style="margin-top:8px"><button type="button" data-mark="${item.id}" data-ok="1">通过</button> <button type="button" class="warn" data-mark="${item.id}" data-ok="0">不通过</button></div>` : ''}
   </article>`;
 }
 
@@ -111,10 +114,10 @@ async function insertSelected() {
   if (!confirm(`将把 ${ids.length} 条提示词写入数据库。入库后图片为空，需要去 /studio 生成。继续？`)) return;
   $('#insertBtn').disabled = true;
   try {
-    const data = await api('/api/publish/insert', 'POST', { ids });
+    const data = await api('/api/publish/insert', 'POST', { ids, attachExisting: $('#useExisting').checked });
     const box = $('#result');
     box.classList.add('show');
-    box.innerHTML = `<b>入库完成</b><br/>新增：${data.inserted.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/>跳过（已存在）：${data.skipped.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 生成图片 →</button></a>`;
+    box.innerHTML = `<b>入库完成</b><br/>新增：${data.inserted.map((x)=>`${escapeHtml(x.title)}（${x.id}${x.file ? '，已关联图片' : ''}）`).join('、') || '无'}<br/>跳过（已存在）：${data.skipped.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 审核 →</button></a>`;
     await load();
   } catch (error) {
     alert(`入库失败：${error.message}`);
@@ -122,6 +125,28 @@ async function insertSelected() {
     $('#insertBtn').disabled = false;
   }
 }
+
+document.addEventListener('click', async (event) => {
+  const attach = event.target.closest('[data-attach]');
+  if (attach) {
+    attach.disabled = true;
+    try {
+      const data = await api('/api/publish/attach', 'POST', { ids: [attach.dataset.attach] });
+      const box = $('#result'); box.classList.add('show');
+      box.innerHTML = `<b>图片关联完成</b><br/>${data.attached.map((x)=>`${x.id} → ${x.file}`).join('<br/>') || '没有可关联的图片'}<br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 审核 →</button></a>`;
+    } catch (error) { alert(`关联失败：${error.message}`); }
+    attach.disabled = false;
+    return;
+  }
+  const mark = event.target.closest('[data-mark]');
+  if (mark) {
+    mark.disabled = true;
+    try {
+      await api('/api/publish/mark', 'POST', { draftId: mark.dataset.mark, approved: mark.dataset.ok === '1' });
+      await load();
+    } catch (error) { alert(`状态更新失败：${error.message}`); mark.disabled = false; }
+  }
+});
 
 $('#selectAll').addEventListener('change', (event) => {
   document.querySelectorAll('[data-select]').forEach((el) => { if (!el.disabled) el.checked = event.target.checked; });

@@ -20,10 +20,12 @@
   .card { background:#fff; border:2px solid var(--ink); box-shadow:5px 5px 0 rgba(0,0,0,.12); padding:14px; margin-bottom:18px; }
   .card h2 { font-size:16px; margin:0 0 4px; }
   .badge { display:inline-block; font-size:10px; font-weight:800; border:1px solid var(--ink); padding:2px 6px; text-transform:uppercase; letter-spacing:.08em; }
-  .badge.approved { background:#dcfce7; } .badge.rejected { background:#fee2e2; } .badge.pending { background:#e2e8f0; }
+  .badge.approved { background:#dcfce7; } .badge.rejected { background:#fee2e2; } .badge.pending { background:#e2e8f0; } .badge.inserted { background:#dbeafe; }
   textarea { width:100%; min-height:180px; font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; padding:10px; border:1px solid var(--line); resize:vertical; }
   .ops { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; align-items:center; }
   .status { font-size:12px; color:#475569; min-height:18px; }
+  .lab-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 14px; }
+  .lab-toolbar input, .lab-toolbar select { border:2px solid var(--ink); padding:7px 9px; font-weight:600; background:#fff; }
   .results { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
   .result { border:1px solid var(--line); background:var(--paper); padding:10px; min-width:0; }
   .result h3 { font-size:12px; margin:0 0 6px; display:flex; justify-content:space-between; gap:8px; }
@@ -32,7 +34,7 @@
   @media (max-width:900px) { .results { grid-template-columns:1fr; } }
 </style>
 </head>
-<body>
+<body><nav style="background:#111;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:9px 18px;font:12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;position:sticky;top:0;z-index:100"><b style="letter-spacing:.12em;font-size:11px">PENTAPROMPT 后台</b><a href="/" style="color:#fff;text-decoration:none">Tracker</a><a href="/studio" style="color:#fff;text-decoration:none">补图工作台</a><a href="/lab" style="color:#fff;text-decoration:none">Prompt Lab</a><a href="/publish-drafts" style="color:#fff;text-decoration:none">入库审核</a></nav>
 <header>
   <div>
     <h1>Prompt Lab · 文本提示词实测</h1>
@@ -41,7 +43,8 @@
   <div style="display:flex;gap:8px"><a href="/publish-drafts" style="align-self:center">去入库</a><a href="/studio" style="align-self:center">补图工作台</a><a href="/" style="align-self:center">tracker</a></div>
 </header>
 <main>
-  <div class="note">默认已把变量替换成测试样例，你可以直接改测试输入再运行。当前模型为 DeepSeek V4.1 Flash 经济版（Ark 接入点）。如果运行返回 403，通常是 API key 与接入点不在同一个项目。</div>
+  <div class="note">默认已把变量替换成测试样例，你可以直接改测试输入再运行。当前模型为 DeepSeek V4.1 Flash 经济版（Ark 接入点）。如果运行返回 403，通常是 API key 与接入点不在同一个项目。<br/>C16 是图像提示词，不做文本模型测试；在下方或 <a href="/publish-drafts">入库审核</a> 页审核中英文和图片即可。</div>
+  <div class="lab-toolbar"><input id="labSearch" type="search" placeholder="搜索标题 / ID" /><select id="labStatus"><option value="all">全部状态</option><option value="pending">待审核</option><option value="approved">已通过</option><option value="rejected">已拒绝</option><option value="inserted">已入库</option></select><span class="muted" id="labStats"></span></div>
   <div id="cards"></div>
 </main>
 <script>
@@ -70,16 +73,16 @@ function render() {
 
 function cardHtml(draft) {
   const status = draft.status || 'pending';
-  return `<article class="card" data-draft="${draft.id}">
+  return `<article class="card" data-draft="${draft.id}" data-status="${status}" data-search="${escapeHtml(`${draft.title} ${draft.titleZh || ''} ${draft.id}`.toLowerCase())}">
     <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
       <div><h2>${escapeHtml(draft.title)}</h2><div class="muted">${escapeHtml(draft.titleZh || '')} · ${escapeHtml(draft.category)} · ${draft.id}</div></div>
-      <span class="badge ${status}" data-status>${status === 'approved' ? '已通过' : status === 'rejected' ? '已拒绝' : '待测试'}</span>
+      <span class="badge ${status}" data-status>${status === 'approved' ? '已通过' : status === 'rejected' ? '已拒绝' : status === 'inserted' ? '已入库' : '待测试'}</span>
     </div>
     <p class="muted" style="margin:8px 0 4px">英文测试提示词（已填入样例变量，可直接修改）</p>
     <textarea data-prompt>${escapeHtml(draft.testPrompt || '')}</textarea>
     ${draft.promptZh ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">查看中文版提示词（参考）</summary><pre style="white-space:pre-wrap;font:12px/1.55 ui-monospace,Menlo,monospace;background:#f8fafc;border:1px solid var(--line);padding:10px;margin-top:6px;max-height:260px;overflow:auto">${escapeHtml(draft.promptZh)}</pre></details>` : ''}
     <div class="ops">
-      ${models.map((m) => `<button type="button" class="primary" data-run="${m.id}">运行 ${escapeHtml(m.label)}</button>`).join('')}
+      ${draft.testable === false ? '<span class="muted">视觉提示词，无需文本模型测试，请直接审核中英文内容</span>' : models.map((m) => `<button type="button" class="primary" data-run="${m.id}">运行 ${escapeHtml(m.label)}</button>`).join('')}
       <button type="button" data-approve>通过</button>
       <button type="button" class="warn" data-reject>不通过</button>
     </div>
@@ -112,10 +115,27 @@ async function runOne(draft, model, card) {
   }
 }
 
+function applyFilters() {
+  const query = ($('#labSearch')?.value || '').trim().toLowerCase();
+  const status = $('#labStatus')?.value || 'all';
+  let shown = 0;
+  document.querySelectorAll('.card').forEach((card) => {
+    const matchText = !query || (card.dataset.search || '').includes(query);
+    const matchStatus = status === 'all' || card.dataset.status === status;
+    const visible = matchText && matchStatus;
+    card.style.display = visible ? '' : 'none';
+    if (visible) shown++;
+  });
+  const total = document.querySelectorAll('.card').length;
+  const stats = $('#labStats');
+  if (stats) stats.textContent = `显示 ${shown}/${total}`;
+}
+
 async function bind() {
   const data = await api('/api/lab/drafts');
   models = data.models || [];
   $('#cards').innerHTML = (data.items || []).map(cardHtml).join('');
+  applyFilters();
   document.querySelectorAll('.card').forEach((card) => {
     const draft = (data.items || []).find((item) => item.id === card.dataset.draft);
     if (!draft) return;
@@ -145,6 +165,8 @@ async function bind() {
   });
 }
 
+$('#labSearch')?.addEventListener('input', applyFilters);
+$('#labStatus')?.addEventListener('change', applyFilters);
 bind().catch((error) => { $('#cards').textContent = `加载失败：${error.message}`; });
 </script>
 </body>

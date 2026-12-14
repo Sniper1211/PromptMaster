@@ -4,6 +4,7 @@
  * Mounted by scripts/tracker-server.mjs.
  */
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import dotenv from 'dotenv';
 import pg from 'pg';
@@ -27,6 +28,7 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
     const itemsPath = path.join(root, 'local/prompt-lab/publish.json');
     const statePath = path.join(root, 'local/prompt-lab/state.json');
     const htmlPath = path.join(root, 'scripts/publish-drafts.html');
+    const pmImages = path.join(os.homedir(), 'pm-images');
     let pool = null;
 
     const getPool = () => {
@@ -57,6 +59,19 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
         }));
     };
 
+    const copyExistingImage = (draftId, insertedId) => {
+        const draft = readItems().find((item) => item.id === draftId);
+        if (!draft?.image) return null;
+        const source = path.resolve(root, draft.image);
+        if (!source.startsWith(path.join(root, 'local') + path.sep) || !fs.existsSync(source)) return null;
+        const ext = path.extname(source).toLowerCase();
+        fs.mkdirSync(pmImages, { recursive: true });
+        const target = path.join(pmImages, `${insertedId}${ext}`);
+        if (fs.existsSync(target)) return path.basename(target);
+        fs.copyFileSync(source, target);
+        return path.basename(target);
+    };
+
     const handle = async (req, res, url) => {
         const pathname = url.pathname;
         if (req.method === 'GET' && pathname === '/publish-drafts') {
@@ -84,6 +99,33 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
             const type = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
             res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
             fs.createReadStream(file).pipe(res);
+            return true;
+        }
+        if (req.method === 'POST' && pathname === '/api/publish/mark') {
+            if (!authorized(req)) { json(res, 401, { error: 'Unauthorized' }); return true; }
+            try {
+                const body = await readBody(req);
+                const state = readState();
+                state[body.draftId] = { ...(state[body.draftId] || {}), status: body.approved ? 'approved' : 'rejected', updatedAt: new Date().toISOString() };
+                writeState(state);
+                json(res, 200, { draftId: body.draftId, status: state[body.draftId].status });
+            } catch (error) { json(res, 500, { error: error.message }); }
+            return true;
+        }
+        if (req.method === 'POST' && pathname === '/api/publish/attach') {
+            if (!authorized(req)) { json(res, 401, { error: 'Unauthorized' }); return true; }
+            try {
+                const body = await readBody(req);
+                const state = readState();
+                const attached = [];
+                for (const draftId of Array.isArray(body.ids) ? body.ids.map(String) : []) {
+                    const entry = state[draftId];
+                    if (!entry?.insertedId) continue;
+                    const name = copyExistingImage(draftId, entry.insertedId);
+                    if (name) attached.push({ draftId, id: entry.insertedId, file: name });
+                }
+                json(res, 200, { attached });
+            } catch (error) { json(res, 500, { error: error.message }); }
             return true;
         }
         if (req.method === 'POST' && pathname === '/api/publish/insert') {
@@ -132,6 +174,10 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
                         'PentaPrompt'
                     ]);
                     inserted.push({ draftId: item.id, id, title: item.title });
+                    if (body.attachExisting) {
+                        const file = copyExistingImage(item.id, id);
+                        if (file) inserted[inserted.length - 1].file = file;
+                    }
                 }
                 await client.query('COMMIT');
                 const state = readState();

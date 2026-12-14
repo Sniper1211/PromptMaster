@@ -30,6 +30,7 @@ const HOST = '127.0.0.1';
 const PORT = Number(process.env.TRACKER_PORT || 7788);
 const TRACKER_PATH = path.join(ROOT, 'local/cover-tracker.html');
 const PUBLISH_SCRIPT = path.join(ROOT, 'scripts/publish-generated-images.mjs');
+const LOCAL_NAV = `<nav style="background:#111;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:9px 18px;font:12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;position:sticky;top:0;z-index:100"><b style="letter-spacing:.12em;font-size:11px">PENTAPROMPT 后台</b><a href="/" style="color:#fff;text-decoration:none">Tracker</a><a href="/studio" style="color:#fff;text-decoration:none">补图工作台</a><a href="/lab" style="color:#fff;text-decoration:none">Prompt Lab</a><a href="/publish-drafts" style="color:#fff;text-decoration:none">入库审核</a></nav>`;
 const TOKEN = crypto.randomBytes(24).toString('hex');
 const coverStudio = createCoverStudio({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
 const promptLab = createPromptLab({ root: ROOT, token: TOKEN, authorized: (req) => authorized(req) });
@@ -81,7 +82,8 @@ const servePage = (res) => {
         return;
     }
     const html = fs.readFileSync(TRACKER_PATH, 'utf8')
-        .replace('</head>', `<meta name="pp-token" content="${TOKEN}" /></head>`);
+        .replace('</head>', `<meta name="pp-token" content="${TOKEN}" /></head>`)
+        .replace(/<body([^>]*)>/, `<body$1>${LOCAL_NAV}`);
     res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-store',
