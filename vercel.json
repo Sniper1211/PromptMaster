@@ -77,6 +77,18 @@
       ],
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "en"
+        }
+      ],
+      "destination": "/?",
+      "statusCode": 301
     }
   ],
   "rewrites": [
