@@ -1,0 +1,380 @@
+{
+  "privacy": {
+    "zh": [
+      {
+        "title": "1. 适用范围",
+        "paragraphs": [
+          "本隐私政策适用于 PentaPrompt（以下简称“本站”）在你访问公开网页、浏览提示词内容、点击站内链接，以及与我们联系时涉及的信息处理方式。",
+          "本站目前不提供普通用户注册账户，因此不会像传统 SaaS 一样主动收集大量账号资料。我们更关注基础访问、安全运营、站点优化和必要的广告合规说明。"
+        ]
+      },
+      {
+        "title": "2. 我们可能接触到哪些信息",
+        "paragraphs": [
+          "当你访问本站时，服务器、托管平台或第三方分析与广告服务可能会处理一些基础技术信息，例如设备类型、浏览器信息、访问页面、来源地址、IP 地址的近似区域、访问时间和交互行为。",
+          "如果你通过公开邮箱联系我们，我们会收到你在邮件中主动提供的姓名、邮箱地址、正文内容及附件。这些信息仅用于处理你的咨询、纠错、合作或合规请求。"
+        ]
+      },
+      {
+        "title": "3. 我们如何使用这些信息",
+        "paragraphs": [
+          "这些信息主要用于站点运行、故障排查、内容改进、流量分析、反滥用处理，以及在符合政策要求的前提下展示广告。",
+          "如果你发送邮件给我们，我们会使用你的联系方式来回复问题、核实请求、处理更正，或跟进与你的邮件主题直接相关的事项。"
+        ]
+      },
+      {
+        "title": "4. Cookie 与第三方服务",
+        "paragraphs": [
+          "本站可能使用由第三方服务提供的 Cookie 或类似技术，以支持流量分析、性能测量和广告投放。第三方供应商（包括 Google）可能基于你此前访问本站或其他网站的记录展示相关广告。",
+          "你可以访问 Google 的 Ads Settings（https://adssettings.google.com）管理个性化广告偏好，也可以在 https://www.aboutads.info/choices/ 了解第三方广告 Cookie 的选择退出方式，或通过浏览器设置限制、清除 Cookie。某些调整可能影响站点的部分体验或广告相关功能。"
+        ]
+      },
+      {
+        "title": "5. 广告与 AdSense",
+        "paragraphs": [
+          "PentaPrompt 使用 Google AdSense 作为广告服务提供方。Google 及其合作伙伴可能出于广告投放、频次控制、效果统计等目的处理部分设备或交互数据。",
+          "本站的 AdSense 发布商标识为 ca-pub-9245714228354292。关于 Google 如何使用合作网站信息，可参考 Google 的 partner sites 说明。"
+        ]
+      },
+      {
+        "title": "6. 数据保留与安全",
+        "paragraphs": [
+          "我们会在实现前述目的所必需的范围内保留相关信息。例如，商务沟通、纠错记录或合规请求邮件，可能在合理期限内保留，以便后续核验和继续处理。",
+          "我们会尽力采用合理措施保护站点和通信信息，但互联网传输与第三方服务本身并不能保证绝对安全，因此请避免在邮件中发送不必要的敏感信息。"
+        ]
+      },
+      {
+        "title": "7. 你的选择与联系我们",
+        "paragraphs": [
+          "如果你对本隐私政策、站点数据处理方式、广告说明，或你通过邮件提交的请求有疑问，可以通过下方邮箱联系我们。",
+          "联系邮箱：busivaa+pentaprompt@gmail.com"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "1. Scope",
+        "paragraphs": [
+          "This Privacy Policy applies to PentaPrompt when you visit our public pages, browse prompt content, click internal links, or contact us directly.",
+          "PentaPrompt does not currently offer standard user account registration, so we do not collect the same volume of account data that a typical SaaS product would. Our data handling is mainly related to site operations, analytics, safety, and advertising compliance."
+        ]
+      },
+      {
+        "title": "2. Information We May Receive",
+        "paragraphs": [
+          "When you visit the site, our hosting providers, server logs, analytics tools, or advertising partners may process basic technical information such as browser type, device type, page views, referral source, approximate region derived from IP, timestamps, and interaction signals.",
+          "If you email us, we receive the information you choose to include, such as your name, email address, message body, and any attachments. We use that information only to respond to the issue you raised."
+        ]
+      },
+      {
+        "title": "3. How We Use Information",
+        "paragraphs": [
+          "We use information to keep the site running, diagnose technical issues, improve prompt pages, understand aggregate traffic patterns, prevent abuse, and operate advertising in line with platform policies.",
+          "If you contact us by email, we use your message and contact details to respond, verify requests, address corrections, or continue the conversation that you initiated."
+        ]
+      },
+      {
+        "title": "4. Cookies and Third-Party Services",
+        "paragraphs": [
+          "The site may use cookies or similar technologies provided by third-party services for analytics, performance measurement, and advertising. Third-party vendors, including Google, may use cookies to show ads based on prior visits to this site or other websites.",
+          "You can manage personalized advertising preferences through Google Ads Settings (https://adssettings.google.com), and opt out of many third-party advertising cookies at https://www.aboutads.info/choices/. You can also control cookies through your browser. Limiting cookies may affect some functionality or ad-related behavior."
+        ]
+      },
+      {
+        "title": "5. Advertising and AdSense",
+        "paragraphs": [
+          "PentaPrompt uses Google AdSense as an advertising provider. Google and its partners may process limited device or interaction data for ad delivery, frequency management, and reporting.",
+          "Our AdSense publisher identifier is ca-pub-9245714228354292. You can learn more about how Google uses information from partner sites in Google’s partner sites policy."
+        ]
+      },
+      {
+        "title": "6. Retention and Security",
+        "paragraphs": [
+          "We keep information only for as long as it is reasonably necessary for the purposes described above. For example, business inquiries, correction requests, or compliance-related emails may be retained for a reasonable period so we can continue handling them.",
+          "We take reasonable measures to protect the site and the information we receive, but no internet transmission or third-party service can guarantee absolute security. Please do not send unnecessary sensitive information by email."
+        ]
+      },
+      {
+        "title": "7. Contact",
+        "paragraphs": [
+          "If you have questions about this Privacy Policy, how the site handles data, or how we respond to email requests, contact us at the address below.",
+          "Contact email: busivaa+pentaprompt@gmail.com"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "zh": [
+      {
+        "title": "1. 接受条款",
+        "paragraphs": [
+          "当你访问或使用 PentaPrompt，即表示你同意遵守本页面列出的服务条款以及适用法律法规。如果你不同意这些条款，请停止使用本站。",
+          "本站面向公开网络用户提供提示词浏览、检索、详情查看和相关信息页面，不承诺适用于所有业务、地区或专业场景。"
+        ]
+      },
+      {
+        "title": "2. 内容用途与使用方式",
+        "paragraphs": [
+          "PentaPrompt 提供的提示词、说明文字、分类结构和专题页面，主要用于信息参考、工作启发和模板复用。你可以将其作为起点进行修改，但应自行判断是否适合你的具体场景。",
+          "如果你把站点内容用于客户项目、商业流程、自动化决策或公开发布，请自行完成必要的事实核验、合规审查和人工复核。"
+        ]
+      },
+      {
+        "title": "3. 知识产权与站点素材",
+        "paragraphs": [
+          "除非另有说明，本站的页面设计、品牌标识、站点结构、原创说明文案与整理方式，均属于 PentaPrompt 或其合法权利人。",
+          "你可以合理引用公开页面内容，但不得以误导方式暗示与本站存在官方合作、授权或背书关系。"
+        ]
+      },
+      {
+        "title": "4. 禁止行为",
+        "paragraphs": [
+          "你不得利用本站进行违法活动、恶意抓取、破坏站点稳定性、绕过访问限制、批量滥用接口，或将站点内容用于明显欺诈、侵权、骚扰或违规用途。",
+          "如果我们发现影响站点安全、合规或正常运营的行为，有权采取限制访问、记录证据或配合法律义务的措施。"
+        ]
+      },
+      {
+        "title": "5. 免责声明",
+        "paragraphs": [
+          "本站内容按“现状”提供。我们会尽量保持信息清晰、页面可用，但不保证所有提示词都适用于你的模型、行业、市场、法律环境或业务结果。",
+          "AI 输出本身具有不确定性，提示词也无法替代专业建议。你应对使用本站内容后的实际结果自行负责。"
+        ]
+      },
+      {
+        "title": "6. 第三方服务与广告",
+        "paragraphs": [
+          "本站可能接入第三方托管、统计、广告和其他基础设施服务。这些服务有各自的条款与政策，我们无法对第三方行为作出完全控制。",
+          "站内出现的广告或外部链接，并不当然代表我们对相关产品、服务或观点作出保证或背书。"
+        ]
+      },
+      {
+        "title": "7. 条款更新与联系",
+        "paragraphs": [
+          "我们可能根据站点运营、合规要求或产品变化更新本条款。更新后的版本会发布在本页面，并以页面标注日期为准。",
+          "如需就条款、授权、纠错或合作问题联系本站，请发送邮件至 busivaa+pentaprompt@gmail.com。"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "1. Acceptance of Terms",
+        "paragraphs": [
+          "By accessing or using PentaPrompt, you agree to comply with these Terms of Service and all applicable laws. If you do not agree, please stop using the site.",
+          "PentaPrompt is a public website for browsing prompts, reading detail pages, and discovering categorized prompt resources. We do not guarantee that the site is suitable for every jurisdiction, industry, or professional use case."
+        ]
+      },
+      {
+        "title": "2. Content Use",
+        "paragraphs": [
+          "The prompts, editorial notes, category pages, and collections on PentaPrompt are provided for informational use, workflow inspiration, and template adaptation. You are responsible for deciding whether a given prompt is appropriate for your own project.",
+          "If you use site content in client work, commercial operations, automation flows, or public outputs, you are responsible for verifying facts, checking compliance requirements, and performing human review."
+        ]
+      },
+      {
+        "title": "3. Intellectual Property",
+        "paragraphs": [
+          "Unless otherwise stated, the site design, branding, original editorial text, information architecture, and related materials belong to PentaPrompt or its lawful rights holders.",
+          "You may reasonably reference public content from the site, but you may not imply a false partnership, endorsement, or official affiliation with PentaPrompt."
+        ]
+      },
+      {
+        "title": "4. Prohibited Conduct",
+        "paragraphs": [
+          "You may not use the site for unlawful activity, abusive scraping, attempts to disrupt service stability, bypassing restrictions, or using site content in clearly fraudulent, infringing, harassing, or policy-violating ways.",
+          "If we detect behavior that threatens site safety, compliance, or normal operations, we may restrict access, preserve records, or take other actions required by law or platform obligations."
+        ]
+      },
+      {
+        "title": "5. Disclaimer",
+        "paragraphs": [
+          "The site is provided on an \"as is\" basis. We aim to keep content useful and pages accessible, but we do not guarantee that every prompt will fit your model, market, industry, legal environment, or intended outcome.",
+          "AI outputs are inherently variable, and prompts do not replace professional advice. You are responsible for how you use any content from the site."
+        ]
+      },
+      {
+        "title": "6. Third-Party Services and Ads",
+        "paragraphs": [
+          "PentaPrompt may rely on third-party hosting, analytics, advertising, and infrastructure providers. Those services operate under their own policies and terms, and we cannot fully control their behavior.",
+          "The presence of an ad or external link on the site does not automatically mean that we endorse the related product, service, or opinion."
+        ]
+      },
+      {
+        "title": "7. Updates and Contact",
+        "paragraphs": [
+          "We may update these Terms of Service to reflect changes in site operations, policy requirements, or product scope. The current version will always be the version published on this page.",
+          "For questions about terms, permissions, corrections, or partnerships, contact us at busivaa+pentaprompt@gmail.com."
+        ]
+      }
+    ]
+  },
+  "editorial": {
+    "zh": [
+      {
+        "title": "1. 这份编辑政策适用于什么",
+        "paragraphs": [
+          "PentaPrompt 是一个面向创作者、营销和开发者的提示词库与指南站点。我们整理、编辑并解释提示词的使用方法，而不是简单聚合链接。本页说明我们如何选择内容、如何标注来源，以及如何处理纠错与更新。"
+        ]
+      },
+      {
+        "title": "2. 我们如何筛选和编辑提示词",
+        "paragraphs": [
+          "每条提示词在入库前都会经过基本检查：内容是否完整、是否能在主流模型上复现、描述和使用说明是否清晰、是否包含明显不合适的真人或侵权内容。对于导入的提示词，我们会保留原始来源链接，并把英文原文与中文说明分开呈现。",
+          "分类页和详情页的编辑说明由站长撰写，目的是解释这类提示词适合什么任务、应该关注哪些参数，以及如何做变量替换和迭代。"
+        ]
+      },
+      {
+        "title": "3. 原创内容、导入内容与来源标注",
+        "paragraphs": [
+          "站内既有我们撰写的指南和编辑说明，也有从公开社交平台导入并重新整理的提示词。导入内容会尽量标注来源；原作者的署名和链接不会因为整理而被移除。如果你认为某条内容不应出现在这里，请通过下方邮箱联系我们。"
+        ]
+      },
+      {
+        "title": "4. AI 辅助翻译说明",
+        "paragraphs": [
+          "部分中文内容由 AI 辅助翻译，再由编辑抽查和调整。机器翻译可能有语气或术语偏差，遇到不自然的表述，欢迎邮件指出，我们会修正。提示词正文中的模型名、参数和占位符会尽量保持原样。"
+        ]
+      },
+      {
+        "title": "5. 审阅、更新与纠错",
+        "paragraphs": [
+          "提示词会随模型版本变化而失效。我们会对重点内容做定期复查，也欢迎用户反馈“这个提示词在某个模型上不工作”或“描述有误”。收到可复现的反馈后，我们会更新或标注内容。"
+        ]
+      },
+      {
+        "title": "6. 广告与编辑独立性",
+        "paragraphs": [
+          "本站通过 Google AdSense 展示广告。广告位不影响编辑判断，我们不会因为广告合作而改变提示词评价或文章结论。广告相关政策见隐私政策与条款页面。"
+        ]
+      },
+      {
+        "title": "7. 联系我们",
+        "paragraphs": [
+          "对编辑流程、内容收录或纠错有疑问，请联系："
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "1. What this policy covers",
+        "paragraphs": [
+          "PentaPrompt is a prompt library and guide site for creators, marketers and developers. We curate, edit and explain how prompts are used rather than merely aggregating links. This page explains how we select content, how we attribute sources, and how corrections and updates are handled."
+        ]
+      },
+      {
+        "title": "2. How prompts are selected and edited",
+        "paragraphs": [
+          "Every prompt gets a basic review before it is published: is the text complete, does it reproduce on mainstream models, are the description and usage notes clear, and does it contain obvious likeness or copyright problems? For imported prompts we keep the original source link and present the original text separately from our editorial notes.",
+          "Category and detail-page notes are written by the editor to explain what kinds of tasks a prompt suits, which parameters matter, and how to substitute variables and iterate."
+        ]
+      },
+      {
+        "title": "3. Original content, imported content and attribution",
+        "paragraphs": [
+          "The site contains both original guides and editorial notes and prompts imported from public social platforms and reorganised. Imported content keeps its source link where possible, and original creator attribution is not removed during editing. If you believe content should not appear here, contact us at the address below."
+        ]
+      },
+      {
+        "title": "4. AI-assisted translation",
+        "paragraphs": [
+          "Some Chinese copy is AI-assisted and then reviewed and adjusted by the editor. Machine translation can have tone or terminology errors; if something reads unnaturally, email us and we will fix it. Model names, parameters and placeholders in prompt bodies are kept as-is where possible."
+        ]
+      },
+      {
+        "title": "5. Review, updates and corrections",
+        "paragraphs": [
+          "Prompts can stop working when models change. We periodically review important entries and welcome reports that a prompt no longer works on a given model or that a description is wrong. When we can reproduce the issue, we update the content or add a note."
+        ]
+      },
+      {
+        "title": "6. Advertising and editorial independence",
+        "paragraphs": [
+          "The site displays ads through Google AdSense. Ad placements do not change editorial judgement, and we do not alter prompt reviews or article conclusions because of an advertising relationship. Advertising-related policies are described in the Privacy Policy and Terms pages."
+        ]
+      },
+      {
+        "title": "7. Contact",
+        "paragraphs": [
+          "For questions about the editorial process, inclusion or corrections, contact:"
+        ]
+      }
+    ]
+  },
+  "copyright": {
+    "zh": [
+      {
+        "title": "1. 提示词的权利归属",
+        "paragraphs": [
+          "提示词文本可能由不同来源创作。PentaPrompt 自己撰写的指南、编辑说明和页面文案由本站编辑创作；从公开平台导入的提示词，其原始权利仍归原作者。我们会尽量标注来源链接和作者信息，不会因为重新整理而声称拥有原作者的权利。"
+        ]
+      },
+      {
+        "title": "2. 关于真人、品牌与受版权保护的角色",
+        "paragraphs": [
+          "生图/生视频模型通常限制生成真实人物、受版权保护的角色或品牌标识。本站的提示词库用于教学和创作参考，不鼓励也不提供绕过平台安全机制的方法。若你发现某条提示词主要目的是复制受保护的影视角色或真实人物，请告知我们，我们会复核并改写或下架。"
+        ]
+      },
+      {
+        "title": "3. 用户提交内容",
+        "paragraphs": [
+          "如果你通过站内入口提交提示词，视为你确认自己有权分享该内容，并授权本站以展示、编辑和翻译的方式使用它。请勿提交他人的付费内容、未授权转载内容或包含个人隐私的材料。"
+        ]
+      },
+      {
+        "title": "4. 版权投诉与下架流程",
+        "paragraphs": [
+          "如果你认为本站内容侵犯了你的版权，请通过下方邮箱发送通知，并尽量包含：(a) 你的姓名与联系方式；(b) 你主张权利的原创作品及链接；(c) 涉嫌侵权内容在本站的 URL；(d) 你的权利声明与善意陈述；(e) 签名（电子签名可）。我们会在核实后移除或调整内容。"
+        ]
+      },
+      {
+        "title": "5. 反通知",
+        "paragraphs": [
+          "如果你认为内容被误删，可以发送反通知，说明你有权使用该内容及理由。我们会在符合适用法律的前提下处理，并可能将通知转交对方。"
+        ]
+      },
+      {
+        "title": "6. 联系方式",
+        "paragraphs": [
+          "版权、署名或下架相关请求，请联系："
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "1. Ownership of prompt text",
+        "paragraphs": [
+          "Prompt text can come from different sources. Guides, editorial notes and page copy written by PentaPrompt belong to this site’s editor; prompts imported from public platforms remain the property of their original authors. We keep source links and attribution where possible and do not claim ownership of the original author’s work because we reorganised it."
+        ]
+      },
+      {
+        "title": "2. Real people, brands and copyrighted characters",
+        "paragraphs": [
+          "Image and video models commonly restrict real people, copyrighted characters and brand logos. This prompt library is for learning and creative reference and does not encourage or provide methods to bypass platform safety systems. If you believe a prompt mainly exists to replicate a protected film character or a real person, tell us and we will review, rewrite or remove it."
+        ]
+      },
+      {
+        "title": "3. User submissions",
+        "paragraphs": [
+          "If you submit a prompt through the site, you confirm that you have the right to share it and grant the site permission to display, edit and translate it. Do not submit other people’s paid content, unauthorised reposts, or material containing personal or private information."
+        ]
+      },
+      {
+        "title": "4. Copyright complaints and takedowns",
+        "paragraphs": [
+          "If you believe content on this site infringes your copyright, email us a notice that includes: (a) your name and contact details; (b) the original work you claim and a link to it; (c) the URL of the allegedly infringing content; (d) a statement of your rights and good-faith belief; (e) a signature (electronic is acceptable). We will review and remove or adjust the content."
+        ]
+      },
+      {
+        "title": "5. Counter-notice",
+        "paragraphs": [
+          "If you believe content was removed by mistake, you may send a counter-notice explaining why you have the right to use it. We will handle it as required by applicable law and may share the notice with the other party."
+        ]
+      },
+      {
+        "title": "6. Contact",
+        "paragraphs": [
+          "For copyright, attribution or takedown requests, contact:"
+        ]
+      }
+    ]
+  }
+}

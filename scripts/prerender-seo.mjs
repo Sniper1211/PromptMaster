@@ -103,6 +103,7 @@ const renderPromptBody = (row, lang, allPrompts) => {
     const chinese = row.chinese_content || '';
     const usage = row.usage || '';
     const source = row.source_link || '';
+    const noindexTag = Array.isArray(row.tags) && row.tags.some((tag) => String(tag || '').trim() === '__noindex');
     const related = allPrompts
         .filter((item) => String(item.id) !== String(row.id) && item.category === row.category)
         .slice(0, 6);
@@ -160,8 +161,64 @@ const renderGuideArticleBody = (guide, lang) => {
     return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}</article>`);
 };
 
-const renderStaticBody = (page, lang, copy) =>
-    bodyShell(`<h1 style="font-size:30px">${esc(copy.title)}</h1><p style="font-size:16px;color:#374151">${esc(copy.description)}</p><p style="font-size:14px;color:#6b7280;margin-top:24px">${lang === 'zh' ? '完整内容由交互页面呈现。' : 'The full interactive version of this page is available on the site.'}</p><p><a href="${hrefFor(lang, '/')}" style="color:#0f766e">${lang === 'zh' ? '返回提示词库' : 'Back to the prompt library'}</a></p>`);
+const LEGAL_CONTENT = JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, '../src/data/legalContent.json'), 'utf8')
+);
+const CONTACT_EMAIL = 'busivaa+pentaprompt@gmail.com';
+const STATIC_LEGAL_KEYS = {
+    '/privacy': 'privacy',
+    '/terms': 'terms',
+    '/editorial-policy': 'editorial',
+    '/copyright': 'copyright'
+};
+
+const renderStaticBody = (page, lang, copy) => {
+    const zh = lang === 'zh';
+    const A = locales[lang].about || {};
+    const C = locales[lang].contact || {};
+    let inner = '';
+
+    if (page.path === '/about') {
+        const cards = A.cards || {};
+        const how = A.howWeWork || {};
+        inner = `
+<h1 style="font-size:30px;line-height:1.3;margin:0 0 12px">${esc(A.title || copy.title)}</h1>
+<p style="font-size:16px;color:#374151;line-height:1.8">${esc(A.intro || '')}</p>
+${Object.values(cards).map((card) => `<section style="margin:22px 0"><h2 style="font-size:20px">${esc(card.title)}</h2><p style="font-size:16px;color:#374151;line-height:1.8">${esc(card.desc)}</p></section>`).join('')}
+<h2 style="font-size:22px;margin-top:28px">${esc(how.title || '')}</h2>
+${[how.p1, how.p2, how.p3].filter(Boolean).map((p) => `<p style="font-size:16px;color:#374151;line-height:1.8">${esc(p)}</p>`).join('')}
+<section style="margin:28px 0"><h2 style="font-size:20px">${esc((A.contactBlock || {}).title || '')}</h2><p style="font-size:16px;color:#374151">${esc((A.contactBlock || {}).desc || '')}</p><p><a href="mailto:${CONTACT_EMAIL}" style="color:#0f766e;font-weight:700">${CONTACT_EMAIL}</a></p></section>`;
+    } else if (page.path === '/contact') {
+        const cards = C.cards || {};
+        const best = C.bestWay || {};
+        inner = `
+<h1 style="font-size:30px;line-height:1.3;margin:0 0 12px">${esc(C.title || copy.title)}</h1>
+<p style="font-size:16px;color:#374151;line-height:1.8">${esc(C.intro || '')}</p>
+<section style="margin:22px 0"><h2 style="font-size:20px">${esc((cards.email || {}).title || 'Email')}</h2><p><a href="mailto:${CONTACT_EMAIL}" style="color:#0f766e;font-weight:700">${CONTACT_EMAIL}</a></p></section>
+${[['response', cards.response], ['scope', cards.scope]].filter(([, card]) => card).map(([, card]) => `<section style="margin:22px 0"><h2 style="font-size:20px">${esc(card.title)}</h2><p style="font-size:16px;color:#374151;line-height:1.8">${esc(card.desc)}</p></section>`).join('')}
+<h2 style="font-size:22px;margin-top:28px">${esc(best.title || '')}</h2>
+${[best.p1, best.p2, best.p3].filter(Boolean).map((p) => `<p style="font-size:16px;color:#374151;line-height:1.8">${esc(p)}</p>`).join('')}`;
+    } else {
+        const key = STATIC_LEGAL_KEYS[page.path];
+        const sections = key ? LEGAL_CONTENT[key]?.[lang] || [] : [];
+        inner = sections.map((section) => `
+<section style="margin:24px 0"><h2 style="font-size:21px">${esc(section.title)}</h2>${(section.paragraphs || []).map((p) => `<p style="font-size:16px;color:#374151;line-height:1.8">${esc(p)}</p>`).join('')}</section>`).join('');
+        inner = `
+<h1 style="font-size:30px;line-height:1.3;margin:0 0 12px">${esc(copy.title)}</h1>
+<p style="font-size:16px;color:#374151;line-height:1.8;margin:0 0 20px">${esc(copy.description)}</p>
+${inner}
+<p style="font-size:15px;color:#374151;margin-top:24px">${zh ? '联系邮箱：' : 'Contact email: '}<a href="mailto:${CONTACT_EMAIL}" style="color:#0f766e;font-weight:700">${CONTACT_EMAIL}</a></p>`;
+    }
+
+    return bodyShell(`
+<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${zh ? '首页' : 'Home'}</a> / ${esc(copy.title)}</nav>
+<main>${inner}</main>
+<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280">
+  <a href="${hrefFor(lang, '/')}" style="color:#111827">${zh ? '返回提示词库' : 'Back to the prompt library'}</a> ·
+  <a href="${hrefFor(lang, '/about')}" style="color:#111827">${zh ? '关于' : 'About'}</a> ·
+  <a href="${hrefFor(lang, '/contact')}" style="color:#111827">${zh ? '联系' : 'Contact'}</a>
+</footer>`);
+};
 
 const renderHubBody = (hub, lang, allPrompts) => {
     const zh = lang === 'zh';
@@ -422,7 +479,7 @@ async function main() {
                 description: description || '',
                 image: row.preview_image_url || undefined,
                 type: 'article',
-                robots: row.source_link ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+                robots: (row.source_link || (Array.isArray(row.tags) && row.tags.some((tag) => String(tag || '').trim() === '__noindex'))) ? 'noindex, follow' : 'index, follow, max-image-preview:large',
                 body: renderPromptBody(row, lang, prompts),
                 schemas: [
                     {

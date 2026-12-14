@@ -85,7 +85,7 @@
   "about": {
     "kicker": "About PentaPrompt",
     "title": "A prompt library built to be useful, not just large",
-    "intro": "PentaPrompt is a curated AI prompt library focused on practical work scenarios. The goal is simple: help users start faster with prompts that are organized, searchable, and easier to adapt than scattered examples from social feeds or chat screenshots.",
+    "intro": "PentaPrompt is an independent, editor-run AI prompt library. The goal is simple: help people start faster with prompts and guides that are organized, practical, and honest about where the material comes from.",
     "backToLibrary": "Back to Library",
     "cards": {
       "curated": {
@@ -102,10 +102,10 @@
       }
     },
     "howWeWork": {
-      "title": "How the library is organized",
-      "p1": "The site is designed around common work categories such as writing, coding, marketing, SEO, learning, and video. That makes it easier to browse by intent and compare related prompts in one place.",
-      "p2": "Each prompt page does more than show raw text. It includes guidance on when to use a prompt, what input to provide, what output to expect, and what to watch out for before using it in real work.",
-      "p3": "We also maintain topic collections and a discovery page so search users can understand what the site covers before jumping into individual prompts."
+      "title": "Who runs the site, why it exists, and where the content comes from",
+      "p1": "PentaPrompt is maintained by an independent editor (the site owner), who curates the library, writes guides, reviews translations, and handles corrections. There is no large media team behind it; the public contact email reaches the person responsible for the site.",
+      "p2": "The site exists because useful prompts are scattered across social feeds, screenshots and chats, and most examples lack context. PentaPrompt aims to be a smaller, better-organized library: every kept prompt should explain what it is for, how to adapt it, and what to watch out for.",
+      "p3": "Content comes from three sources: original guides and editorial notes written for this site; prompts imported from public sources with links and attribution; and AI-assisted translations reviewed by the editor. Imported material is labelled, corrections are welcome, and we do not present other people’s work as our own."
     },
     "contactBlock": {
       "title": "Need to reach us?",

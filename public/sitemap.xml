@@ -609,6 +609,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-image-copyright-likeness"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/guides/organizing-prompt-library</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/organizing-prompt-library"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/organizing-prompt-library"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/organizing-prompt-library"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/organizing-prompt-library</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/organizing-prompt-library"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/organizing-prompt-library"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/organizing-prompt-library"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/evaluating-ai-output</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/evaluating-ai-output"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/evaluating-ai-output"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/evaluating-ai-output"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/evaluating-ai-output</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/evaluating-ai-output"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/evaluating-ai-output"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/evaluating-ai-output"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/prompt-injection-safety</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/prompt-injection-safety"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/prompt-injection-safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/prompt-injection-safety"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/prompt-injection-safety</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/prompt-injection-safety"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/prompt-injection-safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/prompt-injection-safety"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/guides/negative-prompts-explained</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -947,60 +995,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/10</loc>
-    <lastmod>2025-01-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/10"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/10"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/10"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/10</loc>
-    <lastmod>2025-01-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/10"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/10"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/10"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/11</loc>
-    <lastmod>2025-01-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/11"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/11"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/11"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/11</loc>
-    <lastmod>2025-01-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/11"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/11"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/11"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/12</loc>
-    <lastmod>2025-01-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/12"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/12"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/12"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/12</loc>
-    <lastmod>2025-01-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/12"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/12"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/12"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/13</loc>
     <lastmod>2025-01-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -1127,24 +1121,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753691246985"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/1768753694225476</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753694225476"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753694225476"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753694225476"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753694225476</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753694225476"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753694225476"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753694225476"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/1768753701887691</loc>
     <lastmod>2026-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1179,42 +1155,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/176875370490538"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/176875370490538"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/176875370490538"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/1768753707953143</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753707953143"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753707953143"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753707953143"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753707953143</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753707953143"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753707953143"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753707953143"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/1768753711747579</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753711747579"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753711747579"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753711747579"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753711747579</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753711747579"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753711747579"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753711747579"/>
   </url>
   <url>
     <loc>https://pentaprompt.com/prompt/1768753714574201</loc>
@@ -1289,24 +1229,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753723454691"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/1768753726477550</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753726477550"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753726477550"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753726477550"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753726477550</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753726477550"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753726477550"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753726477550"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/1768753729419400</loc>
     <lastmod>2026-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1343,24 +1265,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753732372340"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/1768753735327650</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753735327650"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753735327650"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753735327650"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753735327650</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753735327650"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753735327650"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753735327650"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/1768753738259995</loc>
     <lastmod>2026-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1377,42 +1281,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753738259995"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753738259995"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753738259995"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/1768753741232216</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753741232216"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753741232216"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753741232216"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753741232216</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753741232216"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753741232216"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753741232216"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/1768753744196537</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753744196537"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753744196537"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753744196537"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768753744196537</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768753744196537"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768753744196537"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768753744196537"/>
   </url>
   <url>
     <loc>https://pentaprompt.com/prompt/176875374719494</loc>
@@ -2531,24 +2399,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754014189213"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/1768754019572629</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754019572629"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754019572629"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754019572629"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768754019572629</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754019572629"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754019572629"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754019572629"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/1768754024673284</loc>
     <lastmod>2026-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -3089,42 +2939,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754188961242"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/1768754197113479</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754197113479"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754197113479"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754197113479"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768754197113479</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754197113479"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754197113479"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754197113479"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/prompt/1768754201465666</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754201465666"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754201465666"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754201465666"/>
-  </url>
-  <url>
-    <loc>https://pentaprompt.com/zh/prompt/1768754201465666</loc>
-    <lastmod>2026-01-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1768754201465666"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1768754201465666"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754201465666"/>
-  </url>
-  <url>
     <loc>https://pentaprompt.com/prompt/1768754208857495</loc>
     <lastmod>2026-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -3287,22 +3101,58 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1768754234466157"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/prompt/18</loc>
-    <lastmod>2025-01-19</lastmod>
+    <loc>https://pentaprompt.com/prompt/1797224101056</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/18"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/18"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/18"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224101056"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224101056"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224101056"/>
   </url>
   <url>
-    <loc>https://pentaprompt.com/zh/prompt/18</loc>
-    <lastmod>2025-01-19</lastmod>
+    <loc>https://pentaprompt.com/zh/prompt/1797224101056</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/18"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/18"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/18"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224101056"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224101056"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224101056"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/prompt/1797224101057</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224101057"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224101057"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224101057"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/prompt/1797224101057</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224101057"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224101057"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224101057"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/prompt/1797224402442</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224402442"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224402442"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224402442"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/prompt/1797224402442</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/prompt/1797224402442"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/prompt/1797224402442"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/prompt/1797224402442"/>
   </url>
   <url>
     <loc>https://pentaprompt.com/prompt/19</loc>

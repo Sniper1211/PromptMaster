@@ -19,7 +19,11 @@ import { categoryEditorial, categoryEditorialFallback } from '../data/categoryEd
 
 // Import-time provenance tags are not user-facing keywords.
 const PROVENANCE_TAG_BLOCKLIST = /^(imported|nano\s*banana|ai\s*art|video|ai-video|seedance[\s-]*2(\.0)?|seedance)$/i;
-const isDisplayTag = (tag: string) => !PROVENANCE_TAG_BLOCKLIST.test(String(tag || '').trim());
+const isDisplayTag = (tag: string) => {
+    const value = String(tag || '').trim();
+    return value !== '__noindex' && !PROVENANCE_TAG_BLOCKLIST.test(value);
+};
+const isNoindexPrompt = (prompt: Prompt) => Boolean(prompt.sourceLink) || (Array.isArray(prompt.tags) && prompt.tags.some((tag) => String(tag || '').trim() === '__noindex'));
 
 const PromptDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -207,7 +211,7 @@ const PromptDetailPage: React.FC = () => {
                 image={getImageUrl(prompt.previewImageUrl)}
                 url={`https://pentaprompt.com/prompt/${prompt.id}`}
                 type="article"
-                noindex={Boolean(prompt.sourceLink)}
+                noindex={isNoindexPrompt(prompt)}
                 structuredData={jsonLd}
             />
 
