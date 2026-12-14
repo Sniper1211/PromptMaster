@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
 import LocaleNormalizer from './components/common/LocaleNormalizer';
+import ScrollToTop from './components/common/ScrollToTop';
 
 // Route-level code splitting: only the home page ships in the initial bundle.
 const PromptDetailPage = lazy(() => import('./pages/PromptDetailPage'));
@@ -30,6 +31,7 @@ const App: React.FC = () => {
     <HelmetProvider>
       <BrowserRouter>
         <LocaleNormalizer />
+        <ScrollToTop />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             {/* English (default, no prefix) */}
