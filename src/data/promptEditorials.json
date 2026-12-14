@@ -722,6 +722,733 @@
           }
         ]
       }
+    },
+    {
+      "id": "1768754234466155",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "It treats a night scene as three depth layers instead of a pile of style adjectives. Foreground bokeh and motion blur, a low-angle subject and rain-wet towers give the model a camera position and a reason for every streak and reflection. Most cyberpunk city prompts produce a flat skyline postcard; this one puts the viewer near the ground looking up, so converging verticals and wet asphalt carry scale and pressure. The mood, oppressive and futuristic, is explicit.",
+              "The color rule is the second lever: a cool blue-purple base, with local high saturation reserved for emphasis. That prevents rainbow neon soup and gives one region permission to be loud. Fog, particles, light streaks and reflected signs explain where light travels instead of merely demanding 'neon.' Because each clause names a visible property, swapping blue-purple for teal-magenta shifts the image predictably."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Replace 'night cityscape' with a specific subject and vantage point: a courier under a holographic sign, a noodle stall in a wet alley, a lone figure at a crossing. Keep the camera low and say what anchors the foreground.",
+              "Choose the format and model controls: 16:9 or 21:9 for cinema, 4:5 for social. In Midjourney, --ar 16:9 --stylize 250 is a reasonable start; in Stable Diffusion, use a cinematic checkpoint, CFG 5-7, 28-35 steps and a negative prompt for text, watermarks and clipped highlights.",
+              "Generate a small batch and pick by layer check: blurred foreground, sharp subject, reflective street, readable shadows. Revise one clause at a time, then reuse the seed and upscale the winner.",
+              "Add type in post, in the darkest clean corner, rather than asking the image model for a headline; keep the blue-purple base intact in the final grade."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Camera is the first dial: a 24mm low-angle close-up maximizes depth and distortion, while a 35mm wide shot keeps more context. Push motion blur only onto foreground traffic or light trails, never onto the main subject. One cool base (blue-purple or teal-magenta) plus one accent hue is usually enough; every extra named color risks a toy-box palette. More fog flattens depth, less sharpens the skyline, and wet streets double every light source, so keep reflection strength moderate or the frame fills with glare.",
+              "For model settings, Midjourney responds to --stylize 200-400 and --chaos for composition variety, while Stable Diffusion needs low CFG for realism and a strong negative prompt. Raise resolution only after composition is correct; upscaling cannot fix a muddled layout."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Neon soup: no focal point wins. Name one dominant hue and one accent region, then delete extra color adjectives.",
+              "Flat depth: foreground and skyline are equally sharp. Require foreground bokeh overlapping the subject and neon reflections on wet asphalt.",
+              "Blown highlights or crushed blacks: 'high contrast' is over-applied. Ask for controlled highlights and retained shadow detail.",
+              "Wrong camera: eye-level skyline or fisheye. Specify a near-ground camera, converging lines and a focal length.",
+              "Smudged subject: motion blur lands on the face. Keep blur on foreground elements and light trails only.",
+              "Garbled signs or watermarks. Add 'no readable text, no logos, no watermark' and describe signage as abstract glyphs."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Cyberpunk city at night, neon lights, cinematic, ultra HD, 8k, futuristic, rain, highly detailed.' The model chooses camera height, weather, palette and layout, so results look like stock skylines with no focal subject.",
+              "After: 'Cinematic cyberpunk night scene, low-angle close-up from wet asphalt. A lone courier in a translucent raincoat stands center-left, sharp; blurred neon light trails cross the foreground; behind rise towers with abstract glowing signs; the wet street mirrors blue-purple neon with one magenta accent. Camera near the ground, 24mm, strong leading lines. Light fog, particles, deep shadows with retained detail. No readable text, no logos. Aspect ratio 21:9.' Each clause now controls a layer, the camera or the palette, so a failed image points to one editable line."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示把夜景拆成前中后三层，而非堆砌风格词：前景光斑虚化、仰拍主体、雨后高楼，各有作用。贴地仰拍让楼体竖线汇聚、湿路面反光，撑起纵深与压迫感；冷蓝紫打底，高饱和只留局部；雾气、光带与倒影交代光往哪里走。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "把“夜景城市”换成具体主体与机位：招牌下的外卖员、湿巷面摊；保持低机位。",
+              "电影感用 16:9，社媒用 4:5；Midjourney 从 --ar 16:9 --stylize 250 起步，Stable Diffusion 用 CFG 5 到 7 并写负面词。",
+              "按层验收：前景虚化、主体锐利、路面反光、暗部有层次；一次只改一句。",
+              "标题后期放暗部空处，保留蓝紫基调调色。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "相机：24mm 低机位强化纵深，35mm 保留更多环境；动态模糊只放前景与光轨。一个冷色基底加一个点缀色通常够用，颜色名越多越像玩具盒。雾越浓纵深越平，湿路面复制光源，反光要克制。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "霓虹乱成一锅：只留一个主色和一个点缀区。",
+              "层次变平：前景虚化遮挡主体，路面有倒影。",
+              "高光死白或暗部糊死：控制高光、保留暗部层次。",
+              "机位变平视或鱼眼：写明贴地低机位与焦段。",
+              "主体被动态模糊糊掉：模糊只放前景与光轨。",
+              "招牌乱码或带水印：加无可读文字、无 Logo。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“赛博朋克夜景、霓虹、8K、下雨”，机位、配色与主体全靠模型猜，多是素材感天际线。",
+              "改写后：低机位湿沥青仰拍；中左外卖员清晰，前景虚化光轨，背景高楼配抽象招牌，路面倒映蓝紫霓虹并留一处品红；24mm、薄雾、暗部有层次；无文字水印；画幅 21:9。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754234466156",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Video models struggle with one dense paragraph because every clause competes for the same seconds. This prompt uses a timed shot list: three five-second beats, each naming one camera move, one action and one outcome. Low-angle tracking covers the leap, macro zoom with handheld shake covers the clash, and a reverse pull-back lands both fighters and freezes the frame. It gives the model a beginning, a peak and a resolving image.",
+              "The style anchor matters as much: realistic ink-wash, white ground, black ink, high contrast, repeated across all three shots. Physical cues such as bamboo-leaf particles, Tyndall light and shifting shadows turn a static painting into motion, while the negative prompt blocks common failures: extra fingers, twisted limbs, Western architecture, color contamination and cheap particles. The final hold also gives editors a clean end frame."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Decide whether your tool can hold a 15-second multi-shot generation. If it works in five-second clips, generate the three shots separately and stitch them, reusing the last frame of each as the first frame of the next.",
+              "Keep the style line identical in every segment, and add a shared character reference: either an image or two fixed sentences for the swordsman and the elder, so identities and weapons do not swap.",
+              "Paste the three time-coded beats and the negative prompt. If the tool exposes motion or camera strength, keep the first and last shots calmer and let the middle clash carry the fast movement.",
+              "Review each segment against its beat, regenerate only the failing one, then cut to 15 seconds with minimal sound and a clean final hold."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Timing is the main control. Three five-second beats suit a single 15-second peak; two seven-second beats give the duel more breathing room, and five three-second beats make a faster montage. Keep the total aligned with what your tool can generate so assembly stays simple, and place the peak in the middle, since an opening clash leaves nowhere to build.",
+              "Style and motion: raise ink contrast and keep the white ground strict, because color contamination is the most common drift. Moderate the Tyndall light and particle density, since too many suspended leaves become noise. For the last shot, lower motion strength; keep 16:9 or 21:9, a consistent frame rate and a shared seed. Treat the duel as a martial-arts performance, using cold sparks and ink splashes rather than blood or injury."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Three shots collapse into one camera move. Split into three clips and stitch, or add hard-cut language and keyframes at the joins.",
+              "The ink style drifts into 3D or color mid-clip. Repeat the style anchor each segment and strengthen the negative prompt.",
+              "Characters swap roles or weapons. Use reference images and short, fixed descriptions; drop wardrobe details the model must remember.",
+              "Hands and limbs break during the clash. Lower shake and macro zoom, or generate the clash from a keyframe image.",
+              "The closing shot stays chaotic. Slow the pull-back, request a one-second hold on the final pose, and reduce particles.",
+              "White ground turns gray, or sparks read as gore. Restore white-ground language, describe cold sparks or ink splashes, and forbid blood."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A 15-second wuxia ink animation of a young swordsman fighting an old man in a bamboo forest, cinematic, high contrast, dynamic.' The model invents a camera, may change style mid-clip, and tends to produce one continuous fight with no clear ending.",
+              "After: '15-second realistic ink-wash animation, white ground, black ink, high contrast. Shot 1 (0-5s), low-angle tracking: the young swordsman kicks off and leaps into the misty bamboo; sleeves billow, leaves scatter. Shot 2 (5-10s), macro fast zoom: sword and staff collide mid-air, cold sparks fly, both rebound off bamboo. Shot 3 (10-15s), reverse pull-back: both land and hold; the swordsman sheathes his sword, the elder holds his staff horizontally, dust settles into a calm ink composition. Negative: blur, distorted limbs, extra fingers, Western architecture, color contamination, cheap particles.' Timecodes and camera labels make each beat directable; the shared style line keeps generated segments coherent."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "视频模型面对整段描述时，指令会争抢时间。提示用分镜时间轴：三拍各五秒，分写起跳、相撞、落地与运镜。风格三镜共用：写实水墨、白底黑韵、高对比；负面词挡住多余手指、扭曲肢体与西式建筑；结尾定格为剪辑留干净收尾帧。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "能一次生成 15 秒直接用；只能生成 5 秒就分段，用尾帧接首帧。",
+              "每段共用风格锚点，用参考图或固定描述锁定角色与兵器。",
+              "贴三段带时间码的镜头与负面词；头尾放慢，把快动作留给相撞。",
+              "逐镜验收、只重生成失败段；剪到 15 秒并保留定格。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "三段各五秒适合单高潮，两段七秒更舒展；高潮放中段。严控白底黑墨，颜色污染最常见；粒子与丁达尔光保持中等。末镜降低运动强度，各段保持帧率与种子一致，方便拼接；对决用冷火花与水墨飞溅，不要血或伤害。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "三镜糊成一场：拆段生成再拼，或接点写硬切。",
+              "水墨漂成三维或彩色：每段重复锚点与负面词。",
+              "角色或兵器互换：用参考图与简短固定描述。",
+              "相撞时肢体崩坏：降低抖动变焦，或先用关键帧图。",
+              "白底发灰或火花像血腥：重申白底黑墨、冷火花与无血。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“15 秒水墨武侠对决，电影感，高对比”，模型随机运镜，常给没有收束的打斗。",
+              "改写后：15 秒写实水墨、白底黑墨；低角度跟拍跃起；微距快推，兵器相撞、借竹反弹；反向拉远，落地定格，收剑横杖，烟尘落回静景；附负面词。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754234466157",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Adding cute notes to a photo usually yields random scribbles. This prompt splits the job into three decisions: what to observe, how to draw and what to write. It asks for a short list of visible items, then one drawing language (thin colorful lines, one-stroke, loose and slightly uneven, arrows, dashed guides and gentle outlines), so the marks read as one person's hand instead of mixed stickers.",
+              "The copy rules are the clever part. Drinks get temperature and feeling, food gets texture and taste, setting gets atmosphere, and a closing sentence wraps the mood. Those categories solve the blank-page problem and produce diary-like Chinese that sounds human. The restraint clause, few decorations and leftover blank space, protects the casual Xiaohongshu look; 'not too polished' keeps the result a memory rather than an ad."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Choose a photo with three to five clear elements and some breathing room: a cafe table, window seat or desk corner. Avoid packed frames and faces.",
+              "List the actual items and short sentences you want, or let the prompt write them from the category rules. Supplying exact Chinese text is the most reliable way to get readable characters; reserve an open area for the notes.",
+              "Send the photo and prompt to an instruction-based image editor and state that annotations are added on top while the photo stays unchanged. If there is an edit strength or mask, protect the original pixels and lower redraw strength.",
+              "Review like an editor: count the notes, read every character, check arrows point to the right objects and confirm decorations stay sparse. Ask for one targeted fix."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Density is the first dial: four to six notes feel generous on a simple table scene, while two or three suit a busier shot. Keep lines thin, roughly two to four pixels at social sizes, with two or three soft colors plus one accent; three colors spread evenly look like a template. Reserve one clear area for the closing sentence.",
+              "For text and tools, give exact copy when legibility matters; otherwise tighten the category examples and keep each line under about eight characters. Match the photo's aspect ratio and raise resolution so handwriting stays crisp. For edit models, use low-to-moderate edit strength and say 'add annotations only, preserve photo.' For manual drawing, use the prompt as a shot list."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Sticker collage: ten notes, stars, hearts and arrows everywhere. Cap the note count, allow two or three tiny decorations, and call blank space part of the style.",
+              "Malformed Chinese characters. Supply exact short sentences, request readable handwriting and inspect every character; overlay text in an editor when accuracy matters.",
+              "Lettering looks like a typed or brush font. Ask for uneven baselines, slight tilt, varied sizes and a loose one-stroke feel.",
+              "The photo is repainted. Add 'keep the original photo unchanged' and work in edit mode with a soft mask.",
+              "Notes drift into ad copy or inspirational quotes. Restrict lines to everyday observations and feelings; forbid marketing language.",
+              "Arrows land on the wrong object or cover faces. Name items by position; exclude faces and product labels."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Add cute hand-drawn notes to my cafe photo, Xiaohongshu style.' The model invents random labels, writes broken characters, redraws the coffee and fills the frame with decorations.",
+              "After: 'Keep this cafe photo unchanged. Add hand-drawn notes to four elements: iced Americano at center-left, croissant on the plate, the window at right, and afternoon sunlight. Use thin colored one-stroke lines, loose and uneven, with small arrows and dashed guides; outline each object lightly. Write short Chinese handwritten notes: iced Americano, 冰冰的，很清爽; croissant, 酥到掉渣; window, 下午的光很好; overall sentence at the bottom: 今天也被治愈了. Add at most two tiny decorations, a wisp of steam and one star. Leave blank space, avoid marketing tone, and do not write on faces.' The item list, copy, line style and limits are explicit, so the result is controllable yet casual."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "只说“加点可爱手写标注”，模型常随机涂鸦。提示拆成三件事：观察什么、怎么画、写什么。画法统一：彩色细线、一笔画、随意不工整，配箭头与虚线。文案分类：饮品写温度与感觉，食物写口感，环境写氛围，末句总结；“留白”保住松弛感，整体像小红书日常分享。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "选三到五个清晰元素且留有空处的照片；画面太满没处写字，人脸不标注。",
+              "列出实际物品与短句，直接给准确中文最稳；一侧预留写字区，别盖主体。",
+              "交给指令编辑工具，写明只叠加标注、原图不变，有蒙版就保护原像素。",
+              "验收：数条数、读中文、核对箭头、看装饰是否过多；每次只改一处。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "密度：简单桌面四到六条，较满画面两到三条。线条细，两三种柔和色加一个点缀色，留一块区域放总结句。给准确中文最稳，每句八字以内；保持原图比例并提高分辨率。编辑模型用低到中强度；手绘时文字单独分层。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "变成贴纸拼盘：限制条数，装饰最多两三处。",
+              "中文缺笔或造字：给准确短句、逐字检查，重要场景后期叠字。",
+              "字像印刷体：要求基线不齐、略倾斜、大小不一。",
+              "照片被重绘：加“原图不变”，改用编辑或局部重绘。",
+              "箭头指错或压到人脸：写明位置，人脸与标签不标注。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“给咖啡店照片加点可爱手绘标注”，模型随机编字、把咖啡重画。",
+              "改写后：保留原图，标注中左冰美式、盘中可颂、右侧窗与午后阳光；彩色细线一笔画，配小箭头；中文写“冰冰的，很清爽”“酥到掉渣”“下午的光很好”，末句总结“今天也被治愈了”；留白、不写人脸。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797224101056",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A generic 'review this contract' prompt yields a security checklist or a false all-clear. This prompt prevents both. The senior-reviewer role, chain and language calibrate the threat model, while step one forces a map of assets, roles, external calls, state changes and upgrade paths before any bug is named. Order matters: reentrancy or access-control findings that ignore who can call what and where value sits are usually noise.",
+              "The output contract is the real strength. Every finding needs severity, location, attack path, preconditions, impact, a concrete fix and a minimal test idea, so claims can be checked instead of trusted. Separating confirmed findings from assumptions, listing missing context and forbidding 'the contract is safe' counter the model's two worst habits: inventing line numbers and issuing reassurance. It is a first-pass prompt; pair it with tests, static analysis and a human auditor."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Provide context first: chain, language, compiler version, proxy or upgrade pattern, where funds sit, roles, external contracts, oracles and audience. Paste only code in scope, without keys or production secrets.",
+              "Scope the run. Audit one contract or one fund-handling path at a time; for a larger codebase, split by contract or feature, review in dependency order, and reconcile findings at the end.",
+              "Read the output in two passes: first the findings table, then each attack path and test idea. For every finding, open the cited function and verify the preconditions yourself; discard anything that does not match the code.",
+              "Answer the missing-context list and rerun. Turn confirmed findings into failing tests before fixing, then re-review the diff. Treat the output as hypotheses, not an audit opinion, and arrange independent human review before deployment."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Scope size is the biggest lever. A short contract can be reviewed in one pass; a large protocol should be split by contract or critical path (mint, burn, withdrawals, access control, upgrades). Ask for the findings table first if output limits are tight, because a truncated answer may cut off the key finding.",
+              "Context fields drive relevance: known issues, trust assumptions (is the admin trusted, is the oracle honest, is the upgrade a multisig?), token behavior such as fee-on-transfer or rebasing, and deployment environment. State severity definitions, including whether privileged-role risk counts as High. Use low temperature, a generous output limit and a strong coding model; run static analyzers and your tests alongside. Never claim the result proves safety or replaces a professional audit."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Hallucinated findings or line numbers. Verify every location against the source; require quoted code and say to omit line numbers it cannot confirm.",
+              "Shallow checklist output with no attack path. Reject any finding without a function, call sequence, preconditions and impact.",
+              "False all-clear. The prompt forbids it; ask what was not reviewed and what residual risk remains. Never treat the response as a sign-off.",
+              "Severity inflation. State severity criteria, ask for exploitability and attacker position, and ask what would downgrade each finding.",
+              "Invented context: the model assumes a trusted admin or honest oracle. Supply assumptions, require an open-questions list, and answer it in a follow-up run.",
+              "Output truncated before the critical section, or secrets pasted into the prompt. Chunk by contract or function and sanitize code and credentials."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Audit this Solidity contract and tell me if it is safe.' The model returns a generic list and may end with unearned reassurance.",
+              "After: 'You are a senior smart-contract security reviewer. Audit this Solidity 0.8.24 vault on Ethereum. Context: ERC-4626-style shares, owner can pause and set fees, price from an external oracle, transparent proxy upgrade. Scope: Vault.sol. Map assets, roles and external calls first, then check reentrancy, access control, rounding, oracle manipulation, unchecked calls, signature replay, upgrade collisions, DoS and MEV. For each finding give severity, function, attack path, preconditions, impact, fix and a minimal test idea; separate confirmed findings from assumptions and list missing context. End with a priority table and five deployment questions. Do not claim the contract is safe or invent code outside scope.' Context and output contract make the findings checkable; a real audit still needs tests and human review."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“审一下合约”常换来清单或“没问题”。提示先梳理资产、角色、外部调用与升级路径，再找漏洞；顺序错了，重入和权限结论多半是噪音。每个问题须给级别、位置、攻击路径、前置条件、影响、修复与测试，并区分已确认与假设；它只是辅助，不能替代测试与人工审计。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "补上下文：链、语言、编译版本、升级方式、资金与角色、外部合约和预言机；只贴范围内代码，不带密钥。",
+              "一次审一个合约或一条资金路径；大代码库按合约拆分、按依赖审。",
+              "先看问题表，再核对攻击路径；与代码不符的结论直接丢掉。",
+              "回答缺失信息后重跑；确认的问题先写失败测试再修，上线前人工审计。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "范围影响最大：小合约一次审完，大协议按合约或关键路径拆；输出紧时先要问题表，避免截断切掉 Critical。补已知问题、信任假设、代币特性与部署环境，写明分级。模型用低温、强代码模型，配合静态分析与测试；不要当成已证明安全。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造漏洞或行号：对照源码并引用确切代码。",
+              "只给清单空话：要求补调用序列与前置条件。",
+              "给出“安全”结论：列未覆盖范围与残余风险，不作放行依据。",
+              "级别通胀或脑补上下文：写明分级标准，补齐假设。",
+              "输出截断或贴入密钥：分批审并清理密钥。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“审计这份 Solidity 合约，安不安全”，模型给通用建议。",
+              "改写后：写明审计员、链、语言与读者；交代份额、暂停设费、预言机与代理升级，附源码；先梳理资产权限，逐条给级别、函数、攻击路径、影响、修复与测试；区分已确认与待确认，列缺失信息，以优先级表和五问收尾，禁止声称安全或编造代码。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797224101057",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Editing prompts often drift into rewriting or retranslation. This one draws three boundaries: meaning must not change, identifiers and numbers must survive untouched, and no new claims, statistics or links may appear. The plus-or-minus ten percent length guard stops a short release note from becoming a brochure. Fixing grammar, ambiguity and tone are then the only allowed improvements, which keeps the edit reviewable.",
+              "The output format carries as much weight as the rules. A diff-style change list shows what moved, three terminology decisions expose word choices and their reasons, and a verification list catches facts the model should not decide alone. 'Flag instead of guessing' turns silent errors into review items. Because target language, audience and tone are separate variables, the same prompt handles an English README cleanup, a Chinese landing-page polish or a cross-language localization pass."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill target language, audience and tone, and say whether this is a same-language edit or a translation. For translation, state the source language and ask for full text, not a summary. Add a glossary, product names and any terms that must not be translated.",
+              "Paste the text with formatting intact and mention where it appears: README, UI string, release note or landing page. UI strings need a character budget; long-form docs can carry more context.",
+              "Read the edited text first, then the change list. Compare every code identifier, API name, number and link against the original; resolve the verification list with a teammate who owns the facts.",
+              "For long documents, edit section by section with the same glossary, and keep a running term list from the terminology decisions. Finish by checking tone, length budget, Markdown rendering and that the diff adds no claim."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Tone and audience are the main dials: concise for release notes and UI copy, friendly for onboarding, formal for enterprise or compliance docs. For same-language editing, name the regional variant if it matters. Adjust length tolerance by format: zero growth for tight UI labels, plus-or-minus ten percent for general docs, more only when localization expands; always give a character budget for headings and buttons.",
+              "Tighten preservation for legal, pricing or API reference text: lock product names, code spans, JSON keys, CLI flags, URLs and quoted material. Tune the output too: more terminology decisions for glossary-heavy documents, or original sentence order for side-by-side review. Low temperature keeps the edit faithful; keep the glossary in context and stay in one session. High temperature suits brainstorming tone."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Silent rewriting: neutral copy gains marketing adjectives or benefits the source never claimed. Enforce the no-new-claims rule and reject edits that change emphasis.",
+              "Broken identifiers: API names renamed, flags corrected, numbers changed. Run a mechanical diff on inline code, links and numbers; restore anything altered.",
+              "Translationese or over-formal tone. Give audience examples and preferred register; ask for natural phrasing and have a fluent reviewer read it.",
+              "Invented facts to smooth an ambiguous sentence. Require flagged ambiguity instead of a guess, and keep the verification list visible when approving.",
+              "Terminology drift: the same term translated three ways. Keep a glossary and a running list from the terminology decisions.",
+              "Formatting damage: tables, code fences or lists broken. Ask for structure preservation and preview the rendered output before publishing."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Translate and polish this README into English, make it sound professional.' The model may restructure headings, add claims, drop caveats and translate API names; the result reads well but changes technical meaning.",
+              "After: 'You are a bilingual technical editor, target language English, audience developers evaluating the CLI. Edit the text below without changing technical meaning. Preserve product names, code identifiers, numbers, links and API names exactly; fix grammar, ambiguity and tone for a concise style; stay within plus-or-minus ten percent of the original length; add no new claims, statistics or links; flag any factually ambiguous sentence instead of guessing. Text: [TEXT]. Return the edited text, a diff-style change list, three terminology decisions with reasons, and the claims I must verify.' The brief tells the model what to leave alone, and the four-part output lets you audit the edit rather than rereading it."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "编辑提示常滑向重写或重译。提示划三条边界：不改技术含义，标识符、数字与链接原样保留，不新增事实、数据或链接；长度约 ±10% 防止短文被扩写。修改权只剩语法、歧义与语气。输出分四块：修改稿、diff 清单、三条术语决策与待核实项，让结果可审、可合并。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "填目标语言、读者与语气，说明润色还是翻译；附术语表与禁译词。",
+              "保留格式粘贴，说明用途：README、界面文案或落地页；界面文案给字符预算。",
+              "先读修改稿再看清单，核对标识符、数字和链接，待核实项交负责人。",
+              "长文分章编辑沿用术语表；终检语气、长度、渲染与是否偷加主张。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "语气与读者是主旋钮：简洁适合发布说明与界面，友好适合上手文档，正式适合企业文档；同语言编辑注明地区变体。容差按格式：按钮零增长，一般文档 ±10%，本地化再放宽。法务、定价与 API 参考锁住产品名、代码片段、JSON 键与 URL。模型用低温保忠实，术语表放上下文。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "悄悄重写：中性文案多出营销词，坚持不新增主张与长度限制。",
+              "标识符被改：机械比对行内代码、链接和数字并还原。",
+              "翻译腔：给读者示例与语域，请母语同事通读。",
+              "为顺句编事实：要求标出歧义而不是猜。",
+              "术语不一或格式损坏：维护术语表，保留结构并预览。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“把这篇 README 翻成英文并润色，要专业。”模型会重组标题、补卖点、删注意事项，还翻掉 API 名。",
+              "改写后：写明双语编辑、目标语言英文、读者是开发者；不改技术含义，产品名、标识符、数字、链接和 API 名保留；修正语法歧义与语气，长度 ±10%，不新增事实与链接，歧义标出；返回修改稿、修改清单、术语决策与待核实项。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797224402442",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most product prompts fill the frame and leave no room for copy. This prompt makes layout the first constraint: the product takes roughly a quarter of the frame, and one named side stays clean for a headline. That turns a packshot generator into an ad-visual prompt: the model must compose around an empty area rather than center the object.",
+              "The art-direction block reads like a compact creative brief: accent color, directional key light, background, lens and aperture, aspect ratio and mood, each tied to a visible result. Readability clauses protect the label and texture; the contact shadow grounds the product; negative constraints block invented logos, extra props, watermarked text and clutter in the copy zone. Image models still cannot be trusted with real packaging copy, so plan to composite your real label and type in post; the prompt is for layout, light and material."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Pick product, surface and copy side first: decide where the headline sits, left, right or top, then describe packaging, materials, label state and proportions. Attach a reference image of the real product if the tool supports it.",
+              "Fill the art direction: brand accent color, light direction and quality, one clean background color, lens and aperture, aspect ratio and mood. Keep the accent subtle; it should tint light or shadow, not add an object.",
+              "Generate a few options and check the layout: product about one quarter of the frame, copy side even and empty, label sharp, contact shadow natural, no stray props or letters.",
+              "Upscale and retouch the best frame. Composite the real label or logo and set the headline in a design tool, keeping a safe margin; export 4:5 and 16:9 versions if needed."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Negative-space share and side are the key dials. One quarter suits a short headline; one third makes the product dominant; one fifth fits minimal luxury layouts. For the lens, 85mm to 105mm gives clean compression, f/5.6 to f/8 keeps the whole label readable, and f/2 to f/2.8 suits a single detail.",
+              "A soft directional key light with gentle fill and a clean background creates separation; hard light or a heavy color cast fights later typography. Use 4:5 or 1:1 for feed, 16:9 for banners, 9:16 for stories, and recompose per format. Ask for no text or watermark; in Midjourney, --style raw and the right --ar help; with image-to-image, reference the real product and exclude text, logos and props."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Product fills the frame or sits dead center, leaving no room for a headline. Restate the quarter-frame rule and copy side; remove adjectives that push the product bigger.",
+              "Invented logos, badges or garbled label text. Attach the product reference, allow a blank label, add 'no extra logos or badges', and plan a retouch pass.",
+              "Prop clutter: plants, coins, fabric or a second bottle. State 'only the product on the named surface, no props' and simplify the scene.",
+              "Text or watermark appears in the negative space. Strengthen the no-text constraint, regenerate, and clean residue before typesetting.",
+              "Floating product or ugly shadow. Require a subtle contact shadow and a surface that meets the base.",
+              "Accent color floods the frame or the background is muddied. Limit the accent to a reflection or small gradient; check white balance."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Professional product photo of a skincare serum bottle, premium, studio lighting, high-end, minimalist.' The bottle lands large and centered, props and hard shadows appear, and there is no usable copy space.",
+              "After: 'Commercial product photograph of a frosted glass serum bottle on a honed travertine slab, product occupying roughly one quarter of the frame on the right, generous clean negative space on the left for headline copy. Soft window light from upper left, subtle contact shadow, clean warm off-white background, 85mm lens at f/8, 4:5 crop, calm clinical mood. Keep the label area blank and the glass texture readable. No extra props, no invented logos or claims, no text or watermark in the image.' The output is not a prettier bottle; it is a layout you can drop type into, with label fidelity handled later."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "多数产品提示把产品拍满画面，不给文案留位置。提示把版式当第一约束：产品约占四分之一，指定一侧留干净负空间放标题，模型必须围着空白构图。点缀色、主光、背景、镜头、画幅与情绪各有对应；标签材质清晰、接触阴影自然，禁止编造 Logo、道具与文字水印。模型画不准包装文字，标签与标题仍要后期合成。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定产品、台面与文案侧，写清包装、材质与比例；附产品参考图。",
+              "补点缀色、主光、背景、镜头光圈、画幅与情绪；点缀色要克制。",
+              "检查：产品约四分之一、文案区干净、标签清晰、阴影自然、无道具字母。",
+              "挑最佳版放大修图，后期合成真实标签与标题，留边距并导出。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "留白与方向：四分之一适合短标题，三分之一让产品更强势，五分之一适合极简。镜头 85mm 到 105mm 压缩干净，f/5.6 到 f/8 让标签清晰，f/2 到 f/2.8 适合单细节。电商与社媒用 4:5 或 1:1，横幅 16:9，竖屏 9:16，每种画幅重新构图，不要硬裁。要求无文字水印；图生图用真实产品参考，负面词排文字、Logo 与道具。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "产品占满或居中：重申四分之一与文案侧。",
+              "编造 Logo 或标签乱码：留空白标签，后期修图。",
+              "道具喧宾夺主：写明只有产品与指定台面。",
+              "负空间冒文字或水印：加强无文字约束。",
+              "产品悬浮或阴影难看：要求轻微接触阴影。",
+              "点缀色淹画面：限制在反光或小渐变。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“高端精华液产品图，高级感，影棚光”，瓶子又大又居中，道具和硬阴影冒出，没有排版空间。",
+              "改写后：磨砂玻璃精华瓶置于洞石板，占右侧约四分之一，左侧留干净负空间；柔和窗光、轻微接触阴影、暖白背景、85mm、f/8、4:5；标签区留白；无道具、无编造 Logo 与功效、无文字水印。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753792611459",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "An educational craft image needs a story, not a pretty hero shot. This prompt lays out three zones left to right, raw materials, the making and the finished object in use, so the model composes a board with a reading order. Hands visible throughout adds human presence and proof of process, while identified tools, decision-point annotations and hours invested turn the image into a teaching artifact.",
+              "The color arc is an effective device: earth tones for raw material, warm light for the workshop, natural light for the finished piece. It reinforces the left-to-right flow. The maker's mark and title block give the board a specific subject and author. Be realistic about text: image models still mangle small lettering and long names, so place final title, labels and verified hours in a layout tool. Use real details, never invented certifications or heritage claims."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Choose a concrete object, technique or tradition, maker, place and time. Write the title block short: object, maker, location, hours. If unsure of hours or origin, change the title.",
+              "Describe the three zones in order: raw materials and tools on the left, three to five process stages with hands and named tools in the center, the finished piece in a real use setting on the right.",
+              "Generate at 3:2 with a moderate stylization level and a photographic or editorial-illustration style. If the tool accepts reference images, include real material and process photos; ask for no modern machinery or extra people.",
+              "Inspect narrative order, visible hands, coherent tools, correct title and the color arc. Fix the smallest broken zone, then upscale.",
+              "Typeset final title and labels, replace garbled text, and keep clean margins."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Layout and depth: default to equal thirds; a 30/40/30 split gives the process more room, and a four-panel or carousel format works when there are many stages. Three to five central stages is practical; more stages mean less detail each. State the color progression and style once and keep them consistent; keep the title block short.",
+              "Model and content controls: 3:2 suits the three-zone board, and a lower stylization value keeps informational detail clearer than a heavily stylized render. If your model handles text well, request only the title and two or three key labels; overlay the rest in post. Use real maker details, tools and honest hours, and avoid invented awards or origin claims. Credit the maker and get consent when showing hands or a workshop."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Garbled title or fake maker names. Shorten the title, regenerate only that region, and typeset the final title yourself.",
+              "The three zones merge or objects repeat in wrong panels. Name left, center and right explicitly and keep raw material left, finished object right.",
+              "Missing hands or malformed fingers. Repeat 'hands visible throughout', keep hand actions simple, and clean or regenerate the affected stage.",
+              "Color arc ignored, everything one warm tone. Specify each zone's palette, cut competing lighting adjectives, and put natural light only on the right.",
+              "Invented badges, certifications or a wrong tradition. Do not prompt for awards or exotic claims; use verified details.",
+              "Cropping cuts off the title or a panel. Use 3:2, request the full board with margins, and avoid square crops."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A beautiful infographic of a handmade ceramic bowl process, artisan, natural light, high quality.' The model returns one potter's-wheel scene with vague captions, invented labels and no start-to-finish flow.",
+              "After: 'An artisan's method board for a hand-thrown wood-fired bowl, made in Jingdezhen. Left third: raw gray clay, ash glaze powders and simple tools, unprocessed, labeled plainly. Center: five stages, hands visible throughout, wheel, rib and trimming knife identified, key decisions noted, hours per stage marked. Right third: the finished bowl holding soup on a wooden table in daylight, maker's mark visible. Earth tones on the left, warm workshop light in the center, natural daylight on the right. Title block: BOWL, HANDMADE BY LIN, JINGDEZHEN, 18 HOURS. Keep text minimal; I will replace labels in post.' The zones, sequence and palette make the board legible; real details and post-production text keep it accurate."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "手工信息图需要故事，不是漂亮主视觉。提示把画面分成左中右：原材料、制作过程、成品使用，模型按阅读顺序排版。“全程可见双手”带来过程证据；标明工具、关键决策与耗时，让图变成教学工艺板。色彩从大地色到车间暖光再到自然光；文字仍不稳定，标题与标签最好后期排版。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "定物件、工艺、制作者、地点与耗时；标题写短，不确定就改标题。",
+              "三区按顺序：左原料与工具，中三到五阶段露手标工具，右成品在使用场景。",
+              "用 3:2 与中等风格化，选纪实或编辑插画；可附真实材料图，标题标签后期重排。",
+              "验收顺序、双手、工具、标题与色彩；修坏区后再放大。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "版式默认三等分，30/40/30 给过程更多空间；中间三到五阶段较实用。色彩过渡与风格只选一套，标题写短才容易画对。3:2 配较低风格化保信息细节；模型文字强时只写标题与两三个标签，其余后期叠字。信息必须真实，不编奖项、认证或产地；拍到人或车间要许可署名。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "标题乱码或编造制作者：缩短标题，自己排版。",
+              "三区粘连或跑错格：明确左中右，原料只在左。",
+              "缺手或手指畸形：重复“全程可见双手”。",
+              "色彩过渡被忽略：逐区写色调，自然光只在右。",
+              "编造徽章或错误传统：只用核实信息。",
+              "裁切切掉边栏：用 3:2，要求完整板面。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“手工陶碗制作过程信息图，自然光。”模型给拉坯场景和编造标签。",
+              "改写后：写明景德镇手拉坯柴烧碗的工艺板；左栏灰泥、釉粉与工具；中栏五阶段露手标工具；右栏成品盛汤于日光木桌，带印记；左大地色、中暖光、右自然光；标题“陶碗，林手作，景德镇，18 小时”，标签后期替换。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768753810480226",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "The prompt is a JSON spec: global settings hold the constant visual system (resolution, aspect ratio, lighting, depth of field, composition rules, text design), while each module holds one scene. You can reuse the look across a series and swap only module data, keeping the gradient, type and indicator lines consistent.",
+              "The composition rules do concrete work: center-weighted vertical, no crop, no zoom, and floating elements frozen in motion tell the model to build a clean exploded stack with room for labels. The text-design block treats typography as a designed layer: metallic gold ingredient names, white descriptions, serif titles and thin golden indicator lines. Two caveats: image models read JSON as text, so long arrays can dilute the brief, and generated lettering is unreliable, so treat labels as placeholders and set exact copy in post."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Pick one module per run. Sent together, the floating cake and rolled dessert will blend; share the global settings and change only the module block. Add a short prose summary if the model ignores nested JSON.",
+              "Trim the lists to what the image can show: five to seven visible ingredients, three or four floating elements, three to five labels. Keep labels short, since long lines garble first.",
+              "Set 3:4, high resolution and a moderate-high stylization level, then generate several candidates. Inspect stack structure, label zones, background gradient and whether food looks appetizing rather than plastic.",
+              "Pick the frame with the cleanest tower and clearest text areas. Upscale or vary a region to repair detail, then set names, descriptions and indicator lines in a design tool for exact spelling.",
+              "For a series, freeze global settings and change only module content."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Scene content is the first dial: fewer ingredients and labels yield a cleaner tower, while more items create confetti. The style can shift from pastel studio to warm rustic kitchen, but keep one background per image. Tune text design for contrast: metallic gold on soft pink can disappear, so set a darker or lighter description color and keep indicator lines thin.",
+              "Composition and tools: 3:4 is the default vertical; 4:5 fits some feeds and 9:16 works for stories, but recompose rather than crop. '8K' is a quality cue, not a guarantee, so plan an upscale step. A stylization level around 750 favors rich detail; lower values often give cleaner structure and better text space. Verify every ingredient name and claim against the real recipe; avoid health or nutrition promises you cannot support."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Two modules blend into one scene: cake slices in the rustic kitchen with syrup. Run one scene at a time.",
+              "The model ignores the JSON or drops the ending. Add a short prose summary up front and trim long arrays.",
+              "Garbled or invented ingredient labels. Shorten labels, request clean text areas, and overlay final typography in post; never invent brand names.",
+              "The stack reads as scattered objects, not one dessert. Specify a single central axis, consistent layer order and fewer floating pieces.",
+              "Cropping cuts the tower or label space. Repeat no crop and full stack visible with margins top and bottom.",
+              "Plastic-looking food or cluttered garnish. Reduce ingredient count, raise texture realism, and add negative prompts for CGI, plastic and oversaturation."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Create an exploded food infographic of a cake, 8K, text labels, gold text, 3:4, hyper realistic.' The model invents a random dessert tower full of garnish with unreadable labels; sending both modules together would merge cake and syrup dessert.",
+              "After: 'Vertical editorial food infographic, 3:4, studio food photography. A single centered tower of five layered sponge cake slices with cream and a chocolate top, with raspberries, macarons and crumbs frozen above a white ceramic plate. Soft pastel pink gradient background, soft key light, subtle rim light, shallow depth of field, full stack visible with clean space at top and bottom, no crop. Leave clean areas for gold serif ingredient names, white sans-serif descriptions and thin golden indicator lines pointing to the sponge, cream and macarons. 8K detail.' The scene is singular, the tower specified, the text areas reserved; exact wording comes later."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示用 JSON 规格代替散文，把全局设置（分辨率、画幅、灯光、景深、构图、文字设计）与单场景模块分开，系列内容只换模块数据，粉渐变、金色字与引导线保持一致。构图规则让爆炸堆叠留出标签位，文字设计把排版当设计层。图像模型把 JSON 当文字，长数组会被稀释或截断；生成文字不可靠，准确文案后期排版。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "一次只跑一个模块；漂浮蛋糕与卷状甜点一起发会混。",
+              "裁清单：五到七种配料、三到四个漂浮元素、三到五条标签。",
+              "设 3:4、高分辨率与中高风格化；查堆叠与食物质感。",
+              "挑最干净的一张放大；文字与引导线后期做准。",
+              "做系列时冻结全局设置，只换模块。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "配料与标签越少，堆叠越干净；一张图只用一个背景。金色在柔粉上易消失，描述色改深或浅，引导线要细。3:4 为默认竖版，4:5、9:16 适配信息流与故事，应重新构图而非硬裁。“8K”是质量暗示，要安排放大；风格化 750 偏细节，调低更写实。配料与宣称对照真实配方，无依据的营养承诺不写。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "两模块混成一景：一次只跑一个场景。",
+              "无视 JSON 或漏结尾：加短摘要，规则前置。",
+              "标签乱码或编造：写短，后期叠字。",
+              "堆叠散成零件：指定单中轴与层次。",
+              "裁剪切掉塔顶：重申完整堆叠与上下留边。",
+              "食物塑料或杂乱：减配料，加质感词。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“做一个蛋糕的爆炸食物信息图，8K，金色文字标签，3:4，超写实。”模型随机搭甜点、标签乱码。",
+              "改写后：竖版美食信息图、3:4；居中五层海绵蛋糕塔，覆盆子、马卡龙与碎屑冻结在白瓷盘上方；柔粉渐变、柔和主光与浅景深，完整堆叠、无裁剪；预留区域放金色配料名与细金引导线；文字后期加。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
