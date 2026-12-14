@@ -75,7 +75,7 @@ function escapeHtml(value) {
 }
 
 function card(item) {
-  const selected = item.status === 'approved' || item.status === 'pending' ? 'checked' : '';
+  const selected = item.status === 'approved' ? 'checked' : '';
   return `<article class="card" data-id="${item.id}">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
       <div><h2>${escapeHtml(item.title)}</h2><div class="muted">${escapeHtml(item.titleZh || '')} · ${escapeHtml(item.category)}</div></div>
