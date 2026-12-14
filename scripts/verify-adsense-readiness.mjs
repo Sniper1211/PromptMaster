@@ -107,13 +107,15 @@ add('P1 40 flagship pages >=800 EN words', promptIndexOk === 40, `${promptIndexO
             thin.push({ slug: guide.slug, words, promptLinks });
         }
     }
-    add('P2 60 guides: 40 deep >=1500 EN words', deep.length === 40, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
-    add('P2 deep guides have 3-5 prompt links', badDeepLinks === 0, `${badDeepLinks} violations`);
-    add('P2 legacy thin guides documented as 20', thin.length === 20, `${thin.length} legacy guides (<1500)`);
+    add('P2 60 guides: all 60 >=1500 EN words', deep.length === 60, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
+    add('P2 all guides have 3-5 prompt links', badDeepLinks === 0, `${badDeepLinks} violations`);
+    add('P2 no legacy thin guides remain', thin.length === 0, `${thin.length} guides (<1500)`);
     add('P2 all guide pages indexable', badRobots === 0, `${badRobots} non-index guides`);
     const thinUrls = thin.length * 2;
     const ratio = (thinUrls / locs.length) * 100;
     add('P2 thin URL share <20%', ratio < 20, `${thinUrls}/${locs.length} = ${ratio.toFixed(1)}%`);
+    const guideExampleHtml = page('/guides/seo-content-brief-prompts');
+    add('P2 guide example images (reuse covers)', (guideExampleHtml.match(/<figure/g) || []).length >= 2, `${(guideExampleHtml.match(/<figure/g) || []).length} figures on sample guide`);
 }
 
 // Summary

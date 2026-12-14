@@ -1,6 +1,6 @@
-# PentaPrompt AdSense Readiness Verification (2026-12-15)
+# PentaPrompt AdSense Readiness Verification (2026-12-15, second pass)
 
-Command: `npm run verify:adsense` → **23/23 checks passed (0 failed)**.
+Command: `npm run verify:adsense` → **24/24 checks passed (0 failed)**.
 
 ## Local build audit (dist/ + public/sitemap.xml)
 
@@ -16,23 +16,32 @@ Command: `npm run verify:adsense` → **23/23 checks passed (0 failed)**.
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
 | Sitemap | 242 URLs: prompts 80, guides 120 |
 | Guides index | 60 unique links |
-| Deep guides ≥1500 EN words | 40, min 1501, max 1732, all with 3–5 prompt links |
-| Legacy short guides | 20 (630–1499 words), documented |
+| Deep guides ≥1500 EN words | **60/60**, min 1509, max 1760 |
+| Guides with 3–5 prompt links | 60/60 (min 3) |
+| Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 40/242 = 16.5% (<20%) |
+| Thin URL share | 0/242 = 0.0% (<20%) |
+| Guide example images | 120 figures across 60 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
 
-- `/privacy` no-JS 3455 chars; `/contact` contains `mailto:busivaa+pentaprompt@gmail.com` (Cloudflare email obfuscation disabled).
-- `/prompt/34` = index, 805 words, Editorial notes rendered; `/zh/prompt/34` = index.
-- `/prompt/13` = noindex; `/prompt/10` = noindex.
+- `/privacy` no-JS 3455 chars; `/contact` contains `mailto:busivaa+pentaprompt@gmail.com`.
+- `/prompt/34` = index, 805 words; `/zh/prompt/34` = index; `/prompt/13` & `/prompt/10` = noindex.
 - `/guides` lists 60 guides; sitemap 242 URLs.
-- Sample guide article words: ecommerce 1617, midjourney-prompt-structure 1719, commercial-product-prompts 1718, saas-landing-page-copy-prompts 1570; 4–5 prompt links each.
+- Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
+- Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Second-wave changes (2026-12-15)
+
+- Expanded remaining 20 legacy guides: all 60 guides now ≥1500 English words (article body min 1509, max 1760); each 3–5 prompt links.
+- Added 2 example images per guide using existing prompt covers (120 total; no new image generation).
+- GSC analysis recorded in `docs/gsc-analysis-2026-12-15.md`: top GSC pages are imported VIDEO prompts already noindex; `/zh/prompt/114` = 4,663 impressions / 0 clicks (89% of impressions); legacy `?lng=zh` cross-language 301s added and loop bug fixed.
+- AdSense rejection screenshot reviewed: generic "content insufficient / low quality", no specific policy violation; no resubmission.
 
 ## Known gaps / pending external inputs
 
-1. 20 legacy guides remain 630–1499 words (thin URL share already 16.5%).
-2. New guides use text before/after and prompt links; no new inline screenshots were generated (existing prompt covers only), to control image cost.
-3. GSC impressions/clicks/coverage were not available; no data claimed.
-4. Latest AdSense rejection wording was not provided; no new application submitted (avoid repeated attempts).
+1. No new inline screenshots generated beyond reused prompt covers; guide examples are existing library covers linked back to prompt pages.
+2. GSC data (Dec 6–12) predates the Dec 14–15 deploy; recheck in 2–4 weeks.
+3. Still need from user: GSC Queries tab, Pages indexing report, Sitemap status, 28-day/3-month views.
+4. AdSense not resubmitted; wait for recrawl + natural clicks.

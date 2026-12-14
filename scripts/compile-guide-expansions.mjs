@@ -8,8 +8,18 @@ import path from 'path';
 
 const ROOT = '/Users/lxx/coding/PromptMaster';
 const contentDir = path.join(ROOT, 'local/content');
-const input = JSON.parse(fs.readFileSync(path.join(contentDir, 'guide-expansion-input.json'), 'utf8'));
-const baseline = new Map(input.items.map((guide) => [guide.slug, guide.currentEnWords]));
+const inputFiles = ['guide-expansion-input.json', 'guide-expansion2-input.json'];
+const baseline = new Map();
+const baselineGuide = new Map();
+for (const file of inputFiles) {
+    const filePath = path.join(contentDir, file);
+    if (!fs.existsSync(filePath)) continue;
+    const input = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    for (const guide of input.items) {
+        baseline.set(guide.slug, guide.currentEnWords);
+        baselineGuide.set(guide.slug, guide);
+    }
+}
 const flagshipIds = new Set(JSON.parse(fs.readFileSync(path.join(contentDir, 'flagship-input.json'), 'utf8')).ids);
 
 const countEn = (parts) => (parts.map((p) => (typeof p === 'string' ? p : p?.en || '')).join(' ').match(/[A-Za-z][A-Za-z'-]*/g) || []).length;
@@ -34,7 +44,7 @@ for (const file of files) {
         if (enhancements[item.slug]) { console.error('REJECT duplicate', item.slug); rejected++; continue; }
         const extra = extraWords(item);
         const total = base + extra;
-        const links = item.promptLinks || [];
+        const links = item.promptLinks?.length ? item.promptLinks : (baselineGuide.get(item.slug)?.promptLinks || []);
         const badLinks = links.filter((link) => !flagshipIds.has(String(link.id)));
         if (total < 1500 || links.length < 3 || links.length > 5 || badLinks.length || !(item.extraSections || []).length) {
             console.error(`REJECT ${file} ${item.slug}: ${base}+${extra}=${total} words, links=${links.length}, badLinks=${badLinks.map((l) => l.id)}`);

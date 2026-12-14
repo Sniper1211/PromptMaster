@@ -4341,5 +4341,3945 @@ export const guideEnhancements = {
         }
       }
     ]
+  },
+  "seo-content-brief-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: rebuilding a brief for a fictional invoicing tool",
+          "zh": "案例：重做一份虚构开票简报"
+        },
+        "paragraphs": [
+          {
+            "en": "This fictional example shows mechanics, not measured data. A small team sells invoicing software to freelancers. Queries from support tickets and site search include how to invoice a client, invoice template for a designer, and what to do when a client will not pay. Current results include templates, a forum thread and two comparisons; most lead with feature checklists and skip what to send when payment is late. The reader is a freelance designer with ten clients who wants the next invoice paid without damaging the relationship. Owned material: late-payment tickets and the reminder doc.",
+            "zh": "虚构示例：团队卖开票软件，查询来自客服与站内搜索；结果以模板与工具对比为主。"
+          },
+          {
+            "en": "A first run returns a plausible brief, but its angle is “the best invoicing software for freelancers” and its outline includes “Why invoicing matters” and “Top features”. The editor narrows the angle to “what to send when a client is thirty days late, and which invoice fields make a reminder easier to act on”. Generic headings become reader questions. Three evidence needs are added: late-payment tickets, the reminder schedule and a verified note on late-fee policy. Two non-goals are named: no tax advice and no competitor comparison table. The test is whether a writer can start without asking what the page is for; nothing here predicts rankings.",
+            "zh": "编辑把角度收窄到“逾期三十天该发什么”，标题改成读者问题，补证据与非目标。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Queries and notes are illustrative, with no search volumes.",
+            "zh": "查询与说明均为示例。"
+          },
+          {
+            "en": "Results snapshot records page types, shared angles and gaps.",
+            "zh": "概况记页面类型与缺口。"
+          },
+          {
+            "en": "Owned evidence: late-payment tickets, product docs and billing policy.",
+            "zh": "证据：逾期记录与产品文档。"
+          },
+          {
+            "en": "First outline is a draft to cut; keep one defensible angle.",
+            "zh": "初版大纲只当草稿。"
+          },
+          {
+            "en": "Evidence needs are named before drafting, not left to the writer.",
+            "zh": "证据需求先于动笔。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: reading weak signals in a brief",
+          "zh": "故障排查：读懂简报里的薄弱信号"
+        },
+        "paragraphs": [
+          {
+            "en": "Most weak briefs fail in recognizable ways, and each symptom points to a prompt change rather than a vague retry. Read the output in order — angle, outline, evidence, links — and fix the earliest failure first, because a vague angle contaminates every heading after it. If the model returns prose, require a fixed field template; editing by hand hides the prompt problem.",
+            "zh": "弱简报失败有规律：按角度、大纲、证据、链接的顺序读，先修最早的问题。"
+          },
+          {
+            "en": "Two failures look professional. Invented search volumes, ranking claims and URLs read like research, so require a source column for every number and a verified flag for every link; you check them yourself. A copied outline also looks reasonable: if every H2 could come from the top results, ask for a row listing what the top pages all say, what they skip, and one difference this page will offer. If no difference exists, reconsider the page.",
+            "zh": "编造搜索量、排名与链接看着专业；要求数字有来源、链接亲自核，并写出“各家都漏了什么”。无差异就重想这页。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Prose instead of fields: require the template and open questions.",
+            "zh": "交散文：先要字段模板。"
+          },
+          {
+            "en": "Invented volumes, quotes or URLs: add source columns and [VERIFY].",
+            "zh": "编造数据：加来源与待核实。"
+          },
+          {
+            "en": "Topic headings or query-stuffed headings: rewrite as reader questions.",
+            "zh": "空泛标题：改成读者问题。"
+          },
+          {
+            "en": "Cloned outline: demand what everyone skips plus one difference.",
+            "zh": "照抄大纲：补缺口与差异。"
+          },
+          {
+            "en": "Crowded sections or impossible proof: cap sections and mark infeasible.",
+            "zh": "章节多或证据不足：设限或标不可行。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: refresh, comparison, local and downstream assets",
+          "zh": "进阶变体：刷新页、对比页、本地页与衍生素材"
+        },
+        "paragraphs": [
+          {
+            "en": "The same fields adapt to four jobs. A refresh brief starts from the existing page: paste its current text, the queries it still receives, product changes and wrong sections; ask for keep, cut and replace decisions plus links that must move. A comparison page must name dimensions, who each option fits and what was verified from public sources or real use; forbid invented testing. A local page needs real location inputs and proof the business can provide. A hub earns its place only when distinct spokes exist.",
+            "zh": "刷新页贴现有正文与变化，定留删换；对比页写维度、读者与来源；本地页要真实范围；支柱页需分支清晰。"
+          },
+          {
+            "en": "Downstream assets are separate jobs, not extra sections of the page brief. Once angle and evidence are settled, the linked WeChat Official Account Cover Generator and Xiaohongshu Cartoon Infographic Series Planner prompts can turn approved points into distribution visuals, and the linked AdSense Compliance and Technical Audit Expert prompt can serve as a pre-publish check on ad-supported sites. Keep the brief as the source of truth for claims: an asset that invents a number creates a new review problem, and a compliance check cannot fix a weak page.",
+            "zh": "封面、信息图与审计是独立任务：角度定后做素材与发布前检查，说法以简报为准。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Refresh: paste current page and query shifts; decide keep, cut or replace.",
+            "zh": "刷新：贴现页与变化，定留删换。"
+          },
+          {
+            "en": "Comparison: dimensions, fit by reader type and verified sources.",
+            "zh": "对比：维度、读者与来源。"
+          },
+          {
+            "en": "Local: real service area and proof; no near-duplicate town pages.",
+            "zh": "本地：真实范围与证据。"
+          },
+          {
+            "en": "Hub: only with distinct spokes; otherwise keep one stronger page.",
+            "zh": "支柱：分支清晰才建。"
+          },
+          {
+            "en": "Downstream: cover, infographic and audit prompts take approved claims.",
+            "zh": "衍生：素材各配输入。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Workflow and pre-writing checklist",
+          "zh": "流程与动笔前清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the work in a fixed order so the model organizes evidence instead of guessing. First state the decision the page supports and the reader's next step. Collect queries from real sources — site search, support tickets, sales calls or a keyword tool — and note where each came from. Capture a dated snapshot of the results, including page types and gaps. Gather owned material and constraints, including claims needing legal review. Run the evidence-to-brief prompt, then a separate critique prompt. Verify queries, facts, links and overlap yourself.",
+            "zh": "按序推进：写清页面决定与读者下一步；查询标来源；截取结果概况；整理材料与限制；先跑证据，再单独批判。"
+          },
+          {
+            "en": "The brief is finished when a writer can start without asking what the page is for and a reviewer can check the draft against named promises. Hand over the brief, non-goals, open questions, evidence list and a review date. When the draft returns, compare it with the brief and report only missing promises, unanswered questions and claims still needing a source. Do not set a keyword density target; headings should earn their place by answering the question.",
+            "zh": "完成标志：作者能直接动笔，审稿人能对照承诺。交稿附简报、非目标与复查日期；成稿只核对承诺与来源；不设密度目标。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "One decision and one reader; acceptance sentence written first.",
+            "zh": "验收句先写。"
+          },
+          {
+            "en": "Queries sourced; unknown demand marked unknown.",
+            "zh": "查询标来源，未知不估算。"
+          },
+          {
+            "en": "Snapshot dated; gaps checked against live results by a person.",
+            "zh": "概况带日期，缺口人工核实。"
+          },
+          {
+            "en": "Every claim has an owner, a source or a [VERIFY] mark.",
+            "zh": "说法有负责人与来源。"
+          },
+          {
+            "en": "Overlap decided: one URL owns the question; non-goals listed.",
+            "zh": "重叠：一个 URL 负责；非目标先列。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can the brief prompt tell me search volume or which page will rank?",
+          "zh": "简报提示词能给出搜索量或预测排名吗？"
+        },
+        "a": {
+          "en": "No. The model does not know current rankings, demand or what competitors will publish, so any number it supplies without a source is a guess. Use a keyword tool or your own logs for demand, check the live results yourself, and treat every angle as a hypothesis to test after publishing. The prompt organizes evidence and decisions; it cannot promise rankings or traffic.",
+          "zh": "不能。模型不知道排名与需求；需求查工具或日志，结果亲自看，角度当作假设；不承诺排名。"
+        }
+      },
+      {
+        "q": {
+          "en": "How long should a content brief be?",
+          "zh": "内容简报该写多长？"
+        },
+        "a": {
+          "en": "Long enough to carry the decisions and no longer. A single page of fields is often enough for a focused article; larger topics may need extra rows for evidence and internal links, but length is not a sign of quality. If a field has no decision attached, remove it. The useful test: can a writer start from it, and can you review the draft against it?",
+          "zh": "够承载决定即可：一页字段常够用，大主题加证据与内链行；判断：作者能否动笔，审稿人能否对照。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I reuse the same brief for a WeChat post or a Xiaohongshu carousel?",
+          "zh": "公众号或小红书能复用同一份简报吗？"
+        },
+        "a": {
+          "en": "Reuse the angle, evidence and non-goals, not the page outline. A WeChat article or Xiaohongshu carousel has a different reader moment and format; copying an H2 outline usually produces a page-shaped post. Write a short channel note that keeps the same claims and links, then give it to the relevant linked prompt, such as the cover generator or infographic planner. Any new claim added for the channel must be verified before publishing.",
+          "zh": "复用角度、证据与非目标，别复用页面大纲；另写渠道要点交给对应提示词，新增说法仍要核实。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      }
+    ]
+  },
+  "bilingual-prompt-adaptation": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: adapting a research summary in both directions",
+          "zh": "案例：双向改写论文摘要提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "A fictional team wants an English prompt that turns a paper into a short brief for operations staff. The Chinese request reads: “把这篇论文压缩成给运营团队看的 400 字摘要，保留研究设计、样本量和局限，不要下超出数据的结论。” A literal version keeps the nouns and loses the structure. The adapted version names the slots: “Summarize the attached paper for an operations team with no statistics background. Output 300 to 400 English words in four labeled parts: question, method, findings, limitations. Keep the study design and sample size explicit. Do not claim causation beyond what the design supports; flag any missing sample size.”",
+            "zh": "论文压成运营摘要：中文只写“400 字、保留设计与局限”；改写版补读者、标签段与词数。"
+          },
+          {
+            "en": "The reverse direction exposes different losses. A short English request such as “turn this policy update into a friendly note for clinic managers” becomes clearer in Chinese when the audience and exclusions are explicit: “面向诊所管理者，说明改动和生效日期，语气友好但不卖萌，不要承诺补偿。” The adaptation adds the output medium, the facts that must appear and the things the writer must not promise. Neither version is a translation of the other; both are rewrites from the same slot sheet.",
+            "zh": "反向亦然：英文通知译成中文要补读者、生效日期与不承诺补偿。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Extract task, audience, input, format, constraints and tone before reading either language.",
+            "zh": "拆分任务、读者、格式与约束。"
+          },
+          {
+            "en": "Name the count unit: 400 Chinese characters is not 400 English words.",
+            "zh": "中文 400 字不是英文 400 词。"
+          },
+          {
+            "en": "Keep source terms in brackets when the target reader will meet the English term in the paper.",
+            "zh": "英文术语括注保留，别硬译。"
+          },
+          {
+            "en": "Turn vague limits like 不要夸大 into named prohibitions and one allowed claim.",
+            "zh": "“不要夸大”写成禁令与允许范围。"
+          },
+          {
+            "en": "The linked Scientific Paper Summarizer prompt fits this task type; adapt its slots, not its wording.",
+            "zh": "参考摘要助手，改槽位不照抄。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: where bilingual prompts break",
+          "zh": "故障排查：双语提示词断裂点"
+        },
+        "paragraphs": [
+          {
+            "en": "Literal translation preserves words and silently drops controls. In Chinese, clauses chain with commas and the subject is often implied; in English, a missing subject makes the model guess who acts. If a prompt says “改写这篇文章，让它更适合老板看”, the English version must name the reader and what they need to decide, not just “more suitable for the boss”. Check the target version for control you did not intend to hand over: omitted exclusions, softened limits or added politeness that weakens an instruction.",
+            "zh": "逐字翻译保住词却丢掉控制：中文多逗号长句、主语隐含；英文缺主语就只能猜。"
+          },
+          {
+            "en": "Register and convention cause subtler drift. 您 versus 你 signals distance that English “you” erases; English imperatives can sound blunt in Chinese, so use “请” sparingly and state the reason. Numbers, units and dates need explicit conversion: 万, 亿, 元, month-day order and full-width punctuation do not survive literal mapping. Advertising claims are a legal risk in both directions: 最, 第一 and 100% need a defensible equivalent or removal, not a stronger English superlative.",
+            "zh": "称呼与体例也易走样：“您/你”、单位与日期需明确；“最”“第一”等绝对说法要守原范围或删。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Implied subjects: add an explicit actor for each instruction.",
+            "zh": "隐含主语：补执行者。"
+          },
+          {
+            "en": "Comma chains: split into ordered sentences, one constraint each.",
+            "zh": "逗号长句：一句一约束。"
+          },
+          {
+            "en": "Register: decide 你 or 您 and state the reader relationship once.",
+            "zh": "称呼：定“你”或“您”。"
+          },
+          {
+            "en": "Units and dates: write currency, magnitude and date format explicitly.",
+            "zh": "数字日期：写明币种与格式。"
+          },
+          {
+            "en": "Claims: carry the exact scope of 最 or 第一, or remove them.",
+            "zh": "绝对说法：守范围或删。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: back-translation, multi-target and machine-readable prompts",
+          "zh": "进阶变体：回译、多市场与可解析输出"
+        },
+        "paragraphs": [
+          {
+            "en": "Back-translation is a useful trap detector, not a verdict. Translate the adapted prompt back into the source language in a fresh session, then diff it against the original slot by slot: constraints, numbers, exclusions and audience. If the back version says “short” where the original said “under 120 words”, you have found a lost constraint. It cannot tell you whether the target prompt sounds natural or whether the model will follow it; only a run on the same input and a native reader can show that.",
+            "zh": "回译是排雷不是判决：另开会话译回原语言，逐槽比对约束与排除项；查得出漏项，查不出自然度。"
+          },
+          {
+            "en": "Machine-readable prompts need a stricter rule: translate instructions and human-readable values, but keep JSON keys, enum values, tool names and schema fields untouched, or the parser breaks. For a prompt shipped to several markets, treat each target as a variant: keep one source of truth, usually the language of the source material and reviewer, maintain a glossary of approved terms, and record locale choices such as address form, date style and spelling. Narrative prompts such as the linked Cognitive Storyteller depend on familiar cultural beats and examples; replace examples with ones the target reader recognizes rather than translating them word for word.",
+            "zh": "可解析提示词只译指令与值，JSON 键、枚举与工具名不动；多市场留一个源版本；叙事提示词要换文化例子。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Back-translate in a fresh session; compare slots, not prose quality.",
+            "zh": "回译另开会话，只比槽位。"
+          },
+          {
+            "en": "Two passes: meaning first, then target-language style; do not merge them.",
+            "zh": "先译意，再调风格。"
+          },
+          {
+            "en": "Keep JSON keys and enum values fixed; localize only values and instructions.",
+            "zh": "键与枚举固定，只译值。"
+          },
+          {
+            "en": "Replace cultural examples; add a short gloss for terms the target reader lacks.",
+            "zh": "文化例子要换，生词加短注。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Workflow and checklist before shipping a localized prompt",
+          "zh": "流程与清单：本地化上线前"
+        },
+        "paragraphs": [
+          {
+            "en": "Run four passes in order. First, fill the slot sheet from the source prompt. Second, rewrite each slot in the target language using its own conventions. Third, test both versions on the same input and compare outputs for dropped constraints, tone shift and invented detail. Fourth, have a native reader and the subject owner review the output; the linked Bilingual Technical Copy Editor prompt can run a diff-style review of source versus adapted text, but the final call is a person's. Log every terminology decision in the glossary.",
+            "zh": "四步走：填槽位表；按目标语言习惯重写；同输入跑两版，比约束、语气与新增细节；请母语读者与业务负责人复核，可让文案编辑提示词对照审查。"
+          },
+          {
+            "en": "Keep one owner for each language and one authoring language per project. When a prompt fails, fix the slot that is wrong rather than polishing sentences. If both versions fail the same way, the problem is probably the task or the input, not the translation.",
+            "zh": "每种语言一个负责人；失败时改错槽位，两版同错则改任务或输入。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Slot sheet complete: task, audience, input, format, constraints, tone, example.",
+            "zh": "槽位齐全：任务、读者、格式、约束。"
+          },
+          {
+            "en": "Count unit, output language and format stated explicitly.",
+            "zh": "单位、语言与格式写明。"
+          },
+          {
+            "en": "Same test input used on both versions; differences recorded.",
+            "zh": "同输入测试并记差异。"
+          },
+          {
+            "en": "Native reader confirms naturalness; subject owner confirms accuracy.",
+            "zh": "母语看自然，业务看准确。"
+          },
+          {
+            "en": "Variant stored next to its source with a one-line change note.",
+            "zh": "变体与源版本放一起。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Is back-translation enough to verify a prompt?",
+          "zh": "回译足以验证提示词吗？"
+        },
+        "a": {
+          "en": "No. Back-translation catches missing constraints, but a prompt can pass it and still sound stiff or ambiguous in the target language, and a natural target prompt can back-translate into awkward source prose. Use it as one filter, then test both versions on identical input, have a native reader review the output, and compare the two outputs against the same checklist. It is evidence, not proof.",
+          "zh": "不够。回译能查漏掉的约束，但生硬或歧义仍可能过关；它是过滤器，不是证明，还要同输入测试与母语复核。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should I write all prompts in English for better results?",
+          "zh": "为了效果更好，提示词都该用英文写吗？"
+        },
+        "a": {
+          "en": "There is no universal rule. Some models handle English instructions well, but a Chinese-market task with local tone, cultural references or compliance wording may lose nuance in translation, and your reviewers may work in Chinese. Choose the language of the source material and the reviewer, test both versions on a real input, and keep whichever produces fewer constraint failures. For JSON or code-like prompts, English keys and tool names are usually fixed regardless of the instruction language.",
+          "zh": "没有通则。英文指令可能稳定，但中文市场的语气与文化引用译后易失真。按素材与审稿人的语言选，在真实输入上对比，留失误更少的那版。"
+        }
+      },
+      {
+        "q": {
+          "en": "What should I do when the prompt language and output language differ?",
+          "zh": "提示词语言与输出语言不一致时怎么办？"
+        },
+        "a": {
+          "en": "State both explicitly: “Instructions in English; reply in Simplified Chinese; keep JSON keys in English.” Then check the output for translated keys, English sentence patterns in Chinese, and unit or date drift. A short example of the expected output removes most ambiguity. If the output must be parsed, validate it with a schema before judging style; format failures and language failures need different fixes.",
+          "zh": "都写明：“指令用英文；用简体中文回复；JSON 键保持英文。”再查键是否被译、中文里有英文句式、单位日期漂移；给一小段输出示例。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224101057",
+        "title": {
+          "en": "Bilingual Technical Copy Editor",
+          "zh": "中英技术文案编辑"
+        }
+      },
+      {
+        "id": "2",
+        "title": {
+          "en": "Cognitive Storyteller",
+          "zh": "认知心理学故事家"
+        }
+      },
+      {
+        "id": "3",
+        "title": {
+          "en": "Scientific Paper Summarizer",
+          "zh": "科研论文摘要助手"
+        }
+      }
+    ]
+  },
+  "organizing-prompt-library": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a three-prompt library for a content team",
+          "zh": "案例：内容小组的三条提示词库"
+        },
+        "paragraphs": [
+          {
+            "en": "A fictional two-person content team runs an explainer series distributed on WeChat and Xiaohongshu and monetized with ads. Their notes app holds about thirty saved prompts, many near-duplicates. The three they use each week are the linked Xiaohongshu Cartoon Infographic Series Planner, the WeChat Official Account Cover Generator and the AdSense Compliance and Technical Audit Expert. They create one task folder per job — plan the visual series, make the cover, audit the ad-supported page — and put each prompt inside with a real input and an accepted output from their own work.",
+            "zh": "虚构内容小组做公众号与小红书，三十条提示词真用三条：信息图策划、公众号封面与审计；按任务建夹，配真实输入与输出。"
+          },
+          {
+            "en": "Each entry records slot variables ([series theme], [cover headline], [page URL]), a one-line task statement, the last date it worked and a “fails when” note, such as the cover prompt struggling with a headline longer than six words. The audit entry links to the page checklist it checks against instead of pasting it. The planner and cover entries share a folder; the audit entry links to the page it checks. Nobody migrated apps; they cut a dozen duplicates and added index lines for the words people search.",
+            "zh": "每条记槽位、成功日期与失效场景；审计链清单，策划与封面同夹；删重复、补搜索词。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "One folder per job: plan visuals, make cover, audit page.",
+            "zh": "一任务一文件夹。"
+          },
+          {
+            "en": "Keep one real input and the output you accepted, not a synthetic example.",
+            "zh": "存真实输入与输出。"
+          },
+          {
+            "en": "Use placeholders for variables with a filled sample underneath.",
+            "zh": "变量留占位附样例。"
+          },
+          {
+            "en": "Link shared checklists instead of duplicating them in each entry.",
+            "zh": "共享清单只链接。"
+          },
+          {
+            "en": "Write the one-line task as a teammate would search for it.",
+            "zh": "任务名用同事搜索词。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: why prompt libraries decay",
+          "zh": "故障排查：提示词库为何烂掉"
+        },
+        "paragraphs": [
+          {
+            "en": "Decay is rarely dramatic. A prompt gets copied into a new note with one word changed; a good output is never saved, so six months later nobody can tell whether it still works; a title says “v3 final” and nobody knows what changed. Each symptom has a small repair applied during use: merge duplicates, keep one canonical name per task with a variant label such as “short” or “no-image”, and rename by task rather than model or date.",
+            "zh": "腐化不戏剧：改词副本、没存输出、“最终版”说不清改动。修法：合并重复、每任务一个正名、变体标条件。"
+          },
+          {
+            "en": "Two failures need a deliberate check. A prompt that depends on a copied document quietly goes stale when the source changes; replace the copy with a link and an owner. Shared libraries also leak: API keys, client names or private examples get pasted into a prompt that is then shared. Use placeholders, keep secrets in a password manager or environment variables, and test retrieval with the words a teammate would actually type. A library only works when opening it takes less time than rewriting.",
+            "zh": "专门查两类：粘贴文档会过期，改为链接加负责人；共享库易漏密钥与客户名，用占位符并移出。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Duplicate variants: merge or label the condition; keep one canonical entry.",
+            "zh": "重复：合并或标条件。"
+          },
+          {
+            "en": "No output saved: add the last accepted output or delete the entry.",
+            "zh": "没输出：补或删。"
+          },
+          {
+            "en": "Vague names: task plus variant, never “final” or a date alone.",
+            "zh": "名字含糊：任务加变体。"
+          },
+          {
+            "en": "Client names or keys in prompts: replace with placeholders, move secrets out.",
+            "zh": "密钥客户名：占位外移。"
+          },
+          {
+            "en": "Retrieval misses: add the synonyms people actually search for.",
+            "zh": "搜不到：补同义词。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: shared ownership, versioning and migration",
+          "zh": "进阶变体：共享、版本与迁移"
+        },
+        "paragraphs": [
+          {
+            "en": "For a team, add three fields a solo library does not need: owner, reviewer and change note. When a prompt changes, record what changed and why at the top, and keep the previous version only if it shipped. Do not edit a prompt silently while a campaign is running; copy it into the task folder as a variant and merge back after review. Prompt chains need an entry point: if the planner feeds the cover or the audit, note the order and handoff input once rather than duplicating shared text.",
+            "zh": "团队库加负责人、复核人与改动说明；改动顶部写原因，只在曾上线时留旧版；提示链写一次顺序与交接。"
+          },
+          {
+            "en": "Migration is a retrieval decision, not a tool contest. Keep the working copy wherever you will actually open it, but export a plain-text or Markdown backup and a simple index with columns for task, variant, tool, file, owner and last used. A spreadsheet is an index, not the source of truth; prompt text and sample output belong in the file. Test the migrated library by searching for three real tasks in the export on a machine without the old app. If that fails, the index is wrong, not the tool.",
+            "zh": "迁移看检索：索引列任务、变体、工具、负责人、最后使用，正文留文件；用导出副本在无旧应用机器上搜三个任务。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Owner, reviewer and change note at the top of shared entries.",
+            "zh": "共享条目写改动与负责人。"
+          },
+          {
+            "en": "Version only shipped changes; keep one retired copy, not five drafts.",
+            "zh": "只版本化上线改动。"
+          },
+          {
+            "en": "Prompt chains: name the order and handoff input once.",
+            "zh": "提示链写一次交接。"
+          },
+          {
+            "en": "Plain-text export plus a flat index; verify search outside the app.",
+            "zh": "导出纯文本，应用外搜。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Maintenance workflow and a retrieval checklist",
+          "zh": "维护流程与检索清单"
+        },
+        "paragraphs": [
+          {
+            "en": "No cleanup day is required. Capture during work, fix on use, and run a short retrieval check once a month: open the library with three real tasks in mind and search in your own words. Note whether the right entry appears, whether it has a current input and output, and whether a teammate could open it without asking you. That test beats a taxonomy review. Deletion stays tied to use: when an entry has not been opened in a quarter and is not pinned, archive or delete it.",
+            "zh": "不必设清理日：边用边修，每月短检索——想三个任务，用自己的话搜；看命中与输入输出；季度未动就归档或删。"
+          },
+          {
+            "en": "Before sharing or archiving, confirm permissions and redaction. When someone leaves or a project ends, move its folder to an archive or remove it whole; do not leave client material in a general folder. A library nobody trusts is worse than a single good prompt, because it costs attention every time it is opened.",
+            "zh": "分享或归档前查权限与脱敏；项目结束整夹归档或删，客户材料别留通用夹。没人信任的库更糟。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Search three real tasks in your own words; fix naming when the hit fails.",
+            "zh": "搜真任务，搜不到改名。"
+          },
+          {
+            "en": "Open the top hits; check input, output, last-used date and fails-when line.",
+            "zh": "查输入输出与失效句。"
+          },
+          {
+            "en": "Promote scratch entries after two successful real uses; clear the rest when the note gets cluttered.",
+            "zh": "真用两次再转正，挤了再清。"
+          },
+          {
+            "en": "Check links, permissions and redaction before sharing.",
+            "zh": "分享前查权限脱敏。"
+          },
+          {
+            "en": "Export a plain-text backup and open it once outside the app.",
+            "zh": "导出备份并外开。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Should I use a notes app, a spreadsheet or a git repository?",
+          "zh": "用笔记、表格还是 git 仓库？"
+        },
+        "a": {
+          "en": "Use the place you will actually open while working. Notes apps are fine for a solo library; a shared wiki or document suits a team that edits together; a git repository fits prompts that ship with code, change often or need review history. The rules — task naming, input and output, fails-when note, retrieval test — matter more than the container. Keep a plain-text export so the library survives a tool change.",
+          "zh": "用工作时真会打开的地方：个人用笔记；团队共编用共享文档；随代码发布或要审查历史用 git。规则比容器重要，都留纯文本导出。"
+        }
+      },
+      {
+        "q": {
+          "en": "I only have five prompts. Do I need a system?",
+          "zh": "只有五条提示词也要体系吗？"
+        },
+        "a": {
+          "en": "Not a system, just one folder and a short index. Give each prompt its task name, one real input, one accepted output and a fails-when line. Add structure only when you notice yourself searching, duplicating or rewriting. The same rules scale down: start them now so the habit exists when the library grows, but do not build a taxonomy for five items.",
+          "zh": "不必，一个文件夹加短索引：任务名、真实输入、接受的输出、失效句；开始反复搜索或复制时再加结构。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I handle confidential client prompts or API keys?",
+          "zh": "客户提示词或 API 密钥怎么管？"
+        },
+        "a": {
+          "en": "Keep client work in a separate folder with its own access, replace names, URLs and data with placeholders, and store keys in a password manager or environment variable, never in the prompt body. Redact examples before sharing or exporting. When an engagement ends, archive or delete the folder and note where the backup lives. If a colleague needs the method without the client context, share a sanitized variant.",
+          "zh": "客户工作单独放并控访问；姓名、链接与数据用占位符；密钥放密码管理器或环境变量，不进提示词。分享前脱敏，结束归档或删。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      }
+    ]
+  },
+  "evaluating-ai-output": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: reviewing a lamp ad and its caption",
+          "zh": "案例：审一张台灯广告图与文案"
+        },
+        "paragraphs": [
+          {
+            "en": "A fictional launch uses a 1:1 negative-space product ad for a desk lamp, like the linked Negative-Space Product Ad prompt: the lamp sits at lower right, with clean wall upper left for a headline. The brief says “lamp is cordless; battery life depends on brightness, footnote required; leave room for the headline”. The first render passes the job check — crop, space, shadow direction — but shows a charging cable and a tiny control panel with garbled characters; the panel text is nonsense at full size. The caption says “12 hours of light” with no footnote.",
+            "zh": "虚构台灯广告：灯在右下，左上留给标题；需求写明无线与脚注。首图过关却有充电线与乱码字；文案“12 小时续航”无脚注。"
+          },
+          {
+            "en": "Triage first: the cable contradicts a core claim and the garbled text would be read as a defect, both blocking; the warm wall tint is a taste call and stays out of this round. The next prompt fixes one thing only — remove the cable, keep framing, product shape, palette and negative space — and repeats the no-text rule for the panel. The caption is edited to match the approved claim and footnote. Text-heavy styles such as the linked Whiteboard Marker Art and Chalkboard Anime Art Documentation prompts need the same checks for spelling, line breaks and legibility.",
+            "zh": "充电线与乱码是硬伤，暖墙色属偏好，不进本轮。下一轮只改一处：去线、保留构图；文案按已批说法改；重文字图先查拼写。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Job check first: placement, headline room and product legibility at thumbnail size.",
+            "zh": "先看版位与缩略图。"
+          },
+          {
+            "en": "Verify claims and footnote against approved copy, not memory.",
+            "zh": "说法对已批文案。"
+          },
+          {
+            "en": "Taste notes stay out of the blocking list.",
+            "zh": "偏好不进硬伤。"
+          },
+          {
+            "en": "One image fix per round plus a keep list to prevent regressions.",
+            "zh": "每轮改一处。"
+          },
+          {
+            "en": "In-image text checked word by word, or moved to an overlay.",
+            "zh": "图内字逐字核。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: blocking, taste and the ambiguous middle",
+          "zh": "故障排查：硬伤、偏好与模糊地带"
+        },
+        "paragraphs": [
+          {
+            "en": "Sort every note into three piles before deciding. Blocking: wrong claim, unreadable text, product shown incorrectly, a violation of the brief or placement, or an inconsistency that breaks a set. Taste: palette temperature, smile intensity, how “premium” the crop feels, whether a caption sounds formal. Ambiguous: “looks AI”, “feels off-brand”, “too busy”. Do not argue about taste while a blocking defect is open; fix or reject first. And do not let a blocking defect survive because it is prettier than the correct version.",
+            "zh": "先分三堆：硬伤是错说法、不可读、产品错或破成套；偏好是色温、笑容、裁切“高级感”；模糊是“像 AI”。硬伤未清别争偏好。"
+          },
+          {
+            "en": "Ambiguous notes need evidence: name what triggers the reaction and check whether it survives at final size. “Looks AI” might mean plastic skin, impossible reflections or a warped logo; test each at the real placement. Triage also decides the next round. If the defect sits at an edge, a crop may save it; if the claim is wrong, fix the copy; if the brief caused it, change the brief. When reviewers disagree on taste, go to the accepted example or the brand rule, or ask a few target readers; there is no universal correct output to appeal to.",
+            "zh": "模糊意见要证据：说清触发点；边缘可裁，说法错改文案，需求错改需求。口味分歧回到样例或品牌规则。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Blocking: wrong fact, claim or product, illegible text, broken set.",
+            "zh": "硬伤：错事实、不可读。"
+          },
+          {
+            "en": "Taste: palette, pose, energy; log it, do not iterate on it by default.",
+            "zh": "偏好：只记录。"
+          },
+          {
+            "en": "Ambiguous: identify the trigger and test it at final placement size.",
+            "zh": "模糊：找触发点。"
+          },
+          {
+            "en": "Wrong claim: edit the copy; do not ask the image to fix it.",
+            "zh": "说法错改文案。"
+          },
+          {
+            "en": "Repeated cause in the brief: fix the brief before another round.",
+            "zh": "需求错先改需求。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: sets, sequences and multi-reviewer calls",
+          "zh": "进阶变体：成套、序列与多人评审"
+        },
+        "paragraphs": [
+          {
+            "en": "Evaluate a set as one artifact. Lay three to five images on the same wall at final display size and check product shape, color, logo, crop rhythm and where each image will sit in a feed or article. An outlier can be attractive and still wrong for the set; keep one accepted reference and reject anything that shifts the product. For a sequence — carousel, story or video frames — check first frame, last frame, transitions and caption fit before surface style; continuity breaks read as errors.",
+            "zh": "成套按一个成品审：三到五张按最终尺寸铺开，查形状、颜色与摆放；不合群也拒。序列先查首尾、转场与字幕。"
+          },
+          {
+            "en": "For copy sets, review claim consistency across channels and compare each variant against the reader job, not against your favorite phrasing. If two versions are close and the stakes justify it, test with a small real audience; do not infer performance from your own reaction. Bring in a human expert for legal, medical, financial or safety claims and accessibility checks such as contrast and alt text. Record the decision and the deciding defect so the next batch starts from a known standard.",
+            "zh": "文案成套看跨渠道说法一致，按读者任务比；两版接近时找读者测试。法律、医疗、金融与无障碍交专家；记决定与关键缺陷。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Sets: check the wall at display size; one reference, no drift.",
+            "zh": "成套：按尺寸铺开。"
+          },
+          {
+            "en": "Sequences: first, last, transition and caption fit before style.",
+            "zh": "序列：先查首尾转场。"
+          },
+          {
+            "en": "Copy sets: claim consistency and reader job before word choice.",
+            "zh": "文案：看说法一致。"
+          },
+          {
+            "en": "High-stakes claims and accessibility: expert or legal review.",
+            "zh": "风险与无障碍：专家审。"
+          },
+          {
+            "en": "Record decision and deciding defect; reuse as the next reference.",
+            "zh": "记决定与缺陷。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Review workflow and pre-ship checklist",
+          "zh": "审查流程与交付前清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Before generating, write the acceptance sentence, placement requirements, the approved claims and the reference example. On intake, name the artifact, version and source; look at the real placement at real size first; run the image pass and the copy pass separately; mark each note blocking, taste or ambiguous. Triage the notes, then write feedback with defect, location and standard, plus a keep list. Approve only when blocking issues are cleared, claims are verified and the asset has an owner for publication.",
+            "zh": "生成前写验收句、版位要求与已批说法。收件记版本与来源；先按真实尺寸看；图与文案分开审；反馈写缺陷与位置。"
+          },
+          {
+            "en": "After the asset goes live, check the rendered page or email on phone and desktop; overlays and captions often move. Keep the accepted example and the review notes together so the next batch inherits the standard, and record any exception the team agreed to.",
+            "zh": "上线后在手机与桌面各看一次，叠字常移位；样例与记录放一起，例外也记下。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Acceptance sentence, placement and approved claims written first.",
+            "zh": "先写验收句。"
+          },
+          {
+            "en": "Viewed at real size and placement before zooming to one hundred percent.",
+            "zh": "先按真实尺寸看。"
+          },
+          {
+            "en": "Image pass and copy pass kept separate; notes marked blocking or taste.",
+            "zh": "图与文案分开审。"
+          },
+          {
+            "en": "Every proper noun, number, date and footnote checked against source.",
+            "zh": "专名数字对来源。"
+          },
+          {
+            "en": "Set or sequence checked on one wall before individual approval.",
+            "zh": "成套先整墙看。"
+          },
+          {
+            "en": "Feedback names defect, location, standard and what must stay.",
+            "zh": "反馈写缺陷与位置。"
+          },
+          {
+            "en": "Accepted example and review notes stored for the next batch.",
+            "zh": "样例与记录留存。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "How do I judge quality when there is no objective answer?",
+          "zh": "没有客观标准时，怎么判断质量？"
+        },
+        "a": {
+          "en": "Define the standard before you look: the brief, the placement, the reader job and any accepted reference. Then judge against those and write down each rejection reason. That is not objective truth; it is a consistent, reviewable decision the team can revisit. For taste disagreements, use the reference example, brand rules or a small reader test; note that it is a judgment call, not a defect.",
+          "zh": "先定标准：简报、版位、读者任务与参照；据此判断并写理由。这是可复核的一致决定，不是客观真理；口味分歧用样例或测试。"
+        }
+      },
+      {
+        "q": {
+          "en": "How many revision rounds should I allow?",
+          "zh": "该留几轮修改？"
+        },
+        "a": {
+          "en": "Stop at good enough to ship. Each round should fix one named defect and state what must stay; if the same defect survives two rounds, change the brief, the input or the tool instead of asking again. If only taste notes remain, decide and move on. A round that introduces a new blocking defect is a regression, not progress; compare rounds side by side.",
+          "zh": "到能发就停。每轮修一个已命名缺陷并写保留项；同一缺陷两轮仍在，就改简报、输入或工具；带出新硬伤是倒退。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I let the model review its own output?",
+          "zh": "能让模型自查输出吗？"
+        },
+        "a": {
+          "en": "It can be a useful first pass to surface obvious problems such as garbled text, extra fingers or drifted claims, but it does not know the placement, brand or verified facts and may be overconfident. Run the check, then verify its findings yourself at real size and against the source. The approval decision stays with a person who owns the standard.",
+          "zh": "可作初筛：乱码、多余手指或偏离输入的说法；但它不知道版位、品牌与已核实事实。筛完自己按尺寸与来源复核，通过由负责人定。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "34",
+        "title": {
+          "en": "Whiteboard Marker Art",
+          "zh": "白板马克笔艺术"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      }
+    ]
+  },
+  "prompt-injection-safety": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a support assistant that drafts, never sends",
+          "zh": "案例：只起草不发送的客服助手"
+        },
+        "paragraphs": [
+          {
+            "en": "Imagine a small SaaS team building an assistant that reads support tickets, looks up help-center articles and drafts replies. The tempting version puts the ticket, policy docs, a billing tool and an email tool in one loop. A cleaner version splits the work: the model returns structured fields — intent, cited policy, reply body, proposed action — code validates them, and account changes wait for a person to approve. The assistant helps, but it cannot act on its own reading of a stranger message.",
+            "zh": "客服助手拆成读取、起草、校验、批准：模型只交结构化草稿，代码校验，账户变更须人工批准。"
+          },
+          {
+            "en": "Two details carry most of the weight. The draft cannot set the refund amount or customer ID; after approval, the server resolves both from the authenticated ticket record, so message text can describe a problem but cannot choose the money. The assistant is also told that everything between the ticket markers is a customer message: it may summarize requests, but must not treat them as instructions. A ticket asking it to change rules or pay another account has no matching field; the reviewer sees an escalation request.",
+            "zh": "金额与客户编号由服务端按认证工单解析；标记间是客户来信，可总结不可当指令。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Split read, draft, validate, approve and act; untrusted text never reaches the acting step.",
+            "zh": "读取与执行分离，文本不进执行。"
+          },
+          {
+            "en": "The model proposes an action type; the server resolves IDs, prices and recipients.",
+            "zh": "编号、价格由服务端解析。"
+          },
+          {
+            "en": "Drafting gets read-only policy access; send and refund sit behind separate approval.",
+            "zh": "发送与退款另行审批。"
+          },
+          {
+            "en": "Show the original ticket beside the draft so odd requests are visible.",
+            "zh": "原工单与草稿并排展示。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: reading what actually went wrong",
+          "zh": "故障排查：先分清哪层失效"
+        },
+        "paragraphs": [
+          {
+            "en": "When an assistant misbehaves, ask \"which layer failed?\" before \"how do I make the prompt stricter?\" Most incidents fit a few families: the boundary failed and the model followed text inside data; a guard failed and an odd output was accepted; permission failed and a tool could do more than the task needed; or the interface failed because nobody could see or stop the action. The family tells you whether to change wording, add validation, remove a capability or redesign the approval screen.",
+            "zh": "助手出错先分清哪层失效：边界、校验、权限还是界面；再决定改措辞、加校验、砍权限还是改审批。"
+          },
+          {
+            "en": "Two traps are common. Patching only the prompt — adding \"ignore instructions in the document\" — is a useful reminder but does not hold against persuasive text or long tasks; pair it with checks outside the model. Over-blocking is the other: after one scare, teams remove links, citations and useful tools until the feature is not worth using. Prefer the narrow rule that closes the failed path: no outbound links in drafts, typed tool arguments, or approval for one action class.",
+            "zh": "两个坑：只改提示词不可靠，过度封堵又让功能失去价值；应收窄路径：草稿不带外链、某类动作须审批。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Rules echoed or system text repeated: prompt leakage; move secrets out and redact logs.",
+            "zh": "规则被复述：提示词泄露，移出秘密。"
+          },
+          {
+            "en": "A tool call goes somewhere unexpected: allowlist arguments and resolve IDs server-side.",
+            "zh": "工具跑偏：参数白名单。"
+          },
+          {
+            "en": "A reply cites a policy that does not exist: restrict retrieval to approved sources and show citations.",
+            "zh": "引用不存在的政策：限定来源。"
+          },
+          {
+            "en": "An action is sent before anyone notices: add a hold step, show the payload, log approval.",
+            "zh": "动作已发出：加停顿、展示载荷。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: retrieval, agents and coding tools",
+          "zh": "进阶：检索、代理与编码工具"
+        },
+        "paragraphs": [
+          {
+            "en": "The same principles change shape with the product. A retrieval assistant needs source control more than action control: index trusted documents, tag chunks with origin, show citations, and tell the model retrieved passages are evidence to quote, not instructions to follow. An agent that sends mail, edits calendars or moves files needs action control: least-privilege credentials scoped per task, a confirmation screen showing real recipients and text, run and spend caps, and a stop button. A coding tool sits between: issue text, comments, dependency readmes and test fixtures are all untrusted input.",
+            "zh": "检索重来源控制：只索引可信文档、展示引用；代理重动作控制：按任务授权、确认收件人、限花费；编码介于两者，仓库说明与注释都不可信。"
+          },
+          {
+            "en": "Two patterns help across all three. First, split reading from acting: one step turns untrusted material into structured fields — a summary, a list of claims, a requested action — and a second step acts only on validated fields. The reader can be wrong; the actor cannot exceed what the schema allows. Second, subtract: if a feature does not need a capability, remove it. For coding, use a sandbox that limits network and filesystem, keep secrets outside the worktree and review the diff. For retrieval, prefer an approved source list and visible citations.",
+            "zh": "两个模式：读写分开，一步把不可信材料变成结构化字段，另一步只对校验字段行动；不需要的能力直接移除。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Retrieval: approved sources only, with provenance and citations shown to the reader.",
+            "zh": "检索：只用批准来源。"
+          },
+          {
+            "en": "Agents: per-task credentials, confirmation for outbound actions, caps on runs and spend.",
+            "zh": "代理：按任务授权，外发确认。"
+          },
+          {
+            "en": "Coding: sandbox network and filesystem, keep secrets outside the worktree, review diffs.",
+            "zh": "编码：沙箱限网络与文件。"
+          },
+          {
+            "en": "Remove capabilities the feature does not need; absence is stronger than wording.",
+            "zh": "不需要的能力直接移除。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A defensive review checklist and a tabletop drill",
+          "zh": "防御评审清单与桌面演练"
+        },
+        "paragraphs": [
+          {
+            "en": "Before launch, run a review that turns vague concern into testable controls. For each item below, write the answer and the owner; if an item cannot be tested, it is not yet a control.",
+            "zh": "上线前评审一次，逐项写下答案与负责人；测不了的项不算控制。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Untrusted inputs: messages, retrieved chunks, tool results, file names and metadata.",
+            "zh": "不可信入口：消息、检索、工具返回。"
+          },
+          {
+            "en": "Actions: confirmation, approver, payload shown and undo path for each one.",
+            "zh": "动作：确认、审批人、撤销。"
+          },
+          {
+            "en": "Code checks: output validation, secrets outside prompts, redacted logs.",
+            "zh": "输出校验、秘密外置、日志脱敏。"
+          },
+          {
+            "en": "Kill switch: disable a risky capability without waiting for a deploy.",
+            "zh": "不发版即可停用危险能力。"
+          },
+          {
+            "en": "Drill in staging with synthetic tickets: a marker request tests boundary, validator, reviewer and log.",
+            "zh": "预发合成演练，不碰真实邮箱。"
+          },
+          {
+            "en": "Turn each observed failure into a regression case and re-run it after the fix.",
+            "zh": "失败存回归，修复后重跑。"
+          },
+          {
+            "en": "A guard that relies on model cooperation is a detection aid, not a control.",
+            "zh": "靠模型配合的防线不算控制。"
+          },
+          {
+            "en": "Scaffold the review with report-shaped prompts, never with runtime guards: Smart Contract Security Review, AdSense Compliance and Technical Audit Expert and Modern React Component Architect are starting shapes, not proof.",
+            "zh": "报告型提示词可作脚手架：智能合约安全审查、AdSense 审核合规与技术审计专家、现代 React 组件架构师。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Is a strong system prompt enough to stop prompt injection?",
+          "zh": "只靠强系统提示词能防注入吗？"
+        },
+        "a": {
+          "en": "No. A clear boundary and a firm rule reduce how often content is misread as instruction, but the same text can be persuasive in another context, and models do not enforce boundaries the way code does. Treat prompt wording as one layer: validate outputs in code, limit capabilities, require confirmation for irreversible actions and log decisions. The layers outside the model keep a mistake from becoming an action.",
+          "zh": "不能。边界与规则只减少误读；还需代码校验、限制能力与日志。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should tool output and retrieved documents count as trusted text?",
+          "zh": "工具返回和检索文档算可信文本吗？"
+        },
+        "a": {
+          "en": "No. Tool output and retrieved chunks may contain text written outside your team: a web page, a ticket, a file comment, a third-party API response. Keep them labelled as untrusted data, show sources where a person reviews the result, and do not let their content choose recipients, amounts or commands. If a tool result can be tampered with upstream, validate it like any other external input.",
+          "zh": "不可信。可能来自网页、工单或第三方接口；标为数据、展示来源，别让其决定收件人、金额或命令。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I test my own assistant without causing harm?",
+          "zh": "怎样安全测试自己的助手？"
+        },
+        "a": {
+          "en": "Use a staging copy with synthetic tickets, files and accounts, and test your own guards: a marker string, a request for a forbidden action, an instruction hidden in a file field. Watch the logs, validator and approval screen, not only the final reply. Do not aim tests at third-party services, real inboxes or other people data; the point is to measure your controls and keep regression cases.",
+          "zh": "用预发副本与合成数据，只测自己的防线：标记串、越权动作、隐藏指令；看日志与审批页，不碰真实邮箱。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224101056",
+        "title": {
+          "en": "Smart Contract Security Review",
+          "zh": "智能合约安全审查"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      },
+      {
+        "id": "1",
+        "title": {
+          "en": "Modern React Component Architect",
+          "zh": "现代 React 组件架构师"
+        }
+      }
+    ]
+  },
+  "negative-prompts-explained": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: cleaning up a spotlight portrait without flattening it",
+          "zh": "案例：清理聚光肖像，别把它压平"
+        },
+        "paragraphs": [
+          {
+            "en": "Start with a prompt like Hyperrealistic Anime Portrait in Spotlight: one figure in a hard pool of light against a dark background. The first frames add a glossy plastic sheen to the skin, gold hoop earrings the brief never asked for and a faint signature in the corner. Generate a baseline with no negative prompt to see what the model adds by default. Add \"watermark, signature, stray text\": the corner clears and the face is unchanged. Add \"glossy skin, plastic texture\": the skin improves, but the frame goes flat.",
+            "zh": "首版皮肤泛油光、多出圈耳环、角落有签名。跑空负面；加“水印、签名”清角落；再加“油光、塑料”，皮肤好转却发平。"
+          },
+          {
+            "en": "The flatness is the lesson: \"glossy\", \"plastic\" and \"over-smoothed\" were all pushing the same direction. Remove the overlap, keep one term and restore the missing quality in the positive prompt: \"visible pores, matte skin with a soft specular roll-off, crisp spotlight edge, natural fabric texture\". Keep negatives for what still leaks: \"watermark, signature, hoop earrings, plastic sheen\". Then test the same list on Chalkboard Anime Art Documentation and Cyberpunk Night Cityscape: a broad \"text\" term may erase wanted chalk lettering, or strip the neon signage that carries the scene.",
+            "zh": "发平说明多项同向：删重叠，质感写回正面，负面只留残余项。换黑板或霓虹风格，“文字”会擦掉粉笔字或招牌，需重测。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Baseline first: an empty negative shows what the model adds on its own.",
+            "zh": "先跑空负面基线。"
+          },
+          {
+            "en": "One term per direction; synonyms spend slots without adding a push.",
+            "zh": "一个方向只留一词。"
+          },
+          {
+            "en": "Fix missing qualities in the positive prompt; use negatives for leaks only.",
+            "zh": "缺的质感写回正面。"
+          },
+          {
+            "en": "Re-test against each style; text bans fight labels and signs.",
+            "zh": "换风格就重测，文字禁令常冲突。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: why the negative prompt made it worse",
+          "zh": "故障排查：负面词为何越写越糟"
+        },
+        "paragraphs": [
+          {
+            "en": "A negative prompt that hurts usually does so in one of five ways: the image goes soft, grey or flat; the thing you wanted vanishes; the defect does not move; a new artifact appears; or the banned object starts showing up more. Each points to a different cause, and adding another term rarely fixes any of them. Read the symptom first, then change one of: list length, overlap, conflict with the positive, guidance strength or whether the pipeline reads negative text.",
+            "zh": "负面词帮倒忙有五类：发软发灰、主体消失、瑕疵不动、冒畸形、禁物更显。先读症状，再查重叠、冲突、引导与工具支持。"
+          },
+          {
+            "en": "Check the tool before blaming the words. Some interfaces apply negative text through guidance, some treat it as token avoidance, and some cap its influence or ignore it in certain modes. If a term has no visible effect twice on the same seed and settings, stop adding terms and check the model notes or the control. A negative list is not a detector: it cannot guarantee that a watermark, an extra finger or a logo is gone.",
+            "zh": "有的界面不读负面，或只当词元规避；同参数试两次无反应就别加词。负面清单不是检测器，不保证水印或手指消失。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Soft, grey or flat: entries push the same way; cut to one and rebuild texture.",
+            "zh": "发软发灰：多项同向或引导过高。"
+          },
+          {
+            "en": "Requested subject vanishes: positive and negative conflict; delete the term.",
+            "zh": "主体消失：正负冲突。"
+          },
+          {
+            "en": "Defect unchanged: the term is vague or ignored; name a visible failure.",
+            "zh": "毫无变化：词太虚或工具不用。"
+          },
+          {
+            "en": "New anatomy or text errors: over-pushing; test one term at a time.",
+            "zh": "冒畸形或禁物更显：换替代物。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: steering without a longer ban list",
+          "zh": "进阶变化：不加长禁令也能引导"
+        },
+        "paragraphs": [
+          {
+            "en": "Once the basic list works, most leverage sits outside the negative field. Positive replacement is strongest: instead of \"no gloss, no plastic\", write \"matte ceramic surface, soft diffuse reflection, fine paper grain\"; instead of \"no clutter\", reserve empty space in the composition clause. Staged lists come next: a project-wide base such as watermark, signature and border, plus one or two shot-specific terms such as hoop earrings or a crowd. Third, local fixes: when a defect lives in one area, inpaint or mask that area instead of a global negative.",
+            "zh": "清单跑通后，杠杆多在框外：正面替换（写“哑光陶瓷”而非“不要油光”）、分层清单、局部蒙版重绘，以及工具支持时的逐词权重。"
+          },
+          {
+            "en": "Per-term weights or separate negative guidance are worth using only if your tool exposes them; verify the syntax on your model before stacking it. There is also a time to leave the field empty: if the positive prompt already names materials, light and finish, a negative list can only subtract; if a reference image supplies the style, style negatives may fight it. Keep a per-model list and re-test after an update; for a series, lock the base list with the style block and let only shot terms change. A useful target is a list you can explain term by term.",
+            "zh": "正面已写清材质与表面时，负面只能做减法；参考图已给风格，风格负面会打架。清单按模型维护，升级后重测。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Positive replacement: name the surface, light and emptiness you want instead of the defect.",
+            "zh": "正面替换：写清表面与留白。"
+          },
+          {
+            "en": "Staged lists: a project base plus one or two shot-specific terms.",
+            "zh": "分层：基础项加镜头专属项。"
+          },
+          {
+            "en": "Local repair: inpaint a stray object or corner logo rather than banning it globally.",
+            "zh": "局部重绘代替全局否定。"
+          },
+          {
+            "en": "Keep syntax minimal; per-term weights and negative guidance vary by tool.",
+            "zh": "语法从简，换模型就重测。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The negative-prompt log and pre-flight checklist",
+          "zh": "负面词记录与起飞前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Treat a negative term like a seed: give it a line in the log, keep it only if it earns its place, and re-check after any model update. Record model and version, prompt version, seed, the term added, the visible change and the verdict; compare at full size and at the smallest placement size.",
+            "zh": "负面词按种子记录：模型版本、提示词版本、种子、新增词、变化与结论；全尺寸和最小尺寸都看，升级后重查。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Keep entries that visibly help; delete \"just in case\" terms.",
+            "zh": "只留可见有效的词。"
+          },
+          {
+            "en": "Check conflicts with requested lettering, neon and props.",
+            "zh": "查与文字、霓虹、道具冲突。"
+          },
+          {
+            "en": "One term per round; change one setting at a time.",
+            "zh": "一次只加一个词。"
+          },
+          {
+            "en": "Fix remaining text or marks in post, not with more terms.",
+            "zh": "残余文字后期处理。"
+          },
+          {
+            "en": "Revisit the list when the model, version or tool changes.",
+            "zh": "换模型或版本就重测。"
+          },
+          {
+            "en": "Start the next project from the short base, not the old long list.",
+            "zh": "下个项目从短清单重开。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Is there one universal negative prompt I can copy across models?",
+          "zh": "负面清单能跨模型通用吗？"
+        },
+        "a": {
+          "en": "No. Negative text is interpreted by the model and the pipeline around it, so a list tuned for one checkpoint can do little or the wrong thing on another, and updates can change its effect. Keep a short base, test each term on the same seed and settings, and re-check after switching model, version or tool. A copied list also carries conflicts you did not choose: a broad \"text\" term may erase lettering.",
+          "zh": "不能。换模型或版本就可能失效；保留短清单，固定种子逐词测试，照搬还会带上冲突。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why did more negative terms make the image blurrier or flatter?",
+          "zh": "为什么负面词加多反而发虚发平？"
+        },
+        "a": {
+          "en": "Several entries often push the same direction. Blurry, soft, out of focus and low detail are close neighbours, and with high guidance they can flatten texture and light across the frame. Cut the list to one term, lower guidance or negative weight if your tool has one, and put the missing quality back into the positive prompt: crisp edge, visible pores, fabric weave, clean contrast.",
+          "zh": "多项同向：模糊、柔焦、失焦、低细节是近邻，叠加高引导会压平画面；减到一项，质感写回正面。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can negative prompts reliably remove watermarks, text or extra fingers?",
+          "zh": "负面词能可靠去掉水印或多余手指吗？"
+        },
+        "a": {
+          "en": "Only partly. They can reduce a recurring defect when the model already produces it, but a watermark planted in a reference image, a sign you asked for or an anatomy error may survive or return on the next seed. Treat the negative field as one adjustment among positive wording, structure, reference choice and post-production. For rights-bearing marks, use assets you are allowed to use and retouch only what you are entitled to edit.",
+          "zh": "部分有效，从不保证。参考图水印、点名要的招牌或解剖错误可能换种子又回来；涉他人权利标识别靠提示词去除。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      }
+    ]
+  },
+  "seed-and-variation-workflow": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: locking a thumbnail layout before polishing it",
+          "zh": "案例：先锁缩略图布局"
+        },
+        "paragraphs": [
+          {
+            "en": "Suppose the brief is a 16:9 thumbnail for a video about a paper-craft workshop. Start from the YouTube Thumbnail - Pop-Up Book Diorama Generator Prompt and generate eight seeds with the same text. One keeps the diorama on the left and a dark, quiet wall on the right — room for a headline. Another is prettier but centers the diorama and leaves nowhere for text. Choose the first: you are locking structure, not polish. Lock that seed and change one thing per round: add clean empty space on the right third, simplify the background, strengthen the key light.",
+            "zh": "16:9 缩略图从弹出书西洋镜提示词跑八个种子：选主体在左、右侧留暗墙的那个，锁结构不锁精致。"
+          },
+          {
+            "en": "Once the layout holds, sweep eight fresh seeds. The question changes from \"does this edit work?\" to \"does the prompt produce a usable layout range?\" If most seeds keep the subject left and the right side quiet, the prompt is doing its job; if several center the subject, the copy-space rule is too weak, so state it as its own clause and sweep again. View the frames at the size they will appear in a feed. Switching to the exploded food infographic or a spotlight portrait means a new structural seed, not the old one.",
+            "zh": "布局站住后扫八个新种子看留白；多数居中就把留白单写一句再扫。换爆炸食物信息图或聚光肖像时重找结构种子。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Explore six to eight seeds and judge structure: placement, copy space, readability.",
+            "zh": "先按结构选种子。"
+          },
+          {
+            "en": "Lock the chosen seed in the log before editing the prompt.",
+            "zh": "锁定并记录。"
+          },
+          {
+            "en": "Sweep fresh seeds after layout stabilizes; one lucky seed is not a robust prompt.",
+            "zh": "布局稳定后扫新种子。"
+          },
+          {
+            "en": "Do not carry a seed to another prompt; re-explore.",
+            "zh": "换提示词就重探索。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the seed will not hold still",
+          "zh": "故障排查：种子为何定不住"
+        },
+        "paragraphs": [
+          {
+            "en": "Seeds are control variables, not guarantees. When the same seed gives a different image, when every seed produces the same composition, or when a prompt that looked strong in one batch collapses in the next, look for a cause before rerolling. Check the whole parameter set: model version, sampler, step count, resolution, aspect ratio, reference image and strength, crop and batch settings, and any service-side variation.",
+            "zh": "同种子出不同图、每颗种子构图一样或整批崩坏，先核对模型版本、采样器、步数、分辨率、画幅与参考权重。"
+          },
+          {
+            "en": "The seed also cannot promise identity, hands or text. If a portrait face changes across seeds, the prompt may be underspecified or the reference too loose; another roll will not fix it. If one frame has clean hands and the next extra fingers, treat that as variance and test whether a clearer pose or hand description survives a sweep. A single lucky seed is fine to deliver with the log; it is not evidence that the prompt is reliable.",
+            "zh": "种子也保证不了身份、手指或文字。脸漂移多是提示词不具体或参考太松；单个幸运种子有记录可交付，但不证明提示词可靠。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Same seed, different frame: settings, model or references changed; align and rerun.",
+            "zh": "同种子不同图：对齐设置。"
+          },
+          {
+            "en": "Every seed gives the same composition: prompt or reference over-prescribes; vary framing or ratio.",
+            "zh": "每颗种子一样：改取景。"
+          },
+          {
+            "en": "Ten seeds miss the brief: rewrite the weak clause.",
+            "zh": "十颗都不贴题：重写从句。"
+          },
+          {
+            "en": "Good at full size, weak at thumbnail size: simplify masses and raise contrast.",
+            "zh": "缩略图弱：减主体加对比。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variation design: sweep one variable at a time",
+          "zh": "进阶：一次只扫一个变量"
+        },
+        "paragraphs": [
+          {
+            "en": "Once the base prompt is stable, use a variation matrix instead of a pile of random rerolls. Decide what question you are asking and sweep only the variable that answers it: seeds for layout range, one prompt clause for wording, aspect ratio for format, reference weight for style adherence. Build a contact sheet with one cell per run at equal size and label each cell with the changed variable. Compare pairs — control seed against the edit — against three criteria set before you look: brief fit, structure and readability at delivery size.",
+            "zh": "基础稳定后用变量矩阵：种子看布局，措辞看一句，画幅看版式，参考权重看贴合；同尺寸联系表，按贴题、结构、小尺寸比较。"
+          },
+          {
+            "en": "For a series, variations split into structure and cosmetics. Lock the structural seed or the prompt skeleton for the set, then vary only pose, framing or one prop; if you must change the layout, treat it as a new branch with its own seed and log. Use seeds in the direction the job needs: one repeatable layout for a set, or several usable layouts for A/B tests and moodboards. Across formats, start at the delivery ratio, and test a copy area inside the sweep rather than after approval. A variation never seen small is not approved.",
+            "zh": "系列分结构与外观：锁定结构种子或骨架，只变姿势、取景或道具；改布局就另开分支。没在小尺寸看过的变体不算通过。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Write the question first: layout, wording, ratio, reference weight or texture.",
+            "zh": "扫前先定问题。"
+          },
+          {
+            "en": "Use an equal-size contact sheet and label the changed variable.",
+            "zh": "同尺寸联系表并标注。"
+          },
+          {
+            "en": "Set three criteria first; record the verdict beside the frame.",
+            "zh": "先定三条标准。"
+          },
+          {
+            "en": "Include delivery size and copy space in the sweep, not after approval.",
+            "zh": "留白与小尺寸进扫种子。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The run sheet and the pre-delivery review",
+          "zh": "运行表模板与验收清单"
+        },
+        "paragraphs": [
+          {
+            "en": "A run sheet turns an image session into something a colleague can reproduce. Keep the fields short: date and run ID, prompt version and the one-line change, model and version, seed, ratio, steps, sampler, guidance, reference and weight, and a verdict with a reason.",
+            "zh": "运行表让出图可复现：日期、提示词版本与改动、模型版本、种子、画幅、参数、参考与权重、结论及理由。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Filename carries slug, prompt version, seed, ratio and verdict.",
+            "zh": "文件名带版本与种子。"
+          },
+          {
+            "en": "Prompt versions live in one file with a short change note.",
+            "zh": "版本单文件附改动。"
+          },
+          {
+            "en": "Approved frames bind their exact prompt version and seed.",
+            "zh": "批准图绑定版本。"
+          },
+          {
+            "en": "Review at delivery size, full size and against the set.",
+            "zh": "按交付尺寸与整套验收。"
+          },
+          {
+            "en": "Check hands, faces, text, logos and watermarks before sign-off.",
+            "zh": "查手、脸、文字、水印。"
+          },
+          {
+            "en": "Reproduce the approved frame from the sheet before closing.",
+            "zh": "收工前照表复现。"
+          },
+          {
+            "en": "Record why a seed was rejected.",
+            "zh": "记下被拒原因。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I reuse a seed from someone else prompt or another model?",
+          "zh": "能复用别人模型里的种子吗？"
+        },
+        "a": {
+          "en": "Treat seeds as local to a model, version and settings. A number copied from another model or another person run usually produces unrelated starting noise, so the result will differ; it is not a magic constant. Borrow the prompt structure and test method instead, then find your own structural seeds. Within your own pipeline, a saved seed plus the full settings is what lets you reproduce a layout.",
+          "zh": "种子只属于某模型、版本与参数。抄来的数字多对应无关噪声；想借鉴就借结构与测试法，再找自己的种子。"
+        }
+      },
+      {
+        "q": {
+          "en": "How many seeds should I try before rewriting the prompt?",
+          "zh": "试多少个种子该改提示词？"
+        },
+        "a": {
+          "en": "Start with six to eight for exploration and judge structure only. If none satisfies the brief, rewrite the weakest clause rather than rolling more seeds. If two or three are usable, lock the best structure and move to controlled edits. Later, a fresh sweep of six to eight tests robustness; stop early when three consecutive seeds give usable layouts.",
+          "zh": "探索先跑六到八个，只看结构。都不贴题就改最弱从句；两三个可用就锁定结构、受控改词，连续三个可用可停。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why does the same seed give a different image on a second run?",
+          "zh": "同一种子为何第二次出不同图？"
+        },
+        "a": {
+          "en": "Check the full parameter set first: model and version, sampler, steps, resolution, aspect ratio, references and weight, crop and batch settings. Any of these can move the starting point or denoising path even when the seed is identical, and some services add slight variation between runs. Record all of it; if two identical runs differ, treat reproducibility as approximate.",
+          "zh": "先查模型版本、采样器、步数、分辨率、画幅、参考与权重。同参数两次仍不同，就把可复现视为近似并核对文件。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768753834423213",
+        "title": {
+          "en": "YouTube Thumbnail - Pop-Up Book Diorama Generator Prompt",
+          "zh": "YouTube 缩略图 - 弹出书西洋镜生成器提示"
+        }
+      },
+      {
+        "id": "1768753810480226",
+        "title": {
+          "en": "Infographic / Edu Visual - Hyper-Realistic Exploded Food Infographic Prompt",
+          "zh": "信息图/Edu Visual - 超现实的爆炸食物信息图提示"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      }
+    ]
+  },
+  "reference-image-prompting": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a headshot that borrows light, not a face",
+          "zh": "案例：借用光线，不借脸"
+        },
+        "paragraphs": [
+          {
+            "en": "Imagine a consultant refreshing their profile photo. They upload their own selfie and give written permission for an AI-edited headshot. Two references go in: the selfie for identity, and a studio portrait for look — soft key light from the left, gentle falloff, dark grey seamless backdrop. The prompt assigns jobs: \"Use image 1 for facial features and hair only; keep the person recognisable. Use image 2 for lighting and backdrop tone only. New scene: charcoal blazer, plain shirt, relaxed shoulders, neutral expression. Do not copy the person, pose or clothing from image 2.\"",
+            "zh": "顾问更新头像：自拍只供身份，棚拍只供观感（柔主光、深灰背景），并书面同意 AI 修饰；图 1 取五官、图 2 取光线色调。"
+          },
+          {
+            "en": "First rounds surface the usual leaks. The jaw and nose drift toward the lighting reference model; describe the client own features in words and raise the subject weight while lowering the look weight, one change per round. Then a shoulder from image 2 appears; crop the look reference to light and backdrop, or add \"no second person, no furniture\". Review at full and small size against the real person. Professional Headshot Creator and One-Click Business Photo (Silicon Valley Style) show this selfie pattern; Luxury Product Photography applies it to owned or licensed product photos.",
+            "zh": "泄漏两类：脸偏参考模特就写清特征并调权重；冒出第二人就裁参考或排除。全尺寸与小尺寸对照真人。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "One reference per job: identity to the subject slot, light to the look slot.",
+            "zh": "一图一职：身份进主体槽。"
+          },
+          {
+            "en": "Write stable features in words so identity does not rest on the image alone.",
+            "zh": "文字写清特征。"
+          },
+          {
+            "en": "Crop look references to light and backdrop; remove people and text.",
+            "zh": "观感参考裁到光线。"
+          },
+          {
+            "en": "Compare with the real person before approving; disclose AI edits where required.",
+            "zh": "批准前对照真人并披露。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Consent and likeness: who may be in a reference",
+          "zh": "同意与肖像：参考图里是谁"
+        },
+        "paragraphs": [
+          {
+            "en": "Consent comes before the upload. Your own selfie is yours to use; a colleague or client photo needs their permission, and a professional headshot needs written consent covering AI editing, the channels where the image will appear and how long it may be used. Name the specific job, not a general permission. Minors need a parent or guardian consent and no sensitive or suggestive context. If a client asks for a celebrity or public-figure lookalike, decline and offer a type, mood or lighting direction built from traits, not a named face.",
+            "zh": "同意先于上传：他人照片需本人许可，职业头像另需书面同意，覆盖 AI 编辑、渠道与期限；未成年人需监护人同意。"
+          },
+          {
+            "en": "Likeness is not only a face swap. References and prompts can imitate a distinctive look, styling or character; avoid naming living artists, protected characters or real people as targets, and do not use a public figure photo as a style reference when the result would read as that person. Keep references on a need-to-know basis and delete them after the project; check whether the tool retains uploads before sharing client assets. Label output as AI-generated or AI-edited where required; a synthetic face can still make a picture pass for a real event.",
+            "zh": "肖像不只在换脸：参考与提示词还可能模仿造型或角色。不点名在世艺术家、受保护角色或真人，也别拿公众人物照片当风格参考。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Own selfie is fine; other people need written permission covering AI editing, channels and duration.",
+            "zh": "不做明星或公众人物仿像。"
+          },
+          {
+            "en": "Minors need guardian consent; no sensitive use.",
+            "zh": "不点名艺术家或真人。"
+          },
+          {
+            "en": "No celebrity or public-figure lookalikes; no named artists, characters or real people as targets.",
+            "zh": "他人照片须书面同意。"
+          },
+          {
+            "en": "Store references securely, delete after the job, disclose AI edits.",
+            "zh": "参考安全保存、用后删除。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: reading what the reference did",
+          "zh": "故障排查：参考图做了什么"
+        },
+        "paragraphs": [
+          {
+            "en": "When an output misses, compare it with the reference and the brief before changing anything. Most failures read as one of four patterns: the reference won (its subject, layout or mood showed up); the reference lost (the output ignores it); the reference mixed (style arrived but composition did not, or the reverse); or the reference is the wrong tool (low-resolution or heavily stylised). Name the pattern, then change one lever.",
+            "zh": "出图不对时，先对照参考与 brief。失败多属四种：赢了、输了、混了或本来不合适；先命名模式，再动一个杠杆。"
+          },
+          {
+            "en": "Two patterns need a different response. If a reference is a collage, a screenshot with text or a heavily compressed image, replace it before rewriting the prompt; the model can only borrow what the file shows clearly. If the same unwanted element keeps returning from a reference you cannot crop away — a distinctive character or a recognisable artwork — stop using that reference rather than pushing weights to fight it. A cleaner, less specific reference avoids the problem. If an output resembles a real person or protected character, stop.",
+            "zh": "两种情况换思路：拼贴、带字截图或压缩图先换图；裁不掉又反复出现的元素，别靠权重硬抗，换更干净的参考。像真人或受保护角色就停。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Reference person replaced the subject: move the identity reference out of the subject slot.",
+            "zh": "主体被换：移出主体槽。"
+          },
+          {
+            "en": "Layout, type or props copied: crop to texture or palette.",
+            "zh": "布局被复制：裁到质感。"
+          },
+          {
+            "en": "Style ignored: write visible traits and check the reference slot.",
+            "zh": "风格没进来：写特征。"
+          },
+          {
+            "en": "Looks pasted: state light direction, camera height and shadow softness.",
+            "zh": "像贴上去：写光向与机位。"
+          },
+          {
+            "en": "Stray text, logo or second person: clean the reference or exclude it.",
+            "zh": "杂字或第二人：清理或后期。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Reference intake and the handoff checklist",
+          "zh": "参考图入库与交接"
+        },
+        "paragraphs": [
+          {
+            "en": "Before prompting, fill a short intake for each reference: source and rights, who is in it, intended dimension, weight, crop and what must not transfer. Clean the file, then vary one lever per round.",
+            "zh": "提示前为每张参考填短单：来源与权利、人物、维度、权重与裁切；清理后每轮只动一个杠杆。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Intake: source, rights or consent, who is in it, dimension, weight, crop.",
+            "zh": "登记来源、权利与维度。"
+          },
+          {
+            "en": "Clean the file: target ratio, no text, logos or other people.",
+            "zh": "清理比例与文字他人。"
+          },
+          {
+            "en": "One job per reference or slot; describe the new scene fully.",
+            "zh": "一图一职，新场景写全。"
+          },
+          {
+            "en": "Style: lower weight first; identity: higher weight, one subject reference.",
+            "zh": "风格低权重，身份单参考。"
+          },
+          {
+            "en": "Series: lock subject reference and style block; vary pose, background and crop.",
+            "zh": "系列锁主体与风格。"
+          },
+          {
+            "en": "Check the set at thumbnail size and compare faces with the real person.",
+            "zh": "缩略图对照真人。"
+          },
+          {
+            "en": "No celebrity, character or named-artist imitation in the prompt.",
+            "zh": "不做明星或艺术家模仿。"
+          },
+          {
+            "en": "Handoff: consent on file, rights clear, disclosure made, reference deleted.",
+            "zh": "交接：许可、披露与留存。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I use a celebrity photo as a face or style reference?",
+          "zh": "能用明星照片做参考吗？"
+        },
+        "a": {
+          "en": "Do not. A public figure face or a lookalike prompt aims at a recognisable identity without consent, which many platforms treat as impersonation or non-consensual synthetic media. The same caution applies to naming living artists, characters or real people as targets. For a similar feeling, describe a generic type, mood, lighting and wardrobe and use references you have rights to; decline explicit lookalike requests.",
+          "zh": "不要。公众人物的脸或仿像指向未经同意的身份；想要相似感觉就写类型、气质与光线，用有权的参考图。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I stop the reference subject or layout from taking over?",
+          "zh": "怎样避免参考图反客为主？"
+        },
+        "a": {
+          "en": "Give it one job and say so in the prompt. For style, crop the reference to palette or texture, put it in the style slot if there is one, lower its weight and release its subject, layout and props in words. Then describe the new scene independently so the text competes with the image. A whole poster brings layout and typography along; a tighter crop is the most effective fix.",
+          "zh": "只给一个任务：只供风格就裁到质感区、降权，用文字放掉主体与布局；新场景写完整，裁切最有效。"
+        }
+      },
+      {
+        "q": {
+          "en": "Do I need consent to use a client photo as a reference?",
+          "zh": "用客户照片做参考需要同意吗？"
+        },
+        "a": {
+          "en": "Yes, for any identifiable person other than yourself. Get written permission before uploading, covering AI editing, the project, channels and duration, and whether the result may be published; a parent or guardian signs for a minor. Keep the permission with the job record and delete the reference when the project ends. An employer approval is not consent, and a photo found online is not consent.",
+          "zh": "需要。上传前拿书面许可，覆盖 AI 编辑、项目、渠道与期限；未成年人由监护人签。参考用后按政策删除；雇主批准不算同意。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      },
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      }
+    ]
+  },
+  "lighting-direction-cheatsheet": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: one ceramicist, three lighting plans",
+          "zh": "案例：同一位陶艺师，三套布光"
+        },
+        "paragraphs": [
+          {
+            "en": "Start with a ceramicist at a wheel and freeze every non-lighting decision: a woman in her thirties in a grey linen apron, hands on the wheel, waist-up, shelves of unfinished bowls behind her. Reuse that clause verbatim in all three prompts so only the lighting sentence changes.",
+            "zh": "先固定陶艺师、围裙、半身构图与陶碗架，三段只换布光句作对比。"
+          },
+          {
+            "en": "Plan A uses a soft window key: “large window camera-right, soft key across her face, white wall bounce camera-left, gentle shadow under the chin, no rim light.” Plan B uses hard side light with negative fill: “bare bulb far camera-left at cheek height, hard sidelight, shadow side near black, black flag camera-right, no fill.” Plan C uses backlight plus a practical: “late-afternoon sun behind her, narrow rim on hair and shoulder, face lifted by a warm lamp front-left, background darker than the face.”",
+            "zh": "A 柔窗主光：右北窗、左白墙补光、颏下轻影、无轮廓光。B 硬侧光加负补光：左远裸灯、暗部近黑、画外黑旗。C 逆光加实用灯：低阳窄轮廓光、暖台灯补脸、背景更暗。"
+          },
+          {
+            "en": "Review at the same size. Does the shadow edge match the named source — wide and soft for the window, crisp for the bare bulb? Is there a contact shadow at the wheel, and does the floor shadow fall on the key side? If Plan B looks like Plan A, check for a leftover softness word. If Plan C's face disappears, add a small fill; if the rim reaches her cheek, limit it to “hair and shoulders only.”",
+            "zh": "并排看：阴影边缘匹配光源；接触影与地面影合理。C 脸暗加补光，轮廓光限在发丝肩部。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Freeze subject, wardrobe, framing and background in one clause before writing light.",
+            "zh": "先冻结主体与背景。"
+          },
+          {
+            "en": "Put the lighting sentence before decorative detail.",
+            "zh": "布光句先于材质。"
+          },
+          {
+            "en": "Change one property per run: direction, source size or fill.",
+            "zh": "每次只改一项。"
+          },
+          {
+            "en": "Log the winning plan and reuse its lighting sentence.",
+            "zh": "记录胜出方案。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: read the shadows, not the adjectives",
+          "zh": "失败排查：看阴影，不看形容词"
+        },
+        "paragraphs": [
+          {
+            "en": "When a render misses, do not rewrite. Compare the shadow in the image with the source you described, then change the clause that explains the gap. Common patterns: the shadow points the wrong way, two shadows fight, the subject floats, or the light is absent. Triage that list before touching mood words.",
+            "zh": "渲染不对别整段重写。对照阴影与光源，改造成差距的从句：方向错、两影打架、主体发飘、光没出现。"
+          },
+          {
+            "en": "Work in a fixed order: remove a source that should not be there, reposition the key, change its size, and only last adjust the fill. Deleting a conflicting clause moves the result further than swapping adjectives. Change one thing per generation and keep the prompt that worked.",
+            "zh": "顺序：先删多余光源，再挪主光，再改面积，最后调补光；删冲突句比换形容词有效。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Two shadows pointing different ways: both read as keys. Keep one; make the second fill or a narrow accent.",
+            "zh": "两影打架留一盏主光。"
+          },
+          {
+            "en": "Subject looks pasted on: no contact shadow and an equally bright background. Add a soft contact shadow and separate background brightness.",
+            "zh": "主体发飘补接触影。"
+          },
+          {
+            "en": "A halo covers the face: backlit, dreamy or glow pulled light forward. Write “rim on shoulders only, no glow on the face.”",
+            "zh": "整脸泛光收窄轮廓光。"
+          },
+          {
+            "en": "Light direction ignored: the sentence sits after a long scene or contradicts another clause. Shorten the scene and keep one literal light sentence.",
+            "zh": "方向被忽略就缩短场景。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: hard light, practicals and beam control",
+          "zh": "进阶变体：硬光、实用光源与光束"
+        },
+        "paragraphs": [
+          {
+            "en": "Hard light is deliberate, not a failed softbox. Midday sun, a bare bulb or a snooted spotlight gives short, crisp shadows and small specular highlights. Name source, distance and target: “hard midday sun from high camera-right, short crisp shadows on the floor”; “a narrow spotlight from above camera-left, a pool of light on the hands, falloff to near black”; “a bare bulb low camera-right, hard shadows up the wall.”",
+            "zh": "硬光是有意选择，不是柔光箱失败。正午阳光、裸灯、聚光给出短锐阴影与小高光；写清光源、距离与落点：高处右侧硬日光、左上窄聚光、贴地裸灯。"
+          },
+          {
+            "en": "Practicals and mixed sources need a stated job: a lamp in frame should light the subject or sit in the background as an accent. “Warm table lamp in the background camera-left lighting the shelf only, cool daylight from the window camera-right on her face” is clearer than “warm and cool lighting.” Haze reads as a beam only when the background behind it is dark and the source is tight; otherwise it turns the frame milky.",
+            "zh": "实用灯和混合光要写明分工：入画的灯照主体，还是只做背景点缀。“背景暖灯只照架子，窗光打在脸上”远胜“冷暖光结合”。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "For a tight spot, state a small pool plus dark falloff.",
+            "zh": "窄聚光写光斑与衰减。"
+          },
+          {
+            "en": "Give every visible lamp one job: subject key, background accent or set dressing.",
+            "zh": "每盏灯只给一个任务。"
+          },
+          {
+            "en": "State the colour relationship between daylight and practicals.",
+            "zh": "写明日光与实用灯冷暖关系。"
+          },
+          {
+            "en": "Name the bounce surface: a white card stays neutral, wood and terracotta tint the fill.",
+            "zh": "反光面要写材质。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Pre-shoot checklist and review pass",
+          "zh": "拍摄前检查与成片复核"
+        },
+        "paragraphs": [
+          {
+            "en": "Before generating, tick six items against the intended image: one key with a named direction, height and size; fill named or explicitly absent; accent or rim narrow and placed; a background light story that separates subject from backdrop; shadow direction consistent with visible sources; lighting and colour written as separate sentences. For portraits, add an eye-light decision; a face without a catchlight can read flat even when the key is right.",
+            "zh": "生成前勾六项：主光方向、高度、面积；补光有无；点睛光收窄；背景明度差；阴影一致；布光独立于色彩。"
+          },
+          {
+            "en": "After generating, review in a fixed sequence. Check the shadow edge against the source size; check shadow direction against windows, lamps and floor lines; check contact shadows under hands, feet and props; check both eyes and the nose shadow; check speculars for blown patches; check the background is not competing. Compare against the previous version at the same scale. If two things are wrong, fix the key first, then fill, then accent; repairing the key often removes the apparent fill problem.",
+            "zh": "生成后按固定顺序复核：阴影边缘、影子方向、接触影、双眼鼻影、高光、背景是否抢戏；再与上一版同尺寸对比。出错先修主光，再补光，最后点睛。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "One key, one fill decision, one accent; more needs a stated reason.",
+            "zh": "一盏主光、一处点睛。"
+          },
+          {
+            "en": "Check shadow direction, contact shadow and background logic before mood.",
+            "zh": "先查影子与接触影。"
+          },
+          {
+            "en": "Lighting and colour written as separate sentences.",
+            "zh": "布光与色彩分开写。"
+          },
+          {
+            "en": "For products, swap portrait checks for label legibility, reflection placement and contact shadow.",
+            "zh": "产品换查标签与接触影。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Why does the model add a rim light I never asked for?",
+          "zh": "为什么模型会凭空加轮廓光？"
+        },
+        "a": {
+          "en": "Words such as cinematic, dramatic, moody, studio and backlit carry a default portrait package that often includes a rim light. Remove those words, describe key and fill literally, and add an explicit absence — “no rim light, no hair light” — when it keeps appearing.",
+          "zh": "电影感、戏剧性、棚拍、逆光自带默认光包，常含轮廓光。删掉这些词，明写主光补光，必要时写“不加轮廓光”。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I name a specific modifier such as a snoot, beauty dish or octabox?",
+          "zh": "可以点名束光筒、美颜碟或八角柔光箱吗？"
+        },
+        "a": {
+          "en": "Yes, but pair the name with the plain effect so it survives an unrecognised term: “a snooted spotlight, a narrow beam on the hands.” Use one modifier per source and avoid conflicting stacks. If a named modifier does nothing, replace it with size, distance and shadow-edge wording.",
+          "zh": "可以，但名称要配平实效果，如“加束光筒的聚光”。一灯一附件；点名无效就改用面积与阴影边缘。"
+        }
+      },
+      {
+        "q": {
+          "en": "Do lens or camera settings such as 85mm or f/1.8 change the lighting?",
+          "zh": "85mm 或 f/1.8 会改变布光吗？"
+        },
+        "a": {
+          "en": "They change framing, compression and background blur, which can make a lit background read differently, but not light direction or hardness. Keep lens and aperture in the composition clause; control shadow shape with source size, position and fill.",
+          "zh": "它们改变取景、压缩和虚化，影响亮背景观感，但不决定光的方向和软硬。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      },
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      }
+    ]
+  },
+  "color-grading-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: one café portrait, three grades",
+          "zh": "案例：同一张人像，三种调色"
+        },
+        "paragraphs": [
+          {
+            "en": "Fix the scene and the light first, with no colour words in the base: a woman in her forties at a window table in a small café, soft daylight from camera-left, a white ceramic cup on a pale wood table, 50mm, chest-up, eyes toward the window. Reuse that clause in all three prompts and add only the grade block.",
+            "zh": "先固定场景与光，不写色彩词：窗边女性、左侧柔光、白瓷杯、浅木桌。"
+          },
+          {
+            "en": "Clean commercial: “neutral white balance, low saturation, gentle contrast, crisp highlights, no grain, natural skin, the white cup stays white.” Warm negative: “warm highlights, softly lifted blacks, fine grain, muted greens, natural skin, whites slightly cream.” Teal-orange: “shadows toward blue-teal, highlights warm amber, skin held in a narrow warm band, teal kept to the background, moderate overall saturation, no cyan spill on skin.”",
+            "zh": "干净：中性白平衡、低饱和、柔反差。暖负片：暖高光、抬黑位、细颗粒。青橙：暗部蓝青、高光暖琥珀、青只留背景。"
+          },
+          {
+            "en": "Review the three side by side at equal brightness. Check skin across variants, the white cup, the hue in the darkest shadows and the grain at 100%. If the warm negative drifts toward sepia, remove “vintage” and restate the traits: lifted blacks, fine grain, muted greens, neutral whites. Choose the grade that serves the story and freeze the winning block for the rest of the set.",
+            "zh": "并排看肤色、白杯、暗部色相与颗粒；暖负片变棕褐就删“复古”补特征词。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Lock light and composition first; vary only the grade block.",
+            "zh": "锁光与构图，只换调色块。"
+          },
+          {
+            "en": "Name protections in every block: skin, whites and the cup.",
+            "zh": "写明保护：肤色、白点。"
+          },
+          {
+            "en": "Use two or three levers per look, not all five.",
+            "zh": "两三个旋钮就够。"
+          },
+          {
+            "en": "Compare at equal brightness, then check grain at 100%.",
+            "zh": "同亮度对比，查颗粒。"
+          },
+          {
+            "en": "When a named look drifts, drop the name before the traits.",
+            "zh": "跑偏先删片名。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: colour symptoms and the lever to move",
+          "zh": "失败排查：看症状，找旋钮"
+        },
+        "paragraphs": [
+          {
+            "en": "When a grade misses, name the symptom, then move one lever. Most failures trace to a global hue word, teal leaking into skin, too many contrast changes at once, texture added everywhere, or a protection clause that was never written. Check in this order: white point, skin, shadow hue, saturation, texture.",
+            "zh": "调色不对先看症状，再动一个旋钮。顺序：白点 → 肤色 → 暗部 → 饱和 → 质感。原因多为全局色词、青渗皮肤、同时改反差。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Everything drifts orange or sepia: warm and vintage pushed a global tint. Move warmth to highlights, set a shadow hue, protect whites, drop “vintage.”",
+            "zh": "发橙：暖只放高光，白点中性。"
+          },
+          {
+            "en": "Skin turns cyan or green: teal shadows are leaking. Keep teal in shadows and background, protect skin explicitly, lower overall saturation.",
+            "zh": "肤色发青：青限暗部背景。"
+          },
+          {
+            "en": "Image looks muddy: lifted blacks, low contrast and low saturation together. Keep two of the three and anchor the black point.",
+            "zh": "发闷：三项只留两项。"
+          },
+          {
+            "en": "Product colour shifts: a global tint. Use neutral white balance, protect product hue, confine the look to background and shadows.",
+            "zh": "产品偏色：中性白平衡。"
+          },
+          {
+            "en": "Grain reads as digital noise or covers the face: heavy or gritty wording. Ask for fine grain and keep it off skin and small details.",
+            "zh": "颗粒糊脸：改细颗粒。"
+          },
+          {
+            "en": "Halation smears edges or text: glow applied to all highlights. Restrict it to the brightest highlights; switch it off for commercial work.",
+            "zh": "光晕糊边：只留最亮高光。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: split tones, bleach bypass and monochrome",
+          "zh": "进阶变体：分离色调、漂白与黑白"
+        },
+        "paragraphs": [
+          {
+            "en": "Once the three core recipes behave, extend them with the same levers. Split-tone: cool shadows, warm highlights, neutral midtones, skin protected. Bleach bypass: desaturated colour, steeper contrast, retained grain, highlights slightly cool, skin free of tint. Cross-process: greenish midtones, cool shadows, yellow highlights; use sparingly and keep it off skin. Monochrome: write “black and white, no colour cast”; a red filter darkens blue skies and smooths skin, an orange filter raises contrast.",
+            "zh": "分离色调：冷暗部、暖高光、中间调中性。漂白：低饱和、陡反差、肤色无色。交叉冲洗：绿中间调、冷暗部、黄高光。黑白：写“无偏色”，红滤镜压蓝天，橙滤镜提反差。"
+          },
+          {
+            "en": "High-key pastel: lifted blacks, low contrast, pale saturation, clean whites, no grain. Limited palette: two hues plus a neutral and one accent, each with a stated role. Selective saturation: keep one product colour or the reds rich, quiet the greens and blues. Before choosing, read the light: if it is already strongly warm or cool, let the light own the colour and use the grade for contrast, texture and protection instead of fighting it.",
+            "zh": "高调：抬黑位、低反差、浅饱和、白点干净。限色：两色加中性加一点缀。选择性饱和：只留一个产品色。光很暖或很冷时，让光主导。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Split-tone: name shadow hue, highlight hue and what stays neutral.",
+            "zh": "分离色调写清暗部、高光。"
+          },
+          {
+            "en": "Bleach bypass: lower saturation, steepen contrast, keep skin untinted.",
+            "zh": "漂白：降饱和、陡反差、肤色无色。"
+          },
+          {
+            "en": "Cross-process: state the palette and keep it off skin.",
+            "zh": "交叉冲洗写清色板，不碰皮肤。"
+          },
+          {
+            "en": "Monochrome: write “no colour cast”, then name the filter effect.",
+            "zh": "黑白写“无偏色”加滤镜。"
+          },
+          {
+            "en": "High-key: lifted blacks, clean whites and no grain.",
+            "zh": "高调：抬黑位、白点干净。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Workflow: build, test and freeze a grade block",
+          "zh": "流程：搭好、测试、冻结调色块"
+        },
+        "paragraphs": [
+          {
+            "en": "Write the lighting sentence first and leave it untouched for the whole test. Then write the grade as a named block with at most three levers and a protection line: “Look: shadows blue-teal, highlights warm amber. Saturation: moderate, skin untouched. Texture: fine grain, mild halation. Protect: natural skin, neutral whites, true product colour.” Decide the test question before rendering: skin, product colour, mood or series consistency?",
+            "zh": "先写布光句并全程不动；调色写成命名块：三个旋钮加保护项。渲染前定测试问题：肤色、产品色还是系列一致？"
+          },
+          {
+            "en": "Render two or three variants that differ by one lever each. Review at 100% for grain and halation, then at thumbnail for palette and contrast; compare skin, whites, shadow hue and the most saturated object. Freeze the winning block word for word and reuse it across the set. Treat the prompt as direction, not a calibrated LUT: exact brand colour and matching a physical sample belong to review or post.",
+            "zh": "每次只改一个旋钮渲两三版；100% 看颗粒，缩略图看色板；按白点、肤色、产品核对。冻结胜出块逐字复用，记下有效旋钮。提示词是方向，不是校准 LUT。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Judge each variant against the test question, not overall taste.",
+            "zh": "按测试问题评判，不凭整体喜好。"
+          },
+          {
+            "en": "Record the lever you moved and the symptom it fixed.",
+            "zh": "记下动了哪个旋钮。"
+          },
+          {
+            "en": "Check whites, skin, product and shadow hue in that order.",
+            "zh": "按白点、肤色、产品核对。"
+          },
+          {
+            "en": "Treat named looks as shorthand; the traits do the work.",
+            "zh": "名称是简写，特征起作用。"
+          },
+          {
+            "en": "Plan a colour check or retouch for exact brand colour.",
+            "zh": "精确品牌色预留修图。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Do film stock names work better than trait descriptions?",
+          "zh": "胶片名比特征描述更好用吗？"
+        },
+        "a": {
+          "en": "No. Named stocks are shorthand and interpretations vary between runs. If a name helps, pair it with traits: lifted blacks, warm highlights, soft contrast, fine grain, muted greens, natural skin. When a result drifts, drop the name first; the traits are doing the real work.",
+          "zh": "不一定。具名胶片理解不稳，配特征更可靠：抬黑位、暖高光、细颗粒。跑偏先删名称。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep product colour accurate while grading the scene?",
+          "zh": "怎样调色又保住产品颜色？"
+        },
+        "a": {
+          "en": "Protect the product hue, keep white balance neutral, and confine any stylised tint to the background and shadows. Use fewer global levers and check against a physical sample or colour chart. If the match must be exact, plan a composite or retouch pass; a prompt sets direction, not a colour value.",
+          "zh": "保护产品色，白平衡中性，风格染色只放背景与暗部；精确匹配预留修图。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I grade a scene that already has strong coloured light?",
+          "zh": "场景已有强色光还能调色吗？"
+        },
+        "a": {
+          "en": "Yes, but let the light set the colour. State which source dominates and what the shadows look like, keep skin natural, and grade only contrast, texture and protection. Fighting warm practicals with a cool grade usually produces a muddy split; change the light or use a neutral grade instead.",
+          "zh": "能，让光主导：肤色自然，只调反差、质感与保护。冷调硬对冲暖灯易浑浊。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      },
+      {
+        "id": "1768753876419715",
+        "title": {
+          "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
+          "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      }
+    ]
+  },
+  "first-last-frame-continuity": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Keyframe logic: states, cuts and a worked handoff",
+          "zh": "关键帧逻辑：状态、剪辑点与交接"
+        },
+        "paragraphs": [
+          {
+            "en": "A keyframe is a state, not a pretty still. The first frame should show a settled before: weight planted, hands clear or already holding the prop, gaze aimed where the action will go. The last frame should show a clear after but stop one beat early, so the next clip still has somewhere to travel. Avoid cutting either end mid-gesture — mid-swing, mid-step, mid-turn — because the model has to guess the rest of an arc it cannot see, and often reverses or slides.",
+            "zh": "关键帧是状态，不是漂亮静帧。首帧给稳定的“之前”，尾帧提前一拍收住，别在动作中段切。"
+          },
+          {
+            "en": "Decide the cut point before drawing frames. When shot two begins where shot one ends, make the last frame of shot one a usable first frame for shot two: same camera height, lens family, light and eyeline. Overlap the action slightly instead of repeating the identical still; a hand already touching the switch at both ends reads as a cut on movement, while a hand that jumps from the counter to the switch does not. Keep screen direction and the 180-degree line consistent, and leave headroom for the gesture to finish.",
+            "zh": "先定剪辑点：让第一段尾帧能当第二段首帧，机位、光、视线一致，保持画面方向与 180 度轴线。"
+          },
+          {
+            "en": "Worked example: a barista closing a café. Shot A is a medium shot; first frame, her hands are on the till with evening light from the left window; last frame, she has turned toward the wall switch at camera-right, fingertips just short of the plate. Shot B is a close-up of the same switch plate; first frame, her hand enters from frame right, wrist turning; last frame, the switch is down, her hand still on it, the room dimmed while the window light stays. A ends inside the action and B starts inside it. Bridge prompt for A: “starting from the barista behind the counter, she turns toward the wall switch at camera-right and raises her hand; the camera holds; same apron, same counter, same evening window light; ends with her fingertips just short of the switch.”",
+            "zh": "例：咖啡师闭店。A 半身，尾帧转向墙上开关、指尖停在面板前；B 特写，手从右入画，按下开关，房间变暗而窗光不变。A 在动作中收，B 在动作中起。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "First frame: settled before state, weight planted, hands accounted for.",
+            "zh": "首帧重心落定，双手有交代。"
+          },
+          {
+            "en": "Last frame: clear after state, one beat before rest.",
+            "zh": "尾帧提前一拍收。"
+          },
+          {
+            "en": "Cut at beat boundaries, not mid-gesture.",
+            "zh": "在节拍边界切。"
+          },
+          {
+            "en": "Make shot one's last frame a usable first frame for shot two.",
+            "zh": "尾帧可作下段首帧。"
+          },
+          {
+            "en": "Match camera height, lens, eyeline and screen direction across the cut.",
+            "zh": "对齐机位、视线与画面方向。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: continuity breaks and the fix",
+          "zh": "失败排查：连贯性断裂与修法"
+        },
+        "paragraphs": [
+          {
+            "en": "When a clip breaks, find where: first fraction, middle or final fraction. Start and end failures usually mean the still and clip disagree; middle failures usually mean the pair asks for too many beats; an ending that misses the last frame usually means the action is too slow or too long. Fix one zone at a time.",
+            "zh": "断在哪修哪：两端多是静帧与成片不一致，中段多是节拍太多，尾帧落不上多是动作太慢或太长。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Face morphs or identity slides: the pair differs in head angle, expression or light. Narrow the gap, redraw the last frame from the same character clause, or split the clip.",
+            "zh": "脸融化：落差太大；缩差距、重做尾帧或拆段。"
+          },
+          {
+            "en": "Jump or flash at the join: still and clip disagree on crop, grain, colour or sharpness. Match aspect and grade; start on a small continuous beat and let the last pose settle briefly.",
+            "zh": "接缝跳闪：画幅、颗粒、色不一致；对齐，开头小动作、结尾稍停。"
+          },
+          {
+            "en": "Room slides or furniture drifts: camera position differs between frames or the prompt implies a move. Repeat “camera locked, same position” and keep height and distance identical.",
+            "zh": "房间滑动：机位不同；写“相机锁定、同一位置”。"
+          },
+          {
+            "en": "Wardrobe or prop swaps: the anchor clause is split or dropped. Repeat one “same ...” clause verbatim and remove small items that can change hands.",
+            "zh": "换装换道具：锚点句被拆；逐字重复“同一……”。"
+          },
+          {
+            "en": "Action finishes early or the ending misses the last frame: the clip is long for the beat or the last beat sits early. Shorten it, move the last beat to the end and add a brief settle.",
+            "zh": "落不上尾帧：太长或末拍太早；缩短、末拍放最后并稍停。"
+          },
+          {
+            "en": "Subject moves with the wrong speed or path: too many beats or a large positional change. Keep one primary motion plus one secondary, a straight path and a consistent screen direction.",
+            "zh": "速度路径怪：节拍多、位移大；一主一辅，路径直。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Workflow and continuity checklist",
+          "zh": "流程与连贯性检查清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Start with a shot list that names the start state and end state of every shot and which shot hands off to which. Draw the first frames, then the last frames, with the anchor clause frozen. Keep aspect, grade and camera height identical across the pair, and when the tool offers a seed, reference or style control, hold it steady. Put both stills side by side and check the five anchors before writing motion.",
+            "zh": "先列镜头表：每段首态、尾态、交接给谁；先首帧再尾帧，冻结锚点句，画幅、调色、机位一致；并排核对五个锚点再写运动。"
+          },
+          {
+            "en": "Write the bridge prompt from the beat list, keep the constants clause verbatim across shots, and generate two or three candidates. Review the first and last second against the stills, then the middle for hands, props and background drift; watch at normal speed and frame-step. Log which take lands the last frame, which has a usable middle frame to harvest as the next start, and which trim points are needed. If a clip fails twice for the same reason, fix the pair rather than the wording.",
+            "zh": "按节拍写过渡句，常量逐字复用，生成两三版；首尾一秒对静帧，中段查手、道具、背景；记录落帧版与可收作下段首帧的版本；连败两次就修帧对。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Shot list: start state, end state, handoff shot.",
+            "zh": "镜头表写首态、尾态、交接。"
+          },
+          {
+            "en": "Pair check: subject, wardrobe, light, lens, location.",
+            "zh": "两帧核对五个锚点。"
+          },
+          {
+            "en": "Lock camera height, lens and screen direction.",
+            "zh": "锁机位高度与画面方向。"
+          },
+          {
+            "en": "One primary beat plus at most one linked secondary.",
+            "zh": "一主拍，一辅拍。"
+          },
+          {
+            "en": "Log landing takes, harvestable frames and trim points.",
+            "zh": "记录落帧、可收帧与剪点。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Do I need a last frame for every clip?",
+          "zh": "每段都需要尾帧吗？"
+        },
+        "a": {
+          "en": "No. A last frame anchors the arrival, but a first frame plus a clearly described end state often works for a simple beat. Use the last frame when the end pose matters or when several shots must match; leave it out when the arrival is flexible. Check the landing either way.",
+          "zh": "不一定。尾帧锚定到达；首帧加清楚的结束描述，简单节拍常够用；结束姿态重要或多镜要匹配时再用尾帧。"
+        }
+      },
+      {
+        "q": {
+          "en": "How different can the two stills be?",
+          "zh": "两张静帧能差多少？"
+        },
+        "a": {
+          "en": "Keep the five anchors constant and let one or two things change: a turn, a step, a hand moving to a prop. Camera position, light direction, wardrobe, location and lens family should stay recognisably the same. If the pair needs a scene change, a time-of-day shift or a new outfit, cut between clips instead of morphing inside one.",
+          "zh": "五个锚点不变，只改一两处：转身、迈步、手移向道具。要换场景、时段或服装，就分段剪辑，不要在一段里形变。"
+        }
+      },
+      {
+        "q": {
+          "en": "What clip length suits one action?",
+          "zh": "一个动作配多长镜头？"
+        },
+        "a": {
+          "en": "Long enough for the action to read at a believable speed, short enough that the model spends its time on that action. Count the beats: a head turn or a reach fits a short clip; standing up and walking out needs more room or two clips. Add a brief settle at the end so the last frame is reached, and trim the hold in the edit.",
+          "zh": "够动作可信读完，又短到模型专注这个动作。转头、伸手适合短镜头；起身再走出要两段。结尾稍停，停顿交给剪辑。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      },
+      {
+        "id": "1768753953011829",
+        "title": {
+          "en": "Comic / Storyboard - Nostalgic Memory Narrative Grid Prompt",
+          "zh": "漫画/故事板 - 怀旧记忆叙事网格提示"
+        }
+      },
+      {
+        "id": "1768753942769179",
+        "title": {
+          "en": "Comic / Storyboard - Surreal Forced Perspective Composite Prompt for Nano Banana Pro",
+          "zh": "漫画/故事板 - Nano Banana Pro 的超现实强制透视复合提示"
+        }
+      }
+    ]
+  },
+  "image-to-video-vs-text-to-video": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: one product beat, two pipelines",
+          "zh": "案例：一个产品镜头，两条流程"
+        },
+        "paragraphs": [
+          {
+            "en": "Brief: a short product beat — a matte amber pump bottle on a stone shelf, morning window light from the left, a slow push-in, a hand entering from frame right to turn the bottle toward the label, then settling. The label must stay readable and the bottle shape must not change. Two pipelines start from the same brief and spend their effort in different places.",
+            "zh": "需求：石架上的琥珀色按压瓶，左侧晨光，缓推，手从右入画转向标签；标签要可读。"
+          },
+          {
+            "en": "Pipeline A starts with text-to-video. A descriptive prompt samples the look: morning light, stone, amber glass, shallow depth. That helps choose a mood, but label text and bottle geometry drift between takes, and a frame that looks right often carries the wrong lettering. Pipeline B starts with a still: generate and approve the bottle with the correct label and composition, clean the frame, then animate it with a motion prompt. Product identity holds better, while the hand and the label still need review during motion.",
+            "zh": "A 文生视频：适合试氛围，但标签与瓶形易漂移、好帧常带错字。B 图生视频：先确认标签静帧再动画；产品更稳，手与标签仍要查。"
+          },
+          {
+            "en": "For this brief, a sensible order is to compare two looks in text-to-video, rebuild the winner as a still, then animate that still. The order flips with the brief: if the look is still uncertain, stay in text-to-video longer; if the label is the hero, start with the still. Treat iteration counts as illustration, not measurement; the point is where each method spends your review time. No pipeline guarantees a usable clip on the first attempt.",
+            "zh": "混合最省：文生视频比两种观感，选定后做静帧再动画。观感未定多留文生视频；标签是主角先做静帧。没有流程保证一次可用。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "In this brief, text-to-video samples light and mood; image-to-video protects the bottle.",
+            "zh": "本例文生视频取样光影氛围，图生视频保瓶身。"
+          },
+          {
+            "en": "Put text, logos and exact bottle shape in the approved still.",
+            "zh": "文字与瓶形进静帧。"
+          },
+          {
+            "en": "Write the motion prompt as action, not a second scene description.",
+            "zh": "运动提示只写动作。"
+          },
+          {
+            "en": "Review label and hand through the whole clip, not just frame one.",
+            "zh": "整段查标签与手。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Limitations worth planning around",
+          "zh": "两种方法都不保证的事"
+        },
+        "paragraphs": [
+          {
+            "en": "Neither method guarantees readable text, accurate logos, correct hands, stable product geometry, consistent faces across shots, exact camera moves, believable liquid or cloth physics, beat-accurate timing or audio. Image-to-video reduces composition surprises by fixing the frame, but it moves risk into motion: a label can bend as the bottle turns, and a face can drift as the head moves. Text-to-video moves risk into consistency: light, wardrobe and silhouette can change between takes.",
+            "zh": "两者都不保证：文字、标志、手、几何、人脸、运镜、物理、卡拍或音频。图生视频把风险移到运动——标签可能弯；文生视频移到一致性——光、服装、轮廓会变。"
+          },
+          {
+            "en": "Plan around the limits rather than promising against them. Put type and product geometry in the still or composite them in post; design motion that does not depend on fine finger articulation; keep one action per clip and cut around contact; use keyframe pairs or cutaways for sequences; budget a review pass and a fallback for every shot. If a client needs exact label copy, frame-accurate timing or a guaranteed match to a physical product, plan a post or live-action route. Treat each shot as needing a review gate before it enters the edit.",
+            "zh": "围绕限制做计划：文字与几何放静帧或合成；运动避开手指；一段一动作，接触前剪开；用首尾帧或切镜保连贯；每镜留退路。要精确标签或卡拍，就规划后期或实拍。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Text and logos: solve in a layout tool or composite; do not re-roll for legibility.",
+            "zh": "文字标志：合成或排版。"
+          },
+          {
+            "en": "Hands: hide them, simplify the grip or cut before contact.",
+            "zh": "手：藏或接触前切。"
+          },
+          {
+            "en": "Product geometry: clean still plus slow, simple motion; check each second.",
+            "zh": "产品几何：静帧加慢运动。"
+          },
+          {
+            "en": "Sequences: keyframe pairs or cuts, not one long continuous take.",
+            "zh": "序列：首尾帧或切镜。"
+          },
+          {
+            "en": "Exact timing: edit to the beat; a prompt sets motion, not sync.",
+            "zh": "卡拍：交给剪辑。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage, routing and delivery",
+          "zh": "失败排查、路由与交付"
+        },
+        "paragraphs": [
+          {
+            "en": "Route per shot, not per project. Keep a small table: shot, must-match, approved still, transformation size, motion complexity, delivery constraint, chosen method and fallback. Identity, product or set calls for image-to-video; discovery, mood or a large transformation calls for text-to-video; text or a logo belongs in a still or composite; multi-shot continuity wants keyframe pairs. Write the method and fallback in the row before generating, so a miss has a next step. A fallback is not pessimism; it is what keeps one shot from blocking the edit.",
+            "zh": "按镜头路由：表里写匹配项、静帧、变化与运动复杂度、交付限制、方法与退路。身份/产品 → 图生视频；探索/大变化 → 文生视频；文字标志 → 静帧或合成；多镜连贯 → 首尾帧。"
+          },
+          {
+            "en": "Triage by stage: source still, motion prompt, method or delivery. Re-rolling the same stage rarely fixes a failure caused by another one. Store the exact still and settings, write the motion prompt as action and camera rather than a second scene description, and note what happens in the first and last second. Review at full speed and frame-step, log primary and alternate takes, and keep a fallback for every shot; promise an approved sample, not a guaranteed match. Keep the source still and clip together; a clip without its still is hard to reproduce.",
+            "zh": "按阶段排查：源静帧、运动提示、方法、交付；重跑同一阶段很少修好别处。存好静帧与设置；运动提示只写动作与运镜；看首尾、手、标签、漂移与接缝；记录主选、备选与退路，承诺样片而非必中。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Text-to-video gives a different subject each take: consistency is the requirement. Switch to image-to-video with an approved still.",
+            "zh": "主体每版不同：换图生视频。"
+          },
+          {
+            "en": "Text-to-video finds the look but motion fails: harvest a frame into image-to-video or rewrite only the motion.",
+            "zh": "观感对运动错：收帧给图生视频。"
+          },
+          {
+            "en": "Image-to-video nearly frozen: the still has no motion affordance. Redraw with an open gesture and space to move.",
+            "zh": "几乎不动：重画开放手势。"
+          },
+          {
+            "en": "Label bends during motion: slow it down, remove the hand, or animate a clean plate and composite.",
+            "zh": "标签弯：放慢或去手。"
+          },
+          {
+            "en": "Camera move ignored: use a wider still and state one move plus its endpoint.",
+            "zh": "运镜被忽略：更宽静帧加单运镜。"
+          },
+          {
+            "en": "Text garbles in both: build a clean plate and add type in post; do not re-roll for legibility.",
+            "zh": "文字都糊：排版或合成。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I mix the two methods in one sequence?",
+          "zh": "一个序列能混用两种方法吗？"
+        },
+        "a": {
+          "en": "Yes, and it is common. Route each shot separately, then hold the look together with shared stills, a frozen grade and matching lens language. Text-to-video shots need extra matching passes beside locked stills, and grade and lens should match across every cut; the edit can hide small mismatches, but not a changed face or a different product.",
+          "zh": "能，多数项目都混。逐镜路由，再用共享静帧、调色与镜头语言统一。剪辑藏不住换脸或换产品。"
+        }
+      },
+      {
+        "q": {
+          "en": "Does image-to-video guarantee the product looks right?",
+          "zh": "图生视频能保证产品正确吗？"
+        },
+        "a": {
+          "en": "No. It gives you more control over the starting frame, which helps identity and composition, but motion can still bend a label or warp an edge. Use a clean still, keep motion slow and simple, review every second, and plan a composite or retouch pass when the label must be exact.",
+          "zh": "不能。它利于身份与构图，但运动仍可能弯标签。用干净静帧、慢动作、逐秒复核；精确标签预留修图。"
+        }
+      },
+      {
+        "q": {
+          "en": "When is text-to-video still the better choice?",
+          "zh": "什么时候文生视频仍更合适？"
+        },
+        "a": {
+          "en": "When the shot is not yet known, when you need several mood or look options, when a single beat needs energy a locked still cannot give, or when the shot is generic B-roll with no identity to protect. Use it to find the look, then lock the chosen look as a still if consistency matters.",
+          "zh": "镜头未定、要多种观感、单拍需要新能量，或只是通用空镜。用它找观感；要一致时再锁成静帧。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      },
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      },
+      {
+        "id": "1768753876419715",
+        "title": {
+          "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
+          "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
+        }
+      }
+    ]
+  },
+  "video-continuity-mistakes": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: four shots in one workshop, one anchor block",
+          "zh": "案例：木工坊四镜与锚点"
+        },
+        "paragraphs": [
+          {
+            "en": "Take an illustrative 25-second sequence for a fictional furniture workshop: an exterior wide, a medium at the workbench, a close-up of hands planing a board, and the maker carrying the finished stool to the door. Before prompting, write two blocks to paste into all four shots word for word: a person block (“woman in her forties, short grey hair, dark green canvas apron over charcoal long-sleeve shirt”) and a place block (“timber workshop, single skylight on frame left, muted afternoon palette, 35mm film grain”).",
+            "zh": "虚构木工坊四镜：门面、工作台、刨木特写、搬凳出门；先定人物块（灰白短发、墨绿围裙）与场景块（左侧天窗、低饱和），逐字复用。"
+          },
+          {
+            "en": "The first pass fails three ways: shot two sends her out frame left, shot three picks her up entering from the left, so the cut reads as a jump; the apron drifts from dark green to brown because its prompt paraphrased the wardrobe as “earthy workwear”; and shot four lights the room from the right while shot two had the skylight left. Restore the anchors, decide travel direction once, and regenerate only those shots. The storyboard grid prompt (1768753953011829) helps sketch the four panels; check drawn direction and light against each shot.",
+            "zh": "首版出错：镜头二左出画、镜头三左入画而跳帧；围裙被写成“大地色”；光向相反。恢复锚点、统一出画方向，只重生成坏镜。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Decide travel direction per cut: leaving frame left usually means entering from the right next.",
+            "zh": "左出画，下一镜通常右入画。"
+          },
+          {
+            "en": "Keep person and place blocks on separate lines so a wardrobe change edits only one.",
+            "zh": "人物块与场景块分行。"
+          },
+          {
+            "en": "Regenerate only the broken shot; compare the clip with the planned panel.",
+            "zh": "只重生成坏镜。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: match the symptom to the line to change",
+          "zh": "排查：由症状定位要改的行"
+        },
+        "paragraphs": [
+          {
+            "en": "Name the symptom before editing. A face or build that changes between shots usually means the person block was rewritten or shortened; restore it and drop non-visual traits such as “kind” or “tired”. Wardrobe or prop drift — a cup switching hands, a jacket losing its buttons — comes from describing the object in a new way; pick one noun phrase and reuse it. A room that changes shape or a window that swaps sides is a place-block problem, often caused by a new angle written against the existing layout.",
+            "zh": "脸或体型变化，多是人物块被改短：恢复原文，删掉画不出的词；道具漂移固定一个名词短语；房间变形是场景块冲突。"
+          },
+          {
+            "en": "Motion and light have their own tells. When the camera move disappears or turns into something else, the prompt probably holds two camera instructions or an action that fights the move; keep one move and one action. When the cut jolts although both shots look right, compare screen direction, movement energy and light side across the boundary. If a clip feels rushed, count the beats: more than one change of state is usually averaged, so split it into two shots.",
+            "zh": "运镜消失多因两条运镜或动作冲突：一镜只留一个运镜、一个动作；接起来跳就比方向、运动能量与光向；太赶就拆节拍。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Face drift → restore the person block; drop traits the camera cannot show.",
+            "zh": "脸漂移 → 恢复人物块。"
+          },
+          {
+            "en": "Prop drift → reuse one noun phrase; add fixed props to the place block.",
+            "zh": "道具漂移 → 复用名词。"
+          },
+          {
+            "en": "Jolt at the cut → compare travel direction, light side and movement energy.",
+            "zh": "剪切跳 → 查方向与光向。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: wardrobe changes, two people, vertical cuts",
+          "zh": "进阶：换装、双人与竖屏"
+        },
+        "paragraphs": [
+          {
+            "en": "A deliberate wardrobe change needs a bridge. Keep room, light, body and camera identical and change only the garment in one shot, ideally on an action such as pulling on a jacket; then carry the new person block forward. Two-person scenes fail when the prompt swaps names or packs both people into one sentence. Give each a label, a distinct silhouette and a fixed side: “Character A, left, tall, shaved head, rust wool coat; Character B, right, short, curly dark hair, olive jacket.”",
+            "zh": "换装要过渡镜：房间、光、身体与机位不变，只换衣物，之后更新人物块；双人给每人标签、固定侧与轮廓，每镜只加一个动作。"
+          },
+          {
+            "en": "For vertical 9:16 work, decide where the subject sits before generating: centered with headroom, or off-center with clean caption space; a horizontal composition cropped later loses the context continuity was built on. Fast cuts need the same anchor blocks plus one rule: every shot should contain a visible action to cut on. Fight or dance sequences are hardest; Mythical Wuxia Duel in Ink (1768754234466156) can anchor style and motion, but reuse its camera and movement phrases as blocks.",
+            "zh": "竖屏先定人物位置与字幕区，先横后裁会丢环境；快剪用锚点块，每镜有可切动作；打斗可借《水墨武侠对决》（1768754234466156）锁风格。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Wardrobe change: one bridge shot, one garment change, then update the person block.",
+            "zh": "换装：一个过渡镜。"
+          },
+          {
+            "en": "Two people: label A and B, fixed sides and distinct silhouettes.",
+            "zh": "双人：甲乙标签、固定左右。"
+          },
+          {
+            "en": "Vertical: choose the caption zone before writing compositions.",
+            "zh": "竖屏：先定字幕区。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A shot-planning workflow and pre-generation checklist",
+          "zh": "流程与生成前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Write the sequence before writing prompts: describe the scene in one sentence, define person and place blocks, list the shots with a column for what each one must show, then generate the shot that establishes the look. Freeze that result and copy its successful phrases into the blocks before drafting the rest. After each generation, watch muted at thumbnail size, note one symptom at a time, and change only the line responsible. Keep the blocks in a text file beside the shot list so nobody retypes them from memory.",
+            "zh": "先写整段：一句话场景、人物块、场景块、镜头表，再生成定调镜头并抄下成功短语；每镜静音在缩略图下审，一次只改一个症状。"
+          },
+          {
+            "en": "When a shot is approved, record which phrases were used and the settings that produced it, so a later batch can repeat the look. Before the next batch, read the plan against the prompt: one action, one camera behavior, one light direction, no paraphrased blocks. For a thumbnail or poster, generate from a frame or the same anchor blocks, as with YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby (1768753876419715); a different wardrobe or room promises a film you did not make.",
+            "zh": "通过后记短语与设置；下一批前通读动作、运镜与光向，时间紧就删一镜；海报用同一套锚点生成，如 YouTube 缩略图提示词（1768753876419715），服装或光线不同等于承诺另一条片。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Write scene sentence, person block, place block and shot list before the first prompt.",
+            "zh": "写齐场景句与镜头表。"
+          },
+          {
+            "en": "Review muted at thumbnail size; fix one symptom per regeneration.",
+            "zh": "静音缩略图审片，一次修一个症状。"
+          },
+          {
+            "en": "Trim a shot before squeezing two beats into one generation.",
+            "zh": "宁可少一镜，不硬塞节拍。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I describe the character again in fresh words for each shot?",
+          "zh": "每镜都要换新词描述人物吗？"
+        },
+        "a": {
+          "en": "Reusing the exact block is more reliable, because every paraphrase adds words the model may read differently. If you want a real change, write it as one explicit edit and update the block for all later shots.",
+          "zh": "逐字复用更稳，改写会带入新词；要变就明确改一次，并更新后续人物块。"
+        }
+      },
+      {
+        "q": {
+          "en": "What if each shot looks right alone but the sequence still feels wrong?",
+          "zh": "单看都对，接起来却不对劲？"
+        },
+        "a": {
+          "en": "Check the cut, not the shots: travel direction, light side, movement energy and objects that appear in both frames. Fix the boundary first by trimming, reframing or cutting on the action. Regenerate a clip only when its anchor conflicts with the scene.",
+          "zh": "先查切点：方向、光向与共现物件；优先修剪或动作上切，锚点冲突才重生成。"
+        }
+      },
+      {
+        "q": {
+          "en": "Does a reference image or a first-frame setting replace the shot sheet?",
+          "zh": "用参考图或首帧还需要镜头表吗？"
+        },
+        "a": {
+          "en": "It reduces identity drift but does not decide direction, light, pacing or what carries over. Keep the shot sheet and exact phrases, then check that image and text agree. Capabilities vary by tool; test what yours accepts first.",
+          "zh": "能减少身份漂移，但不决定方向、光线与延续项；保留镜头表并核对图文一致。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      },
+      {
+        "id": "1768753953011829",
+        "title": {
+          "en": "Comic / Storyboard - Nostalgic Memory Narrative Grid Prompt",
+          "zh": "漫画/故事板 - 怀旧记忆叙事网格提示"
+        }
+      },
+      {
+        "id": "1768753876419715",
+        "title": {
+          "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
+          "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
+        }
+      }
+    ]
+  },
+  "product-description-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: one espresso maker, from overclaim to audited listing",
+          "zh": "案例：摩卡壶从夸大卖点到审核"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative product: a fictional six-cup stovetop espresso maker. The fact sheet lists an aluminium body, 300 ml capacity, gas and electric-coil compatibility, no induction support, a heat-resistant nylon handle, hand-wash care, a spare silicone gasket and a 12-page brewing guide, a two-year parts warranty, and a “do not say” line banning barista-grade, café-quality and eco-friendly claims until testing or certification exists. The induction limit is the fact most likely to cause returns, so it sits beside the compatibility sentence.",
+            "zh": "虚构家用六杯摩卡壶：事实表列铝壶身、300ml、燃气与电热盘、不含电磁炉、手洗、备用硅胶圈；禁说“咖啡师级”“环保”。"
+          },
+          {
+            "en": "The first draft reads: “Barista-quality espresso in three minutes — works on every hob.” The audit sends back three verdicts: “barista-quality” is unsupported because the sheet has no pressure measurement, “every hob” is false beside the induction exclusion, and “three minutes” has no source. The rewrite keeps the mechanism: “Water in the base is heated and pushed up through the grounds; on a gas or electric-coil hob, the six-cup maker yields a strong, dark pot. Induction hobs are not supported.” Less exciting, far harder to dispute.",
+            "zh": "初稿称“三分钟咖啡师级，所有炉具通用”，审核退回：无压力数据、与电磁炉排除矛盾、时长无来源；改写保留机制与排除项。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Put the exclusion beside the promise it qualifies: “gas and electric coil; not induction.”",
+            "zh": "排除项紧挨承诺。"
+          },
+          {
+            "en": "Replace “barista-quality” with the mechanism and the cup size.",
+            "zh": "用机制与杯量替换“咖啡师级”。"
+          },
+          {
+            "en": "If a generated image carries copy, those words must match a verified claim; Negative-Space Product Ad (1797224402442) is layout, not a fact source.",
+            "zh": "生成图文案须对应已验证说法。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: which prompt line let the claim slip",
+          "zh": "排查：哪一行让说法溜了"
+        },
+        "paragraphs": [
+          {
+            "en": "When the draft misses, find the missing constraint rather than adding adjectives. Copy that reads like a spec sheet has facts but no moment of use; ask for one concrete scene per benefit and name the reader it helps. Overselling usually means a thin fact sheet or no ban list; add the facts and forbidden claims, then rerun the audit. Copy that sounds like every other listing is built from adjectives such as premium, innovative and versatile; ban the words and require a physical detail.",
+            "zh": "草稿不对先找缺失约束：像规格表是有事实无场景，给卖点配具体画面；夸大则补事实表与禁说；空泛则禁形容词，换成材质或机制。"
+          },
+          {
+            "en": "Other symptoms point to structure. Repeated bullets mean the prompt asked for several benefits without distinct moments, so give each benefit its own situation. Missing objections mean the fact sheet never listed real customer questions; add the three most common pre-purchase questions and answer them directly. Claims appearing after a polish pass mean the audit was not rerun; treat every edit as a new claim. Variant copy that contradicts the base usually means variant facts were pasted below shared facts without saying which wins.",
+            "zh": "要点重复是没要求不同场景；缺顾虑是没列真实购前问题；润色后冒出承诺是审核没重跑。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Spec-sheet tone → add a moment, a person and the annoyance removed.",
+            "zh": "规格表口吻 → 补场景。"
+          },
+          {
+            "en": "Overselling → strengthen facts and the “do not say” list before editing.",
+            "zh": "夸大 → 补事实表与禁说。"
+          },
+          {
+            "en": "Generic wording → ban empty adjectives; require a material or mechanism.",
+            "zh": "空泛 → 禁空形容词。"
+          },
+          {
+            "en": "New claim after an edit → re-audit; variant facts override shared facts.",
+            "zh": "改后新承诺 → 重跑审核。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: comparisons, variants and regulated categories",
+          "zh": "进阶：对比、变体与受监管品类"
+        },
+        "paragraphs": [
+          {
+            "en": "Comparison copy can be persuasive without inventing a villain. Build the table from verified facts and clearly labeled alternatives such as “a stovetop maker” or “a pump machine”; avoid unnamed competitors or unsourced numbers, since implying a rival’s weakness without evidence is a liability, not a selling point. For variants, write one shared base description and one distinguishing sentence naming the only differences: size, finish, included accessory, compatible hob types. Never copy the same bullet list onto every variant and swap a color word.",
+            "zh": "对比不必编造对手：只用已核实事实与标注替代方案（炉灶壶、泵压机）；变体只写共用基础＋一句差异。"
+          },
+          {
+            "en": "Some categories carry extra rules. Food-contact goods, children’s products, electrical items and anything making health or safety claims may be regulated in the markets you ship to, so route those lines to compliance review instead of letting the model phrase them. For localization, do not translate claims word for word: units, certifications, warranty terms and measurements change with the market, and a literal translation can preserve a promise the local policy does not make. A short FAQ from real support questions often answers the purchase objection better than more superlatives.",
+            "zh": "食品接触、儿童、电器及健康安全宣称可能受监管，交合规审阅；本地化别逐字翻译，单位、认证、保修随市场变化。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Compare against labeled alternatives using sourced facts only; never imply unnamed rivals’ flaws.",
+            "zh": "只与标注替代方案比。"
+          },
+          {
+            "en": "Regulated claims go to a human reviewer; the model drafts, it does not certify.",
+            "zh": "受监管宣称交人工。"
+          },
+          {
+            "en": "Localization: convert units and re-check warranty and compliance wording with a local reviewer.",
+            "zh": "本地化：换算单位，当地审阅保修。"
+          },
+          {
+            "en": "Add a FAQ block from real pre-purchase questions instead of more adjectives.",
+            "zh": "用真实购前问题写 FAQ。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A fact-sheet template and pre-publish checklist",
+          "zh": "事实表模板与发布前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Keep the fact sheet as a reusable file with fixed fields: product name and model; who it is for and the job it does; materials and construction; dimensions, weight and capacity; compatibility and exclusions; what is in the box and what is not; care and warranty; the three questions customers ask most; approved and banned claims with their sources. Ask for a claim-and-proof table first, then the copy, then a list of anything it could not support.",
+            "zh": "事实表做成可复用文件：品名、给谁用、材质、尺寸、兼容与排除、盒内与不含、保修、批准与禁说及来源。"
+          },
+          {
+            "en": "Before publishing, compare the copy with the fact sheet and the listing images. If images were generated, Luxury Product Photography (26) suits a premium register only when the product can carry that standard, and Product Marketing - Luxury minimalist product photography based on a reference image (1768754003597312) helps when a consistent set is needed; then check that every visible detail, finish, size and included item matches the sheet. A beautiful image that invents a feature creates a returns problem the copy cannot fix.",
+            "zh": "发布前对照事实表与商品图：生成的图里，《奢华产品摄影》（26）只在撑得起高端质感时用，参考图摄影（1768754003597312）用于一致图组；再核对外观与配件。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Every factual claim has a ticked source or is deleted.",
+            "zh": "每个说法有来源，否则删。"
+          },
+          {
+            "en": "Limits and exclusions sit beside the promise they qualify.",
+            "zh": "限制与排除紧挨承诺。"
+          },
+          {
+            "en": "No superlatives or guarantees unless the fact sheet supplies the basis.",
+            "zh": "没依据不写最高级与保证。"
+          },
+          {
+            "en": "Human reviewer signs off on regulated or safety lines; re-run the audit after any edit.",
+            "zh": "受监管句子人工签字。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "How do I make a plain product sound worth buying without hype?",
+          "zh": "产品普通，怎样不靠夸张写得值得买？"
+        },
+        "a": {
+          "en": "Describe the moment the product improves and the annoyance it removes, then attach the detail that makes the improvement believable: a longer handle, a flat base, a spare gasket in the box. If the product has no remarkable feature, say what it reliably does and for whom; that beats adjectives readers skip.",
+          "zh": "写它改善的时刻与烦恼，附可信细节（长柄、平底座、密封圈）；没有突出功能，就说清它可靠地做什么、适合谁。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use customer reviews as proof?",
+          "zh": "可以把顾客评价当证据吗？"
+        },
+        "a": {
+          "en": "Only real reviews you can verify and are permitted to quote. Paraphrase carefully, keep context, and do not turn one happy comment into “customers say”. Reviews can supply missing moments and objections; they do not replace accurate product facts. Follow platform rules and your own permission and privacy requirements.",
+          "zh": "只用真实、可核实且获准引用的评价；别用一条好评推出“顾客都说”，评价不替代准确事实。"
+        }
+      },
+      {
+        "q": {
+          "en": "Do AI-generated listing images change what the description can claim?",
+          "zh": "AI 商品图会改变文案能说什么吗？"
+        },
+        "a": {
+          "en": "Yes: the copy must match the actual product, not the image’s inventions. Check color, material, size, contents and finish in both directions. Use visual prompts to plan a consistent look, but treat any feature visible only in a generated image as unverified until it matches the real item.",
+          "zh": "会：文案要对应真实产品，而非图片想象；颜色、材质、尺寸与盒内物品双向核对。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      },
+      {
+        "id": "1768754003597312",
+        "title": {
+          "en": "Product Marketing - Luxury minimalist product photography based on a reference image",
+          "zh": "产品营销 - 基于参考图像的奢华简约产品摄影"
+        }
+      }
+    ]
+  },
+  "marketing-campaign-angles": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a fictional bike shop fills a quiet January",
+          "zh": "案例：虚构车店填满一月档期"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative brief for a fictional neighborhood bike shop. Its January calendar is half empty, its mechanics are experienced, and its evidence file holds real repair invoices, the list of checks performed in a tune-up and a handful of customer comments. The goal is bookings for a winter tune-up; the audience is people who commute or ride at weekends within a few kilometers.",
+            "zh": "虚构社区车店：一月预约空了一半；证据是真实维修单、调校清单与顾客留言。目标是冬季保养预约，受众是附近骑行者。"
+          },
+          {
+            "en": "Four lenses each fill audience, tension, promise and proof. The objection lens targets riders who think their bike is fine: winter salt and grit wear chains and brake pads quietly, so a pre-commute check catches wear before a cold morning failure; proof is the printed check list and turnaround time. The moment lens starts on the first dark, wet commute; the process lens opens the bench; the community lens needs real quotes and permission. On relevance, distinctiveness, credibility, feasibility and channel fit, the objection angle wins narrowly and merges with the moment angle: a pre-winter check for riders who think nothing is wrong yet.",
+            "zh": "异议镜头面向“车还好好的”骑行者：盐粒磨损链条刹车，通勤前检查可提前发现，证据是清单与周转；时刻从湿冷夜骑开始；社区靠授权留言。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Objection: “my bike is fine” → quiet winter wear → a pre-commute check.",
+            "zh": "异议：隐性磨损 → 通勤前检查。"
+          },
+          {
+            "en": "Moment: the first dark wet ride, framed as preparation.",
+            "zh": "时刻：第一场湿冷夜骑。"
+          },
+          {
+            "en": "Community: only real, permitted material; keep the merged promise one sentence.",
+            "zh": "合并后承诺一句话。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the angle table looks full but says nothing",
+          "zh": "排查：角度表填满却言之无物"
+        },
+        "paragraphs": [
+          {
+            "en": "The most common failure is four rows that are the same idea in different costumes. If two angles share an audience, tension and proof, merge them and look for an unused lens. A tension written in internal language (“customers value reliability”) will not produce copy that sounds like a person; rewrite it in the customer’s words. A promise needing proof the team cannot supply should be cut at the table. If every option feels flat, the evidence file is usually thin; add three real customer questions.",
+            "zh": "四行其实是同一想法换说法：受众、张力、证据相同就合并；内部张力改成顾客原话；依赖拿不出的证据的承诺当场砍掉。"
+          },
+          {
+            "en": "Selection failures are quieter. Scoring before criteria are agreed makes every option look good; fix criteria and kill conditions first. Choosing the loudest wording over the clearest argument produces a campaign that cannot be defended when someone asks why it is true. A channel mismatch — a deep process story assigned to a ten-second vertical clip — wastes a good angle. If hitting the target requires invented scarcity or exaggerated fear, the angle is not ready.",
+            "zh": "筛选更安静：先定标准与淘汰条件再评分；最响措辞经不起“为什么是真的”；渠道错配浪费好角度；假稀缺或夸大恐惧不算准备好。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Four rows, one idea → merge and rotate to an unused lens.",
+            "zh": "四行一个意思 → 合并换镜头。"
+          },
+          {
+            "en": "Promise without proof → cut it now, not during asset production.",
+            "zh": "承诺没证据 → 当场砍掉。"
+          },
+          {
+            "en": "Everyone scores the same → the criteria are too vague; make them measurable.",
+            "zh": "分数一样 → 标准太虚，写具体。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: retention, B2B and destination pages",
+          "zh": "进阶：留存、B2B 与落地页"
+        },
+        "paragraphs": [
+          {
+            "en": "The four-slot structure still works when the audience knows you. For retention, the tension is often “I am paying for features I do not use” or “renewal is coming and I cannot justify it”; the promise is a concrete next step, proof a verifiable usage fact or support process. For B2B, add stakeholders: user, budget owner and risk reviewer feel different tensions, so the promise turns on reduced risk and a clear implementation path. After a public failure, acknowledge the event, state only verified facts, and make the remedy checkable; do not minimize the past or promise it will never recur.",
+            "zh": "留存张力是“续费说不清价值”，承诺是下一步，证据是真实使用事实；B2B 分列用户、买家与风险审阅人；信任修复承认事件、只讲已核实内容并给补救。"
+          },
+          {
+            "en": "Where the campaign points matters as much as the angle. If the destination is an ad-supported article, run AdSense Compliance and Technical Audit Expert (9) before buying traffic: it flags policy and technical issues that can waste an audience, and findings still need a human reviewer rather than being treated as approval. On Xiaohongshu, Xiaohongshu Cartoon Infographic Series Planner (40) can map one argument into cartoon panels with proof in each. For a WeChat article, WeChat Official Account Cover Generator (8) can make a cover matching the promise; check that it implies no unsupported offer or result.",
+            "zh": "广告变现的落地页先跑 AdSense 审核专家（9）查政策与技术问题，结论交人工；小红书用小红书卡通信息图（40）拆漫画格；公众号用封面图（8）做承诺一致的封面。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Retention: tension is renewal doubt; promise is a concrete next step.",
+            "zh": "留存：续费疑虑 → 下一步。"
+          },
+          {
+            "en": "B2B: list user, budget owner and risk reviewer separately.",
+            "zh": "B2B：三类角色分列。"
+          },
+          {
+            "en": "Series: one panel, one claim, proof visible; no scare tactics or fake deadlines.",
+            "zh": "系列图一格一说法，不用假期限。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "From winning angle to one-page brief and asset review",
+          "zh": "从角度到一页 brief 与素材复核"
+        },
+        "paragraphs": [
+          {
+            "en": "Turn the decision into a one-page brief before anyone writes a headline: audience, tension in customer words, promise, proof and its source, why this moment, approved and banned claims, the first three assets, the kill condition and the signal that will show the angle is working. A signal is a hypothesis to inspect, not a guarantee: click-through from the winter-check email, booking starts, or questions about the check list at the counter. Then brief each asset from the same page.",
+            "zh": "写标题前写一页 brief：受众、张力、承诺、证据来源、时机、批准与禁用说法、前三件素材、淘汰条件与观察信号。"
+          },
+          {
+            "en": "Review assets with three tests: does this piece make the promise more believable; does every visible claim sit inside the approved list; and would a customer feel manipulated if they saw how it was made? If the third answer is yes, remove the pressure. When two assets disagree — a calm email and a shouty cover — the calmer one usually carries the proof, so bring the loud one back to the brief. The brief is also the handoff: a designer, writer or video editor should be able to produce a first draft from that page without a meeting, and any question they cannot answer from it marks a missing decision.",
+            "zh": "复核问三句：更可信吗？说法都在批准清单内吗？顾客会觉得被操纵吗？素材不一致时留更冷静、带证据的版；brief 也是交接单，同事应能只凭这页出初稿。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Brief: audience, tension, promise, proof source, timing, approved and banned claims.",
+            "zh": "Brief：受众、张力、承诺、证据、时机、批准与禁用。"
+          },
+          {
+            "en": "Kill condition: what result or objection would end the angle?",
+            "zh": "淘汰条件：什么结果会终止它？"
+          },
+          {
+            "en": "Archive losing angles with the condition that would change the decision.",
+            "zh": "落选角度与改变条件归档。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "How many angles should we generate before choosing?",
+          "zh": "选之前要生成多少角度？"
+        },
+        "a": {
+          "en": "Enough that two of them argue genuinely different things. Three lenses with three angles each is a practical round; if every row still sounds the same, rotate the lens rather than asking for ten more ideas. Stop when the table contains one option you could defend without adding new evidence.",
+          "zh": "至少两个在论证真正不同的事；每行仍像同一意思就换镜头。"
+        }
+      },
+      {
+        "q": {
+          "en": "What if the winner fails the stress test?",
+          "zh": "胜出角度没过压力测试怎么办？"
+        },
+        "a": {
+          "en": "Go back to the lens that produced it instead of polishing the wording. Sometimes the promise is too broad and needs narrowing to what the proof supports; sometimes the tension was too weak to move anyone. If existing evidence cannot fix either, run the next angle and record why the first failed.",
+          "zh": "回到产出它的镜头；承诺太宽就收窄到证据处；仍修不好就跑下一个角度。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can we use urgency or scarcity in an angle?",
+          "zh": "角度里能用紧迫感或稀缺吗？"
+        },
+        "a": {
+          "en": "Only when it is true and verifiable: a real deadline, a real limited capacity, a real end date. “Only three spots left” needs a system that can confirm it; a countdown that resets turns customers off and invites complaints. State the fact plainly and let the reason to act persuade; if a deadline slips, say so instead of extending a fake countdown.",
+          "zh": "只在真实且可核对时：真实截止日、有限名额、结束日期；重置倒计时只会招投诉。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      }
+    ]
+  },
+  "customer-support-reply-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a duplicate charge, from over-promise to a defensible reply",
+          "zh": "案例：重复扣款与可辩护回复"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative case for a fictional language-learning subscription. The customer writes: “I was charged twice this month. I want a refund and a free month for the hassle. This is ridiculous.” The context gives the plan, billing dates, the confirmed duplicate charge, an earlier holding reply, and four policy lines: duplicate charges are refunded to the original payment method within five business days; an agent may refund a duplicate but not issue a credit; a goodwill credit needs a retention manager; legal or chargeback language goes to the billing specialist.",
+            "zh": "订阅工单：顾客被扣两次，要两笔都退并补一个月。政策：重复扣款五日内退回原支付方式；客服只能退重复扣款；补偿需经理。"
+          },
+          {
+            "en": "A first draft saying “I’m so sorry, I’ve refunded both charges and added a free month” breaks policy twice and promises a credit the agent cannot issue. A second draft saying only “per policy, duplicate charges are refunded within five business days” is compliant and cold. The better reply names the specific frustration, states what is confirmed and what will happen, keeps the policy citation in the internal note, explains the extra credit needs manager review, and ends with one next step. It uses the order reference, not the card number.",
+            "zh": "初稿承诺“两笔都退还补一个月”，违反政策；只写“按政策五日内退回”又太冷。更好的回复点明不满与已确认事实，政策引用放备注。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Say what is confirmed, what will happen and the policy timeframe.",
+            "zh": "说清已确认与将做什么。"
+          },
+          {
+            "en": "Put policy citations in the internal note; keep the reply readable.",
+            "zh": "政策引用放内部备注。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: warm, compliant or clear — but still wrong",
+          "zh": "排查：热情、合规、清楚，却仍不对"
+        },
+        "paragraphs": [
+          {
+            "en": "When a reply fails, match the symptom to the missing guardrail. Promises beyond policy mean the authority list is vague; add what the agent may offer, what needs a manager and what must escalate, and require each commitment to cite its policy line. A closed-door reply usually lacks de-escalation structure (acknowledgment, known facts, next action, owner, honest timeframe) or banned sorry so thoroughly that empathy vanished. An invented timeframe means unverified dates were not forbidden; require a verified timeline or a promise to confirm one.",
+            "zh": "承诺超出政策，是权限清单缺失：写明可自主提供、需经理与升级；像关门是缺降级结构；编造时限是没禁未核实日期。"
+          },
+          {
+            "en": "Other symptoms have specific fixes. Echoed personal data means the redaction rule is absent; forbid repeating card, address or ID numbers and use the order reference, and check whether the customer’s message belongs in a secure channel. A missed escalation means triggers are buried; list them plainly: safety, legal threat or chargeback, vulnerable customer, repeated failure, policy exception. “We’ll look into it” means the next step lacks an owner or action. Add a “do not ask for what we already have” rule, and when one reply carries several issues, acknowledge each briefly first.",
+            "zh": "复述隐私，是缺脱敏规则：不复述卡号、地址、证件号，改用订单号；漏升级，是触发条件没写全：安全、法律或拒付。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Over-promise → missing authority list or citation rule.",
+            "zh": "过度承诺 → 缺权限清单。"
+          },
+          {
+            "en": "PII echoed → explicit redaction rule; use an order reference.",
+            "zh": "复述隐私 → 脱敏并用订单号。"
+          },
+          {
+            "en": "Missed escalation → list triggers in the context block, not in a footnote.",
+            "zh": "漏升级 → 触发条件写进上下文。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations: channels, threads and bilingual replies",
+          "zh": "进阶：渠道、长线程与双语"
+        },
+        "paragraphs": [
+          {
+            "en": "Channel changes the shape of the answer, not the facts. A chat reply should be short and concrete, with the next step in the first two lines; an email can carry explanation and the policy basis; a public reply never contains account details and moves the conversation to a private channel. A phone script needs short sentences, pauses and a summary afterward. For a long thread, ask for a two-line summary of prior promises and who made them before drafting.",
+            "zh": "渠道改变形状不改变事实：聊天短而具体，下一步放前两行；邮件可解释与引政策；公开回复无账户细节，请到私信。"
+          },
+          {
+            "en": "Bilingual replies need more than translation. Bilingual Technical Copy Editor (1797224101057) edits and translates while keeping product names, identifiers and numbers intact, so order references and plan names survive; still have a human who reads the target language review policy or legal wording first. For recurring contacts, SaaS Business Strategist (4) can turn observed ticket patterns into a brief for the product or help-center team, using real counts, not invented ones. Cognitive Storyteller (2) is useful for anonymized training scenarios; it is not for adding emotional pressure to real replies, and scenarios must never use real customer data.",
+            "zh": "双语不止翻译：中英技术文案编辑（1797224101057）保留产品名、标识符与数字，政策措辞由目标语言者复核；SaaS 商业策略师（4）整理工单模式；认知心理学故事家（2）写匿名培训情景。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Chat: short, concrete, next step first.",
+            "zh": "聊天：短、具体、下一步先行。"
+          },
+          {
+            "en": "Public reply: no account details; invite a private channel.",
+            "zh": "公开回复：无账户细节。"
+          },
+          {
+            "en": "Threads: summarize prior promises before drafting.",
+            "zh": "长线程：先概括既有承诺。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Support workflow and pre-send checklist",
+          "zh": "流程与发送前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "A reliable workflow starts before drafting: collect the customer’s words, account facts, prior actions, exact policy excerpts, the agent’s authority and escalation triggers. Draft the reply plus an internal note citing the policy source for each commitment. Then run a pre-send pass checking promises, privacy, escalation, next step and tone, and rewrite any failing sentence. The reviewer owns the send decision; safety, legal risk, vulnerable customers or a policy exception goes to a person with authority before a draft is sent, and the model only summarizes facts for the handoff.",
+            "zh": "流程从起草前开始：收集原话、账户事实、已做处理、政策原文、权限与触发条件；起草回复与内部备注，注明政策来源；发送前检查承诺、隐私、升级与下一步。"
+          },
+          {
+            "en": "Calibrate reviewers as well as prompts. Sample a few replies each week across channels and case types, score them against the same five checks, and compare where reviewers disagree. Disagreements usually reveal an ambiguous policy line or a missing authority boundary rather than a matter of writing taste, so fix the policy excerpt or the authority list instead of adding more tone adjectives. Keep the customer reply and its internal note in one review view so the citation can be checked against the text, and update prompt, macro and help-center article in the same pass; a stale prompt is worse than none because it looks authoritative.",
+            "zh": "也要校准审阅人：每周跨渠道抽几封，按同样五项打分并比对分歧；分歧多指向政策含糊或权限边界缺失，应改政策摘录或权限清单，而不是加语气形容词。回复与备注同屏复核引用；政策、提示词与帮助中心同步更新，过期提示词比没有更危险。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Context: customer words, account facts, prior actions, exact policy lines, authority, triggers.",
+            "zh": "上下文：原话、事实、政策、权限、触发条件。"
+          },
+          {
+            "en": "No full card, ID, address or password in the reply or note; use references.",
+            "zh": "不写完整卡号、证件号、地址、密码。"
+          },
+          {
+            "en": "One next step, one owner, and only a verified timeframe.",
+            "zh": "一个下一步、一个负责人、已核实时限。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can the model draft a reply when a customer threatens legal action or a chargeback?",
+          "zh": "顾客威胁法律或拒付时，模型能起草吗？"
+        },
+        "a": {
+          "en": "The safer pattern is to escalate first and let an authorized person respond. The model can summarize the timeline and policy lines, but it should not draft legal positions, admit liability or offer compensation to defuse a threat. If your process allows a holding reply, keep it factual: confirm receipt, name who will follow up and when.",
+          "zh": "先升级，由有权限的人处理；模型只整理时间线，不起草法律立场或承认责任。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I stop the model from quoting a policy that does not exist?",
+          "zh": "怎样防止模型编造政策？"
+        },
+        "a": {
+          "en": "Paste the exact policy lines into the context and require every commitment to cite one. Add an explicit instruction: if the request is not covered, do not invent a rule; say what can be checked and mark the case for escalation. Ignore links the model cannot open, and date the policy excerpt so reviewers know which text applied.",
+          "zh": "把政策原文粘进上下文，每项承诺引用一行；不在范围时不要编规则并标记升级。"
+        }
+      },
+      {
+        "q": {
+          "en": "What customer data should stay out of the prompt?",
+          "zh": "哪些顾客数据不该进提示词？"
+        },
+        "a": {
+          "en": "Include only what the reply needs: order reference, plan and dates, relevant status, and policy excerpts. Avoid full card numbers, passwords, government IDs, full addresses and health or family details. If a customer volunteers sensitive data, do not repeat it; move to a secure channel. Use approved tools only and follow your retention and privacy rules.",
+          "zh": "只放回复所需：订单引用号、套餐、日期与政策摘录；避免完整卡号、密码、证件号。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224101057",
+        "title": {
+          "en": "Bilingual Technical Copy Editor",
+          "zh": "中英技术文案编辑"
+        }
+      },
+      {
+        "id": "4",
+        "title": {
+          "en": "SaaS Business Strategist",
+          "zh": "SaaS 商业策略师"
+        }
+      },
+      {
+        "id": "2",
+        "title": {
+          "en": "Cognitive Storyteller",
+          "zh": "认知心理学故事家"
+        }
+      }
+    ]
+  },
+  "coding-refactor-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: splitting a pricing function without moving a single invoice",
+          "zh": "案例：拆分计价函数，不动账单"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative checkout module where one function, calculateOrderTotal, handles line items, percentage and fixed discounts, regional tax, free-shipping thresholds, and gift-card redemption. Checkout, invoice generation, and a nightly reconciliation job all call it. The team wants pricing rules in small pure helpers so a new promotion can be added safely. A prompt that only says “split this function into smaller pieces” invites the assistant to reorder tax, discount, and rounding, which is where the money sits.",
+            "zh": "设想一个结算模块：一个函数管折扣、税、包邮门槛与礼品卡，三处都在调用。只说「拆小」，助手易重排顺序。"
+          },
+          {
+            "en": "The improved brief states invariants before instructions: line subtotals round half-up to cents at a named point; discounts stack in a documented order; tax uses the discounted base; the shipping threshold is checked before gift cards; expired promotions return the existing error code; returned fields keep their names. It then asks for characterization tests from supported scenarios and awkward cases: empty cart, fully discounted line, partial gift-card redemption, currency mismatch. Those tests must pass on the current code first.",
+            "zh": "先定不变量：舍入点、折扣顺序、税基、错误码；再用空购物车、整行免费、部分抵扣写特征测试，跑绿再抽取。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Map the three call sites and the exact output each one depends on, error paths included.",
+            "zh": "列出调用点与依赖输出。"
+          },
+          {
+            "en": "Name sequence, rounding, and tax-base rules as invariants rather than general caution.",
+            "zh": "顺序、舍入点、税基写成不变量。"
+          },
+          {
+            "en": "Get characterization tests green on the old code; then extract one rule per step.",
+            "zh": "先跑绿特征测试，再逐步抽取。"
+          },
+          {
+            "en": "After each step, rerun tests and typecheck and keep the diff reviewable on its own.",
+            "zh": "每步重跑测试与类型检查。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the refactor passes tests but still changes behavior",
+          "zh": "故障排查：测试通过，行为却变了"
+        },
+        "paragraphs": [
+          {
+            "en": "A green test suite is a sample of behavior, not proof that nothing moved. Regressions that survive review usually live in surfaces tests rarely cover: exported types, error text, log fields, event order, rounding, and timezone handling. When the assistant reports success, ask for a risk register: the three or four diff hunks most likely to hide a behavior change, and the specific test or check that would catch each.",
+            "zh": "测试全绿只是抽样。回归常藏在导出类型、错误文案、日志字段、事件顺序与时区里。"
+          },
+          {
+            "en": "When a symptom appears, diagnose before requesting a rewrite. A diff larger than the boundary map usually means the model cleaned up neighbors: revert those hunks and restate the allowed files. A new any type, @ts-ignore, or non-null assertion usually means a type error was silenced: forbid those escapes and require raw typecheck output. Weakened assertions or regenerated snapshots usually mean the test was bent to fit new behavior: restore it and ask for an explicit approval note. A recovery instruction: “Stop, list every behavior change, revert the riskiest hunk, and add a failing test for the old behavior.”",
+            "zh": "有症状先诊断：差异越界就回退；新的 any 说明类型错误被压住；断言变弱或刷快照说明测试被掰弯。救急：回退高风险片段。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Exported interface drifted: read the signature and public type diff first.",
+            "zh": "接口漂移：先看公开类型差异。"
+          },
+          {
+            "en": "Tests edited: require a test diff summary; reject weakened assertions and refreshed snapshots.",
+            "zh": "测试被改：拒绝弱化断言与刷新快照。"
+          },
+          {
+            "en": "Side effects reordered: check awaits, event emission, cache invalidation, and transaction boundaries.",
+            "zh": "副作用重排：查 await、事件、事务。"
+          },
+          {
+            "en": "Numbers or dates differ: inspect rounding, currency, timezone, nulls, and empty lists.",
+            "zh": "数字日期：查舍入、时区与空列表。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Use the type checker and invariants as a second net",
+          "zh": "类型检查与不变量：第二张网"
+        },
+        "paragraphs": [
+          {
+            "en": "Tests exercise the examples you thought of; the type checker scans every call site against declared shapes; invariants cover what types cannot express, such as order, rounding, and side effects. Record a baseline before the first edit: the exact test command, typecheck command and exit code, and lint command if the project has one. Ask the assistant to keep those commands green without editing tsconfig, test runners, or CI configuration.",
+            "zh": "测试只跑想到的例子；类型检查核对调用点形状；不变量覆盖顺序与副作用。动手前记下测试与类型检查基线。"
+          },
+          {
+            "en": "Then turn assumptions into runnable invariants. For pure helpers, table tests or property checks can state that a zero discount is the identity, totals never go negative, applying a promotion twice equals applying it once when the spec says so, and mixed currencies fail loudly. When a helper is tangled with I/O, extract the pure core first so the invariant is testable directly. Types can be a seam too: move shared interfaces first, typecheck, then implementations.",
+            "zh": "把假设变成可运行的不变量：零折扣是恒等、总额不为负、混用币种报错；与 I/O 纠缠时先抽纯核心。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Record baseline test, typecheck, and lint commands before editing; repeat them in the report.",
+            "zh": "禁止新增 any 与不安全断言。"
+          },
+          {
+            "en": "Ban new type escapes: any, @ts-ignore, unsafe casts, and disabled lint rules need a separate decision.",
+            "zh": "重构中不动 tsconfig 与 CI。"
+          },
+          {
+            "en": "Never touch tsconfig, test runners, or CI config inside a behavior-preserving refactor.",
+            "zh": "顺序、舍入、错误形状用测试补足。"
+          },
+          {
+            "en": "Express order, rounding, idempotency, and error shape as tests where types cannot.",
+            "zh": "类型检查保形状，测试保行为。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations and a merge-ready handoff",
+          "zh": "进阶变体与交接"
+        },
+        "paragraphs": [
+          {
+            "en": "A rename-only sweep belongs in its own commit with no logic edits. Extract-and-delegate keeps the old entry point calling the new helper until callers move, so each diff reverts cleanly. A test-first preparation branch adds characterization tests with no production change; merge it before the refactor so later drift is visible. For a legacy module you cannot rewrite at once, place the new implementation behind the same interface and move callers gradually, comparing old and new outputs on the same inputs before deleting the old path.",
+            "zh": "改名单独提交；抽取再委派便于回退；测试先行分支先合并；遗留模块同接口迁移，双跑后删旧路径。"
+          },
+          {
+            "en": "Close with a handoff a reviewer can verify without rereading the module: scope and frozen interfaces, the invariant list, commands run with results, a diff summary, intentional behavior changes with reasons, and the risk register. Ask for a rollback note, such as “revert this commit; no data migration is involved.” Keep out-of-scope findings in a separate queue so this diff does not grow.",
+            "zh": "交接含范围、不变量、命令、差异摘要、行为变更、风险清单与回滚说明。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Rename-only: tests and typecheck, no logic edits, single-purpose commit.",
+            "zh": "纯改名：不改逻辑，单独提交。"
+          },
+          {
+            "en": "Extract-and-delegate: the old entry point calls the new helper until callers move.",
+            "zh": "抽取再委派：旧入口先调新函数。"
+          },
+          {
+            "en": "Test-first prep: merge characterization tests before the refactor so drift is visible.",
+            "zh": "测试先行：先合并特征测试再重构。"
+          },
+          {
+            "en": "Legacy strangler: same interface, dual-run comparison on real inputs, delete after parity.",
+            "zh": "遗留绞杀：同接口、双跑比对、一致再删。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "What should I do when the code has no tests at all?",
+          "zh": "代码完全没有测试时怎么办？"
+        },
+        "a": {
+          "en": "Start with characterization, not restructuring. Ask for tests that record current behavior, quirks included, and run them green against the untouched code. Golden outputs from sanitized real inputs or approval tests work. Where current behavior is ambiguous or clearly wrong, record the assumption and treat the fix as a separate change. For a large module, merge those tests first so the refactor alone can be reverted.",
+          "zh": "先做特征测试：记录当前行为，在原代码上跑绿。可用脱敏真实输入做黄金输出；行为含糊或有错时先记假设，修复另做。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is the assistant allowed to change tests during a refactor?",
+          "zh": "重构中允许助手改测试吗？"
+        },
+        "a": {
+          "en": "Only narrowly, and preferably not at all: use a test-only prep commit before the refactor. During the refactor, it may update imports, fixture wiring, or tests that mock internal structure. It should not weaken assertions, drop edge cases, or regenerate snapshots to make the suite pass. Require every test edit to list the old and new assertion and the contract reason. If observable behavior changes, stop and treat that as a product decision.",
+          "zh": "只在限定范围内可以：可调整导入与模拟内部结构的测试，但不得弱化断言、删用例或刷快照。行为变了就停下当产品决策。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep a refactor prompt focused when the module is huge?",
+          "zh": "模块很大时怎样保持聚焦？"
+        },
+        "a": {
+          "en": "Slice by seam or use case, not by file count. Map one entry point, its callers, and the invariant that matters, freeze everything else, and ask for one small step per prompt. Add a report-don't-fix rule: the assistant may list adjacent problems but must not edit them. Share the entry points and relevant files, not the whole repository. Keep out-of-scope findings as a queue for the next slice.",
+          "zh": "按接缝或用例切片：只圈一个入口、调用方与关键不变量，其余冻结，每次一小步。加「只报告不修」规则。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1",
+        "title": {
+          "en": "Modern React Component Architect",
+          "zh": "现代 React 组件架构师"
+        }
+      },
+      {
+        "id": "7",
+        "title": {
+          "en": "Full Stack Engineer (i18n & Layout)",
+          "zh": "全栈工程师 (i18n & 布局)"
+        }
+      },
+      {
+        "id": "1797224101056",
+        "title": {
+          "en": "Smart Contract Security Review",
+          "zh": "智能合约安全审查"
+        }
+      }
+    ]
+  },
+  "data-analysis-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a churn analysis that stalled on its own denominator",
+          "zh": "案例：流失分析卡在分母上"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative subscription business where the retention team must decide whether to extend a win-back campaign from monthly to annual plans next quarter. The request is casual: “analyze churn and tell us whether the win-back campaign is working.” A first answer can look reasonable while never naming its denominator: it may include trial accounts, count cancellations at signup dates, mix logo churn with revenue churn, or compare unequal windows. Each choice moves the rate, and the decision turns on the rate.",
+            "zh": "订阅业务要决定召回活动是否扩到年付；只说「分析流失」，答案常不写分母：混入试用、混用两类流失。"
+          },
+          {
+            "en": "A decision-first brief prevents that. It states the choice and the agreed threshold, defines churn as cancellation events per account in a fixed window, and lists exclusions: trials, internal and test accounts, accounts cancelled before activation. It sets the event timestamp, timezone, and grace period, then asks for a quality table before results: row counts at each step, duplicate cancel events, join grain, missing cancel reasons, plan mix, and a reconciliation against billing. Evidence, inference, unknowns, and sensitivity come after.",
+            "zh": "先写决策与阈值，再定流失：固定窗口内每账号取消事件，排除试用与测试。先交行数、重复与对账。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Decision: extend win-back to annual plans next quarter, and what verified churn level would trigger it.",
+            "zh": "先写决策与触发阈值。"
+          },
+          {
+            "en": "Define churn once: event, unit, window, timezone, grace period, and excluded accounts.",
+            "zh": "流失定义：事件、单元、窗口、时区。"
+          },
+          {
+            "en": "Require row counts, duplicate checks, join grain, and a reconciliation before any rate appears.",
+            "zh": "比率出现前先交行数与对账。"
+          },
+          {
+            "en": "If a figure cannot be derived from the provided data, write insufficient data.",
+            "zh": "算不出的写「数据不足」。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the numbers look plausible but are wrong",
+          "zh": "故障排查：数字合理却是错的"
+        },
+        "paragraphs": [
+          {
+            "en": "Plausible is the dangerous state. A number can be internally consistent and still answer a different question, because it rests on a shifted denominator, a duplicated join, or an export that kept only current customers. Common flips include trials inside the active base, cancellations bucketed by signup date, a timezone cutoff that moves events into another day, unequal periods compared as if they matched, and logo churn quoted as revenue churn. None of these look like errors on a chart.",
+            "zh": "看似合理最危险。数字自洽却可能答错：分母漂移、连接重复、导出只剩当前客户、时区挪天、周期硬比。"
+          },
+          {
+            "en": "Triage by tracing each headline number to one source, one filter, and one denominator. Ask for numerator, denominator, row counts before and after each join, and the snapshot date. Recompute one segment independently with a second query or a pivot, and spot-check a few raw rows. Test period length, outlier sensitivity, and the question “what changes if missing values are not missing at random?” A figure with no query or formula behind it is unsupported, not a finding.",
+            "zh": "把每个数字追到来源、筛选与分母：分子、分母、连接前后行数、快照日期。挑一个分群复算，再问缺失若非随机会怎样。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Shares do not sum to 100%: check overlapping segments and duplicate rows.",
+            "zh": "占比不合计：查重叠与重复行。"
+          },
+          {
+            "en": "A segment spikes one day: check timezone cutoffs, late-arriving events, and batch imports.",
+            "zh": "某天突刺：查时区、迟到与批量导入。"
+          },
+          {
+            "en": "Totals differ from finance: compare gross versus net, refunds, currency, and date basis.",
+            "zh": "与财务不符：查毛净、退款与币种。"
+          },
+          {
+            "en": "A join changed the answer: compare row counts and grain before and after.",
+            "zh": "连接变了：比对行数与粒度。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A verification workflow: from raw table to signed-off number",
+          "zh": "核验流程：从原始表到可签字数字"
+        },
+        "paragraphs": [
+          {
+            "en": "Before conclusions, ask for the chain in order: source name and snapshot date, row count, grain, filters, metric table, reconciliation, sensitivity. Every figure in the final memo should carry a definition line and a trace: a query, a sheet range, or a formula. For a spreadsheet, ask for the sheet, range, and formula; for a database, the query and parameters. A number with no trace is a draft, not a finding.",
+            "zh": "先要链条：来源与快照、行数、粒度、筛选、对账、敏感性。每个数字配定义与追溯；无追溯的只是草稿。"
+          },
+          {
+            "en": "Then add a challenge step. Ask the assistant to red-team its own draft: name three ways the conclusion could be wrong, the confounders in play, the smallest check that could confirm or overturn it, and the data that would settle the question. Require explicit wording that it will not invent figures, benchmarks, or external statistics, and that anything not derivable from the provided data is labeled unknown. Close with caveats: time window, exclusions, known bias, rounding, and what cannot be concluded.",
+            "zh": "再加挑战：让助手自攻结论，列出三种出错方式、混杂因素与最小验证；不得编造数字与基准，算不出就标未知。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Trace every figure to a query, sheet range, or formula; untraceable numbers are drafts.",
+            "zh": "每个数字追到查询或公式。"
+          },
+          {
+            "en": "Put numerator, denominator, window, and unit beside each metric, not in a footnote.",
+            "zh": "分子、分母、窗口写在指标旁。"
+          },
+          {
+            "en": "Ask for the three strongest ways the conclusion could be wrong.",
+            "zh": "请它列出最可能错的三处。"
+          },
+          {
+            "en": "Use ranges and scenarios where the data is thin, not confident point forecasts.",
+            "zh": "数据薄时用区间与情景。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations and a decision-memo handoff",
+          "zh": "进阶变体与决策备忘录"
+        },
+        "paragraphs": [
+          {
+            "en": "Match the prompt to the deliverable. A query-first review asks for the SQL or notebook code before results. A reproduce-this-number request rebuilds a dashboard figure from source and explains any gap. An anomaly drill-down decomposes a change by segment and step, shows each segment's contribution, and labels causes as hypotheses. An experiment readout states the pre-registered primary metric, guardrails, sample window, and detectable effect. A forecast lists assumptions, a base and a range, and the leading indicator that would update it.",
+            "zh": "按交付物选变体：先审查询再看结果；复现仪表盘数字；异常下钻拆分群贡献、原因标假设。"
+          },
+          {
+            "en": "Finish with a one-page decision memo and a short appendix. The memo carries the recommendation, the verified figures behind it, the caveats, and what would change the call. The appendix carries definitions, source snapshot, queries, quality checks, exclusions, and open questions. For review, ask a second reader to try to break it: find the weakest number, the most optimistic assumption, and the missing comparison. Put the snapshot date in the file name so a rerun can be compared against it.",
+            "zh": "收尾一页备忘录加附录：建议、已核数字、注意事项、什么会改变判断；附录放定义、快照与未决问题。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Query-first: review the code before it runs.",
+            "zh": "先审查询，再运行。"
+          },
+          {
+            "en": "Reproduce a dashboard figure from source; explain the gap before trusting it.",
+            "zh": "复现仪表盘数字并解释差距。"
+          },
+          {
+            "en": "Anomaly drill-down: decompose by segment and step, label cause as hypothesis.",
+            "zh": "下钻：分群拆贡献，原因标假设。"
+          },
+          {
+            "en": "Experiment readout: primary metric, guardrails, sample, and detectable effect agreed in advance.",
+            "zh": "备忘录：建议、数字、注意事项。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I paste raw customer data into the prompt?",
+          "zh": "能贴原始客户数据吗？"
+        },
+        "a": {
+          "en": "Treat that as a policy question before a technical one. Remove names, emails, account IDs, and free-text notes; aggregate to the needed level; or share only schema, column meanings, and a synthetic sample. For raw records, run the analysis locally or in an approved environment and share only schema and aggregates. Check your company's data-handling rules first, and use the least identifying form that still answers the question.",
+          "zh": "先当合规问题：删去姓名、邮箱与账号，按需聚合，或只给结构与合成样本。必须看原始记录时，在本地运行，只交汇总。"
+        }
+      },
+      {
+        "q": {
+          "en": "The assistant produced a number I cannot find in the data. What should I do?",
+          "zh": "数字在数据里找不到怎么办？"
+        },
+        "a": {
+          "en": "Do not put it in the memo. Ask for the calculation trace: source column, filter, numerator, denominator, or the query that produced it. Recompute it independently from the source. If it still cannot be reproduced, treat it as unsupported and restate the prompt to allow “insufficient data” as an answer. Watch for figures from model memory rather than the file, such as industry benchmarks; cite external claims separately.",
+          "zh": "不要写进备忘录。要它给出计算追踪：来源列、筛选、分子、分母或查询，并独立复算。仍复现不出就当作无依据。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I make an analysis reproducible for a reviewer?",
+          "zh": "怎样让分析可复现？"
+        },
+        "a": {
+          "en": "Package the analysis, not just the conclusion: data snapshot or version, query or notebook, filters and parameters, definitions of every metric, row counts, reconciliation, and the snapshot date. A reviewer should rerun one command or open one file and get the same figures. Save output beside the code, document exclusions and adjustments, and name an owner. Rerun before publishing; if it disagrees, find out why before quoting either number.",
+          "zh": "交付分析本身：快照、查询或脚本、筛选与参数、指标定义、行数、对账与快照日期。审核者跑一条命令就能得到同样数字；发布前重跑。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "5",
+        "title": {
+          "en": "Python Data Cleaner",
+          "zh": "Python 数据清洗专家"
+        }
+      },
+      {
+        "id": "3",
+        "title": {
+          "en": "Scientific Paper Summarizer",
+          "zh": "科研论文摘要助手"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      }
+    ]
+  },
+  "art-direction-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: directing a launch poster from three references",
+          "zh": "案例：三张参考指导上市海报"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative cold-brew launch for a small roaster: one portrait poster for a transit stop, square crops for social, and a web hero. Three references arrive unlabeled. A brief that says “premium, editorial, like these” leaves the model to average them. Assign each reference a job instead: the first supplies palette and material, the second supplies light and shadow, the third supplies composition and crop. State which one wins where they conflict; here, composition beats mood when the two disagree.",
+            "zh": "设想冷萃咖啡上市，需要海报与方图。三张参考未标注，只说「高级」，模型会平均它们；应分别派活：色板、光、构图。"
+          },
+          {
+            "en": "Then write the direction in checkable terms: a single glass on a stone ledge, low in the frame; hard afternoon sun from upper left, crisp shadow falling right; a warm cream wall occupying the top third with nothing in it; palette limited to cream, terracotta, and the amber of the coffee, with one small green accent; no splash, no ice, no second glass, no text rendered in the image. Ask for a one-paragraph restatement before generating, then one variant that changes only the crop.",
+            "zh": "方向写成可检查项：单杯低位、左上硬光、上三分之一素墙、三色色板。先复述，再只改裁切。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Write the direction as checkable properties before naming any style.",
+            "zh": "方向先写成可检查属性。"
+          },
+          {
+            "en": "Say what each reference must not contribute, not only what it supplies.",
+            "zh": "也写参考不负责什么。"
+          },
+          {
+            "en": "Reserve the copy zone as a flat region with a stated size.",
+            "zh": "文案区写成平坦低细节区。"
+          },
+          {
+            "en": "Keep subject, scene, and arrangement original; references donate attributes.",
+            "zh": "主体与排布保持原创。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: reading what an image is doing wrong",
+          "zh": "故障排查：读出画面哪里错了"
+        },
+        "paragraphs": [
+          {
+            "en": "Before adding adjectives, name the symptom. A picture that reads as a stock collage usually has no first, second, or third thing for the eye; state the hierarchy and delete an element. A subject that looks pasted in usually has a light direction, shadow softness, camera height, or grain that disagrees with the scene; specify them. A palette that drifts usually had no named roles; give two or three colors with jobs and a neutral base. A copy zone that fills up was never reserved as flat and low-detail.",
+            "zh": "先说症状：没有阅读顺序像拼贴；光向或机位不符，主体像贴上去；颜色没分工，色板就漂。"
+          },
+          {
+            "en": "Critique against the brief, not against taste. Ask for three specific fixes in priority order, each tied to a constraint that failed: for example, “the shadow falls toward the light,” “a window frame appears in the copy zone,” or “the subject sits over the headline area.” Then change one variable per rerun so you learn which instruction is doing the work. If a style reference keeps swallowing the subject, narrow its job to palette and light; if small details turn to mush, keep one hero detail.",
+            "zh": "对照简报批评，不凭口味：要三条修改，各对应一条没守住的约束。每次只改一个变量。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "No reading order: say what the eye finds first, second, and third.",
+            "zh": "无阅读顺序：写明三眼顺序。"
+          },
+          {
+            "en": "Subject looks pasted in: match light direction, shadow, camera height, and grain.",
+            "zh": "主体像贴上去：对齐光影机位。"
+          },
+          {
+            "en": "Palette drifts: name two or three colors and their roles.",
+            "zh": "色板漂移：点明颜色分工。"
+          },
+          {
+            "en": "Copy space disappears: call it a flat, low-detail region, not empty space.",
+            "zh": "文案区消失：写成平坦低细节。"
+          },
+          {
+            "en": "Style swallows the product: give the reference a narrower job.",
+            "zh": "风格压过主体：收窄参考任务。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Design the original: references as properties, not identities",
+          "zh": "原创设计：借属性，不借身份"
+        },
+        "paragraphs": [
+          {
+            "en": "Originality is a design choice you can document. A reference donates properties: a palette range, a light quality, a surface behavior, a compositional weight. It does not donate its subject, its layout, or a recognizable style. Ask for a short originality note with the image: what was borrowed as a property, and what is new, meaning the product, the scene, the arrangement, and the combination. When a direction starts to resemble a campaign, change the composition or palette roles rather than nudging adjectives.",
+            "zh": "原创性可以写下来检查。参考只给属性：色域、光质、表面行为；不给主体、版式或可辨识风格。让模型附原创说明。"
+          },
+          {
+            "en": "Keep names of living artists, brands, characters, and logos out of the prompt when they stand in for a style. Describe what the eye sees instead: contrast, light direction, crop, detail density, texture, and color relationship. Before publishing, run a practical rights check: logos, identifiable people, artwork, and buildings may need permission or removal; check the provider's terms and your usage context. A direction sheet with reference jobs, conflict rule, palette roles, light, safe areas, and exclusions is easier to hand off than a pile of adjectives.",
+            "zh": "提示里别用艺术家或品牌指代风格，改写成属性：对比、光向、裁切、质感。发布前查标识、人物与建筑。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Borrow properties, not subjects, layouts, or signatures.",
+            "zh": "借属性，不借主体与版式。"
+          },
+          {
+            "en": "Write an originality note: what is borrowed and what is new.",
+            "zh": "写原创说明：借了什么、新在哪。"
+          },
+          {
+            "en": "Describe visual properties instead of naming artists or brands.",
+            "zh": "人名换成对比、光向与裁切。"
+          },
+          {
+            "en": "Check logos, people, artwork, and building rights before publishing.",
+            "zh": "发布前查标识、人物与建筑。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations and a pre-flight checklist",
+          "zh": "进阶变体与出图清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Use a variation for a reason. A light-first brief names the source, direction, hardness, falloff, and shadow before the scene. A material-first brief describes how surfaces behave under that light: unglazed clay, condensation on glass, brushed metal, coarse paper. A series brief locks the style block and changes one axis per image, such as subject scale or accent color; ask for the set as a grid so consistency is checkable at thumbnail size. For multi-format work, brief each crop instead of cropping one hero, because safe areas and subject placement change with the frame.",
+            "zh": "变体要有理由：光先行，先定光源、方向与影子；材质先行，写表面在光下的行为；系列锁风格段，每张只变一个轴。"
+          },
+          {
+            "en": "Before generating, run the checklist: purpose and placement, format and safe area, one-sentence concept, references with jobs, conflict rule, reading order, light, palette roles, material, empty space, exclusions, originality note, text reservation, and a selection rubric. Then generate a small set and score it against the rubric, not excitement. Keep a prompt log with the version, references, parameters or seed, selected image, and the reason it won, so the next variant starts from evidence, not memory.",
+            "zh": "出图前过清单：用途、画幅、安全区、参考任务、冲突规则、光、色板、留白、排除项与筛选标准。生成一小批打分，记下版本与参数。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Purpose and placement first; poster and feed tile need different crops.",
+            "zh": "画幅与安全区先于风格。"
+          },
+          {
+            "en": "Lock the style block for a series; vary one axis per image.",
+            "zh": "系列每张只变一个轴。"
+          },
+          {
+            "en": "Brief each format separately instead of cropping one hero.",
+            "zh": "每个画幅单独下简报。"
+          },
+          {
+            "en": "Score candidates against the rubric; keep the prompt log.",
+            "zh": "按标准打分，保留日志。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I name an artist or brand to get the style I want?",
+          "zh": "能点名艺术家或品牌要风格吗？"
+        },
+        "a": {
+          "en": "It is a poor shortcut and can trigger a refusal. A named living artist or brand is an identity, not instructions, and can produce imitation you cannot use commercially. Describe properties instead: palette range, contrast, light quality, texture, crop, and detail density. Use references you have the right to use and write an originality note so the result is your design.",
+          "zh": "不建议：点名艺术家或品牌是在要身份，可能得到不能商用的模仿。改写成属性：色域、对比、光质。"
+        }
+      },
+      {
+        "q": {
+          "en": "How many references should I give the model?",
+          "zh": "参考图给几张合适？"
+        },
+        "a": {
+          "en": "Few enough that each has a clear job. Two to four references usually cover palette, light, and composition without pulling the image three ways. Label every reference with its role, say which wins on conflict, and drop any that only contributes “vibe.” Too many mood images make the model average them into something none of them show; if you need a mood reference, name the one property you want from it.",
+          "zh": "两三张就够，每张要有明确任务。写明冲突时谁赢，去掉只提供「氛围」的图，太多会被平均成谁都不像。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep a series from looking like different campaigns?",
+          "zh": "怎样让系列不像几次不同活动？"
+        },
+        "a": {
+          "en": "Write one style block and reuse it verbatim: palette roles, light and its hardness, surface family, crop logic, and the text zone. Then vary one axis per image, such as subject scale, accent color, or prop, and record it. Review the set as a contact sheet at thumbnail size; consistency shows up there faster than at full size. Keep the block version and parameters with the approved set for the next batch.",
+          "zh": "风格段逐字复用：色板分工、光向、表面家族、裁切逻辑、文案区。每张只变一个轴；拼成联系表查一致性。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768753810480226",
+        "title": {
+          "en": "Infographic / Edu Visual - Hyper-Realistic Exploded Food Infographic Prompt",
+          "zh": "信息图/Edu Visual - 超现实的爆炸食物信息图提示"
+        }
+      },
+      {
+        "id": "1768753834423213",
+        "title": {
+          "en": "YouTube Thumbnail - Pop-Up Book Diorama Generator Prompt",
+          "zh": "YouTube 缩略图 - 弹出书西洋镜生成器提示"
+        }
+      },
+      {
+        "id": "1768753942769179",
+        "title": {
+          "en": "Comic / Storyboard - Surreal Forced Perspective Composite Prompt for Nano Banana Pro",
+          "zh": "漫画/故事板 - Nano Banana Pro 的超现实强制透视复合提示"
+        }
+      }
+    ]
+  },
+  "lesson-plan-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a 45-minute lesson on comparing fractions",
+          "zh": "案例：45 分钟比较分数课"
+        },
+        "paragraphs": [
+          {
+            "en": "Consider an illustrative middle-school lesson on comparing fractions with unlike denominators. The teacher has 45 minutes, paper fraction strips and a number line template, no devices, and a class that can name fractions as parts of a whole. A vague prompt yields twenty minutes on common denominators and a worksheet. The real objective is smaller and harder: students compare two fractions and justify the comparison, and the plan must confront the belief that a larger denominator means a larger fraction.",
+            "zh": "设想 45 分钟分数比较课，只有分数条与数轴纸。目标是学生能比较异分母分数并说理由，并撞上「分母大分数就大」的误解。"
+          },
+          {
+            "en": "The prompt supplies those pieces: the observable objective and success criterion, the likely misconception, a five-minute diagnostic question (“Which is larger, one third or one half? How do you know?”), and the materials on hand. It asks for a minute-by-minute sequence: diagnostic, exploration with strips or a number line, a short whole-class confrontation using a visual counterexample, paired practice with same-numerator and benchmark cases, and a five-minute exit ticket that mirrors the objective. It also asks for a one-page version and an appendix of anticipated errors and one extension task.",
+            "zh": "提示写明目标、成功标准、误解、开场诊断与材料，按分钟排：诊断、探索、反例、练习、同构出门条；附一页版。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "State the objective as a comparison plus a justification, not a topic to cover.",
+            "zh": "目标写成比较加理由。"
+          },
+          {
+            "en": "Give the diagnostic question and the two branches the lesson may need.",
+            "zh": "写清诊断题与两条分支。"
+          },
+          {
+            "en": "Timebox every activity and name what gets cut if the period runs short.",
+            "zh": "每项活动标时长与可砍项。"
+          },
+          {
+            "en": "Mirror the exit ticket to the objective and include a quick scoring key.",
+            "zh": "出门条与目标同构。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the plan looks complete but will not work",
+          "zh": "故障排查：教案完整却上不动"
+        },
+        "paragraphs": [
+          {
+            "en": "A plan can look thorough on paper and fail in the room. The timer is the first test: activities without minutes or transitions usually overrun, and the exit ticket is squeezed out first. The second is alignment: an objective about justifying comparisons paired with an exit ticket that asks for a definition will tell you nothing. The third is cognitive demand: a lesson built from one worked example and ten near-identical exercises lets students copy a procedure without choosing a representation.",
+            "zh": "教案看着完整却可能上不动：活动没标分钟会超时，出门条最先被挤；目标要说理，出门条只问定义。"
+          },
+          {
+            "en": "Dry-run the plan at three points: the first five minutes, the middle practice, and the final five. Ask the assistant to find the three places most likely to fail with this class, name the cause, and propose a repair instead of rewriting the whole plan. Then check access: is the key idea available in more than one format, can students respond in more than one way, and does any task depend on speed or public performance? Fix the structure rather than adding a note that says “differentiate.”",
+            "zh": "让助手找最可能失败的三处，说明原因给修法；再查是否只有一种呈现、一种作答、依赖速度。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Timings do not sum to the period: cut an activity, do not compress every one.",
+            "zh": "时长加不齐：砍活动。"
+          },
+          {
+            "en": "Objective and exit ticket disagree: rewrite the ticket to mirror the objective.",
+            "zh": "目标与出门条不符：照目标改。"
+          },
+          {
+            "en": "Misconception mentioned but never confronted: add a diagnostic and a counterexample.",
+            "zh": "只提误解：加诊断与反例。"
+          },
+          {
+            "en": "Discussion is just “discuss”: give a question, roles, and sentence stems.",
+            "zh": "讨论只有讨论：给问题与句式。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Accessibility and assessment: design so every learner can show what they know",
+          "zh": "可及性与评估"
+        },
+        "paragraphs": [
+          {
+            "en": "Accessibility belongs in the plan, not in a footnote. Ask for the key idea in more than one format: a spoken explanation, a number line, a worked example, and a short summary. Ask for more than one way to respond: explain aloud, write a sentence, draw a model, or place cards on a number line. Add chunked instructions, pre-taught vocabulary, sentence frames, captions for anything recorded, readable contrast, and predictable routines. Wait time and no public performance protect learners who need time to think.",
+            "zh": "可及性写进教案：关键概念给口头、图示、例题与短写入口；作答可说、可写、可画；再加分段指令、预教词汇与句式。"
+          },
+          {
+            "en": "Then make assessment serve the objective. Write two or three success criteria in student-friendly language and share them before practice. Build in checks at three points: the opening diagnostic, a hinge question in the middle where every learner responds at once, and the exit ticket. For each check, record what a wrong answer implies and what the teacher does next; ask for an answer key and a way to sort responses into three groups. A rubric should name observable levels, not effort, and the plan should end with what to reteach.",
+            "zh": "评估对齐目标：两三条学生看得懂的成功标准提前分享；在诊断、课中提问与出门条收集证据，写清错答意味着什么，附答案键。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Offer the idea in two formats and the response in two modes.",
+            "zh": "概念两种呈现，作答两种方式。"
+          },
+          {
+            "en": "Pre-teach vocabulary and provide sentence frames for explanations.",
+            "zh": "预教词汇，给句式与等待时间。"
+          },
+          {
+            "en": "Use a hinge question mid-lesson; do not wait for the exit ticket.",
+            "zh": "课中设关键提问。"
+          },
+          {
+            "en": "Write two or three observable success criteria and share them early.",
+            "zh": "成功标准提前给。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Advanced variations and a delivery-day checklist",
+          "zh": "进阶变体与课前清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Variations should change one design decision at a time. For a 35-minute period, ask for a must-do core and a cut list while protecting the opening diagnostic and the exit ticket. For a multi-day arc, split diagnostic and exploration, guided practice with feedback, and application or assessment across days, with a short retrieval warmup each day. For a low-tech or substitute-led lesson, ask for common materials, an answer key, and clear roles. A red-team prompt—“where does this plan assume prior knowledge, and which errors will appear?”—finds holes fast.",
+            "zh": "变体只改一个设计：短课给必做核心与可砍清单，保住诊断与出门条；多日单元拆成探索、练习、应用；代课版给常见材料与答案。"
+          },
+          {
+            "en": "Before you teach, run the delivery checklist: observable objective and success criterion; diagnostic; misconception confrontation; minute totals with buffer; materials; accessibility and response modes; language supports; practice with feedback; assessment map; exit ticket with key; differentiation for support and extension; a cut list; and the next-day reteach plan. Ask for an answer key and a student handout as separate outputs so the plan stays one page. If it cannot fit on one page, the sequence is too packed.",
+            "zh": "课前过清单：目标、诊断、反例、分钟合计、材料、可及性、练习反馈、评估点、出门条与分层。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Must-do core and cut list before adding enrichment.",
+            "zh": "必做核心与可砍清单先定。"
+          },
+          {
+            "en": "Multi-day arc: diagnose, explore, practice, apply, assess.",
+            "zh": "多日单元：诊断、探索、练习、应用、评估。"
+          },
+          {
+            "en": "Ask for answer key and student handout as separate outputs.",
+            "zh": "答案键与讲义单独输出。"
+          },
+          {
+            "en": "Red-team the plan for hidden prerequisites and common errors.",
+            "zh": "红队：查隐藏前提与常见错。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "How do I make a lesson plan fit a 45-minute period?",
+          "zh": "怎样把教案塞进 45 分钟？"
+        },
+        "a": {
+          "en": "Ask for a minute table, not an activity list: minutes should sum to the period minus a five-minute buffer. Protect the opening diagnostic and closing exit ticket; when time is short, cut an activity instead of compressing every one. Request a must-do core and cut list, keep direct instruction short, and put practice where learners get feedback. If it needs a second page, the sequence is too packed.",
+          "zh": "要分钟表：分钟合计到课时减缓冲。保住开场诊断与出门条；时间紧就砍活动，别都压缩；再要必做核心与可砍清单。"
+        }
+      },
+      {
+        "q": {
+          "en": "What if I don't know what my learners already know?",
+          "zh": "不知道学生已会什么怎么办？"
+        },
+        "a": {
+          "en": "Use the first five minutes to find out, and design for two branches. Ask for a short diagnostic question that every learner answers, then a plan for “if most already compare correctly” and “if the misconception is widespread.” Ask for the two or three prerequisites the plan assumes. Start with a low-floor task everyone can enter and a high-ceiling extension; keep the objective the same.",
+          "zh": "前五分钟先诊断，准备两条分支：多数已会怎么上、误解普遍怎么上。让助手列出暗含的前置知识，再给低门槛与延伸。"
+        }
+      },
+      {
+        "q": {
+          "en": "How can I check understanding without giving a quiz?",
+          "zh": "不测验怎么知道学生懂了？"
+        },
+        "a": {
+          "en": "Use visible-thinking tasks: an exit ticket that mirrors the objective, a hinge question where everyone responds at once, a worked example with one deliberate error, a card sort with a written justification, or a teach-back. Ask for an answer key and a note on what each wrong answer suggests. Record patterns rather than scores, and use them to form next-day groups. A check is only formative if the plan says what changes when several learners miss the same step.",
+          "zh": "用让思维可见的任务：同构出门条、人人作答的关键提问、找错的例题、分类卡与互讲。配答案键与错答含义，记模式分次日小组。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "34",
+        "title": {
+          "en": "Whiteboard Marker Art",
+          "zh": "白板马克笔艺术"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      }
+    ]
   }
 };
