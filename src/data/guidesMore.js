@@ -1109,5 +1109,1684 @@ export const moreGuides = [
         }
       }
     ]
+  },
+  {
+    "slug": "saas-landing-page-copy-prompts",
+    "collectionSlug": "marketing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=BUSINESS",
+    "title": {
+      "en": "SaaS landing page copy prompts: a block-by-block brief from hero to CTA",
+      "zh": "SaaS 落地页文案提示词：逐区写清卖点与异议"
+    },
+    "description": {
+      "en": "A practical prompt workflow for SaaS landing pages: define the buyer and offer, brief seven copy blocks, edit bilingual copy, generate a clean hero visual and check the page before launch — with tuning ranges, failure fixes and a pre-flight checklist.",
+      "zh": "SaaS 落地页写法：定买家与报价，逐区写主视觉、证明、异议与行动，附双语编辑、留白主图与上线检查。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A SaaS landing page is not a brochure for the product. It is the place where one specific visitor, arriving from one ad or one email, decides whether the offer is worth a few minutes. That makes the copy job narrow: name the buyer's situation, show the outcome, answer the objections that stop the click and make the next step obvious. A prompt that asks for “compelling SaaS copy” skips all four decisions and returns confident filler.",
+        "zh": "SaaS 落地页不是产品手册，而是访客判断“值不值得花几分钟”的地方：说清处境、给出结果、回答异议、让下一步明确。"
+      },
+      {
+        "en": "This guide treats landing page copy as a sequence of blocks rather than a single generation. You will fix the brief, write section-by-section prompts, keep proof honest, edit bilingual variants and check the page like a reviewer. Five linked prompts support that workflow: a GTM brief, a bilingual editor, a negative-space hero visual, a WeChat distribution card and a site-level compliance audit — each with a specific job and none a substitute for the others.",
+        "zh": "本文按区块写：定简报、逐区生成、守住证明、编辑双语并审稿；五条提示词分别负责策略、双语编辑、留白主图、分发卡与站点审计。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Write the buyer, trigger, alternative and offer before asking for a headline; a generic brief always produces generic copy.",
+        "zh": "先写买家、触发、替代方案与报价，再要标题；简报泛则文案泛。"
+      },
+      {
+        "en": "Give every block one job — hero earns attention, proof earns belief, objections earn permission, CTA earns the click — and check it against that job.",
+        "zh": "每块只干一件事：主视觉、证明、异议、行动号召。"
+      },
+      {
+        "en": "Treat every metric, logo and testimonial as a placeholder until a human verifies it; never publish a claim the model invented.",
+        "zh": "数字、Logo 与证言先占位，核实后再发布。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start with the decision, not the page",
+          "zh": "先定决策"
+        },
+        "paragraphs": [
+          {
+            "en": "Before you prompt, write a five-line brief: who the page is for (role, company size and the trigger that brought them), what they use today (a spreadsheet, an agency, a bigger competitor), the specific outcome they want, the proof you can actually show, and the single action the page asks for. If any line is vague, the copy will fill the gap with buzzwords. The buyer's situation matters more than the product's feature list because a landing page is read by someone comparing options under time pressure, usually on a phone. Keep the brief beside the prompt and reuse it in every block; consistency of audience and offer makes a page read as one argument. This also separates landing page work from SEO content: you are not covering a topic for search, you are moving one visitor toward one decision.",
+            "zh": "先写五行简报：给谁看、现在用什么、想要的结果、能拿出的证明、唯一动作。任何一行含糊，文案就会用空话填补；同一份简报贯穿每一块，推动一位访客做一个决定。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The seven-block landing page prompt",
+          "zh": "七段式提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "A landing page prompt works best as a short editorial brief with seven blocks: context, buyer, offer, page structure, proof rules, voice and output format. Context states the product and traffic source; buyer carries the five-line brief; offer is the promise and pricing frame; structure lists sections in order and gives each one a job; proof rules say what may be claimed and force unknown metrics into brackets; voice sets reading level, sentence length and banned phrases such as “revolutionary” or “all-in-one”; output format asks for labelled blocks with headline, subhead, body and CTA. Put proof rules near the top: models follow a constraint better before the request it governs. Tell the model to return five headline options before any body copy, so you choose the angle instead of inheriting the first one.",
+            "zh": "提示词按七块写：背景、买家、报价、结构、证明规则、语气、输出格式。未知数字用方括号占位；禁用“颠覆”“无缝”等空词；输出分块标注，先给五个标题再写正文；证明规则放前面，模型更易遵守。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Context and brief: product, traffic source, buyer, offer and one primary action.",
+            "zh": "背景：产品、流量、买家、报价与唯一动作。"
+          },
+          {
+            "en": "Structure: hero, problem, how it works, proof, objections, FAQ and closing CTA, each with one job.",
+            "zh": "结构：主视觉、问题、机制、证明、异议、结尾按钮。"
+          },
+          {
+            "en": "Proof and output: bracket unknown numbers; ask for labelled blocks and five headline options first.",
+            "zh": "输出：未知项占位，先给五个标题。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Hero, proof and objections: give each claim a job",
+          "zh": "主视觉、证明与异议"
+        },
+        "paragraphs": [
+          {
+            "en": "The hero carries the page's weight: a headline that names the buyer and the outcome, a subhead that explains how, and a button that continues the same promise. Ask for ten headline candidates in two families — outcome-led and pain-led — then pick one and ask for five subheads, instead of letting the model blend all ten into a paragraph. A headline should survive being read aloud and should not need the subhead to make sense. Keep the primary CTA verb specific: “Start a 14-day trial” says what happens next, while “Learn more” belongs to a different page. Then move to proof and objections. Ask the model to role-play a sceptical buyer and list the three to five reasons they would not convert — price, migration effort, trust, integration, team adoption — and answer each in two sentences. Before copywriting, SaaS Business Strategist (4) turns a product description into a low-budget 30-day go-to-market plan; use its buyer, channel and message notes to fill the brief, not as text to paste onto the page.",
+            "zh": "主视觉：标题点名买家与结果，副标题说明怎么做，按钮延续同一承诺；先要十个标题（结果型、痛点型各五）再定副标题。再让模型扮演怀疑买家，列出三到五条不转化理由并回答；写前可用《SaaS 商业策略师》（4）补买家判断。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Headline test: can a buyer repeat it to a colleague, and does it name a role or a job?",
+            "zh": "标题测试：买家能转述吗？是否点名角色或任务？"
+          },
+          {
+            "en": "Objection test: point to evidence, product behaviour or a stated boundary.",
+            "zh": "异议测试：指向证据、产品行为或边界。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Edit the copy, stage the visual and cut a distribution card",
+          "zh": "编辑、主图与分发卡"
+        },
+        "paragraphs": [
+          {
+            "en": "Once the English draft is stable, run it through Bilingual Technical Copy Editor (1797224101057). It edits a target text without changing technical meaning: product names, identifiers, numbers, links and API names stay intact, grammar and tone are fixed to a chosen register, length stays within roughly ten percent of the original, and ambiguous factual sentences are flagged rather than guessed. Its return package — edited text, a diff-style change list, three terminology decisions and claims needing human verification — makes it a review tool rather than a translator: work block by block and keep the verification list open until a human signs off. For the hero visual, Negative-Space Product Ad (1797224402442) briefs a product photograph with deliberate empty space: the product fills about a quarter of the frame and one side is reserved for headline copy, with accent colour, soft directional key light, background, lens, aperture and crop set as variables. Use 4:5 for a mobile hero or 16:9 for a wide banner, set the headline in the empty space, and keep the image free of logos, claims, text and watermarks. The WeChat distribution card is separate: WeChat Official Account Cover Generator (8) makes a 2.35:1 hand-drawn cover with the visual left, a right-side title area, a title within eight characters, one subtitle or keyword tag, high-contrast colours and original cartoon characters. Use it for the Chinese-channel post that points to the page, not for the landing page hero.",
+            "zh": "英文定稿后交《中英技术文案编辑》（1797224101057）：保留专名、数字与链接，输出修改清单、术语决策与待核实宣称，形成核查队列。主视觉用《负空间产品广告》（1797224402442）：商品约占四分之一，留出标题区、柔光、指定画幅，图内无文字与 Logo。公众号分发卡用《公众号封面图生成提示词》（8）：2.35:1 手绘、右侧标题、八字以内；它只做中文渠道引流。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Bilingual edit: work block by block; its verification list stays open until a human signs off.",
+            "zh": "双语编辑：逐块处理，核实清单留到人工签字。"
+          },
+          {
+            "en": "Hero visual: reserve copy space, keep the image text-free and set the headline in the layout.",
+            "zh": "主图：预留标题区，图内无字，标题在版式里排。"
+          },
+          {
+            "en": "Distribution card: 2.35:1 hand-drawn cover for Chinese channels, title within eight characters.",
+            "zh": "分发卡：2.35:1 手绘、八字以内，中文渠道用。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Audit the page and the site before launch",
+          "zh": "上线前审计"
+        },
+        "paragraphs": [
+          {
+            "en": "A landing page rarely ships alone; it sits inside a site with navigation, legal pages and often a monetisation setup. AdSense Compliance and Technical Audit Expert (9) scans a codebase from an AdSense-approval perspective: core pages (privacy policy covering cookies and third-party advertising, terms or disclaimer, a working contact method, about), dead or empty category links, navigation depth, mobile overflow, render-blocking scripts, unique titles and descriptions, sitemap and robots, and whether tool pages carry enough explanatory text. Run it after page structure and copy are in place, and treat the report as a checklist to verify in the code and a live browser. Its output splits critical issues, warnings and code fixes, which gives a sensible order of work. It is not a guarantee of approval and not legal advice: have a human read the privacy policy and terms. The prompt can find a missing page; it cannot certify compliance.",
+            "zh": "落地页通常嵌在站点里。《AdSense 审核合规与技术审计专家》（9）从过审视角检查隐私政策（含 Cookie 与广告说明）、条款、联系方式、关于页、死链与空分类、导航、移动端溢出、独立 TDK、sitemap 与 robots、工具页正文。它是核查清单，不是过审保证或法律意见。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Run the audit after copy and structure are stable; fix critical items first.",
+            "zh": "先稳定文案与结构再审计；先修严重项。"
+          },
+          {
+            "en": "Not an approval guarantee or legal advice; verify privacy and terms with a human.",
+            "zh": "非过审保证或法律意见；隐私与条款人工核对。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: rewriting a vague SaaS hero",
+          "zh": "改写前后"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “AI invoicing platform for freelancers. Automate your workflow, get paid faster and grow your business. Sign up today.” It names a category and three vague benefits; a visitor cannot tell what problem it solves, what it replaces or what happens after clicking. After: headline “Freelancers: stop chasing late invoices.” Subhead: “Send branded invoices, schedule polite reminders and see every overdue balance in one dashboard.” CTA: “Start a 14-day trial”, with microcopy “No card required; import your client list and send your first invoice from one screen.” Then the page earns the click: a two-sentence problem block, three numbered steps, proof slots marked “[PAYMENT-TIME DATA — VERIFY]” and “[TESTIMONIAL — NEEDS APPROVAL]”, two objections with short answers, and the same CTA repeated at the end. The rewrite assigns a job to every line, makes the audience and action countable and moves every unverified number into a visible placeholder. The example assumes the product supports those steps; replace them with real capabilities, not desired ones.",
+            "zh": "改写前：“面向自由职业者的 AI 发票平台。自动化流程，更快收款，立即注册。”只有品类与口号。改写后：标题“自由职业者：别再追着客户要发票款”；副标题写发发票、提醒与看逾期；按钮“开始 14 天试用”，小字“无需信用卡”；再接痛点、三步流程、待核实数据与证言占位、两条异议与结尾按钮。示例能力须以真实产品为准。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Tune, fix and launch: parameters, failure modes and checklist",
+          "zh": "参数与检查"
+        },
+        "paragraphs": [
+          {
+            "en": "For copy, the useful settings are temperature, length and variant count. Keep temperature low for proof, pricing and FAQ blocks; raise it when you want ten headline angles, then choose against the brief. Cap each block — headline around twelve words, subhead under twenty-five, one CTA, three to five objections. For visuals, set the ratio deliberately (4:5 mobile hero, 16:9 wide banner, 1:1 social crop), lower stylisation when product fidelity matters, and keep the product near a quarter of the frame with a truly empty copy area. Run the workflow in order: brief with prompt 4, draft blocks, pick the hero, edit bilingually with 1797224101057, generate the visual with 1797224402442, build the page, audit with 9, cut the WeChat card with 8, then publish.",
+            "zh": "设置：证明、价格与 FAQ 用低温；要标题角度时调高再筛选。标题约十二词、一个按钮、三到五条异议。视觉按画位定比例（4:5 主视觉、16:9 横幅、1:1 社媒），商品保真时降低风格化。流程：用 4 写简报、逐区起草、用 1797224101057 双语编辑、用 1797224402442 出图、用 9 审计、用 8 做分发卡。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Sounds like every SaaS: replace “streamline”, “seamless” and “all-in-one” with the buyer's task and a countable outcome.",
+            "zh": "空词多：换成买家任务与可数结果。"
+          },
+          {
+            "en": "Feature dump: group features under outcomes and delete any feature without a use case or proof.",
+            "zh": "功能堆砌：按结果归类，删无依据项。"
+          },
+          {
+            "en": "Invented proof: bracket unknown numbers and hide them from publish until verified.",
+            "zh": "编造证明：未知数字先占位，核实前不发布。"
+          },
+          {
+            "en": "Weak objections: answer with evidence, product behaviour or a clear boundary, not reassurance.",
+            "zh": "异议空泛：用证据或边界回答。"
+          },
+          {
+            "en": "Pre-flight: one offer and one primary action; every section serves that action.",
+            "zh": "上线前：一个报价、一个行动；数字与证言已核实。"
+          },
+          {
+            "en": "Pre-flight: hero, CTA and proof read well on mobile; bilingual edit, hero visual, WeChat card and site audit are complete.",
+            "zh": "上线前：手机可读；双语、主图、分发卡与审计完成。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Can I generate the whole SaaS landing page in one prompt?",
+          "zh": "能一次生成整页吗？"
+        },
+        "a": {
+          "en": "You can, but it usually produces uniform copy. Write the brief first, generate one section family at a time, choose the strongest hero, then carry that angle through proof, objections and CTA. The strategy prompt (4) is pre-work, not page copy.",
+          "zh": "可以但常平均化。先写简报、逐区生成，选定主视觉后贯穿证明、异议与结尾；策略提示词（4）只做写前简报。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I stop the model inventing customer numbers or testimonials?",
+          "zh": "怎么防编造数字或证言？"
+        },
+        "a": {
+          "en": "Ban invented numbers, logos, quotes and integrations, require bracketed placeholders and make verification part of the brief. The bilingual editor (1797224101057) flags claims needing human checks; nothing publishes until a person verifies it.",
+          "zh": "禁止编造数字、Logo、证言与集成，未知项加方括号；人工核实前不发布，双语编辑也会标出待核实项。"
+        }
+      },
+      {
+        "q": {
+          "en": "Does the AdSense audit prompt guarantee approval?",
+          "zh": "AdSense 审计能保过审吗？"
+        },
+        "a": {
+          "en": "No. It checks code and site structure against a practical review list and suggests fixes. AdSense decisions rest with the platform and requirements change; it is a preparation checklist, not a guarantee or legal advice.",
+          "zh": "不能。它按清单检查代码与结构并给修复建议；是否通过由平台决定、规则会变，它不是法律意见。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why is a WeChat cover prompt included in a landing page guide?",
+          "zh": "为何有公众号封面提示词？"
+        },
+        "a": {
+          "en": "Because a page needs distribution. WeChat Official Account Cover Generator (8) makes the 2.35:1 card that announces the page on Chinese channels, with eight-character titles and hand-drawn framing. Keep it separate from the page hero.",
+          "zh": "页面需要分发。提示词（8）做 2.35:1 手绘分发卡，标题八字以内，用于中文渠道；与主图分开设计。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should the negative-space prompt make the page's hero image?",
+          "zh": "负空间适合做主图吗？"
+        },
+        "a": {
+          "en": "It fits when you want a real product photo with copy space. Pick 4:5 or 16:9, keep the product around a quarter of the frame and leave the reserved area empty; set the headline in the page. Do not imitate another brand or add logos in-image.",
+          "zh": "适合真实商品图加留白。选 4:5 或 16:9，商品约占四分之一，留白保持空白，标题在页面里排；不模仿他人品牌。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "4",
+        "title": {
+          "en": "SaaS Business Strategist",
+          "zh": "SaaS 商业策略师"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      },
+      {
+        "id": "1797224101057",
+        "title": {
+          "en": "Bilingual Technical Copy Editor",
+          "zh": "中英技术文案编辑"
+        }
+      },
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "xiaohongshu-infographic-prompt-workflow",
+    "collectionSlug": "marketing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "title": {
+      "en": "Xiaohongshu infographic prompt workflow: plan a swipeable series, not a single poster",
+      "zh": "小红书信息图提示词工作流：先策划系列，再逐张出图"
+    },
+    "description": {
+      "en": "A production workflow for Xiaohongshu cartoon infographic prompts: choose the series length, write cover, content and ending cards, keep Chinese text legible, and adapt the same idea for photo notes, character covers and WeChat.",
+      "zh": "小红书卡通信息图流程：定张数、写封面与内页、控文字，再改写成照片笔记、角色封面与公众号版本。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "On Xiaohongshu, a good infographic is not a poster; it is a swipe. The cover earns the tap, the middle cards keep the promise, and the last card gives the reader a reason to save or follow. That shape changes what a prompt must do. You are not asking for one pretty image; you are planning a sequence of images, each with one message, a shared visual system and text that still reads on a phone screen.",
+        "zh": "小红书信息图不是海报，而是可滑动的卡片组：封面赢点击、内页兑承诺、末页给收藏理由。提示词要规划系列，而非只生成一张图。"
+      },
+      {
+        "en": "The workflow below is built around Xiaohongshu Cartoon Infographic Series Planner (40), which breaks a topic into one to ten cards and writes a generation prompt for each. This guide adds what the prompt cannot decide: card count, series coherence, Chinese text strategy, and how Hand-Drawn Photo Annotations (1768754234466157), Hyperrealistic Anime Portrait in Spotlight (17) and WeChat Official Account Cover Generator (8) extend the content into other formats.",
+        "zh": "本文以《小红书卡通信息图系列策划人》（40）为核心，补上张数、一致性与中文处理，以及照片标注（1768754234466157）、动漫肖像（17）、公众号封面（8）的改写。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Decide series length from complexity: two to three cards for a single point, four to six for a tutorial, seven to ten for a deep dive; one core message per card.",
+        "zh": "按复杂度定张数：单一观点两三张、教程四到六张、深度拆解七到十张；每张只讲一点。"
+      },
+      {
+        "en": "Write the cover hook and the one-sentence promise before generating anything; every inner card pays off part of that promise.",
+        "zh": "先定封面钩子与一句承诺，内页逐条兑现。"
+      },
+      {
+        "en": "Choose the text strategy up front: keep on-image Chinese short and verify it, or generate clean space and typeset the copy yourself.",
+        "zh": "先定文字策略：图内中文写短并核对，或留白后期排版。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Why a Xiaohongshu infographic is a series, not a single image",
+          "zh": "为什么做成系列"
+        },
+        "paragraphs": [
+          {
+            "en": "Xiaohongshu visual notes are consumed by swiping. A single image can stop a scroll, but a series earns saves and follows: the reader taps the cover expecting a payoff, and each swipe is a small promise kept. Cartoon infographics work because they package one idea as a visual list — a clear title, one point per card, short text and friendly hand-drawn elements. The common mistake is to treat the prompt as an image-style request — cartoon infographic, hand-drawn, cute, 3:4 — and forget that the sequence needs structure. Six cards that repeat the same idea in different colours are worse than three cards that move the argument forward. The cover is the only card judged alone, so it must promise something specific enough to make the first swipe feel necessary.",
+            "zh": "小红书靠滑动消费：单图能截停，系列才带来收藏与关注。卡通信息图把观点变成清单：清晰标题、每页一点、短文字、手绘元素；只写风格词而忘了结构，六张重复不如三张层层推进。封面被单独评判，承诺要具体。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "How the series planner works — and how to brief it",
+          "zh": "策划人怎么用"
+        },
+        "paragraphs": [
+          {
+            "en": "Xiaohongshu Cartoon Infographic Series Planner (40) takes content and decomposes it into a sequence: the cover card carries the core title and hook, the middle cards each carry one core point at moderate density, and the last card closes with a summary, call to action or memorable line. It suggests two to three cards for a simple viewpoint, four to six for a tutorial and seven to ten for a multi-angle deep dive, then writes an independent generation prompt per image with a positioning, a one-sentence core message, the text content and the visual prompt. It also fixes the visual system: infographic, vertical 3:4 or 9:16, cartoon and hand-drawn, gentle Morandi or cream backgrounds, hand-drawn text, bold keywords, highlighter underlines, original icons and stickers, white space and no realistic elements. Its usage note says the output is for image tools such as Midjourney or Stable Diffusion; treat it as a shot list you will edit, not final copy.",
+            "zh": "《小红书卡通信息图系列策划人》（40）把内容拆成系列：封面带标题与钩子，中间每张一个核心点，末图总结或行动号召；按 2–3、4–6、7–10 张建议，并逐张给出定位、核心信息、文字与视觉提示词。风格固定为 3:4 或 9:16、卡通手绘、莫兰迪或奶油色、手绘字、高亮关键词、原创图标、留白。它输出的是待改的镜头清单。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Brief the planner: topic, reader's starting and ending belief, one takeaway, desired action, card budget and visual direction.",
+            "zh": "先给简报：主题、读者认知变化、唯一收获、期望动作与张数。"
+          },
+          {
+            "en": "Mark the three to five source passages that must survive; cut anything that becomes a generic tip.",
+            "zh": "标出必须保留的三到五段，删去泛泛建议。"
+          },
+          {
+            "en": "It does not verify facts or know your brand: check claims, prices and product details before publishing.",
+            "zh": "它不核实事实：发布前自查宣称与价格。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Cover, content and ending: writing each card's prompt",
+          "zh": "三类卡片写法"
+        },
+        "paragraphs": [
+          {
+            "en": "Each card's prompt needs a different emphasis. The cover should commit to one main title, one hook visual and one high-contrast accent; ask for the title large, the supporting line short and the composition readable at thumbnail size. The content cards should carry one point each: a short heading, a few keywords or a tiny list, and one simple visual metaphor or icon. Avoid paragraphs, because the reader meets each card for a few seconds while scrolling. The ending card should ask for a summary, a call to action or a memorable line, plus one clear action — save, follow, comment or visit the profile. Keep a fixed style line across every card — palette, line weight, font feel, icon style and margins — so the series looks like one set even when each card has its own illustration. If you plan to add real screenshots or product photos, reserve a clean panel or blank placeholder rather than asking the image model to draw an interface; generated UI is rarely accurate and invites invented data.",
+            "zh": "封面只押一个主标题、一个钩子画面与一处强调色，缩略图可读。内页每张一个点：短标题、几个关键词、一个图标，不写长段。结尾给总结或金句，只留一个动作。整套固定配色、线宽、字体与边距；要放截图或产品图就预留干净面板，别让模型硬画界面——生成的 UI 很少准确。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "When the cover is not an infographic: photo notes and character covers",
+          "zh": "照片与角色路线"
+        },
+        "paragraphs": [
+          {
+            "en": "Not every Xiaohongshu note should become a cartoon card series. Hand-Drawn Photo Annotations (1768754234466157) turns a real photo — a café table, a desk, a weekend walk — into a visual note: list the objects in the frame, add loose one-stroke colour outlines, arrows or dashed lines, and short colloquial Chinese lines about taste, texture, atmosphere and mood, plus a few decorations such as steam, stars, hearts or simple emoticons. It fits daily sharing, reviews and personal essays, and can serve as a photo-led cover or an alternative inner-card style. Keep annotations sparse and sentences short; a photo covered in arrows and hearts loses the calm that made it worth sharing. Hyperrealistic Anime Portrait in Spotlight (17) is a different exception: a single dramatic cover for ACGN, story or character topics. It builds a dark, high-contrast image with a narrow spotlight on the face and deep falloff into black; replace the character details only with an original character or one you have clear rights to use, set the canvas to 3:4 where the tool allows it, and do not imitate a real person, celebrity or existing property. It is a cover style, not a substitute for the infographic's card structure.",
+            "zh": "不是每条笔记都要做卡通系列。《手绘照片标注指南》（1768754234466157）把真实照片变成视觉笔记：列物件、彩色一笔线描边、加箭头或虚线，配短口语中文写味道与氛围，再加少量装饰；适合日常与随笔，标注要稀、句子要短。《聚光灯下的超写实动漫肖像》（17）是另一条例外：黑底、窄束聚光、面部高对比，用于动漫或角色封面；只换成原创或已授权角色，不模仿真人、名人或既有作品。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "1768754234466157: three to five annotated objects, one summary line, a few decorations; do not cover faces or key details.",
+            "zh": "照片标注：三到五个物件、一句总结、少量装饰。"
+          },
+          {
+            "en": "17: one original character, 3:4, narrow spotlight; never a celebrity, real person or copyrighted character.",
+            "zh": "动漫肖像：原创角色、3:4、窄聚光，不模仿名人或版权角色。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Cross-posting: the same idea on WeChat",
+          "zh": "公众号改写"
+        },
+        "paragraphs": [
+          {
+            "en": "A Xiaohongshu series can feed a WeChat article, but the cover rules change. WeChat Official Account Cover Generator (8) builds a 2.35:1 hand-drawn cover, not a 3:4 card: the main visual sits centred or slightly left, the title area is on the right, the title stays within eight characters, at most one subtitle or keyword tag is added, the palette uses strong contrast such as orange-yellow or blue-purple, and one or two original cartoon characters or icons carry the memory point. For the article body, the Xiaohongshu cards can be reflowed as a vertical image list; for the WeChat cover, take one hook from the series — usually the cover card's title — and translate it into a short right-aligned headline. Never stretch a 3:4 cover into 2.35:1; redesign the composition and keep the title area clean. The two formats share the topic, palette and character, not the layout.",
+            "zh": "小红书系列可以给公众号供图，但封面规则不同。《公众号封面图生成提示词》（8）做 2.35:1 手绘封面：主体偏左、右侧标题区、标题不超过八字、高对比撞色、一两个原创角色或图标。同一选题发公众号时，从系列里挑一个钩子改成右侧短标题；正文可把卡片重排为竖图。别把 3:4 硬拉成 2.35:1，重新构图；两种格式可共享选题、配色与角色，不能共用版式。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: rewriting a vague cover prompt",
+          "zh": "改写前后"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。” It names a platform and a mood but not the topic, the reader, the hook, the text or the layout; typical results are generic stationery doodles, unreadable text and a cover that could promote any note. After, for a five-card series on a simple weekly review: “Image 1 of 5 — cover. 3:4 vertical hand-drawn cartoon infographic on a warm cream background. Main title in large dark-brown hand-drawn lettering, centred in the upper third: “周复盘只问 3 个问题”. Below it, one original cartoon character — a small round desk lamp with a face — sitting at a simple desk, thinking. On the right, a short hand-drawn label with an orange highlighter underline: “新手也能坚持”. Ample cream negative space, one or two small star doodles, no realistic objects, no photographic texture, no copyrighted characters, all elements in the same loose hand-drawn line style, readable at thumbnail size.” The second prompt fixes the topic, the hook, the exact title text, the layout and the style limits; the remaining four cards repeat the same style line and each gets one new point.",
+            "zh": "改写前：“小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。”只有平台与情绪，没有主题、钩子与版式，常得到通用涂鸦与不可读的字。改写后（五张周复盘第 1 张）：“3:4 竖版手绘卡通信息图，暖奶油底；上方居中深棕手绘大字标题‘周复盘只问 3 个问题’；下方原创卡通角色——带表情的小圆台灯——坐在简桌前提笔；右侧短标签‘新手也能坚持’，橙色高亮下划线；大面积留白；无写实物体、无照片质感、无版权角色。”第二版定死主题、钩子、标题、版式与风格边界。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Parameters, failure modes and the pre-publish checklist",
+          "zh": "参数与检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Treat the planner's recommendations as defaults and tune deliberately. Length: choose the lower bound when points overlap; a tight five-card series is easier to finish and often saves better than a padded ten-card deck. Ratio: 3:4 for most feeds, 9:16 only for full-screen presence with text inside safe margins. Palette: one background family and one or two accents; Morandi, cream, beige, light pink and mint are starting points, not a rule. Text: keep on-image copy to a short title and keywords, verify every character at zoomed preview, or generate clean space and typeset yourself. Decoration: one to three simple original icons or stickers. For generation, start with a modest stylisation or guidance value when text and layout matter; the planner sets no sampler flags, so translate the intent.",
+            "zh": "张数取下限；多数用 3:4，需要全屏再用 9:16 并留安全边距；配色一个背景色系加一两个强调色；图内只留短标题与关键词，放大核对或留白后排；装饰一到三个原创小图标。文字与版式优先时风格化调低；策划人不带采样参数，要翻译意图。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Too much text: cut each card to a heading and a few keywords; move explanation into the caption.",
+            "zh": "字太多：每页只留标题与关键词。"
+          },
+          {
+            "en": "Garbled Chinese: shorten the line, enlarge the type, or generate blank space and typeset; never publish unread text.",
+            "zh": "中文乱码：缩短、放大或留白后期排；错字不发布。"
+          },
+          {
+            "en": "Visual drift across cards: repeat the same palette, line style and margin rules in every prompt.",
+            "zh": "风格漂移：每条提示词重复同一配色与线描规则。"
+          },
+          {
+            "en": "Realistic or imitative elements: restate hand-drawn and original-character rules; reject celebrity, copyrighted or real-person likeness.",
+            "zh": "写实或模仿：拒绝名人、版权角色与真人肖像。"
+          },
+          {
+            "en": "Pre-flight: every card has one message; the cover hook matches the first content card; count fits the topic.",
+            "zh": "发布前：封面钩子对应首张内页；照片与角色授权清楚。"
+          },
+          {
+            "en": "Pre-flight: on-image text verified at phone size; WeChat version (8) planned with its own 2.35:1 layout.",
+            "zh": "发布前：手机尺寸逐字核对；公众号版另按 2.35:1 规划。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "How many cards should a Xiaohongshu infographic have?",
+          "zh": "信息图做几张合适？"
+        },
+        "a": {
+          "en": "Match the count to complexity: two or three cards for one viewpoint, four to six for a tutorial, seven to ten for a multi-angle analysis. Count the cover and ending inside that total, and choose the lower number when points overlap.",
+          "zh": "单一观点两三张、教程四到六张、多维分析七到十张；封面与结尾计入，观点重叠就取下限。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why does the model keep misspelling the Chinese on my cards?",
+          "zh": "卡片中文为何总拼错？"
+        },
+        "a": {
+          "en": "Image models still struggle with Chinese, especially small or long lines and decorative fonts. Keep on-image text to a short title and a few keywords, verify every character in a zoomed preview, or generate clean space and set the type yourself. Never publish a card with a misspelled title.",
+          "zh": "图像模型对中文仍不稳，小字长句更易错。图内只留短标题与关键词，放大核对或留白后排；错字卡片不发布。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I mix real photos with cartoon cards in one note?",
+          "zh": "能混用实拍和卡通吗？"
+        },
+        "a": {
+          "en": "Yes, but give the mix a rule. Use a real photo with hand-drawn annotations (1768754234466157) as a cover or one card, and keep the palette and line style consistent with the cartoon cards. A note that switches style on every card feels like three different posts.",
+          "zh": "能，但要有规则。用照片标注（1768754234466157）把实拍做成封面或其中一张，配色与线条与卡通页一致；每页换风格会像三条笔记。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is the anime portrait prompt part of the infographic workflow?",
+          "zh": "动漫肖像属于信息图吗？"
+        },
+        "a": {
+          "en": "No. Hyperrealistic Anime Portrait in Spotlight (17) is a specialised cover style for ACGN, story or character notes, not an infographic template. Use an original character or one you have rights to, set 3:4 where possible, and never imitate a real person, celebrity or existing property.",
+          "zh": "不属于。17 是动漫或角色笔记的专用封面，不是信息图模板；只用原创或已授权角色，不模仿真人、名人或既有作品。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I post the same series on WeChat?",
+          "zh": "同组内容能发公众号吗？"
+        },
+        "a": {
+          "en": "Yes, but redesign the cover for WeChat rather than cropping the 3:4 card. WeChat Official Account Cover Generator (8) uses 2.35:1, a right-side title area and a title within eight characters. Keep the topic, palette and promise; reflow the cards as inline images in the article.",
+          "zh": "能，但封面要重做，别裁 3:4 卡片。8 用 2.35:1、右侧标题区、八字以内标题；共享选题与承诺，卡片重排为正文插图。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "1768754234466157",
+        "title": {
+          "en": "Hand-Drawn Photo Annotations",
+          "zh": "手绘照片标注指南"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "wechat-cover-prompt-workflow",
+    "collectionSlug": "marketing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "title": {
+      "en": "WeChat cover prompt workflow: a 2.35:1 hand-drawn cover that survives the feed",
+      "zh": "公众号封面提示词工作流：2.35:1 手绘封面怎么写稳"
+    },
+    "description": {
+      "en": "A practical workflow for WeChat Official Account covers: write a 2.35:1 cover brief, keep the title short and on the right, choose between hand-drawn, photo-annotation and process-board routes, and repurpose the article for Xiaohongshu.",
+      "zh": "公众号封面写法：2.35:1 构图与右侧标题区、手绘与照片标注及工艺板三条路线，附改写、参数与发布前检查。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A WeChat Official Account cover has a narrow job: earn the open in a feed where the image is small, the title sits beside it and the reader decides in a second. That is why the 2.35:1 banner needs a different prompt from a square social post. The composition has to reserve a quiet title area, keep one clear subject on the other side, and still make sense when the image shrinks in a subscription list or a chat share.",
+        "zh": "公众号封面只干一件事：在订阅流里赢得打开。图片小、标题在旁、读者一秒决定，因此 2.35:1 横幅不能照搬方图：一侧留标题区，另一侧放明确主体。"
+      },
+      {
+        "en": "This guide is built around WeChat Official Account Cover Generator (8), a hand-drawn 2.35:1 cover prompt with composition, text and colour rules. It also explains three companion routes: photo-annotation covers from Hand-Drawn Photo Annotations (1768754234466157), process-board covers from the Artisan Craft Process Board prompt (1768753792611459), and the Xiaohongshu Cartoon Infographic Series Planner (40) as a core-message stress test and a repurposing workflow after publishing.",
+        "zh": "本文以《公众号封面图生成提示词》（8）为核心，并说明三条配套路线：手绘照片标注（1768754234466157）做随笔封面，工匠流程板（1768753792611459）做工艺与教育封面，小红书信息图策划人（40）用于检验核心信息与发布后改写。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Design for the feed: 2.35:1, one subject left of centre, a clean title area on the right and a title short enough to read at thumbnail size.",
+        "zh": "按信息流设计：2.35:1、主体偏左、右侧干净标题区、标题短到缩略图可读。"
+      },
+      {
+        "en": "Pick the route from the article type: hand-drawn for general knowledge and opinion, photo annotations for personal essays, a process board for craft or education.",
+        "zh": "按文章类型选路线：手绘适合观点干货，照片标注适合随笔，流程板适合工艺与教育。"
+      },
+      {
+        "en": "Treat generated text and provenance as review items: keep titles short, verify every character and never invent maker names or hours.",
+        "zh": "图内文字与来源都要复核：标题短、逐字核对，不编造制作者与工时。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What a WeChat cover has to do",
+          "zh": "封面的任务"
+        },
+        "paragraphs": [
+          {
+            "en": "The cover is a thumbnail in a list, not a poster on a wall. In the subscription feed, image and title sit side by side; in a chat share, the card is even smaller. The cover has three tasks at once: give the article one visual subject, signal what kind of piece it is (guide, story, list, opinion), and leave room for a title that is not baked into the artwork. That last point is why WeChat Official Account Cover Generator (8) places the main visual centred or slightly left and reserves the right side for the title. It also sets the 2.35:1 canvas, vivid colours with strong contrast, hand-drawn illustration and one or two original cartoon characters or icons. Its hook logic — suspense, numbers, pain points, exaggerated contrast and high-contrast colour pairs — is there to win the tap, but it only works when the picture still says what the article is about.",
+            "zh": "封面是列表里的缩略图，不是墙上的海报。订阅流里图与标题并排，聊天分享里卡片更小。封面同时做三件事：给文章一个视觉主体、提示内容类型、为标题留出不嵌在图里的空间。提示词（8）因此把主体放中间或略偏左、右侧留标题区，设定 2.35:1、鲜艳高对比、手绘插画与原创角色；悬念、数字、痛点与撞色都为点击服务，但画面仍要说明文章讲什么。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The five-block cover prompt",
+          "zh": "五段式提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "Write every cover prompt in five blocks. Content: the article title or topic plus the one idea the cover must communicate; this is the placeholder you fill in. Composition: 2.35:1, main visual left or centre-left, a clean title area on the right, ample white space and a readable silhouette. Style: hand-drawn illustration, vivid colours and strong contrast, consistent hand-drawn texture, no realistic elements. Character: one or two simple original cartoon characters or icons that reinforce the memory point, with an explicit ban on real people, celebrities and copyrighted characters. Text: a title within eight characters, at most one subtitle or keyword tag, and hand-drawn lettering coordinated with the illustration. The order mirrors how a reader scans: what it is about, where to look, how it feels, who is in it, what it says. Add one visual anchor you actually want — a piggy bank and a small calendar for a budgeting piece — because a topic alone leaves the model to choose the props.",
+            "zh": "封面提示词分五段：内容（文章标题或主题加一个核心意思）、构图（2.35:1、主体偏左、右侧标题区、留白）、风格（手绘、鲜艳高对比、无写实）、角色（一两个原创卡通角色或图标，禁真人、名人与版权角色）、文字（标题不超过八字，至多一行副标题，手绘字体）。顺序对应读者扫视；再补一个真正想要的视觉锚点，例如讲省钱配存钱罐与小日历。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fill the placeholder with a topic plus one visual anchor, not a mood word.",
+            "zh": "占位符写主题加视觉锚点，别写情绪词。"
+          },
+          {
+            "en": "Keep the title within eight characters; the full headline lives in the article.",
+            "zh": "标题不超过八字，完整标题留给正文。"
+          },
+          {
+            "en": "Choose one hook, one accent palette and one or two original icons; remove the rest.",
+            "zh": "一个钩子、一套撞色、一两个原创图标。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "How prompt 8 turns an article into a cover",
+          "zh": "提示词 8 的规则"
+        },
+        "paragraphs": [
+          {
+            "en": "The prompt is more specific than a style request. It asks for a hand-drawn illustration at 2.35:1, vivid colours and strong contrast so the image stays striking at small preview sizes, a main visual centred or slightly left with a title area on the right, one or two simple original characters or icons, ample white space and no crowded frame. On text, it limits the title to eight characters, allows one line of subtitle or a keyword tag, and asks for a font that matches the hand-drawn style. It also supplies hook options — suspense, numbers, pain points — and suggests high-contrast pairs such as orange-yellow, blue-purple and red-black. Chinese is the default output language unless you specify otherwise. In practice, replace the input placeholder with a specific title or topic and add the visual elements you actually want; “a cover about saving money” is weaker than “a cover about the three-envelope budgeting method, with a piggy bank and a small calendar”. Review the title text first: if the model adds extra words, cut them before judging the artwork.",
+            "zh": "它比风格词具体：2.35:1 手绘插画、鲜艳强对比、缩略图醒目；主体居中或略偏左，右侧标题区；一两个原创角色或图标；留白充足、画面不挤；标题限八字，可加一行副标题或关键词标签，字体与手绘协调；还给出悬念、数字、痛点等钩子方向与橙黄、蓝紫、红黑配色，默认中文输出。把占位符换成具体标题，再加真正想要的画面元素。“讲省钱”不如“三信封预算法，配存钱罐与小日历”具体。先审标题文字，多出来的字先删掉再看画面。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The photo-annotation route: a real photo with a few lines",
+          "zh": "照片标注路线"
+        },
+        "paragraphs": [
+          {
+            "en": "Hand-Drawn Photo Annotations (1768754234466157) is the route for personal essays, lifestyle pieces, café notes and travel diaries. It takes a real photo, lists the objects in it, outlines them loosely in colourful one-stroke lines, adds arrows or dashed lines to guide the eye, and overlays short colloquial Chinese about taste, texture, atmosphere and mood; the overall tone is a relaxed daily note, not a polished graphic. For a 2.35:1 cover, start from a landscape photo or a wide crop, keep the annotated objects on the left and the title on the right, and stop before the frame becomes a sticker sheet. The prompt's decoration list — steam, stars, hearts, simple emoticons — is a budget, not a target: two or three marks are enough. If the photo contains people, use one you have the right to publish. This route also works for an inner illustration or a secondary image in a WeChat article, where the smaller display size makes sparse annotations easier to read.",
+            "zh": "《手绘照片标注指南》（1768754234466157）适合随笔、生活方式、探店与旅行。它拿真实照片，列出物件，用彩色一笔线松散描边，加箭头或虚线，写短而口语的中文讲味道、氛围与情绪，整体是松弛的日常笔记。做 2.35:1 封面时从横图或宽裁切开始，标注物件放左侧、标题放右侧，别铺成贴纸墙；蒸汽、星星、爱心是预算不是目标，两三笔就够。照片里有人像要用有权发布的，否则选无脸场景。也可用于正文内页或次图。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Process boards and the Xiaohongshu repurposing loop",
+          "zh": "工艺板与小红书改写"
+        },
+        "paragraphs": [
+          {
+            "en": "Artisan Craft Process Board (1768753792611459) is the route for craft, food, design and education stories. It is a three-panel board: raw materials sourced and labelled on the left, the making documented in sequential stages in the centre with hands visible, tools identified, key decisions annotated and time noted, and the finished object in use on the right, with a title block naming the object, maker, location and hours. The usage note suggests a 3:2 ratio, version 6 and stylisation around 100; for a 2.35:1 WeChat cover, set the ratio if the tool allows it or crop carefully around the title block, and shorten the title block to the article's hook. Do not invent maker names, locations or hours: fill the placeholders with true values or label the output as a concept board. Xiaohongshu Cartoon Infographic Series Planner (40) is not a cover template, but it serves two useful roles. Before designing, it tests whether the article has one sharp core message: if the planner needs eight cards to explain the idea, the cover hook is probably still vague. After publishing, it turns the article into a vertical card series for Xiaohongshu while the WeChat cover stays 2.35:1; keep the same palette and promise so readers recognise the piece across platforms.",
+            "zh": "《手工制品的工匠工艺流程板》（1768753792611459）适合工艺、食品、设计与教育：左栏原料，中栏按工序展示制作并露出手与工具，右栏成品使用，标题块写物品、制作者、地点与工时；用法建议 3:2、v6、风格化约 100。改成 2.35:1 封面时能设比例就改，否则围绕标题块裁切并缩短标题块；制作者、地点、工时必须真实，或标为概念板。《小红书卡通信息图系列策划人》（40）不是封面模板，但有两个用途：设计前检验文章是否只有一个清晰核心信息；发布后把文章改成竖版卡片系列，公众号封面仍保持 2.35:1。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: rewriting a vague WeChat cover brief",
+          "zh": "改写前后"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。” It gives a ratio and a mood, but no hook, subject, title placement or palette; typical results are a generic desk illustration, a tiny or misplaced title and a cover that could promote any productivity article. After: “WeChat Official Account cover, 2.35:1, hand-drawn illustration on a warm cream background with orange and deep-teal accents. Left two-thirds: a small original cartoon team of three around a round table, one person holding a marker, three sticky notes with simple icons of a clock, a question mark and a check mark. Right third: clean empty area reserved for the title, with one small hand-drawn arrow pointing to it. Title text: “小团队复盘法” (six characters), large hand-drawn lettering; a small tag line “3 个问题，30 分钟” below. Ample white space, strong contrast, no realistic faces or objects, no copyrighted characters, no extra text, no watermark.” The rewrite makes the hook countable, tells the model where the title goes and keeps the title short enough to read when the banner shrinks. The tag line is an editorial promise: use a number only if the article delivers it.",
+            "zh": "改写前：“帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。”只有比例与情绪，没有钩子、主体、标题位置与配色。改写后：“2.35:1 公众号封面，暖奶油底配橙与深青强调色，手绘插画。左侧三分之二：三个原创卡通小人围坐圆桌，一人拿马克笔，三张便签分别画时钟、问号与对勾。右侧三分之一：留干净空白放标题，一支小手绘箭头指向此处。标题‘小团队复盘法’六字，大号手绘字；下方小标签‘3 个问题，30 分钟’。留白充足、强对比；不画写实人脸，不用版权角色，不加多余文字与水印。”改写把钩子变得可数，明确标题位置；标签里的数字必须是文章真能兑现的承诺。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Parameters and failure modes",
+          "zh": "参数与常见失败"
+        },
+        "paragraphs": [
+          {
+            "en": "Prompt 8 does not prescribe sampler values; its parameters are structural — 2.35:1, an eight-character title, one subtitle or keyword tag, one or two original characters or icons, high-contrast colour pairs and Chinese by default. Translate those into your tool's controls: set a custom 2.35:1 canvas when available; with only 16:9 or 3:2, generate wider and crop while keeping the subject left and the title area clear. Keep stylisation or guidance moderate when title and layout must stay controlled, and lower it if the render drifts toward realism. Use only your own character references or brand palette; do not feed another creator's work for imitation. For the process board, the prompt's usage note suggests 3:2, version 6 and stylisation around 100; change the ratio or crop around the title block for a WeChat cover. Check whether your feed or share placements also use a square crop; if they do, inspect the centre before publishing.",
+            "zh": "提示词 8 本身没有采样参数，它的参数是结构性的：2.35:1、标题八字以内、至多一行副标题、一两个原创角色或图标、高对比撞色、默认中文。能设自定义比例就设 2.35:1；只有 16:9 或 3:2 时生成更宽画面再裁。标题与版式要可控时风格化保持中等；画面滑向写实则调低。只喂自己的角色设定或品牌色，不拿他人作品做模仿。工匠流程板用法建议 3:2、v6、风格化约 100；做封面时改比例或围绕标题块裁切。还要确认信息流或分享位是否同时裁成方图，若有则检查横幅中央。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Title lost or cut: reserve the right third, keep within eight characters, and do not let the illustration cross the title zone.",
+            "zh": "标题被裁：右侧三分之一留空，八字以内。"
+          },
+          {
+            "en": "Looks realistic: restate hand-drawn, no photographic texture or realistic faces; lower stylisation.",
+            "zh": "画面写实：重申手绘、无照片质感，调低风格化。"
+          },
+          {
+            "en": "Crowded or stretched: cut props to one or two; regenerate at 2.35:1 instead of stretching a 3:4 card.",
+            "zh": "拥挤或变形：道具减到一两个，按 2.35:1 重画。"
+          },
+          {
+            "en": "Imitation or rights risk: reject real people, celebrities and copyrighted characters; use original designs.",
+            "zh": "模仿风险：拒绝真人、名人与版权角色，换原创设计。"
+          },
+          {
+            "en": "Annotation clutter or invented provenance: keep three to five annotated objects; fill maker, location and hours with true values or mark the image as concept art.",
+            "zh": "标注太满或编造来源：标注三到五个物件；制作者与工时填真实值或标为概念图。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A repeatable workflow and pre-publish checklist",
+          "zh": "流程与检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the cover in a fixed order: write the article's one-line promise; choose the route; fill the prompt and generate two or three variants at 2.35:1; judge them at small preview size; fix title text and layout before polishing the illustration; compare the cover with the article; publish; then repurpose with the Xiaohongshu planner (40).",
+            "zh": "流程固定：先写文章的一句话承诺；按文章类型选路线；填提示词并按 2.35:1 生成两三个版本；按小预览尺寸筛选；先修标题文字与版式，再打磨插画；对照文章承诺检查封面；发布后用小红书策划人（40）把同一篇文章改成竖版系列。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Title within eight characters, readable at thumbnail size, not cut or covered.",
+            "zh": "标题：八字以内，缩略图可读，不被裁切遮挡。"
+          },
+          {
+            "en": "Subject left or centre-left, clean title area on the right, ample white space.",
+            "zh": "构图：主体在左或中左，右侧留白，画面不挤。"
+          },
+          {
+            "en": "Hand-drawn and high-contrast; no realistic or imitative elements.",
+            "zh": "风格：手绘统一、对比强；无写实与模仿元素。"
+          },
+          {
+            "en": "Original characters and icons; no real people, celebrities, copyrighted characters or copied compositions.",
+            "zh": "授权：原创角色与图标；无真人、名人、版权角色或他人构图。"
+          },
+          {
+            "en": "Hook and numbers match the article; maker names, locations and hours are true or marked as concept.",
+            "zh": "真实：钩子与数字对得上文章；制作者、地点、工时真实或标为概念。"
+          },
+          {
+            "en": "2.35:1 banner and any square crop checked; Xiaohongshu repurposing planned.",
+            "zh": "投放：2.35:1 横幅与方图裁切已查；小红书改写已规划。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Is 2.35:1 the only WeChat cover ratio I need?",
+          "zh": "2.35:1 是唯一比例吗？"
+        },
+        "a": {
+          "en": "Prompt 8 uses 2.35:1 as the standard cover. Placements can also crop or request other shapes, so check the current editor and the feed or share views you care about. Design the 2.35:1 banner first and check any square crop.",
+          "zh": "提示词 8 以 2.35:1 为标准；不同展示位可能另有裁切，发布前查当前编辑器与信息流、分享效果，先做好 2.35:1 再检查方图裁切。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why keep the title to eight characters?",
+          "zh": "为什么限八字？"
+        },
+        "a": {
+          "en": "It is a legibility rule in the prompt, not a platform hard limit. A short cover title reads at thumbnail size and leaves room for the visual. If the title resists shortening, choose a sharper hook rather than shrinking the font.",
+          "zh": "这是提示词的易读规则，不是平台硬限制。短标题在缩略图下读得清，也给画面留空间；若压不短，就换更锋利的钩子，别缩字号。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I handle Chinese text on the cover?",
+          "zh": "封面中文怎么处理？"
+        },
+        "a": {
+          "en": "Image models can still garble Chinese, especially small or long lines. Keep the title short and bold, verify every character in a zoomed preview, or generate a blank title area and typeset the text yourself. A misspelled title is a defect.",
+          "zh": "图像模型中文仍可能出错，尤其小字长句。图内标题要短而粗，放大逐字核对，或留白后在设计工具里排版；错字是缺陷，不是风格。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use the Xiaohongshu planner (40) to make the WeChat cover?",
+          "zh": "能用 40 做公众号封面吗？"
+        },
+        "a": {
+          "en": "No. It plans a series of 3:4 or 9:16 cards and writes prompts for them; it is not a 2.35:1 cover generator. Use 8 for the cover, and use 40 to test whether the core message is sharp and to repurpose the article for Xiaohongshu.",
+          "zh": "不能。40 规划 3:4 或 9:16 的系列卡片，不是 2.35:1 封面生成器。封面用 8；40 用来检验核心信息是否够锋利，以及发布后改写小红书。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I use the process-board prompt without inventing provenance?",
+          "zh": "流程板怎么避免编造来源？"
+        },
+        "a": {
+          "en": "Fill the placeholders with true object, maker, location and hours, or frame the image as a concept board. For a cover, shorten the title block to the article's hook and keep the three-panel story readable after cropping. Never present invented provenance as fact.",
+          "zh": "占位符填真实物品、制作者、地点与工时，或标为概念板。做封面时缩短标题块、保留三栏叙事，裁切后仍可读；不把编造来源当事实。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号封面图生成提示词"
+        }
+      },
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      },
+      {
+        "id": "1768754234466157",
+        "title": {
+          "en": "Hand-Drawn Photo Annotations",
+          "zh": "手绘照片标注指南"
+        }
+      },
+      {
+        "id": "1768753792611459",
+        "title": {
+          "en": "Artisan Craft Process Board for Handmade Objects",
+          "zh": "手工制品的工匠工艺流程板"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "python-data-cleaning-prompt-playbook",
+    "collectionSlug": "coding-prompts",
+    "readTime": "12 min",
+    "libraryHref": "/?category=CODING",
+    "title": {
+      "en": "Python data cleaning prompt playbook: from messy CSV to a verified dataset",
+      "zh": "Python 数据清洗提示词实战：从脏 CSV 到可验证数据集"
+    },
+    "description": {
+      "en": "How to prompt for pandas cleaning scripts you can trust: profile the file, write explicit cleaning rules, protect rows and types, validate the output and use companion prompts for research context, prompt critique and bilingual handoff.",
+      "zh": "用提示词写可靠的 Pandas 清洗脚本：先探查、写清规则、守住行数与类型、校验输出，再用配套提示词补研究背景、改提示词与做双语交付。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A one-line cleaning request — messy CSV, missing values, inconsistent dates, duplicate rows, clean and export — will produce a script that runs. Running is the easy part. The hard part is knowing whether the script kept the rows it should, parsed dates the way the source defines them, merged duplicates on a sensible key and did not quietly turn missing values into zeros. Cleaning code can look tidy while changing the meaning of a dataset, which is why the prompt and the review around it matter as much as the code it generates.",
+        "zh": "一句“脏 CSV、缺失值、日期格式不一致、重复行，清洗后导出”的请求能生成跑得起来的脚本。跑起来容易，难的是确认它没删错行、没猜错日期、没把缺失值悄悄变成 0。清洗代码可以很整洁却改变数据含义。"
+      },
+      {
+        "en": "This playbook starts from Python Data Cleaner (5) and turns it into a repeatable workflow: profile the raw file, write a cleaning brief with explicit rules and invariants, review the generated script, validate the output and hand it off. Master Prompt Engineer Coach (6) sharpens the brief before you run it; Scientific Paper Summarizer (3) extracts definitions and limitations from a methods paper when the dataset comes from research; Full Stack Engineer (i18n & Layout) (7) is a downstream rule for any bilingual dashboard that displays the cleaned data. None of these prompts replaces reading your data, and none guarantees a clean or compliant dataset.",
+        "zh": "本文从《Python 数据清洗专家》（5）出发，变成可重复流程：探查原始文件、写清规则与不变量的简报、审阅脚本、校验输出、交付。《Prompt 工程师教练》（6）用于运行前打磨简报；《科研论文摘要助手》（3）用于从方法论文提取定义与局限；全栈工程师 i18n 规则（7）服务于展示结果的双语界面。这些提示词都不能替代你亲自读数据，也不保证数据合规。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Profile the file and write the rules before prompting: column meanings, missing-value policy, date formats, duplicate key and row unit.",
+        "zh": "先探查再写提示词：列含义、缺失策略、日期格式、去重主键与行的单位。"
+      },
+      {
+        "en": "Demand a cleaning report and assertions — input and output rows, dropped rows, nulls and duplicates per column — so silent data loss becomes visible.",
+        "zh": "要求清洗报告与断言：输入输出行数、删行数、各列空值与重复数，让静默丢数可见。"
+      },
+      {
+        "en": "Never paste raw PII or secrets; run on a copy, inspect a sample, then reconcile the full output. A script is a draft until validated.",
+        "zh": "不贴原始隐私与密钥；在副本上跑、先看样本再核对全量；未校验的脚本只是草稿。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the base cleaning prompt gets right — and what it leaves open",
+          "zh": "基础提示词还缺什么"
+        },
+        "paragraphs": [
+          {
+            "en": "Python Data Cleaner (5) is a useful starting contract: write a pandas script for a messy CSV with missing values, inconsistent date formats and duplicate rows, clean thoroughly and export a standardised dataset. It names the common problems and the expected deliverable, and its usage note is honest that the generated code will need adjustment to your actual column names. The gaps are exactly where cleaning bugs live. Which duplicate policy — exact duplicates or a business key? Which date formats are valid, and what should happen to ambiguous values like 05-01-2024? Should a missing email be dropped, blanked or flagged? What is the unit of a row: an order, an order line or a customer? What should the script do with negative amounts, currency symbols, trailing spaces, mixed case or impossible dates? The prompt cannot infer those rules from your business, so the first job of the workflow is to write them down, and the second is to demand evidence that the script followed them.",
+            "zh": "《Python 数据清洗专家》（5）给了起点：为含缺失值、日期格式混乱和重复行的脏 CSV 写 Pandas 脚本，清洗并导出标准化数据集；用法说明也承认代码需按实际列名调整。缺口正是 bug 藏身处：去重按整行还是业务主键？05-01-2024 是 5 月 1 日还是 1 月 5 日？缺邮箱是删、留空还是标记？一行代表订单、订单行还是客户？提示词猜不出业务规则，所以第一步写清规则，第二步要脚本拿出遵循规则的证据。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Step one: profile the file and write a data brief",
+          "zh": "先探查，再写简报"
+        },
+        "paragraphs": [
+          {
+            "en": "Before you prompt, inspect the raw file in a small script or spreadsheet: row and column counts, dtypes, missing counts per column, exact duplicate rows, candidate keys and their uniqueness, samples of every date and amount format, category variants, and the encoding or delimiter. Then write a data brief the model can follow: for each column, its meaning, type, allowed values, missing policy and transformation rule. State the row unit and the key. Separate facts (what the file contains) from decisions (what you want done). Decisions are yours: for example, “keep the latest row per order_id when statuses conflict, but never drop rows that fail validation — send them to a reject file with a reason”. That last sentence is a good test of a cleaning brief: it says what happens to bad rows, not only what happens to good ones. If the file contains personal data, profile it on your machine and paste only the schema and a few redacted rows into the prompt.",
+            "zh": "先用小脚本或表格探查原始文件：行列数、类型、各列缺失数、整行重复、候选主键及唯一性、日期与金额格式样本、分类值变体、编码与分隔符。再写数据简报：每列的含义、类型、允许值、缺失策略与转换规则；说明行的单位与主键；区分文件事实与处理决定。例如“同一 order_id 状态冲突保留最新一行，校验失败的行写入带原因的拒绝文件”。文件含个人信息时只在本地探查，只把结构与被脱敏的少量样本贴进提示词。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Profile output: shape, dtypes, nulls, duplicates, unique counts, top categories, date and amount samples.",
+            "zh": "探查输出：形状、类型、空值、重复、唯一值、分类频次、日期与金额样本。"
+          },
+          {
+            "en": "Data brief: one row per column with meaning, type, allowed values, missing rule and transformation.",
+            "zh": "数据简报：每列一行，写含义、类型、允许值、缺失规则与转换。"
+          },
+          {
+            "en": "Row unit and key: define what one row represents and which columns identify it.",
+            "zh": "行单位与主键：一行代表什么、由哪些列标识。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The five-block cleaning prompt",
+          "zh": "五段式清洗提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "A robust cleaning prompt has five blocks. Context: the domain, the source system, who will use the output and which decisions depend on it. Data contract: exact column names, sample values for each column, row unit and key. Cleaning rules: one rule per column or problem, with an explicit policy for ambiguous cases. Invariants: what must remain true — row counts reconciled, no silent drops, money held as decimal rather than float, dates stored in ISO format plus an issues column, and the raw file never modified. Outputs: a single pandas script that reads the raw file and writes a cleaned CSV, a machine-readable cleaning report, a reject file for rows that fail validation, and assertions that fail loudly. The prompt should also force a fail-fast schema check at the top of the script: if the actual columns differ from the contract, stop instead of guessing. Ask the model to state assumptions in comments and to list any rule it could not implement, so you know what to review.",
+            "zh": "稳健的清洗提示词分五段。背景：领域、来源系统、谁用结果。数据契约：准确列名、各列样本值、行的单位与主键。清洗规则：每列或每个问题一条，歧义情况给明确策略。不变量：行数可对账、不静默丢行、金额用 Decimal、日期存 ISO 并附问题列、原始文件只读。输出：一个 Pandas 脚本写出清洗 CSV、机器可读清洗报告、校验失败行的拒绝文件，以及会显式失败的断言；脚本开头做结构检查，实际列与契约不符就停。让模型在注释里写明假设，并列出未能实现的规则。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Read-only raw input: the script writes new files and never overwrites the source CSV.",
+            "zh": "原始输入只读：只写新文件，不覆盖源 CSV。"
+          },
+          {
+            "en": "Reconciliation: log input rows, output rows, rejected rows and dropped duplicates with reasons.",
+            "zh": "对账：记录输入、输出、拒绝与去重行数及原因。"
+          },
+          {
+            "en": "Fail fast: assert expected columns and dtypes before any transformation.",
+            "zh": "快速失败：转换前先断言列与类型。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Companion prompts: sharpen the brief, read the paper, hand off the data",
+          "zh": "配套提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "Three linked prompts support the workflow at different points. Master Prompt Engineer Coach (6) is the pre-flight critic: give it your draft cleaning brief and it reviews clarity, context, constraints and goal-orientation, then returns an optimized prompt. Use it when the first brief is vague or when a generated script keeps missing the same rule; add the exact column list, the ambiguous date policy and the reconciliation requirement to the draft before asking for a critique. Scientific Paper Summarizer (3) matters when the dataset is tied to a research paper or official methodology report: paste the methods section (the prompt's usage note suggests keeping pasted text within about 2,000 words) and ask for an ELI5 summary followed by a technical list of methodology, findings and limitations. That helps you carry the source's definitions of missing values, units and valid ranges into the cleaning rules, and know which conclusions the data cannot support. It summarises a paper; it does not write or verify your code. Full Stack Engineer (i18n & Layout) (7) is a downstream handoff rule: before asking a model to build a dashboard or admin table that displays the cleaned data in English and Chinese, send those layout-stability rules so buttons, cards and titles keep stable widths and heights when labels change length. It does not clean data, and it cannot fix a bad schema; it only keeps the presentation from jumping.",
+            "zh": "三条配套提示词在不同环节介入。《Prompt 工程师教练》（6）做运行前审稿：把清洗简报草稿给它，按清晰度、上下文、约束与目标导向点评并给出优化版本；简报含糊或脚本总漏同一条规则时用它，先补上准确列名、歧义日期策略与对账要求。《科研论文摘要助手》（3）用于数据来自论文或方法报告时：粘贴方法部分（用法建议控制在约 2000 字内），先要 ELI5 解释，再要方法、发现与局限的技术清单，把原始定义、单位与有效范围带进清洗规则；它只摘要论文，不写也不校验代码。全栈工程师 i18n 规则（7）是下游交付规则：做展示清洗结果的双语看板或表格前先发它，保证按钮、卡片与标题在中英文长度变化时不跳动；它不清洗数据，也修不了坏结构。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "6 reviews the brief before generation; ask for missing rules to be spelled out, not just praised.",
+            "zh": "6 在生成前审简报，要求补出缺失规则而非泛泛好评。"
+          },
+          {
+            "en": "3 reads the source methodology; 7 stabilises the bilingual view; neither cleans the CSV.",
+            "zh": "3 读来源方法，7 稳双语界面，两者都不清洗 CSV。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: rewriting the cleaning request",
+          "zh": "改写前后"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Write a Python script to clean my messy CSV with pandas. Handle missing values, inconsistent dates and duplicates, then export a clean CSV.” This lets the model choose every policy silently; common results drop every row containing a null, deduplicate on all columns, guess date formats and overwrite the input file. After: “Write a pandas cleaning script for orders_raw.csv. Expected columns: order_id (string, unique), customer_email (string, nullable), order_date (string), amount (string, currency), status (string), notes (nullable). One row is one order. Rules: trim and lowercase status, map paid variants to paid, refund variants to refunded, anything else to review; parse order_date with formats %Y-%m-%d, %Y/%m/%d and %b %d, %Y, and if a date is ambiguous or impossible, leave it NaT and record the reason instead of guessing; strip currency symbols and thousands separators from amount, convert parentheses to negative and store as Decimal; drop exact duplicate rows and report the count; on conflicting order_id, keep the row with the latest parseable order_date and write the others to rejected_rows.csv with a reason; a missing customer_email stays null and the row is kept. Begin with a schema check that fails if columns differ. Write orders_clean.csv, cleaning_report.json (input rows, output rows, dropped duplicates, rejected rows, null counts per column) and rejected_rows.csv; assert row reconciliation and unique order_id; read only from the raw file.” The second prompt is a specification, not a wish: its first action should be a schema check, and its report is what makes the result testable.",
+            "zh": "改写前：“用 pandas 写个脚本清洗我的脏 CSV，处理缺失值、日期不一致和重复行，导出干净 CSV。”这把所有策略交给模型猜：常见结果是见空就删、按全列去重、乱猜日期、覆盖源文件。改写后：写明 orders_raw.csv 的列、类型与行单位；状态统一小写并映射，未识别值进 review；日期按指定三种格式解析，歧义或不可能日期置 NaT 并记录原因，绝不猜；金额去符号与千分位、括号转负、用 Decimal；整行重复去重并计数；order_id 冲突保留可解析日期最新的一行，其余写入 rejected_rows.csv 并注明原因；customer_email 缺失保留为空不删行；开头做结构检查；输出清洗 CSV、JSON 报告与拒绝文件，加行数对账与主键唯一断言，只读原始文件。第二版是规格，输出第一步应是结构检查。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Tune the settings and fix the failures",
+          "zh": "调参数与修失败"
+        },
+        "paragraphs": [
+          {
+            "en": "Data cleaning prompts benefit from low temperature, around zero to 0.3, because you want deterministic code and explicit rules rather than creative solutions. Give the schema and a handful of redacted sample rows rather than the full dataset, pin the stack (Python and pandas versions, allowed libraries), and specify output formats exactly: ISO dates, decimal strings or numbers, UTF-8 CSV and a report with named fields. Run on a 100-row sample before the full file; if the file is too large for memory, ask for chunked reading. If the model supports file upload or code execution, still run the script locally on a copy and inspect the outputs yourself.",
+            "zh": "清洗提示词适合低温度，约 0 到 0.3，因为你要的是确定性的代码与明确规则。给结构与少量脱敏样本，不必给整表；固定技术栈（Python 与 pandas 版本、允许的库），并精确指定输出格式：ISO 日期、Decimal 金额、UTF-8 CSV 与字段明确的报告。先跑 100 行样本再跑全量；文件太大就要求分块读取。即使模型支持上传或执行，也要在本地副本上重跑并亲自检查输出。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Hallucinated column names: paste exact headers and dtypes and require a schema check that fails before any transformation.",
+            "zh": "列名编造：贴准确表头与类型，要求转换前做快速失败的结构检查。"
+          },
+          {
+            "en": "Silent row loss: demand input, output and rejected counts plus a reason for every dropped row; reconcile before trusting the output.",
+            "zh": "静默丢行：要求输入、输出、拒绝计数与每类丢弃原因；先对账再信结果。"
+          },
+          {
+            "en": "Ambiguous dates or amounts parsed wrongly: list accepted formats, preserve ambiguous values as NaT with an issue note, and use Decimal for money.",
+            "zh": "日期金额解析错：列明可接受格式，歧义置 NaT 并记问题，金额用 Decimal。"
+          },
+          {
+            "en": "Over-aggressive deduplication: distinguish exact duplicates from business-key conflicts; keep rejected conflicts instead of deleting them.",
+            "zh": "过度去重：区分整行重复与主键冲突，冲突行保留到拒绝文件。"
+          },
+          {
+            "en": "Non-idempotent or destructive runs: read the raw file only, write versioned outputs, and rerun on the same input to confirm identical results.",
+            "zh": "破坏性或不可重跑：原始文件只读、输出带版本，同输入重跑验证结果一致。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A repeatable workflow and validation checklist",
+          "zh": "流程与校对"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the work in a fixed order: copy the raw file, profile it, write the brief, sharpen the brief with Master Prompt Engineer Coach (6), generate the script, run it on a sample, inspect the script and report, fix rules, run the full file, reconcile and hand off. For a research dataset, add Scientific Paper Summarizer (3) before writing the brief; for a bilingual dashboard, add Full Stack Engineer (i18n & Layout) (7) before UI generation. Record assumptions and known limitations in the report.",
+            "zh": "流程固定：复制原始文件、探查、写简报、用《Prompt 工程师教练》（6）打磨简报、生成脚本、样本试跑、审脚本与报告、修规则、跑全量、对账、交付。研究数据在写简报前加《科研论文摘要助手》（3）；双语看板在生成界面前加全栈工程师 i18n 规则（7）。把假设与已知局限写进报告。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Schema check passes; no unexpected conversions or row counts.",
+            "zh": "结构检查通过；没有意外转换或行数变化。"
+          },
+          {
+            "en": "Row reconciliation: input equals output plus rejected plus deduplicated, with each count explained.",
+            "zh": "行数对账：输入等于输出加拒绝加去重，各项计数都有说明。"
+          },
+          {
+            "en": "Types: dates ISO or flagged; money decimal; categories mapped to an explicit allow-list.",
+            "zh": "类型：日期为 ISO 或已标记；金额用 Decimal；分类映射到明确白名单。"
+          },
+          {
+            "en": "Raw file untouched; script reruns cleanly on the same input and produces the same output.",
+            "zh": "原始文件未动；同输入可干净重跑并得到相同输出。"
+          },
+          {
+            "en": "Privacy: no PII or secrets pasted into prompts; sample rows redacted; access and retention checked.",
+            "zh": "隐私：提示词中无隐私与密钥；样本已脱敏；访问与留存已核对。"
+          },
+          {
+            "en": "Handoff: report, reject file and assumptions documented; limits of the data stated.",
+            "zh": "交付：报告、拒绝文件与假设有文档；说明数据局限。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Can I paste my whole CSV into the prompt?",
+          "zh": "能把整个 CSV 贴进去吗？"
+        },
+        "a": {
+          "en": "Prefer the schema and a few redacted rows. Pasting data may expose personal or confidential information and often adds noise; the model needs column names, types, sample formats and rules, not every record. Profile locally, run the script on a copy and inspect outputs on the full file.",
+          "zh": "优先贴结构与少量脱敏样本。整表可能泄露个人信息或机密，也增加噪声；模型需要列名、类型、样本格式与规则。本地探查、副本运行、全量核验。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why does the generated script drop rows without warning?",
+          "zh": "为什么脚本会悄悄删行？"
+        },
+        "a": {
+          "en": "Many defaults silently drop or deduplicate data. Make row conservation an explicit invariant, require a report of input, output, rejected and duplicate counts, and add assertions. Review the script for dropna, deduplicate and filtering calls before running it on the full file.",
+          "zh": "默认的 dropna、去重等操作会静默丢数据。把行数守恒写成硬性不变量，要求输入、输出、拒绝、重复计数报告与断言；跑全量前先审这些调用。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I use the Scientific Paper Summarizer with a dataset?",
+          "zh": "论文摘要助手怎么配合数据集？"
+        },
+        "a": {
+          "en": "Use it when the dataset comes with a methods paper or methodology report. Summarise the paper first to extract definitions of missing values, units, valid ranges and limitations, then write those into the cleaning rules. It does not verify your data or replace reading the methods section.",
+          "zh": "数据集有方法论文或方法报告时使用：先摘要，提取缺失值定义、单位、有效范围与局限，再写进清洗规则。它不校验数据，也不能替代阅读方法部分。"
+        }
+      },
+      {
+        "q": {
+          "en": "What is the Full Stack Engineer prompt doing in a data cleaning guide?",
+          "zh": "全栈工程师规则为何在这里？"
+        },
+        "a": {
+          "en": "It is the handoff step. Cleaned data often lands in a bilingual dashboard or report; the layout-stability rules keep buttons, cards and titles stable when English and Chinese labels change length. It does not clean data or validate numbers, and it is not a substitute for testing the view with real records.",
+          "zh": "它是交付环节：清洗结果常进入双语看板或报表，布局稳定规则让按钮、卡片与标题在中英文长度变化时不跳动。它不清洗数据也不校验数字，仍须用真实记录测试界面。"
+        }
+      },
+      {
+        "q": {
+          "en": "Does low temperature guarantee correct cleaning?",
+          "zh": "低温度能保证清洗正确吗？"
+        },
+        "a": {
+          "en": "No. Low temperature makes output more deterministic, not more correct; the model can still misread a rule or miss an edge case. Correctness comes from explicit rules, a schema check, sample runs, reconciliation and human review of the code and outputs.",
+          "zh": "不能。低温度只让输出更稳定，不代表正确；模型仍可能误读规则或漏边界。正确性来自明确规则、结构检查、样本试跑、对账与人工审阅。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "5",
+        "title": {
+          "en": "Python Data Cleaner",
+          "zh": "Python 数据清洗专家"
+        }
+      },
+      {
+        "id": "3",
+        "title": {
+          "en": "Scientific Paper Summarizer",
+          "zh": "科研论文摘要助手"
+        }
+      },
+      {
+        "id": "6",
+        "title": {
+          "en": "Master Prompt Engineer Coach",
+          "zh": "Prompt 工程师教练"
+        }
+      },
+      {
+        "id": "7",
+        "title": {
+          "en": "Full Stack Engineer (i18n & Layout)",
+          "zh": "全栈工程师 (i18n 与布局)"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "scientific-paper-summary-prompts",
+    "collectionSlug": "writing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=WRITING",
+    "title": {
+      "en": "Scientific paper summary prompts: a verification-first reading workflow",
+      "zh": "科研论文摘要提示词：先核对原文，再谈总结"
+    },
+    "description": {
+      "en": "How to prompt an AI to summarize a research paper without inventing methods, numbers or citations: a source-locked two-pass structure, settings, failure fixes and a claim-by-claim verification checklist built around the Scientific Paper Summarizer prompt.",
+      "zh": "原文锁定的两段式论文总结：证据规则、低温设置、失败修正与核对清单。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A summary of a research paper is a reading aid, not a substitute for reading. The failure that matters is not a clumsy sentence; it is a fluent paragraph that changes the study design, invents a sample size, drops the main limitation or turns a correlation into a causal claim. Because the prose sounds confident, the error travels — into a slide, a literature review or a decision — long after the reader has forgotten what the paper actually said.",
+        "zh": "论文摘要只是阅读辅助，不能代替读原文：流畅地说错设计、样本、局限或因果，错误还会进入决策。"
+      },
+      {
+        "en": "This guide treats prompting as a verification-first workflow. The prompt sets the extraction structure; the reader checks every claim against the original paper. We start with Scientific Paper Summarizer (3), strengthen it with explicit evidence rules, and then show where Master Prompt Engineer Coach (6), Cognitive Storyteller (2) and Python Data Cleaner (5) fit — and where they do not. Nothing here replaces expert review of the paper or of the decision it informs.",
+        "zh": "本文以《科研论文摘要助手》为核心，补上证据规则与核验流程，并划清另外三条提示词的边界。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Summarize only from the full text you have opened, not from a title or abstract; lock the model to supplied passages and section anchors.",
+        "zh": "只总结读过的全文；模型只依据给定段落与章节锚点。"
+      },
+      {
+        "en": "Ask for layers — plain-language gist, then methods, findings and limitations — and require the model to say when a detail is not stated.",
+        "zh": "分层输出白话概要与方法、发现、局限；缺的标“未提及”。"
+      },
+      {
+        "en": "Verify every number, study design detail, citation and causal claim against the original paper; treat the summary as a lead list, and keep expert review in the loop.",
+        "zh": "数字、设计、引文与因果均回原文核对；摘要只是线索清单。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the summarizer prompt gets right",
+          "zh": "核心提示词做对了什么"
+        },
+        "paragraphs": [
+          {
+            "en": "Scientific Paper Summarizer (3) is a compact two-layer prompt: paste a research snippet, get an “ELI5” explanation first, then a technical bulleted list of methodology, findings and limitations. The two layers expose different failures. The plain-language pass shows whether the model grasped the question and the answer; the technical list forces coverage of how the study was done, what it found and where it stops. Its usage note recommends keeping the pasted text within roughly 2,000 words, a practical clue that the prompt is designed for a passage, not a whole PDF at once.",
+            "zh": "《科研论文摘要助手》先“像给五岁孩子解释”，再列方法、发现与局限，适合约 2000 词的片段。"
+          },
+          {
+            "en": "Its limits are equally clear. It asks for no section or page anchors, no separation between what the authors report and what the model infers, and no instruction to mark missing details. Given only an abstract, a model can produce a confident limitations list that is really a generic critique of method; it can also compress “associated with” into “causes”. Keep the two layers, then add evidence rules, source boundaries and a verification pass. No low temperature setting turns this prompt into a fact-checker.",
+            "zh": "但它不要章节锚点，也不区分作者结论与模型推断；只给摘要时容易把“相关”写成“导致”。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Read the paper before you prompt",
+          "zh": "先读原文，再写提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "Read first, prompt second. Skim the abstract and introduction for the question and the claim; read methods and results for design, sample, measures and comparison; read discussion and limitations for what the authors themselves concede; check figures, tables, supplements, corrections and retraction notices when stakes are high. Mark the passages you would rely on. Then name the job: a one-paragraph gist for a lab meeting, a methods outline for replication, a limitations brief for a journal club, or a claims checklist for a policy discussion. One summary cannot serve all four.",
+            "zh": "先读再总结：方法看设计、样本与指标，讨论看作者承认的局限；再定用途。"
+          },
+          {
+            "en": "Paste the full text when the tool accepts it and you are allowed to share it. If you only have an abstract, instruct the model to stay at abstract level and refuse claims about methods or limitations it cannot see. For long papers, split by section, summarize each with source labels, and synthesize separately. Do not paste unpublished or confidential manuscripts into a tool that is not cleared for them, and check the citations: a model can assemble real-sounding references that do not exist.",
+            "zh": "能贴全文就贴全文；只有摘要时只谈摘要层面；长文按章节拆开再综合。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Build a verification-first prompt",
+          "zh": "搭建“可核验”的提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "Add four blocks around the original idea. Source: delimit the paper text, label sections, and state that the supplied text is the only allowed evidence. Output contract: (1) a plain-language summary for a named audience; (2) structured bullets for question, design and sample, methods, findings with numbers, and limitations; (3) an “unclear or not stated” list; (4) a claim-to-source table with section or verbatim anchors. Evidence rules: anchor each key finding in the supplied text, separate the authors' claims from your own inference, preserve claim strength (“associated with” is not “causes”), and never invent references, statistics or study details. Boundary: if the text does not support an answer, say so instead of filling the gap from general knowledge.",
+            "zh": "补四块：来源（只用原文并标章节）；输出（概要、方法/样本/数字/局限、未提及清单、主张—出处表）；证据（锚定原文、区分结论与推断、保留原强度）；边界（不支持就明说）。"
+          },
+          {
+            "en": "Ask for short verbatim anchors rather than page numbers: PDF pages and HTML sections often disagree, and a phrase is easier for the reader to locate. Label tables and heading levels explicitly, because models flatten tables into prose and lose column meaning. When the tool supports structured output, a fixed schema makes gaps visible; otherwise a numbered template works. Each block gives you a specific place to catch a specific failure, from a silent omission to a confident invented number.",
+            "zh": "让模型给原文短句锚点而非页码；表格与标题要标注。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Parameters and tool settings",
+          "zh": "参数与工具设置"
+        },
+        "paragraphs": [
+          {
+            "en": "For extraction and summarization, use a low temperature — roughly 0.1 to 0.2 where the tool exposes it — to reduce paraphrase drift and make runs comparable; raise it slightly only for the plain-language explanation or an analogy. Give the output enough room to finish, because a truncated bullet list often loses the limitations section. Prefer a long-context model with file attachment for full papers; otherwise run section by section with the same source rules. Turn web search off by default so external claims cannot slip in, and turn it on only when you explicitly want related work — then demand links and verify them. A temperature of zero does not make a summary true; it only makes the guess repeatable.",
+            "zh": "抽取用低温（约 0.1–0.2）更稳；白话解释可略升。输出上限要够，别让“局限”被截断。优先长上下文加附件并关网页搜索；零温不等于内容为真。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: from “summarize this” to a checkable brief",
+          "zh": "改写前后：从“总结一下”到可核验任务"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Summarize this research paper. Explain it like I'm 5 and list the key findings.” That often yields a pleasant paragraph, a few bold claims, no study design, no limitations, and numbers that were never in the text. After: “You are a research assistant helping me prepare for a journal club. Use only the paper text below. First explain the study in plain language for someone who knows basic statistics, including the research question and what the authors conclude. Then give bullets for design and sample; intervention or exposure; outcomes; main findings, keeping the authors' numbers and hedging; limitations stated by the authors; limitations a careful reader might add, labelled as your own assessment. Add a short verbatim phrase and section name for each main finding. Put any detail not stated in the text under NOT STATED. Do not add citations, statistics or mechanisms from outside the text. Finish with three questions I should ask the authors.” The second version is longer, but every added line is something you can check against the paper.",
+            "zh": "改写前：“总结这篇论文，像给五岁孩子解释。”常缺设计、局限，数字可能不在原文。改写后：只用原文；先讲问题与结论；再列设计、样本、指标、发现（保留原数字）与作者局限；缺的标 NOT STATED。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Failure modes and fixes",
+          "zh": "常见失败与修正"
+        },
+        "paragraphs": [
+          {
+            "en": "Most bad summaries fail in predictable ways. Treat the symptom as a routing question: is the source incomplete, the instruction too loose, or the model filling a gap? Fix the input, then the prompt, then the model.",
+            "zh": "失败先归因：来源不全、指令太松或模型填空；先修输入，再改提示词。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Invented citation or number: require a section or verbatim anchor, find it in the original, and delete any claim you cannot locate.",
+            "zh": "编造引文或数字：要原文锚点，找不到就删。"
+          },
+          {
+            "en": "Causal overreach: the paper reports an association, the summary says “causes” — add the study design and ask for matched claim strength.",
+            "zh": "因果拔高：相关写成“导致”——补设计，保留原强度。"
+          },
+          {
+            "en": "Generic limitations: ask for the authors' stated limits separately from the model's own critique, and read the discussion yourself.",
+            "zh": "局限空泛：作者自述与模型补充分开。"
+          },
+          {
+            "en": "Abstract-level confidence about methods: if only the abstract was supplied, require a visible “method details not supplied” flag.",
+            "zh": "只给摘要却谈方法：标“方法未提供”。"
+          },
+          {
+            "en": "Truncation or flattened tables: split long papers by section, keep table headers, and check that the last block actually arrived.",
+            "zh": "截断或表格压平：按章节拆、留表头。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Companion prompts and the verification checklist",
+          "zh": "配套提示词与核验清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Three linked prompts support the workflow around the summary. Master Prompt Engineer Coach (6) critiques your draft prompt on clarity, context, constraints and goal-orientation, then rewrites it; give it the paper type, audience, tool limits and one bad summary to avoid, and require it to preserve your evidence rules. Cognitive Storyteller (2) is not a summarizer: it writes a roughly 500-word story about rediscovering an old memory, with a psychological concept such as anchoring or reminiscence bump at its centre. Use it only for teaching or science-communication illustration, label the output as fiction, check the concept, and never present the story as a finding or a citation. Python Data Cleaner (5) writes a Pandas script for messy CSVs — missing values, inconsistent dates, duplicate rows — useful for cleaning a screening log or extracted study table before synthesis; validate the output and keep provenance.",
+            "zh": "另三条服务周边：教练（6）改写摘要提示词；故事家（2）用于科普并核对概念；数据清洗（5）清洗研究数据表。"
+          },
+          {
+            "en": "Run the workflow in order: read, mark, draft, generate at low temperature, verify, flag, review, archive. The checklist is the final pass, not a formality.",
+            "zh": "按顺序走：读、标、写、低温生成、核验、标记、复核、归档。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Source: full text read; section headings and tables preserved; retractions, corrections and supplements checked where stakes are high.",
+            "zh": "来源：已读全文，留章节表格；查撤稿与勘误。"
+          },
+          {
+            "en": "Numbers and design: sample size, groups, measures, effect sizes and p-values each located in the original.",
+            "zh": "数字与设计：样本、分组、指标、效应量回原文。"
+          },
+          {
+            "en": "Claims: causal wording matches the design; authors' limitations are separated from your additions; no invented citations.",
+            "zh": "表述：因果与设计匹配；作者局限与你的补充分开；无编造引文。"
+          },
+          {
+            "en": "Completeness: “not stated” items visible; nothing lost to an output limit.",
+            "zh": "评审：决策前由专家读原文；摘要不能替代专家评审。"
+          },
+          {
+            "en": "Review: a subject expert reads the paper before the summary informs a decision; a summary is not a substitute for expert review.",
+            "zh": "评审：用于决策前由领域专家读原文；摘要不能替代专家评审。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Can I trust an AI summary of a paper I haven't read?",
+          "zh": "没读过原文，能信 AI 摘要吗？"
+        },
+        "a": {
+          "en": "No. Treat it as an index or study aid. It can locate the question, design and limits quickly, but it can also omit a limitation, merge two experiments or invent a number. Read the original before you cite, present or act on the work, and ask a specialist when the decision matters. A summary is not a substitute for expert review.",
+          "zh": "不能。当索引可以，但不保证准确；引用或决策前必须读原文。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should I paste the whole paper or just the abstract?",
+          "zh": "贴整篇论文还是只贴摘要？"
+        },
+        "a": {
+          "en": "Paste the full text when the tool accepts it and you are allowed to share it; the abstract supports only abstract-level claims. For long papers, split by section, summarize with source labels and synthesize separately. If you only have the abstract, tell the model to stay at that level and flag method details as not supplied.",
+          "zh": "能共享就贴全文；摘要只支撑摘要层面。长文按章节拆开再综合。"
+        }
+      },
+      {
+        "q": {
+          "en": "The summary looks right, but the citations and statistics are not in the paper. What should I do?",
+          "zh": "引文和数据原文里没有，怎么办？"
+        },
+        "a": {
+          "en": "Treat them as invented until you find them. Require a section or verbatim anchor for every number and reference, search the original, and delete anything you cannot locate. Then re-run with a stricter evidence block and a “not stated” slot; do not simply ask the model to “be accurate”, which changes nothing checkable.",
+          "zh": "在原文找到前视为编造：数字与引用要原文锚点，找不到就删。"
+        }
+      },
+      {
+        "q": {
+          "en": "Does low temperature or a stronger model remove the need to verify?",
+          "zh": "低温或更强的模型，还需要核对吗？"
+        },
+        "a": {
+          "en": "No. Low temperature makes output steadier, not truer; a stronger model may hallucinate more fluently. The source text, evidence rules and claim-by-claim check keep the summary honest. Model comparisons do not guarantee accuracy on your paper.",
+          "zh": "需要。低温只让输出更稳，不等于更真；靠原文、证据规则与逐条核对。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "3",
+        "title": {
+          "en": "Scientific Paper Summarizer",
+          "zh": "科研论文摘要助手"
+        }
+      },
+      {
+        "id": "6",
+        "title": {
+          "en": "Master Prompt Engineer Coach",
+          "zh": "Prompt 工程师教练"
+        }
+      },
+      {
+        "id": "2",
+        "title": {
+          "en": "Cognitive Storyteller",
+          "zh": "认知心理学故事家"
+        }
+      },
+      {
+        "id": "5",
+        "title": {
+          "en": "Python Data Cleaner",
+          "zh": "Python 数据清洗专家"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ai-prompt-engineering-coach",
+    "collectionSlug": "writing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=WRITING",
+    "title": {
+      "en": "AI prompt engineering coach: how to get a critique that actually improves a prompt",
+      "zh": "AI 提示词教练：让批评真正改好你的 Prompt"
+    },
+    "description": {
+      "en": "How to use a meta-prompt as a prompt coach: feed a draft with real context, demand criteria-based critique, review the rewrite, and test before adopting — with worked examples from story, audit and infographic prompts.",
+      "zh": "用元提示词当教练：带上下文交草稿，按四项标准获批评，审阅改写并实测后再采用。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Most people use a language model to write prompts for them. A coach does a different job: it reads the draft you already have, names what is missing against explicit criteria, and returns a revised version you can compare. The useful artifact is not the polished prompt on its own; it is the critique you can argue with and the test you run afterward.",
+        "zh": "多数人让模型代写提示词；教练型提示词读取草稿，按标准指出缺什么，再给可对比的改写。"
+      },
+      {
+        "en": "This guide centres on Master Prompt Engineer Coach (6), which critiques a draft on clarity, context, constraints and goal-orientation, then rewrites it. It shows how to supply the context the coach cannot guess, how to review its rewrite, and how the critique changes for a creative prompt (Cognitive Storyteller, 2), a long compliance audit (AdSense Compliance and Technical Audit Expert, 9) and a multi-image planner (Xiaohongshu Cartoon Infographic Series Planner, 40). It is about improving prompts before you rely on them, not about debugging a single failed generation.",
+        "zh": "本文以《Prompt 工程师教练》（6）为核心，讲如何补上下文、审阅改写，并教练创意、审计与信息图三类提示词。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "A coach is only as good as the brief around the draft: tell it the task, target model, audience, known failures and what must not change.",
+        "zh": "教练效果取决于草稿外的简报：任务、模型、读者、失败例子与不可改规则。"
+      },
+      {
+        "en": "Demand specific findings with evidence and severity before the rewrite; generic praise or advice tells you nothing you can act on.",
+        "zh": "先要带证据与级别的具体问题；泛泛夸奖无法执行。"
+      },
+      {
+        "en": "Treat the rewrite as a proposal: diff it, check constraints survived, and test both versions on the same inputs before adopting.",
+        "zh": "把改写当提案：对比、确认约束没丢，再用同输入实测。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What the coach prompt does — and what it cannot know",
+          "zh": "教练能做什么，不能知道什么"
+        },
+        "paragraphs": [
+          {
+            "en": "Master Prompt Engineer Coach (6) takes one input, a draft prompt, and applies a compact rubric: clarity, context, constraints and goal-orientation. It then supplies an optimised version. The rubric maps to the four ways prompts usually fail. Clarity: are instructions unambiguous and every placeholder defined? Context: does the model know the audience, task, background and target system? Constraints: are length, format, tone, exclusions and do-nots stated? Goal-orientation: does the prompt name the deliverable and what a good result looks like? The prompt is short, so it relies on you to supply the missing background. It does not know which model will run the prompt, what your real inputs look like, what counts as a good output, or which constraints are non-negotiable.",
+            "zh": "《Prompt 工程师教练》按清晰度、上下文、约束与目标导向批评草稿；它不知道目标模型、真实输入与好结果标准。"
+          },
+          {
+            "en": "So wrap the draft in a short brief: what the prompt is for, who will use it, the model and settings, two or three real failure examples, success criteria and a preserve list. Without that, the coach optimises for a generic reader and may “improve” the prompt by removing the very constraint your workflow depends on.",
+            "zh": "发送前包简报：用途、读者、模型、失败例子、成功标准与保留清单；否则可能改掉你依赖的约束。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Ask for a critique you can act on",
+          "zh": "要一份可执行的批评"
+        },
+        "paragraphs": [
+          {
+            "en": "The default output is a critique followed by a rewrite. Ask for the critique in a fixed shape: finding, evidence quoted from the draft, impact on output, severity (blocking, should fix, optional) and a suggested change. Require a separate rewrite section and a short change log. State that the rewrite must preserve every placeholder and non-negotiable rule, must not invent facts or scope, and should not grow much longer unless the length is justified. Ask the coach to state its assumptions about the target model and task, so you can correct them instead of inheriting them. If the first reply is generic praise, push once: “What are the three most likely ways this prompt fails when used today?”",
+            "zh": "批评要固定格式：问题、草稿证据、影响、级别与改法；改写单列，保留占位符与硬规则，不新增事实。"
+          },
+          {
+            "en": "Run the diagnostic pass at a low temperature, roughly 0.1 to 0.3, so the critique is consistent rather than inventive; use a slightly higher value for the rewrite if you want options. Keep draft and rewrite in separate blocks, and cap rounds at two before testing; a third verbal round is usually worth less than one real run.",
+            "zh": "诊断用低温（约 0.1–0.3），最多两轮就实测。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Coaching a creative prompt: Cognitive Storyteller",
+          "zh": "教练创意提示词：《认知心理学故事家》"
+        },
+        "paragraphs": [
+          {
+            "en": "Cognitive Storyteller (2) is a compact creative prompt: a roughly 500-word story about a character rediscovering an old memory, sensory detail, and a psychological concept such as anchoring or reminiscence bump as the central theme. Its weakness is not vagueness in the usual sense; too much is left to taste — audience, genre, point of view, how the concept should work in the plot, what must not happen — and a model will fill those gaps with its own defaults. A coach can turn those choices into a few constraints while leaving room for surprise. Ask for concrete story beats that show the concept rather than a character explaining it, a boundary against turning the story into a lecture, and a short self-check list. Avoid over-specifying every sentence: a story prompt should read like a brief, not a screenplay.",
+            "zh": "《认知心理学故事家》（2）写约 500 词旧记忆故事，以锚定等概念为核心；读者、类型、视角与呈现都留给默认。教练补少量约束：用情节呈现概念、别变讲义。"
+          },
+          {
+            "en": "Keep the requirement that the concept be handled accurately, and add a way to verify it. Prompt 6 rewrites the prompt, not the story, so its output should remain runnable. Set the brief first, then raise the generation temperature; low temperature makes a story flatter, not more correct.",
+            "zh": "6 改写提示词而非故事；先定简报再升生成温度。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Coaching long structured prompts: audit and infographic planner",
+          "zh": "教练长结构化提示词：审计与信息图策划"
+        },
+        "paragraphs": [
+          {
+            "en": "Long prompts need a different critique. AdSense Compliance and Technical Audit Expert (9) already carries a role, context, task, a detailed checklist — compliance pages, navigation, technical SEO, content layout — and a three-part output format. The coach should not add checklist items; it should test whether the prompt is answerable with the inputs a user can actually provide. Ask it to separate checks that need the live site or a browser from checks that can be done from source, to require evidence for each finding, and to remove claims a prompt cannot guarantee. AdSense decisions belong to Google and policies change; a prompt can organise an audit, not promise a result.",
+            "zh": "《AdSense 审核合规与技术审计专家》（9）已有角色、清单与输出格式。教练不必加清单，而应问：哪些检查需线上站点？哪些凭现有输入答不了？删去无法保证的说法——审核由 Google 决定。"
+          },
+          {
+            "en": "Xiaohongshu Cartoon Infographic Series Planner (40) is another long, structured prompt: it turns input content into one to ten cartoon-style images with cover, body and ending roles, quantity rules, a detailed style block and a per-image output template. Its risks are rigidity and repetition: the long style block can crowd out the specific content, the requested number of images may not fit the material, and image tools can still garble small Chinese text. Coach it to parameterise audience, platform, palette and language, to cap text density per image, and to state that the per-image visual prompts are inputs to an image tool rather than finished art. The prompt's own rule against imitating real people, celebrities or copyrighted characters must survive any rewrite.",
+            "zh": "《小红书卡通信息图系列策划人》（40）拆 1–10 张图并逐图出模板。教练应参数化读者、平台、配色与语言，并保留“不模仿真人、名人或受版权保护角色”。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: coaching a generic draft",
+          "zh": "改写前后：教练一条泛泛草稿"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “You are a great copywriter. Write a 600-word blog post about our new project management app. Make it engaging and SEO-friendly.” The critique is easy to predict: no structure, CTA or keyword list; no audience, product facts or differentiators; “engaging” and “SEO-friendly” are unmeasurable; no definition of a successful post. The rewrite adds role and audience (operations leads evaluating tools), the user's real product facts as the only allowed claims, a required outline, one primary keyword and two secondary ones, a 600-word target, a short CTA, a “do not invent features, prices or customer quotes” rule, and a self-check list. Then test both prompts on the same two briefs: keep the rewrite only if it produces a tighter outline and no invented claims. If it is merely longer, cut whatever did not change the output.",
+            "zh": "改写前：“写 600 词博客介绍新项目管理应用，要吸引人并利于 SEO。”批评易预判：缺结构、关键词与行动号召，无读者与产品事实，标准不可衡量。改写后补角色、读者、给定事实、提纲、关键词、字数、CTA、禁编造与自检；再同批 brief 实测。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Failure modes and fixes",
+          "zh": "失败模式与修正"
+        },
+        "paragraphs": [],
+        "bullets": [
+          {
+            "en": "Generic feedback: the coach says the prompt is clear and could be stronger — re-ask with the draft, failure examples and a demand for blocking issues with quoted evidence.",
+            "zh": "反馈空泛：补失败例子，要求列阻塞问题。"
+          },
+          {
+            "en": "Over-rewrite or constraint loss: the new prompt drops a required placeholder or compliance rule — give a preserve list, diff the two versions and re-run with “do not remove or rename these rules”.",
+            "zh": "丢约束：给保留清单并逐行对比。"
+          },
+          {
+            "en": "Bloat: each round adds clauses until the prompt is unreadable — cap the length, ask which lines are load-bearing, and cut rules that did not change test outputs.",
+            "zh": "臃肿：设上限，删掉无影响条款。"
+          },
+          {
+            "en": "Sycophancy and invented defects: the coach confidently criticises a sound prompt — judge each finding against your actual use case and reject what you cannot reproduce.",
+            "zh": "迎合或虚构缺陷：按真实场景判断。"
+          },
+          {
+            "en": "Wrong assumptions: the rewrite targets a model or format you did not name — state the target up front and ask the coach to list assumptions before rewriting.",
+            "zh": "假设错位：先说清目标模型，要它改写前列假设。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The coaching loop and a stop rule",
+          "zh": "教练循环与停止条件"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the loop in a fixed order: choose a draft you have used or a library prompt you intend to use; write the brief; get the structured critique; accept, reject or edit each finding; request the rewrite with the preserve list; diff old and new; test both on two or three real inputs under the same model and settings; score against your success criteria; keep the winner with a one-line changelog and the test inputs beside it.",
+            "zh": "固定顺序：选草稿、写简报、拿批评、逐条取舍；带保留清单改写并对比；同参数实测两版并留变更记录。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Draft is real: a prompt you use or a library prompt with a specific job, not a hypothetical.",
+            "zh": "草稿真实，有具体任务。"
+          },
+          {
+            "en": "Brief includes task, model, audience, two failure examples and a preserve list.",
+            "zh": "简报含任务、模型、读者、失败例子与保留清单。"
+          },
+          {
+            "en": "Critique is evidence-based, severity-tagged and separated from the rewrite.",
+            "zh": "批评有证据、有级别，与改写分开。"
+          },
+          {
+            "en": "Rewrite passes diff review; placeholders, rules and scope are intact; length is justified.",
+            "zh": "改写后逐行审阅占位符、规则与范围。"
+          },
+          {
+            "en": "A/B test on identical inputs and settings; adopt only on a measured improvement, then archive the changelog.",
+            "zh": "同输入同参数 A/B，确认改进才采用。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Is prompt 6 better than writing the prompt myself?",
+          "zh": "用提示词 6 比自己写更好吗？"
+        },
+        "a": {
+          "en": "It is a reviewer, not an oracle. It is useful for naming structural gaps and suggesting wording, but it does not know your requirements, examples or quality bar. The gains come from the brief you give it and the test you run afterward; if you cannot test, you cannot tell improvement from decoration.",
+          "zh": "它是审稿人，不是先知；收益来自简报与实测。"
+        }
+      },
+      {
+        "q": {
+          "en": "What temperature should I use for coaching?",
+          "zh": "做教练时用什么温度？"
+        },
+        "a": {
+          "en": "Use a low temperature, about 0.1 to 0.3, for the critique so it stays consistent and evidence-based, and a moderate value for the rewrite if you want alternatives. Then switch to whatever setting suits the task when you run the prompt itself; a creative story and a compliance audit do not want the same temperature.",
+          "zh": "批评用低温（约 0.1–0.3），改写可略高；运行时再调温。"
+        }
+      },
+      {
+        "q": {
+          "en": "The coach's rewrite dropped something important. What now?",
+          "zh": "教练的改写丢了重要内容，怎么办？"
+        },
+        "a": {
+          "en": "Add an explicit preserve list and ask it to redo the rewrite without removing or renaming those items. Then diff line by line and check placeholders, rules and output format. A dropped rule is a defect in the rewrite, not a stylistic choice.",
+          "zh": "给保留清单，要求重做且不得删改；逐行对比占位符与规则。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can the coach guarantee better output — or AdSense approval?",
+          "zh": "教练能保证结果更好或 AdSense 通过吗？"
+        },
+        "a": {
+          "en": "No. A clearer prompt improves the odds of getting usable output, but model behaviour, inputs and context all matter. Approval for AdSense is decided by Google under policies that change; prompt 9 helps organise an audit, and the coach helps organise that prompt, but neither guarantees a decision.",
+          "zh": "不能。审核由 Google 按政策决定，提示词只提高可用概率。"
+        }
+      },
+      {
+        "q": {
+          "en": "How is this different from debugging a bad generation?",
+          "zh": "这和调试一次失败生成有何不同？"
+        },
+        "a": {
+          "en": "Debugging starts from an output that missed and changes one variable at a time; coaching reviews the prompt before or after that loop, against explicit criteria. Use them together: debug the concrete failure first, then ask the coach whether the prompt's structure let the failure happen.",
+          "zh": "调试从失败输出出发，每次改一个变量；教练按标准审阅提示词本身。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "6",
+        "title": {
+          "en": "Master Prompt Engineer Coach",
+          "zh": "Prompt 工程师教练"
+        }
+      },
+      {
+        "id": "2",
+        "title": {
+          "en": "Cognitive Storyteller",
+          "zh": "认知心理学故事家"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      },
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列策划人"
+        }
+      }
+    ]
   }
 ];

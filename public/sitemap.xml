@@ -1041,6 +1041,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/smart-contract-audit-prompt-workflow"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/guides/saas-landing-page-copy-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/saas-landing-page-copy-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/saas-landing-page-copy-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/saas-landing-page-copy-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/saas-landing-page-copy-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/saas-landing-page-copy-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/saas-landing-page-copy-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/saas-landing-page-copy-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/xiaohongshu-infographic-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/xiaohongshu-infographic-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/xiaohongshu-infographic-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/xiaohongshu-infographic-prompt-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/xiaohongshu-infographic-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/xiaohongshu-infographic-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/xiaohongshu-infographic-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/xiaohongshu-infographic-prompt-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/wechat-cover-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/wechat-cover-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/wechat-cover-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/wechat-cover-prompt-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/wechat-cover-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/wechat-cover-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/wechat-cover-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/wechat-cover-prompt-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/python-data-cleaning-prompt-playbook</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/python-data-cleaning-prompt-playbook"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/python-data-cleaning-prompt-playbook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/python-data-cleaning-prompt-playbook"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/python-data-cleaning-prompt-playbook</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/python-data-cleaning-prompt-playbook"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/python-data-cleaning-prompt-playbook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/python-data-cleaning-prompt-playbook"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/scientific-paper-summary-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/scientific-paper-summary-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/scientific-paper-summary-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/scientific-paper-summary-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/scientific-paper-summary-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/scientific-paper-summary-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/scientific-paper-summary-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/scientific-paper-summary-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/ai-prompt-engineering-coach</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/ai-prompt-engineering-coach"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/ai-prompt-engineering-coach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-prompt-engineering-coach"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/ai-prompt-engineering-coach</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/ai-prompt-engineering-coach"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/ai-prompt-engineering-coach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-prompt-engineering-coach"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/prompt/1</loc>
     <lastmod>2025-01-02</lastmod>
     <changefreq>monthly</changefreq>
