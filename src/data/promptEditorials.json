@@ -724,6 +724,745 @@
       }
     },
     {
+      "id": "9",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "AdSense rejections arrive as a short generic line: low-value content, site under construction, difficult navigation. That names a category, not a defect, so the first move is converting it into pass/fail checks. The prompt maps approval risk onto four inspectable layers: policy pages and their links, navigation and empty categories, technical SEO and mobile behavior, and explanatory text around a tool. A prior rejection also keeps the model from praising a live site.",
+              "The triage format is the second lever. Separating critical fixes from warnings prevents an undifferentiated wish list, and asking for code snippets makes repairs inspectable rather than advisory. Limits remain: the model judges only what you paste, cannot certify current AdSense policy, and the 300–500 word figure is a rule of thumb, not a published threshold. Treat it as a pre-submission review; verify policies yourself."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Assemble evidence first: route list or sitemap, footer and navigation components, one representative tool page, and the rejection email's exact wording. Without artifacts it audits a generic website.",
+              "State site type, framework, audience, and live status. For a tool site, name the three key tools and request instructions, how-it-works, and FAQ blocks for each.",
+              "Ask for the three-tier report with every finding tied to a file, route, or snippet, and a 'not verifiable from the code' label where evidence is missing.",
+              "Fix critical items first: working privacy and contact links, no dead navigation, unique titles and descriptions, valid sitemap, crawlable robots. Then add copy and clear warnings.",
+              "Send changed files for a short second pass, test mobile width in a real browser, and confirm policy claims on Google's official AdSense help pages. Approval is never guaranteed."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Scope is the main dial. A route list and shared layout reveal navigation and missing pages; pasted page components reveal thin content and duplicate metadata; a live URL, if fetchable, adds rendered output but still misses crawl and ad behavior. Say which files you will not change, and ask for diffs or snippets aligned to your components.",
+              "Severity definitions matter: state what counts as blocking, such as a missing privacy page or a footer link returning 404, versus cosmetic polish. For a tool site, set a target word count and required blocks, and ask where each should sit relative to the tool. Keep temperature low, around 0.2 to 0.4; raise it only when drafting explanatory copy. If the model cannot browse, do not let it infer live status."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Ghost findings: issues reported for code you never pasted. Demand file or route references plus what could not be inspected.",
+              "Policy theatre: a generic privacy template misstating actual cookies or ad partners. Ask what must be disclosed, then have a qualified reviewer check it.",
+              "False certainty: 'this will pass' or a confident guess at why the last review failed. Require evidence-based findings and no approval predictions.",
+              "Live-site blindness: speed, crawlability, or empty-category claims from code alone. Label them unverified and test with a crawler and browser.",
+              "One-size advice: telling a tool site to start a blog instead of enriching tool pages. Tie recommendations to the site's purpose.",
+              "Flat severity: everything marked critical. Require severity, file, effort, and suggested order."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Audit my website for AdSense. It was rejected for low-value content. Tell me what to fix.' With no URL, stack, or pages, the model returns a checklist that fits any site.",
+              "After: 'Audit a Next.js tool site (routes, footer, nav, and one tool page attached) rejected with the phrase “low value content”. Check: privacy page linked with cookie and Google ad disclosure; terms and contact links return 200; no nav links to empty categories; unique title and meta description per route; mobile overflow; sitemap and robots rules; and at least 400 words covering instructions, how-it-works, and FAQ on tool pages. Return critical issues, warnings, and file-level snippets in that order; mark anything unverifiable from the pasted code.' The rewrite supplies evidence, names pass conditions, and separates blocking fixes from suggestions while removing the invitation to guess."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "AdSense 拒信常只有“低价值内容”“导航困难”。提示词把风险拆成四层：政策页与入口、导航与空分类、技术 SEO 与移动端、工具页说明。三级报告分开阻断、警告与修复；局限是模型只判贴出的内容，现行政策与字数门槛仍需核实。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "备证据：路由表、页脚导航、工具页、拒信原文；缺材料只得空话。",
+              "交代类型、框架、上线状态；工具站点名三个工具，要说明与 FAQ。",
+              "要三级报告，发现附文件或路由，缺证据标“无法验证”。",
+              "先修阻断项：隐私与联系入口、导航死链、标题描述、地图与抓取规则。",
+              "改动贴回复查，浏览器测移动端，核对官方政策。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "范围是主旋钮：路由表与布局查导航缺页，页面组件查薄内容与重复元数据；线上地址补渲染，却看不到抓取与广告。要 diff 或可替换片段，并说明禁改文件。阻断标准（缺隐私页、页脚 404）与工具页字数先写清；审计温度 0.2 到 0.4，离线时别推断线上状态。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "幽灵发现：对没贴的代码报问题；要文件证据。",
+              "隐私模板写错 Cookie 与广告伙伴；列披露项后请人核对。",
+              "保证过审或猜拒信原因；只收有证据发现。",
+              "凭代码断言速度或空分类；标未验证。",
+              "让工具站改做博客；建议要贴用途。",
+              "全标严重；要严重度、文件与顺序。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“帮我审计网站能否过 AdSense，上次因低价值被拒。”缺材料，只得通用清单。",
+              "改写后：“审计这个 Next.js 工具站（附路由、页脚与工具页），拒信称低价值。查隐私页的 Cookie 与广告声明、联系入口、空分类、标题描述、移动端溢出、sitemap 与 robots、工具页四百字说明与 FAQ；按严重、警告、文件片段输出，标注无法验证处。”补证据与通过条件，不猜拒信原因。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Casual photos fail on context, not faces: flat light, a cluttered room, a wide-angle phone lens, a hoodie. This prompt holds identity constant and redesigns everything around it. The photographic vocabulary does the work: an 85mm f/1.4 lens implies compression and a flattering perspective, and three-point lighting with a rim separates shoulders from the backdrop. 'Visible pores, not an airbrushed look' directly counters the waxy finish image models default to.",
+              "Two phrases deserve editing. 'Similar to the reference image' is confusing when only one photo is uploaded; it can make the model copy the source outfit or room. And '8k, ultra-realistic' adds little beside concrete texture words. Framing, aspect ratio, and gaze are missing, so strong outputs still need a crop or redo. Treat this as a styling brief, not a complete shot list."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Start with a sharp, front-facing photo: even light, no sunglasses or hat, neutral expression, shoulders visible. A filtered or angled selfie gives poor geometry.",
+              "Upload it as an identity reference or img2img input. State that only the face is preserved; lighting, clothes, and background are re-rendered. Use your own photo or one you have permission to edit.",
+              "Replace the vague reference clause with concrete wardrobe and framing: navy wool suit, white shirt, head and shoulders, centered, 4:5, eye line on the upper third, full head in frame.",
+              "Ask for four variations from the same seed. Compare full size and at 96-pixel avatar size: identity, ears and hairline, catchlights, suit weave, backdrop consistency.",
+              "Fix small defects by inpainting. If the face drifts, lower edit strength or restore the original face; if it looks pasted on, lift fill and match color temperature."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Framing is the most useful missing control. LinkedIn accepts square or 4:5; company banners need a wide crop. Specify chest-up or head-and-shoulders, headroom, and eye line; 'professional headshot' alone lets the model choose a tight or distant crop.",
+              "Lens and light: 85mm is a safe portrait reference, but f/1.4 blurs ears and fabric more than a corporate headshot wants; f/2.8 to f/4 reads cleaner while keeping separation. If three-point lighting turns theatrical, request a large soft key at 45 degrees, gentle fill, and a restrained rim. Gray level and vignette strength are separate dials. In img2img, lower strength preserves identity but keeps source light; higher strength frees the studio look but drifts the face. Keep skin texture and 'no beauty retouching' explicit."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Different person: identity drifts. Lower edit strength, add another face reference, and check eyes, jawline, and hairline first.",
+              "Pasted-on face: face is sharper or warmer than the neck. Ask for one continuous light and color temperature, or inpaint face and neck together.",
+              "Plastic skin and glowing teeth: over-retouched HDR look. Keep the pore instruction, forbid beauty retouching, and reduce sharpening.",
+              "Source leak: original hoodie, room, or tilt survives. Delete the reference-image phrase and state exactly what is regenerated.",
+              "Unprofessional crop: head near the edge or suit half cut off. Set aspect ratio, headroom, and eye line.",
+              "Crispy '8k' look: metallic fabric and wire hair. Drop the resolution tag; ask for natural wool weave and soft hair edges."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Turn my casual photo into a professional Silicon Valley headshot. Keep my face exactly the same, navy suit, dark gray background, 85mm, 8k, similar to the reference image.' The model must guess crop, gaze, pose, shirt, and how much to keep.",
+              "After: 'Use the uploaded photo only for facial identity; re-render everything else. Shoulders square to camera, direct gaze, relaxed closed-mouth smile. Navy wool suit, crisp white shirt, no tie. Seamless charcoal studio backdrop, lighter behind the head, deep vignette. Framing: 4:5, chest-up, centered, eye line on the upper third, full head in frame. 85mm at f/4, eye level, focus on the eyes. Large soft key from camera-left, gentle fill, narrow rim from behind. Natural pores, no beauty retouching, natural catchlights, matte wool weave. No text, logos, watermarks, or extra people.' The rewrite drops the ambiguous reference, fixes crop and gaze, and swaps '8k' for renderable detail."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "随手拍常输在环境：平光、杂物、广角、连帽衫。提示词锁人脸、重搭其余；85mm、三点布光与轮廓光把人物从背景剥出，“可见毛孔、不要喷枪感”正对默认蜡质皮肤。“类似参考图”只传一张易照搬原衣原景，“8k”不抵具体质感词；画幅、取景与视线全缺。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "选清晰正脸原图：光匀、不戴帽镜、露肩线；滤镜或歪头会失真。",
+              "作身份参考或图生图，只留人脸，其余重绘；用授权照。",
+              "补造型与取景：藏青羊毛西装、白衬衫、胸以上、4:5、眼在上三分之一。",
+              "同种子出四张，全图与小头像都看：身份、发际线、眼神光。",
+              "小缺陷用修补；脸漂移就降重绘强度；贴脸感就补光、统一色温。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "取景最该补：领英用方形或 4:5，横幅另裁；写清胸以上、头顶留白与眼睛位置。85mm 稳妥，f/1.4 易糊西装，f/2.8 到 f/4 更像企业头像；布光过戏剧化就改大柔光主灯、轻补光与克制轮廓光。背景灰度、暗角分开调；图生图降噪低保脸但留原光，高则脸漂移。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "换脸或贴脸感：降重绘强度、加参考，统一脸颈光色。",
+              "蜡质皮肤、发光牙：美颜过度；保留毛孔要求，禁美颜。",
+              "原图泄漏：原衣、房间或歪斜仍在；删参考句，写明重绘。",
+              "裁切不专业：头贴边或西装被切；写清画幅眼位。",
+              "“8k”脆感：布料金属化、发丝生硬；去掉标签，要织纹。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“把随手拍变成硅谷商务照，脸一致，藏青西装、深灰背景、85mm、8k。”裁切、视线与保留范围靠猜。",
+              "改写后：“原图只取人脸，其余重绘。肩正、直视微笑；藏青羊毛西装；炭灰背景，头后亮、四角暗；4:5、胸以上、眼在上三分之一；85mm、f/4、眼平；左前柔光主灯、轻补光、轮廓光；自然毛孔、无美颜、眼神光、羊毛纹；不要文字、标志或人物。”补取景与视线，替 8k。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Selfies distort faces: a phone at arm's length widens the nose, tilts the jaw, and fills the frame with the room behind you. The prompt swaps the whole photographic situation while holding identity fixed. The concrete pieces are well chosen: chest-up framing with headroom, direct gaze, charcoal blazer, solid plum backdrop, soft diffused light with a catchlight, and an 85mm f/1.8 lens. Textures—blazer weave, hairs, realistic skin—push against the default polished blur.",
+              "Three clauses pull against each other. 'High angle' can make a subject look up and shrink the jaw, which undercuts the calm authority the closing line asks for; a camera at or just above eye level is safer. A 'solid #562226' backdrop is a color command many models approximate at best; name the color in words too. 'Cinematic color grading' may warm skin beyond a natural profile look."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Pick a selfie at eye level or slightly above, in soft daylight, with no heavy filter and nothing covering your face. Downward or wide-angle selfies give poor geometry.",
+              "Upload it as the identity reference. Say that facial structure is kept while lighting, backdrop, wardrobe, and grade are re-rendered; otherwise the room or phone lens may carry over.",
+              "Add missing controls: relaxed closed-mouth smile or neutral expression, chest-up framing with headroom, 4:5 or 1:1, camera at eye level.",
+              "Describe the backdrop as deep wine-plum and give #562226, choose a clean bright grade with neutral skin tone, and specify charcoal wool or textured knit.",
+              "Render four seeds; compare at full size and avatar size: identity, eye focus, hair edges, blazer weave, backdrop evenness, skin tone. Inpaint one defect at a time."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Backdrop and camera height change the result most. #562226 is a dark wine-plum; it looks formal and separates light skin but can swallow dark hair. Compare navy, charcoal, or warm gray. Keep the wall evenly lit: 'solid color' plus strong bokeh often becomes a vignette; ask for a seamless wall with soft falloff.",
+              "Lens and light: f/1.8 on an 85mm lens gives the soft background and tight focus implied here; f/2.8 to f/4 keeps more blazer and hair sharp. 'Bright and airy' works if the face keeps detail: ask for a soft key, a white fill, and no blown highlights. When the photo must resemble you, prefer 'clean, bright, subtle warmth, neutral skin tone' to 'cinematic'. Use 1:1 for LinkedIn, 4:5 for profile cards. Lower img2img strength keeps the source face but may inherit its flat light; higher strength risks identity drift."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "A different person: identity drifts at eyes, nose, or jaw. Lower re-render strength, add a reference, compare side by side.",
+              "High-angle distortion: large forehead, short chin, upward gaze. Lower the camera to eye level; keep the chin neutral.",
+              "Hex ignored or backdrop uneven: a red wall with a hotspot. Describe the color in words, ask for an even seamless wall, reduce bokeh.",
+              "Washed-out face: bright skin with no texture. Reduce key intensity, ask for soft falloff and pores, check blazer weave.",
+              "Generic suit or plastic sheen: 'premium smart casual' becomes shiny business suit or flat gray. Specify charcoal wool, matte finish.",
+              "Cinematic drift: orange skin, teal shadows, smoky backdrop. Ask for neutral white balance, clean grade, true-to-life skin."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Create a professional headshot from my selfie. Keep my exact face, gray blazer, dark red background, high angle, bright soft light, 85mm, bokeh, confident and approachable, 8k.' Expression, crop, camera height, and backdrop type are left to the model.",
+              "After: 'Use the uploaded selfie only for facial identity; re-render light, wardrobe, and backdrop. Chest-up, ample headroom, 4:5, camera at eye level. Direct gaze, relaxed closed-mouth smile. Charcoal wool blazer, matte weave. Seamless deep wine-plum studio wall (#562226), evenly lit, gentle falloff. Bright soft key from camera-left, white fill from camera-right, subtle catchlight, no blown highlights. 85mm at f/2.8, focus on the eyes, soft background. Natural pores, clean bright grade with neutral skin tone. No text, logos, watermarks, or other people.' The rewrite resolves the high-angle conflict, translates the hex, and adds expression and crop."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "自拍会拉宽鼻子、歪下颌，背景还是房间。提示词换掉拍摄条件，又锁住身份：胸以上留白、直视、炭灰西装、纯色酒红背景、柔光与眼神光、85mm f/1.8；布纹、发丝、真实皮肤压住默认磨皮。“高角度”让人仰头，不合沉稳；“电影调色”易带暖肤色；十六进制色号常被近似。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "选眼平自拍：柔光、无滤镜、脸无遮挡；俯拍或广角会坏透视。",
+              "作身份参考，写明保留面部结构，其余全重绘。",
+              "补表情与取景：放松浅笑、胸以上留白、4:5、机位回眼平。",
+              "背景写深酒红并附 #562226；调色干净、肤色中性；西装写炭灰羊毛。",
+              "同种子出四张，全图与小头像都看：身份、眼神、发丝。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "背景与机位最影响结果。#562226 深酒红显正式，却会吞深发；可对比藏青、炭灰。墙面要打匀：“纯色”加散景常成暗角，应要无缝墙。85mm f/1.8 得柔背景，f/2.8 到 f/4 更清楚。“明亮通透”须保面部细节：柔主光、白补光、高光不爆；要像本人，用“干净、微暖、肤色中性”替代“电影感”。图生图降噪低留原脸原光，高则易漂移。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "换脸：眼、鼻或下颌漂移；降强度、加参考、并排比。",
+              "机位过高：额头大、下巴短、仰视；降到眼平，收下巴。",
+              "色号被忽略或墙不匀：红墙带光斑；写色名、匀光、减散景。",
+              "西装塑料光：“高级休闲”变亮面正装；写炭灰羊毛。",
+              "电影感漂移：肤色发橙、阴影发青；要中性白平衡。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“把自拍做成职业头像，脸一致，灰西装、深红背景、高角度、亮柔光、85mm、散景、8k。”表情、裁切、机位、背景全靠猜。",
+              "改写后：“自拍只取身份，其余重绘。胸以上、4:5、眼平；直视浅笑；炭灰羊毛西装；深酒红墙（#562226）、匀光；左前柔主光、右补光、高光不爆；85mm、f/2.8、对焦眼睛；自然毛孔、肤色中性；不要文字、标志或他人。”化解高角度冲突，补表情与裁切。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most 'dark portrait with spotlight' prompts get one of two results: the whole face lit like a regular portrait, or a black frame with a glowing egg. This prompt fights both. The lighting idea is stated four ways—narrow beam, sharp edge, high falloff, 'not soft lighting'—so the model cannot settle for a gentle vignette. Black hair, sweater, and backdrop are deliberate: the lit center of the face becomes the whole image.",
+              "The pose adds narrative: a hand near the lips reads as hesitant, while direct eye contact holds the viewer. 'High-contrast only in the lit portion' prevents the face from crushing into pure black and white. The weak spot is style: 'hyperrealistic realistic-anime' names two targets, so outputs may slide into cosplay photography, a 3D render, or flat anime. The face is generic too—no age, eye color, or original design."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Choose one target: semi-realistic anime illustration with 3D-like lighting, or a photoreal portrait styled as anime. Add an original character—young adult woman, face shape, eye color, hair length—and no franchise names.",
+              "Rework the hand: 'raised to the lips' invites fused fingers and hides the mouth. Ask for a relaxed hand near the chin, or crop it.",
+              "Describe the beam geometrically: one narrow circular spotlight on eyes and nose, about one face wide, crisp edge, falling to black within a head width. Add 'no fill, glow, fog, or flare'.",
+              "Frame it: 2:3 or 4:5 portrait, centered head-and-shoulders, eyes on the upper third, black backdrop; black sweater matte and low-detail.",
+              "Render four to six seeds. Check at thumbnail size first—the lit face must read instantly—then fingers, catchlights, hair edges, and background black."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Style mix is the first dial. 'Semi-realistic anime illustration, painted skin, clean anime eyes, dramatic studio lighting' keeps illustration in charge; 'anime character photographed on a set' drifts toward cosplay. Add 'original character, not an existing franchise design', plus jawline, eye shape, and eye color; one generic 'female character' yields the default face.",
+              "Light geometry: beam width, edge hardness, and falloff distance decide stage light versus horror mask. One face wide, dropping to black within a head width, is a clean start; cool white is dramatic, warm key intimate. Pure black hides the sweater silhouette; charcoal keeps a faint outline. Block soft glow, fog, fill light, extra fingers, and photoreal skin in negatives. Fix the seed; raise guidance if the beam is ignored, lower it if shadows clip."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Flat light: the model fills the face evenly. Repeat beam width and falloff, forbid fill and glow, raise guidance.",
+              "Whole image gray: fog, haze, or a gray backdrop. Ask for pure black, no atmosphere, and check negatives.",
+              "Harsh mask: blown highlights and black eye sockets. Widen the beam slightly, soften inner falloff, keep the outer edge crisp.",
+              "Hand errors: six fingers or a hand merging into the mouth. Simplify to a chin-level hand or crop it; inpaint separately.",
+              "Style slide: cosplay photo, 3D render, or flat anime. Name the target medium in the first sentence and remove conflicting realism words.",
+              "Generic or copyrighted face: default anime face or a recognizable existing character. Specify original details; avoid franchise names."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Hyperrealistic anime girl in a pitch-black room, narrow spotlight only on her face, long black hair, hand to her lips, mysterious eyes, black sweater, dark and dramatic.' Style, beam, and hand are unresolved.",
+              "After: 'Semi-realistic anime illustration, 2:3 portrait of an original young adult woman, centered head and shoulders, pure black background. Lighting: one narrow circular spotlight on her eyes and nose, about one face wide, crisp edge, falling to near-black within one head width; no fill, glow, fog, or flare. Hair: long black hair, loose strands across one cheek, lengths fading into shadow. Pose: one relaxed hand near her chin, fingers separate; direct gaze, calm and faintly amused, dark brown eyes, subtle catchlights. Clothing: matte black ribbed knit turtleneck, merging into the dark. Face: painted skin, realistic shadow structure, crisp only inside the beam. No text, watermark, or extra hands.' The rewrite fixes style, beam, and hand, and keeps the character original."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“黑底聚光肖像”常出两种结果：整张脸均匀照亮，或黑画面浮着发光蛋。四种说法堵捷径：窄光束、锐边、快衰减、“不要柔光”，让受光脸成为整张图。手抵唇与直视叙事；“高对比只在受光处”防死黑。弱点是“超写实动漫”两头不靠，易滑向 Cos 或扁平动漫。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "定目标：半写实动漫插画或动漫风写真；补原创角色（年轻女性、脸型、眼色），不用作品名。",
+              "改手：手抵唇易融指且挡嘴；改下巴旁放手，或裁掉手。",
+              "光束写几何：窄圆光斑对眉眼鼻，约一脸宽，边利落，一头宽内入黑；无补光光晕。",
+              "画幅 2:3 或 4:5，居中头肩；同种子出四到六张，看缩略图与纯黑背景。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "风格写“半写实动漫插画、绘画皮肤、动漫眼”；“拍成写真”会滑向 Cos。加“原创角色”与下颌、眼形、眼色。光束宽度、边缘与衰减决定像舞台灯还是面具：约一脸宽、一头宽入黑。纯黑吞毛衣轮廓，炭灰留边。反向词排掉柔光晕、雾、补光与多指；固定种子，光束被忽略就加引导。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "平光：脸均匀照亮；重申光束与衰减，禁补光晕。",
+              "整图发灰：有雾或灰底；要纯黑、无氛围。",
+              "硬面具：高光爆、眼窝死黑；光束放宽，内柔外利。",
+              "手部崩坏：多指或融嘴；改下巴旁放手或裁掉。",
+              "滑向 Cos 或撞角色：首句定媒介，补原创细节，不用作品名。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“超写实动漫女孩站黑房间，窄聚光只照脸，长黑发，手放唇边。”风格与光束未定。",
+              "改写后：“半写实动漫插画，2:3 竖版，原创女性，居中头肩，纯黑背景。窄圆光斑对眉眼鼻，约一脸宽，一头宽内入黑；无补光、光晕或雾。长黑发，发尾入影；一手放下巴旁，直视微笑；黑高领融进暗部；绘画皮肤，仅光斑内锐利。不要文字或多余手。”定风格、光束与手。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A chalkboard drawing is easy to describe and hard to photograph convincingly. Without camera and material cues, models render a flat anime illustration pasted on green, or an anime character standing in the classroom. The JSON structure splits the job into intent, frame, subject, and environment; the frame locks a documentary mode: 4:3, centered medium shot, desk in the foreground, documentary realism, texture-focused, ambient naturalism.",
+              "The medium paragraph is the strongest part. Dusty matte chalk, visible hatching and cross-hatching, smudged areas blended by hand—these make the board a physical object, while the desk and chalk leave a human trace. Two placeholders are traps. A named anime character invites copyright problems and poor likeness; build an original design. Vertical Japanese text in chalk often produces garbled glyphs; keep it to two or three characters or add it in post."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill the placeholders with an original character, not a franchise name: hair, eye color, outfit, a commanding pose, one prop. State that the character is drawn on the board, not standing in the room.",
+              "Set [TEXT] to two or three characters that belong on a classroom board—a name, short phrase, or kanji—or delete the block. Avoid long sentences.",
+              "If your tool handles prose better than JSON, flatten the object into one prompt in this order: intent, camera and frame, character, chalk texture, text, classroom, desk. Test both once.",
+              "Add photographic cues: 35mm or 50mm at f/4, slightly angled board, overcast window light, chalk dust, eraser and chalk tray, ghost marks, empty classroom.",
+              "Generate four variants and check: is it a photo of a board; does the character look drawn; is the text legible; does the desk sit in front; are hands consistent. Fix lettering in an editor."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Keep JSON if you want to edit one dimension at a time, but it is a specification, not syntax magic; many diffusion models read braces as prose, so flatten when results feel off. 4:3 gives a classroom feel; 3:2 allows more desk; 16:9 suits a wide mural.",
+              "Material and genre words do the heavy lifting: documentary realism, texture-focused, ambient naturalism; dusty matte chalk, hatching, hand-blended smudges, ghost marks, colored chalk on green slate. Size the character to dominate the board while leaving margin for text. Overcast window light is calm; late sun adds warmth. 35-50mm at f/4 keeps desk and board legible. Negatives: flat anime style, digital painting, real students, garbled text; fix the seed while refining."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Flat illustration on a green rectangle: no photographic evidence. Strengthen documentary realism, add lens, grain, ambient light, and board frame.",
+              "The character becomes a real person. Say 'a chalk drawing on the board' and remove any suggestion of a person present.",
+              "Garbled Japanese text. Shorten to two or three characters, choose a simple phrase, or add lettering in an editor.",
+              "A recognizable copyrighted design appears. Use an original character and avoid franchise names in the placeholder.",
+              "Desk dominates or floats; scale reads wrong. Specify desk cropped at the bottom edge, character centered, medium shot.",
+              "Chalk looks like paint or marker. Emphasize dry chalk, dust, hatching, smudges, slate tooth, and no wet paint."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: the raw template with brackets untouched: 'chalk drawing of [CHARACTER NAME] on a green blackboard, [ADDITIONAL DETAILS], vertical Japanese text [TEXT], teacher's desk.' The model guesses pose, scale, and whether the subject is drawn or standing.",
+              "After: 'Photorealistic 4:3 photo of an empty Japanese classroom in overcast window light. A large chalk drawing fills the center of a green slate blackboard: an original young swordsman with tied-back dark red hair and a patched gray haori, one hand on a bamboo practice sword. Dry, dusty chalk with hatching, cross-hatching, and smudged blue-gray shading; erased marks ghost the slate. To the right, two characters read 夢路 in white chalk. A wooden teacher's desk crosses the lower foreground with a chalk box and a felt eraser. 35mm at f/4, slight angle, natural grain, no students, no digital illustration look.' It fills the placeholders, states the drawing is on the board, adds texture and camera cues, and keeps text short."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "黑板画好写，难在拍得像真的。模型常给扁平图或真人站教室。JSON 拆开意图、取景、主体、环境；4:3、居中中景、讲台供尺度、纪实与材质优先，把“照片”定住。材质段最有力：干粉笔、排线、手抹晕染让黑板成实物。两个坑：现成角色名难控版权；竖排日文易乱码，留两三字或后期加。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "占位符填原创角色：发色、眼色、服装、姿势、道具；写明是画。",
+              "[TEXT] 换两三字板书或删掉；别写长日文。",
+              "工具读散文更顺就压成段：意图、取景、角色、材质、文字、教室、讲台。",
+              "加线索：35mm、f/4、板略斜、阴天窗光、粉笔灰、板擦、空教室。",
+              "出四张，查：像不像照片、角色像不像画的、文字、讲台位置。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "JSON 适合逐项改，但只是规格；模型常把花括号当散文读，不对就拍平。4:3 有教室感，3:2 多留讲台，16:9 适宽幅。材质词最吃重：纪实、材质优先、环境自然；干粉笔、排线、手抹、擦痕。角色占住黑板，给文字留边。35 到 50mm、f/4 让讲台与画清楚。反向词挡扁平动漫、真实学生与乱码。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "绿底扁平：补纪实词、镜头、颗粒与板框。",
+              "角色变真人：写明“画在黑板上的粉笔画”。",
+              "日文乱码：缩到两三字或后期加字。",
+              "撞版权角色：换原创设计，别写作品名。",
+              "讲台悬空或比例错：切下缘，角色居中。",
+              "粉笔像颜料：强调干粉笔、粉尘、排线。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：占位符未填：“绿色黑板上画着 [角色名]，竖排日文 [文字]。”姿势、比例全靠猜。",
+              "改写后：“4:3 纪实照片，空教室，阴天窗光。绿板中央是大粉笔画：原创年轻剑客，红发束起，灰羽织，手按竹刀；干粉笔有排线、交叉线与手抹阴影，四周留擦痕。右侧白粉笔写‘夢路’。木讲台横在下缘，放粉笔盒、板擦。35mm、f/4、略斜；无学生、无插画感、无真人。”补占位、写明是画、加镜头质感。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "26",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Product prompts often fail on two fronts: the product is described in adjectives instead of materials, and the scene gives it no job. This template separates what a commercial brief must settle—what the object is, where it sits, how light hits it, what feeling the frame carries. Dark water and flowers are not decoration: water gives reflections and ripples, flowers give color contrast and depth, and a dark surface makes a bright bottle or label stand out.",
+              "The unspoken limitation is fidelity. Without a product reference image, the model invents a bottle and every label line becomes a gamble. The template also omits composition—product placement, camera height, reflection axis, negative space for copy—and 'luxury' plus 'ethereal' can drift into generic perfume-ad gloss. Treat it as a staging planner, not a packshot engine."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill the blocks with observable nouns: bottle shape and material, label layout and color, liquid color, flower species and color, one lighting condition, one mood. Replace 'luxury' with a cue—dark glossy water, hard rim light, negative space.",
+              "Choose the product source: a real packshot as reference or inpainting base when the label must be accurate, or the template alone for concepts. Do not publish a generated label that contradicts the product.",
+              "Add composition: 4:5 or 3:2, product lower-center, waterline at the lower third, eye-level or 30-degree camera, flowers on one side, clean upper band for copy.",
+              "Specify light physically: golden hour from back-left with soft fill on the label, or diffused light with crisp highlights on glass. One reflection and gentle ripples, not a mirror.",
+              "Generate four seeds; inspect at thumbnail size, then zoom on label text, bottle neck, flowers, reflections, highlight clipping. Inpaint defects; set type in a layout tool."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Fidelity dial: with a packshot reference, lower re-render strength keeps bottle and label while changing water, flowers, and light; higher strength frees the scene but drifts the product. Keep the label simple if it must render; complex text belongs in post. Negatives: duplicate bottles, extra caps, warped glass, misspelled text, petals over the label.",
+              "Scene dials: water color (near-black teal or clear dark blue), flower density, reflection strength, ripple size, camera height, lens. 85mm at f/2.8–f/4 gives compressed still-life depth; 50mm at f/5.6 keeps more of the bottle sharp. 4:5 suits paid social, 3:2 a landing-page hero. Golden hour reads warm and rim-lit; bright diffused light suits clean skincare. If an LLM expands the brackets, temperature around 0.7–0.9 generates options; lock the scene and lower it for series consistency."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Garbled label text. Simplify the label, use a product reference, or replace lettering in post; inspect every character.",
+              "Wrong bottle or deformed glass: asymmetric neck, melted cap, tilted base. Use a packshot reference and lower re-render strength.",
+              "Product buried by flowers or water: petals cover the logo, ripples cut the bottle. Flank one side; keep waterline clear.",
+              "Plastic water or mirror reflection. Ask for dark water with gentle ripples, broken reflections, realistic glass refraction.",
+              "Blown-out label and over-glossy mood. Lower key intensity, hold highlight detail, and avoid stacking 'ethereal' with 'glowing'.",
+              "Generic AI perfume-ad look. Add a material story—frosted amber glass, linen label—and one distinct visual hook."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Luxury product photography: [BRAND] [PRODUCT NAME] - serum bottle, cream label, amber liquid, dark water, white flowers, golden hour glow, ethereal and luxurious, low angle.' Unfilled product details make the model invent bottle and label; composition is left to chance.",
+              "After: 'A 30ml amber glass dropper bottle, matte cream label with a small black wordmark reading AURA, black rubber bulb, brass collar, floating upright in dark teal-black water. White ranunculus and eucalyptus sit to the left; the right side and upper third stay clear. Bottle lower-center, waterline on the lower third, low eye level, 85mm at f/4. Golden hour light from back-left rims the glass, with soft fill so the label stays readable. Gentle ripples, one inverted reflection, soft bokeh, 4:5. Realistic glass refraction; no duplicate bottles, warped cap, petals over the label, or watermark.' It gives the model product, composition, and light, and keeps the label simple enough to survive generation."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "产品提示词常败在两处：产品只有形容词，场景没给产品任务。模板把简报拆成三块：是什么、放哪、光怎么打、什么感觉。深水与花不是装饰：水面给倒影涟漪，花给色彩对比，深色表面托出瓶与标签。缺的是保真：无参考图时模型自造瓶与标签；也缺构图与留白。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "三块填名词：瓶形、标签、液体色、花种、光线、情绪；“奢华”换成亮面深水或轮廓光。",
+              "标签要准就用产品图作参考或修补底图；概念探索才单靠模板。",
+              "构图：4:5 或 3:2，产品中下，水线在下三分之一，留文案带。",
+              "光写实：左后黄金时刻配标签补光；一道倒影与轻涟漪，不要镜面。",
+              "出四张，查标签字、瓶颈、花、倒影与高光；局部修补，排版后期。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "保真：有参考图时降噪低保瓶与标签；降噪高则场景自由但产品漂移。标签入图要简单，复杂文字留后期。反向词挡多瓶、多盖、扭曲玻璃与错字。85mm、f/2.8 到 f/4 压纵深，50mm、f/5.6 让瓶清楚；4:5 投放，3:2 头图；扩写括号温度 0.7 到 0.9，定稿调低。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "标签乱码：简化标签或后期换字，逐字查。",
+              "瓶身错或变形：用产品图并降重绘强度。",
+              "花或水抢戏：花列一侧，水线留清。",
+              "水像塑料或镜面：要深水、轻涟漪、破碎倒影。",
+              "标签过曝：降主光，保高光细节。",
+              "香水广告套路：补材质故事与记忆点。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“奢华产品摄影：精华瓶，奶油标签，琥珀液体，深水白花，黄金时刻。”模型自造瓶与标签，构图靠碰运气。",
+              "改写后：“30 毫升琥珀玻璃滴管瓶，奶油纸标签，小黑字标 AURA，浮在深青黑水面。左侧白花，右上留空；瓶在中下，85mm、f/4。黄金时刻逆光勾玻璃，柔补光保标签；轻涟漪、一道倒影，4:5；不要重复瓶、歪盖或盖标签花瓣。”填产品、构图与光线，标签从简。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "34",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "One sentence carries a surprising amount of physical information. 'Photo' sets the genre—a camera record, not an illustration; 'glass whiteboard' supplies a reflective surface and an office context; 'slightly faded green marker' fixes palette, medium, and wear; 'drawn on' says the subject is a drawing, not a real object. With no second paragraph to contradict it, models often honor the medium better than in long, adjective-heavy prompts.",
+              "The limits are equally clear. The grammar 'photo of [SUBJECT] drawn on…' is easy to misread: you may get a photograph of the real subject, or a diagram floating in 3D. A detailed subject—say, a complex architecture diagram—produces illegible labels. And framing, reflection strength, lighting, and how faded 'slightly' is go unspecified. It is a strong medium seed, not a complete shot."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Pick a subject with a clear silhouette and modest detail. For diagrams, use five to seven nodes and no labels; for objects, choose something recognizable from outline alone. Avoid copyrighted designs.",
+              "Rewrite the first clause to remove ambiguity: 'A photorealistic photograph of a glass whiteboard on which [subject] is hand-drawn in slightly faded green dry-erase marker.' Board first, drawing second.",
+              "Describe the medium: uneven stroke weight, overlaps, dry-skip at stroke ends, ghosting from erased notes, smudges. These make marker read as marker, not vector art.",
+              "Add camera and room: 35mm at f/2.8, slight angle, soft reflections of ceiling lights and a window, slim aluminum frame, a green marker on the tray, no people.",
+              "Generate four seeds. Check that the subject reads as drawn, the marker stays green, reflections leave the center clear, and text is legible. Simplify or inpaint; build exact diagrams in a diagram tool."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Medium dials: marker color (green, teal, or blue), fade level (fresh, slightly faded, ghosted), board surface (glass versus matte), reflection strength. Glass adds depth and glare; too much glare hides the drawing. A tight crop on glass can feel more graphic than a full framed board.",
+              "Scene dials: camera angle (straight-on for diagrams, 3/4 for an office feel), lens (35mm or 50mm; f/2.8 softens the room, keeps strokes sharp), subject complexity, text, aspect ratio, lighting. Daylight is neutral; afternoon warmth adds an office hour. Negatives: vector art, neon, 3D render, printed type, real objects, hands, watermarks. Lower guidance if strokes look digital; raise it if medium words are ignored. Fix the seed; change one dial."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Real object instead of a drawing: the board shows a physical product or 3D diagram. Say 'hand-drawn on a glass whiteboard, made of marker strokes only'.",
+              "Vector or neon look: crisp uniform lines, glowing edges. Add uneven weight, dry-skip, smudges; forbid neon and digital graphics.",
+              "Illegible labels and clutter. Cut nodes and text; exact diagrams belong in diagram software.",
+              "Too clean or too faded. 'Slightly faded' is vague: include a fresh green stroke and one dried-out arrow.",
+              "Glare hides the center. Move the reflection to one edge, shoot straight-on or mildly angled, keep the drawing clear.",
+              "Color drift or extra people. State 'green marker only' and 'empty room, no people'; check hue after generation."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Create a photo of [SUBJECT] drawn on a glass whiteboard in a slightly faded green marker.' With 'a complex system architecture diagram' as the subject, expect a dense tangle, unreadable labels, and a board that could be a poster or render.",
+              "After: 'A candid photograph of a glass whiteboard in a bright meeting room, 35mm at f/2.8, slight angle. On the board, a hand-drawn diagram of a small three-service app in slightly faded green dry-erase marker: a browser window, an arrow to an API box, an arrow to a database cylinder, two wavy lines for a queue. Uneven stroke weight, dry-skip on the last arrow, faint erased smudges, one ghosted older diagram underneath. Soft reflections of ceiling lights along the left edge, slim aluminum frame, a green marker on the tray, 4:3, no people, no printed labels, no vector graphics, no neon.' The rewrite puts the board first, simplifies the subject, and adds the medium and camera cues."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "一句话塞进不少物理信息：“照片”定相机记录；“玻璃白板”给反光与办公室语境；“略褪色绿马克笔”定色与旧感；“画在……上”说明主体是画。没有第二段打架，模型常更守媒介。局限：易读成“实物照片”或悬浮 3D；复杂主体如架构图会糊成乱码；构图、反光与褪色程度都没说。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "选轮廓清楚的主体：图只画五到七个节点、不加字。",
+              "改写为“玻璃白板手绘 [主体]，略褪色绿白板笔”——板先、画后。",
+              "写媒介：笔压不匀、笔画交叠、收笔飞白、擦痕与残影。",
+              "加镜头与房间：35mm、f/2.8、略侧拍、顶灯窗光反光、细铝框、槽里绿笔。",
+              "出四张：主体像不像画、笔是否绿、反光挡不挡中心。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "媒介：笔色、褪色度（新、略褪、残影）、板面（玻璃或哑光）、反光强度；反光过强会盖画。场景：机位、镜头（35 或 50mm；f/2.8 虚化房间保笔触）、文字量、画幅、光线。反向词挡矢量、霓虹、3D、印刷字、手与水印；笔触太数码就降引导，媒介被忽略就加；一次调一个旋钮。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "主体变实物：“白板上手绘”前置，写“只由笔触构成”。",
+              "矢量或霓虹：线条匀亮；加笔压不匀、飞白、擦痕。",
+              "乱码或堆满：砍节点、去文字；精确图用制图工具。",
+              "太新或太旧：给新笔画加一条干箭头。",
+              "偏色或人手：写“只用绿笔”“空房间无人物”。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“一张照片：[主体] 画在玻璃白板上，略褪色绿马克笔。”换成复杂架构图，多半得乱线、乱码标签，像海报。",
+              "改写后：“明亮会议室玻璃白板，35mm、f/2.8 略侧拍。板上用略褪色绿白板笔手绘三服务小应用：浏览器→API→数据库圆柱，两条波浪线为队列。笔压不匀，末条箭头飞白，擦痕与残影。左缘有窗与顶灯反光，细铝框，槽里绿笔，4:3；无人物、印刷字、矢量与霓虹。”板前置、主体简化、补媒介镜头。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "40",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is a planner, not an image prompt. It turns one article into a sequence with roles—cover, one-point content images, closing summary or call to action—and a quantity rule: a simple tip becomes two or three cards, a deep tutorial seven to ten. That prevents the usual failure: packing every point onto one poster, or endless near-duplicates.",
+              "Two choices fit the platform. Splitting copy from the visual prompt—text above, image instructions below—gives you a copy deck to approve first. The style layer is explicit: 3:4 or 9:16 vertical, cream or Morandi backgrounds, hand-drawn type, stickers, white space. The sanitized brief bans real people, celebrities, and copyrighted characters in favor of original cartoon designs; keep that clause. The weak link is text rendering: most models still garble Chinese, so 'hand-drawn text' is a layout plan, not a guarantee."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Write a compact brief, not the whole article: topic, audience, one promise, three to five key points, the action. A long essay invites walls of text.",
+              "Ask for the series plan first: image count, role per image, core message, on-image copy (title plus three short points), one-line visual idea. Review and cut before prompts.",
+              "Lock a series style block and reuse it in every prompt: one original mascot, two background colors, one accent, line weight, layout grid, icon family. Original characters only—no real people, celebrities, or existing IP.",
+              "Decide where text lives. For reliable output, ask for text-free illustrations with reserved text areas, then typeset in a design tool; if text stays in-image, keep it to short titles on a Chinese-capable model.",
+              "Generate one image at a time with the same style block and seed; proofread every character, check facts and likeness, test at feed-thumbnail size."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Count and density set the reading load. Use 3:4 for feed posts, 9:16 for stories; cap most topics at four to six cards, one idea and three short points each. The 7–10 range suits deep guides—more cards means thinning, so merge before extending.",
+              "Style controls: background (cream, oat, sage, dusty pink), one accent, hand-drawn line quality, sticker density, one original mascot repeated across cards. Original characters, never real people, celebrities, or existing IP. Fix one reference or seed and reuse it; vary only layout and copy. Guidance moderately high for style, lower if layouts cramp. For planning, temperature around 0.6–0.8; lower it after the copy deck is approved."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Wall of text: ten bullets on one card. Cap points at three or four; move details to the caption.",
+              "Garbled Chinese or overflowing titles. Shorten copy, reserve text zones, typeset in a design tool, or use a Chinese-capable model.",
+              "Series drift: every card looks like a different artist. Reuse one style block, mascot, palette, and seed; change only layout.",
+              "Realism creep: 3D renders or photo textures replace hand-drawn lines. Add style anchors and negatives—photo, 3D, realistic shading.",
+              "Celebrity or copyright leakage: the model echoes a famous face or existing IP. Use original characters; check every card.",
+              "Plan drift: invented statistics, clickbait cover, or an ending contradicting the content. Approve the copy deck; every claim must trace to source."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Turn my article on weekly reviews into Xiaohongshu infographics.' The model decides the count, packs the argument onto dense cards, writes Chinese into image prompts, and may reach for a familiar character or celebrity-style face.",
+              "After: 'Plan a five-card Xiaohongshu series for busy analysts: how to run a 20-minute weekly review. Roles: cover, three content cards (prepare, review, decide), closing checklist. Return the copy deck first: title and three points per card, each point under 14 characters. Then write one visual prompt per card: 3:4 hand-drawn infographic, cream background, sage and coral accents, one original round-owl mascot, thin dark line, lots of white space, text-free illustration with top band and right column reserved for type. Keep the same style block and seed on every card. Original characters only; no real people, celebrities, existing IP, photos, or 3D. I will typeset all text in Figma.' It sets count and roles, separates copy from art, locks style, and moves typography out of the model."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "它是策划器，不是生图提示：把文章拆成封面、一点一张的正文、收尾号召，按复杂度定张数。风格写死：3:4 竖版、奶油底、手绘字；不模仿真人、名人或版权角色，只用原创卡通。弱点是文字渲染：模型多写不好中文，“手绘文字”只是版式规划。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "简报：主题、读者、承诺、三到五个要点、行动。",
+              "先要方案：张数、角色、核心信息、图上文案；审完再出图。",
+              "风格块每张复用：原创吉祥物、两底色、一强调色；只用原创角色，不写名人或现成 IP。",
+              "文字先定：求稳就让图无字、留文字区；入图只留短标题。",
+              "逐张生成，固定种子；校对文字与事实，看缩略图。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "张数与密度：信息流 3:4，故事 9:16；多数主题四到六张，一张一观点加三个短点；七到十张只给深指南。风格：底色（奶油、燕麦、鼠尾草）、一个强调色、手绘线、原创吉祥物；只用原创角色。固定种子，只变版式与文案；引导先中高，挤就降；温度 0.6 到 0.8。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "满屏小字：一张一观点，短点不超三。",
+              "乱码或溢出：缩文案、留文字区，或换中文模型。",
+              "系列漂移：复用风格块、吉祥物、色板与种子。",
+              "写实漂移：反向词挡照片、3D、写实阴影。",
+              "名人或版权泄漏：只用原创、不写名字，逐张查。",
+              "方案漂移：编造数据、标题党；先审文案。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“把周复盘文章做成小红书信息图。”张数、密度、中文入图全靠模型。",
+              "改写后：“五张周复盘信息图：封面、准备、复盘、决定、清单。先给文案稿：每张标题加三点，每点不超十四字。再给提示：3:4 手绘，奶油底，鼠尾草绿加珊瑚红，原创圆猫头鹰，细线，大留白，无字、留文字区。五张共用风格与种子。只用原创角色；不要真人、名人、现成 IP 或 3D。文字我后期排。”定张数、分文案画面、锁风格。"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "1768754234466155",
       "en": {
         "sections": [
