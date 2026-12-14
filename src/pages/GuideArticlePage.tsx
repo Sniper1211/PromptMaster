@@ -8,6 +8,7 @@ import SEOHead from '../components/seo/SEOHead';
 import SiteHeader from '../components/layout/SiteHeader';
 import Footer from '../components/layout/Footer';
 import { getPublishedGuides, isGuidePublished, guidesBySlug } from '../data/guides.js';
+import { guideExamples } from '../data/guideExamples.js';
 
 const GuideArticlePage: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -15,6 +16,7 @@ const GuideArticlePage: React.FC = () => {
     const isZh = i18n.language.startsWith('zh');
     const candidate = slug ? guidesBySlug[slug] : null;
     const guide = candidate && isGuidePublished(candidate) ? candidate : null;
+    const exampleImages = guide ? (guideExamples[guide.slug] || []) : [];
 
     const copy = useMemo(
         () => ({
@@ -135,6 +137,44 @@ const GuideArticlePage: React.FC = () => {
                                 ))}
                             </ul>
                         </section>
+
+                        {exampleImages.length > 0 && (
+                            <section className="mt-10">
+                                <div className="flex items-end justify-between gap-4 flex-wrap">
+                                    <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">
+                                        {isZh ? '示例输出' : 'Example outputs'}
+                                    </h2>
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                                        {isZh ? '来自现有提示词封面' : 'From existing prompt covers'}
+                                    </span>
+                                </div>
+                                <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    {exampleImages.map((example) => (
+                                        <figure key={example.promptId} className="bg-white border-[3px] border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                                            <img
+                                                src={example.image}
+                                                alt={isZh ? example.alt.zh : example.alt.en}
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="w-full aspect-[4/3] object-cover border-b-[3px] border-black bg-slate-100"
+                                            />
+                                            <figcaption className="p-4">
+                                                <Link
+                                                    to={`/prompt/${example.promptId}`}
+                                                    className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-tight hover:underline decoration-2 underline-offset-4"
+                                                >
+                                                    {isZh ? example.title.zh : example.title.en}
+                                                    <ArrowRight size={14} strokeWidth={3} />
+                                                </Link>
+                                                <p className="mt-1 text-xs font-medium text-slate-500">
+                                                    {isZh ? '点击查看对应提示词页' : 'Open the matching prompt page'}
+                                                </p>
+                                            </figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
 
                         <div className="mt-12 space-y-10">
                             {guide.sections.map((section) => (

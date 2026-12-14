@@ -18,6 +18,7 @@ import dotenv from 'dotenv';
 import { getPublishedGuides } from '../src/data/guides.js';
 import { categoryEditorial, categoryEditorialFallback, categoryTitle } from '../src/data/categoryEditorial.js';
 import { categoryHubs } from '../src/data/categoryHubs.js';
+import { guideExamples } from '../src/data/guideExamples.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -164,10 +165,14 @@ const renderGuideArticleBody = (guide, lang) => {
     const intro = (guide.intro || []).map(paragraph).join('');
     const takeaways = (guide.takeaways || []).map((item) => `<li style="margin:6px 0">${esc(localized(lang, item))}</li>`).join('');
     const sections = (guide.sections || []).map((section) => `<section style="margin:24px 0"><h2 style="font-size:21px">${esc(localized(lang, section.heading))}</h2>${(section.paragraphs || []).map(paragraph).join('')}${(section.bullets || []).length ? `<ul style="padding-left:20px">${section.bullets.map((bullet) => `<li style="margin:6px 0">${esc(localized(lang, bullet))}</li>`).join('')}</ul>` : ''}</section>`).join('');
+    const examples = guideExamples[guide.slug] || [];
+    const examplesHtml = examples.length
+        ? `<section style="margin:24px 0"><h2 style="font-size:21px">${lang === 'zh' ? '示例输出' : 'Example outputs'}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">${examples.map((example) => `<figure style="margin:0;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden"><img src="${esc(example.image)}" alt="${esc(localized(lang, example.alt))}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><figcaption style="padding:10px 12px;font-size:14px"><a href="${hrefFor(lang, `/prompt/${example.promptId}`)}" style="color:#0f766e;font-weight:600">${esc(localized(lang, example.title))}</a></figcaption></figure>`).join('')}</div></section>`
+        : '';
     const promptLinks = (guide.promptLinks || []).length
         ? `<section style="margin:24px 0"><h2 style="font-size:21px">${lang === 'zh' ? '文中用到的提示词' : 'Prompts used in this guide'}</h2><ul style="padding-left:20px">${guide.promptLinks.map((item) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${item.id}`)}" style="color:#0f766e">${esc(localized(lang, item.title))}</a></li>`).join('')}</ul></section>`
         : '';
-    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}${promptLinks}</article>`);
+    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}${examplesHtml}${promptLinks}</article>`);
 };
 
 const LEGAL_CONTENT = JSON.parse(
