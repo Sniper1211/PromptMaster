@@ -65,3 +65,30 @@
 - guides ≥60 篇且每篇 ≥1500 英文词，每篇 3–5 个 prompt 内链。
 - GSC：提交 sitemap、查看自然点击与收录；等 4 周以上，不反复申请。
 - 待用户提供：最新 AdSense 拒信原文、GSC 数据/截图。
+
+## P2 线上验收（2026-12-15）
+
+- guides 索引页：60 个指南链接；sitemap 242 URL（prompts 80、guides 120、hubs 16、collections 10、static 16）。
+- 线上抽检（article 英文词数 / prompt 内链 / robots）：
+  - `ecommerce-product-photography-prompt-playbook`：1617 词，5 个内链，index；
+  - `midjourney-prompt-structure`：1719 词，5 个内链，index；
+  - `commercial-product-prompts`：1718 词，4 个内链，index；
+  - `saas-landing-page-copy-prompts`：1570 词，5 个内链，index。
+- 60 篇 guides 中 40 篇 ≥1500 词（20 新 + 20 扩写），20 篇旧短指南保留；薄页 URL 40/242 = **16.5%** <20%。
+- 新指南中文为 900–1200 字精简适配；英文为完整正文。
+
+## P3 — 复审前检查清单（未提交 AdSense）
+
+已满足（有证据）：
+- 无 JS 抓政策页：privacy 3455、terms 3168、editorial 2619、copyright 2226、about 1935、contact 1110 字符。
+- Contact 真实邮箱可见（Cloudflare 邮箱混淆已关）。
+- 可索引提示词 40 条，全部页面 ≥800 英文词（805–1361）；113 条薄/风险提示词 noindex 且不在 sitemap。
+- 60 篇 guides，40 篇 ≥1500 词，薄页 URL 占比 16.5%。
+- 未整目录 noindex `/zh`；`/zh/prompt/34` 等仍为 index；中英文 sitemap 成对。
+
+待用户/外部：
+- 最新 AdSense 拒信原文（政策中心/邮件）；
+- GSC 收录、周点击数据（需用户提供或授权）；
+- 20 篇旧短指南（630–1499 词）后续可继续扩写；
+- 新指南尚无内嵌示例截图（当前用 prompt 内链 + 文字 before/after，无新增生图成本）；如需要可后续按批用 Seedream 补图；
+- 满足条件后再提交一次 AdSense，不反复点击。
