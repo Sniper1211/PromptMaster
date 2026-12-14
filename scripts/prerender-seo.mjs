@@ -119,6 +119,12 @@ const renderPromptBody = (row, lang, allPrompts) => {
   <pre style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e5e7eb;padding:16px;border-radius:8px;font-size:14px;overflow:auto">${esc(content)}</pre>
   ${chinese && chinese !== rawContent ? `<h2 style="font-size:20px;margin:24px 0 8px">${zh ? '中文对照' : 'Chinese version'}</h2><pre style="white-space:pre-wrap;background:#fffbeb;border:1px solid #fde68a;padding:16px;border-radius:8px;font-size:14px;overflow:auto">${esc(chinese)}</pre>` : ''}
   ${usage ? `<h2 style="font-size:20px;margin:24px 0 8px">${zh ? '使用建议' : 'How to use'}</h2><pre style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e5e7eb;padding:16px;border-radius:8px;font-size:14px;overflow:auto">${esc(usage)}</pre>` : ''}
+  ${(() => {
+    const ed = editorialFor(row.id)?.[lang];
+    if (!ed || !Array.isArray(ed.sections) || !ed.sections.length) return '';
+    const blocks = ed.sections.map((section) => `<section style="margin:18px 0"><h3 style="font-size:18px;margin:0 0 8px">${esc(section.heading)}</h3>${(section.paragraphs || []).map((p) => `<p style="font-size:16px;color:#374151;line-height:1.8;margin:8px 0">${esc(p)}</p>`).join('')}${(section.steps || []).length ? `<ol style="padding-left:22px;color:#374151;line-height:1.8">${section.steps.map((step) => `<li style="margin:6px 0">${esc(step)}</li>`).join('')}</ol>` : ''}${(section.bullets || []).length ? `<ul style="padding-left:22px;color:#374151;line-height:1.8">${section.bullets.map((bullet) => `<li style="margin:6px 0">${esc(bullet)}</li>`).join('')}</ul>` : ''}</section>`).join('');
+    return `<section style="margin:28px 0"><h2 style="font-size:22px;margin:0 0 8px">${zh ? '编辑解读' : 'Editorial notes'}</h2>${blocks}</section>`;
+  })()}
   <h2 style="font-size:20px;margin:24px 0 8px">${zh ? '关于这个分类' : 'About this category'}</h2>
   <p style="font-size:15px;color:#374151">${esc(categoryContext(row.category, lang))}</p>
   ${source ? `<p style="font-size:13px;color:#6b7280;margin-top:20px">${zh ? '来源' : 'Source'}: <a href="${esc(source)}" rel="noreferrer nofollow">${esc(source)}</a></p>` : ''}
@@ -158,12 +164,19 @@ const renderGuideArticleBody = (guide, lang) => {
     const intro = (guide.intro || []).map(paragraph).join('');
     const takeaways = (guide.takeaways || []).map((item) => `<li style="margin:6px 0">${esc(localized(lang, item))}</li>`).join('');
     const sections = (guide.sections || []).map((section) => `<section style="margin:24px 0"><h2 style="font-size:21px">${esc(localized(lang, section.heading))}</h2>${(section.paragraphs || []).map(paragraph).join('')}${(section.bullets || []).length ? `<ul style="padding-left:20px">${section.bullets.map((bullet) => `<li style="margin:6px 0">${esc(localized(lang, bullet))}</li>`).join('')}</ul>` : ''}</section>`).join('');
-    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}</article>`);
+    const promptLinks = (guide.promptLinks || []).length
+        ? `<section style="margin:24px 0"><h2 style="font-size:21px">${lang === 'zh' ? '文中用到的提示词' : 'Prompts used in this guide'}</h2><ul style="padding-left:20px">${guide.promptLinks.map((item) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${item.id}`)}" style="color:#0f766e">${esc(localized(lang, item.title))}</a></li>`).join('')}</ul></section>`
+        : '';
+    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}${promptLinks}</article>`);
 };
 
 const LEGAL_CONTENT = JSON.parse(
     fs.readFileSync(path.resolve(__dirname, '../src/data/legalContent.json'), 'utf8')
 );
+const PROMPT_EDITORIALS = JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, '../src/data/promptEditorials.json'), 'utf8')
+);
+const editorialFor = (id) => (PROMPT_EDITORIALS.items || []).find((item) => String(item.id) === String(id));
 const CONTACT_EMAIL = 'busivaa+pentaprompt@gmail.com';
 const STATIC_LEGAL_KEYS = {
     '/privacy': 'privacy',

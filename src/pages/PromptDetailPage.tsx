@@ -16,6 +16,7 @@ import PromptDetailSkeleton from '../components/detail/PromptDetailSkeleton';
 import { Category, Prompt } from '../types';
 import { fetchStaticIndex, mapStaticToListPrompt } from '../lib/staticData';
 import { categoryEditorial, categoryEditorialFallback } from '../data/categoryEditorial';
+import promptEditorials from '../data/promptEditorials.json';
 
 // Import-time provenance tags are not user-facing keywords.
 const PROVENANCE_TAG_BLOCKLIST = /^(imported|nano\s*banana|ai\s*art|video|ai-video|seedance[\s-]*2(\.0)?|seedance)$/i;
@@ -156,6 +157,8 @@ const PromptDetailPage: React.FC = () => {
         defaultValue: String(prompt.category)
     });
     const tagSummary = safeTags.slice(0, 3).join(', ') || t('promptDetail.editorial.generalTagFallback');
+    const promptEditorial = (promptEditorials.items as Array<{ id: string; en?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> }; zh?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> } }>).find((item) => String(item.id) === String(prompt.id));
+    const editorialSections = (i18n.language.startsWith('zh') ? promptEditorial?.zh : promptEditorial?.en)?.sections || [];
     const editorialSections: Array<{ key: 'scenario' | 'sampleInput' | 'sampleOutput'; content: string }> = [
         {
             key: 'scenario',
@@ -436,6 +439,39 @@ const PromptDetailPage: React.FC = () => {
                                     </div>
                                 );
                             })()}
+
+                            {editorialSections.length > 0 && (
+                                <section className="mt-10 space-y-5">
+                                    <div className="bg-white border-[3px] border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                                        <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
+                                            {i18n.language.startsWith('zh') ? '编辑解读' : 'Editorial notes'}
+                                        </p>
+                                        <h2 className="mt-2 text-2xl font-black uppercase tracking-tight">
+                                            {i18n.language.startsWith('zh') ? '为什么这样写，以及怎么把它用好' : 'Why it is written this way, and how to use it well'}
+                                        </h2>
+                                        <div className="mt-5 space-y-6">
+                                            {editorialSections.map((section, index) => (
+                                                <div key={index}>
+                                                    <h3 className="text-lg font-black tracking-tight">{section.heading}</h3>
+                                                    {(section.paragraphs || []).map((paragraph, pIndex) => (
+                                                        <p key={pIndex} className="mt-2 text-sm md:text-base font-medium leading-relaxed text-slate-800">{paragraph}</p>
+                                                    ))}
+                                                    {(section.steps || []).length > 0 && (
+                                                        <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm md:text-base font-medium leading-relaxed text-slate-800">
+                                                            {(section.steps || []).map((step, sIndex) => <li key={sIndex}>{step}</li>)}
+                                                        </ol>
+                                                    )}
+                                                    {(section.bullets || []).length > 0 && (
+                                                        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm md:text-base font-medium leading-relaxed text-slate-800">
+                                                            {(section.bullets || []).map((bullet, bIndex) => <li key={bIndex}>{bullet}</li>)}
+                                                        </ul>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </section>
+                            )}
                         </div>
 
                         {/* 3. Sticky Sidebar (Right) */}

@@ -158,6 +158,27 @@ const GuideArticlePage: React.FC = () => {
                             ))}
                         </div>
 
+                        {guide.promptLinks && guide.promptLinks.length ? (
+                        <section className="mt-12 bg-[#F8FAFC] border-[3px] border-black p-5 md:p-6">
+                            <h2 className="text-xl font-black uppercase tracking-tight">
+                                {isZh ? '文中用到的提示词' : 'Prompts used in this guide'}
+                            </h2>
+                            <ul className="mt-4 space-y-3">
+                                {guide.promptLinks.map((item) => (
+                                    <li key={item.id}>
+                                        <Link
+                                            to={`/prompt/${item.id}`}
+                                            className="inline-flex items-center gap-2 text-sm md:text-base font-black underline decoration-2 underline-offset-4 hover:text-[#0f766e]"
+                                        >
+                                            {isZh ? item.title.zh : item.title.en}
+                                            <ArrowRight size={14} strokeWidth={3} />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                        ) : null}
+
                         {guide.checklistTitle && guide.checklist ? (
                         <section className="mt-12 bg-gray-50 border-[3px] border-black p-5 md:p-6">
                             <h2 className="text-xl font-black uppercase tracking-tight">
