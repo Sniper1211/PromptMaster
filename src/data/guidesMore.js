@@ -1130,11 +1130,11 @@ export const moreGuides = [
     "intro": [
       {
         "en": "A SaaS landing page is not a brochure for the product. It is the place where one specific visitor, arriving from one ad or one email, decides whether the offer is worth a few minutes. That makes the copy job narrow: name the buyer's situation, show the outcome, answer the objections that stop the click and make the next step obvious. A prompt that asks for “compelling SaaS copy” skips all four decisions and returns confident filler.",
-        "zh": "SaaS 落地页不是产品手册，而是访客判断“值不值得花几分钟”的地方：说清处境、给出结果、回答异议、让下一步明确。"
+        "zh": "SaaS 落地页不是产品手册，而是访客判断“值不值得花几分钟”的地方：说清处境、给出结果、回答异议、明确下一步。"
       },
       {
         "en": "This guide treats landing page copy as a sequence of blocks rather than a single generation. You will fix the brief, write section-by-section prompts, keep proof honest, edit bilingual variants and check the page like a reviewer. Five linked prompts support that workflow: a GTM brief, a bilingual editor, a negative-space hero visual, a WeChat distribution card and a site-level compliance audit — each with a specific job and none a substitute for the others.",
-        "zh": "本文按区块写：定简报、逐区生成、守住证明、编辑双语并审稿；五条提示词分别负责策略、双语编辑、留白主图、分发卡与站点审计。"
+        "zh": "本文按区块写：定简报、逐区生成、守住证明、双语审稿；五条提示词负责策略、双语编辑、留白主图、分发卡与站点审计。"
       }
     ],
     "takeaways": [
@@ -1159,8 +1159,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Before you prompt, write a five-line brief: who the page is for (role, company size and the trigger that brought them), what they use today (a spreadsheet, an agency, a bigger competitor), the specific outcome they want, the proof you can actually show, and the single action the page asks for. If any line is vague, the copy will fill the gap with buzzwords. The buyer's situation matters more than the product's feature list because a landing page is read by someone comparing options under time pressure, usually on a phone. Keep the brief beside the prompt and reuse it in every block; consistency of audience and offer makes a page read as one argument. This also separates landing page work from SEO content: you are not covering a topic for search, you are moving one visitor toward one decision.",
-            "zh": "先写五行简报：给谁看、现在用什么、想要的结果、能拿出的证明、唯一动作。任何一行含糊，文案就会用空话填补；同一份简报贯穿每一块，推动一位访客做一个决定。"
+            "en": "Before you prompt, write a five-line brief: who the page is for (role, company size and the trigger that brought them), what they use today (a spreadsheet, an agency, a bigger competitor), the specific outcome they want, the proof you can actually show, and the single action the page asks for. If any line is vague, the copy will fill the gap with buzzwords. The buyer's situation matters more than the product's feature list because a landing page is read by someone comparing options under time pressure. Keep the brief beside the prompt and reuse it in every block; consistency of audience and offer makes a page read as one argument. This also separates landing page work from SEO content: you are not covering a topic for search, you are moving one visitor toward one decision.",
+            "zh": "先写五行简报：给谁看、现在用什么、想要的结果、能拿出的证明、唯一动作。含糊之处，文案就会用空话填补；同一份简报贯穿每一块。"
           }
         ],
         "bullets": []
@@ -1172,22 +1172,22 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A landing page prompt works best as a short editorial brief with seven blocks: context, buyer, offer, page structure, proof rules, voice and output format. Context states the product and traffic source; buyer carries the five-line brief; offer is the promise and pricing frame; structure lists sections in order and gives each one a job; proof rules say what may be claimed and force unknown metrics into brackets; voice sets reading level, sentence length and banned phrases such as “revolutionary” or “all-in-one”; output format asks for labelled blocks with headline, subhead, body and CTA. Put proof rules near the top: models follow a constraint better before the request it governs. Tell the model to return five headline options before any body copy, so you choose the angle instead of inheriting the first one.",
-            "zh": "提示词按七块写：背景、买家、报价、结构、证明规则、语气、输出格式。未知数字用方括号占位；禁用“颠覆”“无缝”等空词；输出分块标注，先给五个标题再写正文；证明规则放前面，模型更易遵守。"
+            "en": "A landing page prompt works best as a short editorial brief with seven blocks: context, buyer, offer, page structure, proof rules, voice and output format. Context states the product and traffic source; buyer carries the five-line brief; offer is the promise and pricing frame; structure lists sections in order and gives each one a job; proof rules say what may be claimed and force unknown metrics into brackets; voice sets reading level, sentence length and banned phrases; output format asks for labelled blocks with headline, subhead, body and CTA. Put proof rules near the top, because models follow a constraint better before the request it governs. Tell the model to return five headline options before any body copy, so you choose the angle instead of inheriting the first one.",
+            "zh": "提示词按七块写：背景、买家、报价、结构、证明规则、语气、输出。未知数字占位，先给五个标题再写正文。"
           }
         ],
         "bullets": [
           {
             "en": "Context and brief: product, traffic source, buyer, offer and one primary action.",
-            "zh": "背景：产品、流量、买家、报价与唯一动作。"
+            "zh": "背景：产品、流量、买家与报价。"
           },
           {
             "en": "Structure: hero, problem, how it works, proof, objections, FAQ and closing CTA, each with one job.",
-            "zh": "结构：主视觉、问题、机制、证明、异议、结尾按钮。"
+            "zh": "结构：主视觉、问题、机制、证明、异议、结尾。"
           },
           {
             "en": "Proof and output: bracket unknown numbers; ask for labelled blocks and five headline options first.",
-            "zh": "输出：未知项占位，先给五个标题。"
+            "zh": "输出：先给五个标题，未知项占位。"
           }
         ]
       },
@@ -1198,18 +1198,18 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "The hero carries the page's weight: a headline that names the buyer and the outcome, a subhead that explains how, and a button that continues the same promise. Ask for ten headline candidates in two families — outcome-led and pain-led — then pick one and ask for five subheads, instead of letting the model blend all ten into a paragraph. A headline should survive being read aloud and should not need the subhead to make sense. Keep the primary CTA verb specific: “Start a 14-day trial” says what happens next, while “Learn more” belongs to a different page. Then move to proof and objections. Ask the model to role-play a sceptical buyer and list the three to five reasons they would not convert — price, migration effort, trust, integration, team adoption — and answer each in two sentences. Before copywriting, SaaS Business Strategist (4) turns a product description into a low-budget 30-day go-to-market plan; use its buyer, channel and message notes to fill the brief, not as text to paste onto the page.",
-            "zh": "主视觉：标题点名买家与结果，副标题说明怎么做，按钮延续同一承诺；先要十个标题（结果型、痛点型各五）再定副标题。再让模型扮演怀疑买家，列出三到五条不转化理由并回答；写前可用《SaaS 商业策略师》（4）补买家判断。"
+            "en": "The hero carries the page's weight: a headline that names the buyer and the outcome, a subhead that explains how, and a button that continues the same promise. Ask for ten headline candidates in two families — outcome-led and pain-led — then pick one and ask for five subheads. A headline should survive being read aloud. Keep the primary CTA verb specific: “Start a 14-day trial” says what happens next, while “Learn more” belongs to a different page. Then move to proof and objections. Ask the model to role-play a sceptical buyer and list the three to five reasons they would not convert — price, migration, trust, integration, team adoption — and answer each in two sentences. Before copywriting, SaaS Business Strategist (4) turns a product description into a low-budget 30-day go-to-market plan; use its buyer, channel and message notes to fill the brief, not as page copy.",
+            "zh": "主视觉标题点名买家与结果，副标题说明怎么做；先要十个标题再定副标题。让模型扮演怀疑买家，列出不转化理由并回答；写前用《SaaS 商业策略师》（4）。"
           }
         ],
         "bullets": [
           {
             "en": "Headline test: can a buyer repeat it to a colleague, and does it name a role or a job?",
-            "zh": "标题测试：买家能转述吗？是否点名角色或任务？"
+            "zh": "标题测试：买家能转述吗？"
           },
           {
             "en": "Objection test: point to evidence, product behaviour or a stated boundary.",
-            "zh": "异议测试：指向证据、产品行为或边界。"
+            "zh": "异议测试：指向证据或边界。"
           }
         ]
       },
@@ -1220,24 +1220,11 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Once the English draft is stable, run it through Bilingual Technical Copy Editor (1797224101057). It edits a target text without changing technical meaning: product names, identifiers, numbers, links and API names stay intact, grammar and tone are fixed to a chosen register, length stays within roughly ten percent of the original, and ambiguous factual sentences are flagged rather than guessed. Its return package — edited text, a diff-style change list, three terminology decisions and claims needing human verification — makes it a review tool rather than a translator: work block by block and keep the verification list open until a human signs off. For the hero visual, Negative-Space Product Ad (1797224402442) briefs a product photograph with deliberate empty space: the product fills about a quarter of the frame and one side is reserved for headline copy, with accent colour, soft directional key light, background, lens, aperture and crop set as variables. Use 4:5 for a mobile hero or 16:9 for a wide banner, set the headline in the empty space, and keep the image free of logos, claims, text and watermarks. The WeChat distribution card is separate: WeChat Official Account Cover Generator (8) makes a 2.35:1 hand-drawn cover with the visual left, a right-side title area, a title within eight characters, one subtitle or keyword tag, high-contrast colours and original cartoon characters. Use it for the Chinese-channel post that points to the page, not for the landing page hero.",
-            "zh": "英文定稿后交《中英技术文案编辑》（1797224101057）：保留专名、数字与链接，输出修改清单、术语决策与待核实宣称，形成核查队列。主视觉用《负空间产品广告》（1797224402442）：商品约占四分之一，留出标题区、柔光、指定画幅，图内无文字与 Logo。公众号分发卡用《公众号封面图生成提示词》（8）：2.35:1 手绘、右侧标题、八字以内；它只做中文渠道引流。"
+            "en": "Run the stable English draft through Bilingual Technical Copy Editor (1797224101057). It edits without changing technical meaning: product names, numbers, links and API names stay intact, grammar and tone are fixed to a chosen register, length stays within roughly ten percent of the original, and ambiguous factual sentences are flagged rather than guessed. Its return package — edited text, a diff-style change list, three terminology decisions and claims needing verification — makes it a review tool: work block by block and keep the list open until a human signs off. For the hero visual, Negative-Space Product Ad (1797224402442) briefs a product photograph with deliberate empty space: the product fills about a quarter of the frame, one side is reserved for headline copy, and accent colour, soft key light, background, lens and crop are variables. Use 4:5 for a mobile hero or 16:9 for a wide banner, set the headline in the empty space, and keep the image free of logos, claims, text and watermarks. The WeChat distribution card is separate: WeChat Official Account Cover Generator (8) makes a 2.35:1 hand-drawn cover with the visual left, a right-side title area, a title within eight characters, one subtitle or tag, high-contrast colours and original characters. Use it for the Chinese-channel post, not the landing page hero.",
+            "zh": "英文定稿交《中英技术文案编辑》（1797224101057）：保留专名、数字与链接，输出修改清单、术语决策与待核实宣称。主视觉用《负空间产品广告》（1797224402442）：商品约占四分之一，留出标题区，图内无字。分发卡用《公众号封面生成》（8）：2.35:1 手绘、右侧标题、八字以内。"
           }
         ],
-        "bullets": [
-          {
-            "en": "Bilingual edit: work block by block; its verification list stays open until a human signs off.",
-            "zh": "双语编辑：逐块处理，核实清单留到人工签字。"
-          },
-          {
-            "en": "Hero visual: reserve copy space, keep the image text-free and set the headline in the layout.",
-            "zh": "主图：预留标题区，图内无字，标题在版式里排。"
-          },
-          {
-            "en": "Distribution card: 2.35:1 hand-drawn cover for Chinese channels, title within eight characters.",
-            "zh": "分发卡：2.35:1 手绘、八字以内，中文渠道用。"
-          }
-        ]
+        "bullets": []
       },
       {
         "heading": {
@@ -1246,8 +1233,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A landing page rarely ships alone; it sits inside a site with navigation, legal pages and often a monetisation setup. AdSense Compliance and Technical Audit Expert (9) scans a codebase from an AdSense-approval perspective: core pages (privacy policy covering cookies and third-party advertising, terms or disclaimer, a working contact method, about), dead or empty category links, navigation depth, mobile overflow, render-blocking scripts, unique titles and descriptions, sitemap and robots, and whether tool pages carry enough explanatory text. Run it after page structure and copy are in place, and treat the report as a checklist to verify in the code and a live browser. Its output splits critical issues, warnings and code fixes, which gives a sensible order of work. It is not a guarantee of approval and not legal advice: have a human read the privacy policy and terms. The prompt can find a missing page; it cannot certify compliance.",
-            "zh": "落地页通常嵌在站点里。《AdSense 审核合规与技术审计专家》（9）从过审视角检查隐私政策（含 Cookie 与广告说明）、条款、联系方式、关于页、死链与空分类、导航、移动端溢出、独立 TDK、sitemap 与 robots、工具页正文。它是核查清单，不是过审保证或法律意见。"
+            "en": "A landing page rarely ships alone; it sits inside a site with navigation, legal pages and often a monetisation setup. AdSense Compliance and Technical Audit Expert (9) scans a codebase from an AdSense-approval perspective: core pages (privacy policy covering cookies and third-party advertising, terms or disclaimer, a working contact method, about), dead or empty category links, navigation depth, mobile overflow, render-blocking scripts, unique titles and descriptions, sitemap and robots, and whether tool pages carry enough explanatory text. Run it after page structure and copy are in place, and treat the report as a checklist to verify in the code and a live browser. Its output splits critical issues, warnings and code fixes, giving a sensible order of work. It is not a guarantee of approval and not legal advice: have a human read the privacy policy and terms. The prompt can find a missing page; it cannot certify compliance.",
+            "zh": "《AdSense 审核合规与技术审计专家》（9）从过审视角检查隐私政策与 Cookie 说明、条款、联系方式、关于页、死链、导航、移动端溢出、TDK、sitemap 与 robots、工具页正文。它是核查清单，不是过审保证或法律意见。"
           }
         ],
         "bullets": [
@@ -1257,7 +1244,7 @@ export const moreGuides = [
           },
           {
             "en": "Not an approval guarantee or legal advice; verify privacy and terms with a human.",
-            "zh": "非过审保证或法律意见；隐私与条款人工核对。"
+            "zh": "非过审保证；隐私与条款人工核对。"
           }
         ]
       },
@@ -1268,8 +1255,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Before: “AI invoicing platform for freelancers. Automate your workflow, get paid faster and grow your business. Sign up today.” It names a category and three vague benefits; a visitor cannot tell what problem it solves, what it replaces or what happens after clicking. After: headline “Freelancers: stop chasing late invoices.” Subhead: “Send branded invoices, schedule polite reminders and see every overdue balance in one dashboard.” CTA: “Start a 14-day trial”, with microcopy “No card required; import your client list and send your first invoice from one screen.” Then the page earns the click: a two-sentence problem block, three numbered steps, proof slots marked “[PAYMENT-TIME DATA — VERIFY]” and “[TESTIMONIAL — NEEDS APPROVAL]”, two objections with short answers, and the same CTA repeated at the end. The rewrite assigns a job to every line, makes the audience and action countable and moves every unverified number into a visible placeholder. The example assumes the product supports those steps; replace them with real capabilities, not desired ones.",
-            "zh": "改写前：“面向自由职业者的 AI 发票平台。自动化流程，更快收款，立即注册。”只有品类与口号。改写后：标题“自由职业者：别再追着客户要发票款”；副标题写发发票、提醒与看逾期；按钮“开始 14 天试用”，小字“无需信用卡”；再接痛点、三步流程、待核实数据与证言占位、两条异议与结尾按钮。示例能力须以真实产品为准。"
+            "en": "Before: “AI invoicing platform for freelancers. Automate your workflow, get paid faster and grow your business. Sign up today.” It names a category and three vague benefits; a visitor cannot tell what problem it solves, what it replaces or what happens after clicking. After: headline “Freelancers: stop chasing late invoices.” Subhead: “Send branded invoices, schedule polite reminders and see every overdue balance in one dashboard.” CTA: “Start a 14-day trial”, with microcopy “No card required; import your client list and send your first invoice from one screen.” Then the page earns the click: a two-sentence problem block, three numbered steps, proof slots marked “[PAYMENT-TIME DATA — VERIFY]” and “[TESTIMONIAL — NEEDS APPROVAL]”, two objections with short answers, and the same CTA repeated at the end. The rewrite assigns a job to every line and moves every unverified number into a visible placeholder. The example assumes the product supports those steps; replace them with real capabilities, not desired ones.",
+            "zh": "改写前：“面向自由职业者的 AI 发票平台。自动化流程，更快收款，立即注册。”只有口号。改写后：标题“自由职业者：别再追着客户要发票款”；副标题写发票、提醒与逾期；按钮“开始 14 天试用”；再接痛点、三步流程、证言与数据占位、两条异议与结尾按钮。示例能力须以真实产品为准。"
           }
         ],
         "bullets": []
@@ -1281,8 +1268,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "For copy, the useful settings are temperature, length and variant count. Keep temperature low for proof, pricing and FAQ blocks; raise it when you want ten headline angles, then choose against the brief. Cap each block — headline around twelve words, subhead under twenty-five, one CTA, three to five objections. For visuals, set the ratio deliberately (4:5 mobile hero, 16:9 wide banner, 1:1 social crop), lower stylisation when product fidelity matters, and keep the product near a quarter of the frame with a truly empty copy area. Run the workflow in order: brief with prompt 4, draft blocks, pick the hero, edit bilingually with 1797224101057, generate the visual with 1797224402442, build the page, audit with 9, cut the WeChat card with 8, then publish.",
-            "zh": "设置：证明、价格与 FAQ 用低温；要标题角度时调高再筛选。标题约十二词、一个按钮、三到五条异议。视觉按画位定比例（4:5 主视觉、16:9 横幅、1:1 社媒），商品保真时降低风格化。流程：用 4 写简报、逐区起草、用 1797224101057 双语编辑、用 1797224402442 出图、用 9 审计、用 8 做分发卡。"
+            "en": "For copy, the useful settings are temperature, length and variant count. Keep temperature low for proof, pricing and FAQ blocks; raise it for ten headline angles, then choose against the brief. Cap each block — headline around twelve words, subhead under twenty-five, one CTA, three to five objections. For visuals, set the ratio deliberately (4:5 mobile hero, 16:9 wide banner, 1:1 social crop), lower stylisation when product fidelity matters, and keep the product near a quarter of the frame with a truly empty copy area. Run the workflow in order: brief with prompt 4, draft blocks, pick the hero, edit bilingually with 1797224101057, generate the visual with 1797224402442, build the page, audit with 9, cut the WeChat card with 8, then publish.",
+            "zh": "设置：证明、价格与 FAQ 用低温；标题约十二词、一个按钮、三到五条异议。视觉按画位定比例（4:5 主视觉、16:9 横幅、1:1 社媒）。流程：4 写简报、1797224101057 双语编辑、1797224402442 出图、9 审计、8 做分发卡。"
           }
         ],
         "bullets": [
@@ -1303,12 +1290,8 @@ export const moreGuides = [
             "zh": "异议空泛：用证据或边界回答。"
           },
           {
-            "en": "Pre-flight: one offer and one primary action; every section serves that action.",
-            "zh": "上线前：一个报价、一个行动；数字与证言已核实。"
-          },
-          {
-            "en": "Pre-flight: hero, CTA and proof read well on mobile; bilingual edit, hero visual, WeChat card and site audit are complete.",
-            "zh": "上线前：手机可读；双语、主图、分发卡与审计完成。"
+            "en": "Pre-flight: one offer and one primary action; claims and proof verified; hero, CTA and proof readable on mobile; bilingual edit, hero visual, WeChat card and site audit complete.",
+            "zh": "上线前：一个报价；数字、证言已核实；手机可读；双语、主图、分发卡与审计完成。"
           }
         ]
       }
@@ -1320,48 +1303,48 @@ export const moreGuides = [
           "zh": "能一次生成整页吗？"
         },
         "a": {
-          "en": "You can, but it usually produces uniform copy. Write the brief first, generate one section family at a time, choose the strongest hero, then carry that angle through proof, objections and CTA. The strategy prompt (4) is pre-work, not page copy.",
-          "zh": "可以但常平均化。先写简报、逐区生成，选定主视觉后贯穿证明、异议与结尾；策略提示词（4）只做写前简报。"
+          "en": "You can, but it produces uniform copy. Write the brief first, generate one section family at a time, choose the strongest hero, then carry that angle through proof, objections and CTA. The strategy prompt (4) is pre-work, not page copy.",
+          "zh": "可以但常平均化。先写简报、逐区生成，选定主视觉后贯穿证明、异议与结尾。"
         }
       },
       {
         "q": {
           "en": "How do I stop the model inventing customer numbers or testimonials?",
-          "zh": "怎么防编造数字或证言？"
+          "zh": "怎么防编造证言？"
         },
         "a": {
           "en": "Ban invented numbers, logos, quotes and integrations, require bracketed placeholders and make verification part of the brief. The bilingual editor (1797224101057) flags claims needing human checks; nothing publishes until a person verifies it.",
-          "zh": "禁止编造数字、Logo、证言与集成，未知项加方括号；人工核实前不发布，双语编辑也会标出待核实项。"
+          "zh": "禁止编造数字、Logo、证言与集成，未知项加方括号；人工核实前不发布。"
         }
       },
       {
         "q": {
           "en": "Does the AdSense audit prompt guarantee approval?",
-          "zh": "AdSense 审计能保过审吗？"
+          "zh": "AdSense 能保过审吗？"
         },
         "a": {
           "en": "No. It checks code and site structure against a practical review list and suggests fixes. AdSense decisions rest with the platform and requirements change; it is a preparation checklist, not a guarantee or legal advice.",
-          "zh": "不能。它按清单检查代码与结构并给修复建议；是否通过由平台决定、规则会变，它不是法律意见。"
+          "zh": "不能。它按清单检查代码与结构并给建议；是否通过由平台决定，不是法律意见。"
         }
       },
       {
         "q": {
           "en": "Why is a WeChat cover prompt included in a landing page guide?",
-          "zh": "为何有公众号封面提示词？"
+          "zh": "为何有封面提示词？"
         },
         "a": {
           "en": "Because a page needs distribution. WeChat Official Account Cover Generator (8) makes the 2.35:1 card that announces the page on Chinese channels, with eight-character titles and hand-drawn framing. Keep it separate from the page hero.",
-          "zh": "页面需要分发。提示词（8）做 2.35:1 手绘分发卡，标题八字以内，用于中文渠道；与主图分开设计。"
+          "zh": "页面需要分发。提示词（8）做 2.35:1 手绘分发卡，标题八字以内；与主图分开设计。"
         }
       },
       {
         "q": {
           "en": "Should the negative-space prompt make the page's hero image?",
-          "zh": "负空间适合做主图吗？"
+          "zh": "负空间适合主图吗？"
         },
         "a": {
           "en": "It fits when you want a real product photo with copy space. Pick 4:5 or 16:9, keep the product around a quarter of the frame and leave the reserved area empty; set the headline in the page. Do not imitate another brand or add logos in-image.",
-          "zh": "适合真实商品图加留白。选 4:5 或 16:9，商品约占四分之一，留白保持空白，标题在页面里排；不模仿他人品牌。"
+          "zh": "适合真实商品图加留白。选 4:5 或 16:9，商品约占四分之一；不模仿他人品牌。"
         }
       }
     ],
@@ -1377,14 +1360,14 @@ export const moreGuides = [
         "id": "8",
         "title": {
           "en": "WeChat Official Account Cover Generator",
-          "zh": "公众号封面图生成提示词"
+          "zh": "公众号封面生成"
         }
       },
       {
         "id": "9",
         "title": {
           "en": "AdSense Compliance and Technical Audit Expert",
-          "zh": "AdSense 审核合规与技术审计专家"
+          "zh": "AdSense 合规与技术审计"
         }
       },
       {
@@ -1414,7 +1397,7 @@ export const moreGuides = [
     },
     "description": {
       "en": "A production workflow for Xiaohongshu cartoon infographic prompts: choose the series length, write cover, content and ending cards, keep Chinese text legible, and adapt the same idea for photo notes, character covers and WeChat.",
-      "zh": "小红书卡通信息图流程：定张数、写封面与内页、控文字，再改写成照片笔记、角色封面与公众号版本。"
+      "zh": "小红书卡通信息图流程：定张数、写封面与内页、控文字，再改写成照片笔记与公众号版本。"
     },
     "kicker": {
       "en": "Guide",
@@ -1423,17 +1406,17 @@ export const moreGuides = [
     "intro": [
       {
         "en": "On Xiaohongshu, a good infographic is not a poster; it is a swipe. The cover earns the tap, the middle cards keep the promise, and the last card gives the reader a reason to save or follow. That shape changes what a prompt must do. You are not asking for one pretty image; you are planning a sequence of images, each with one message, a shared visual system and text that still reads on a phone screen.",
-        "zh": "小红书信息图不是海报，而是可滑动的卡片组：封面赢点击、内页兑承诺、末页给收藏理由。提示词要规划系列，而非只生成一张图。"
+        "zh": "小红书信息图不是海报，而是卡片组：封面赢点击、内页兑承诺、末页给收藏理由。提示词要规划系列。"
       },
       {
         "en": "The workflow below is built around Xiaohongshu Cartoon Infographic Series Planner (40), which breaks a topic into one to ten cards and writes a generation prompt for each. This guide adds what the prompt cannot decide: card count, series coherence, Chinese text strategy, and how Hand-Drawn Photo Annotations (1768754234466157), Hyperrealistic Anime Portrait in Spotlight (17) and WeChat Official Account Cover Generator (8) extend the content into other formats.",
-        "zh": "本文以《小红书卡通信息图系列策划人》（40）为核心，补上张数、一致性与中文处理，以及照片标注（1768754234466157）、动漫肖像（17）、公众号封面（8）的改写。"
+        "zh": "本文以《小红书卡通信息图系列策划人》（40）为核心，补上张数与中文处理，并说明照片标注、动漫肖像、公众号封面的改写。"
       }
     ],
     "takeaways": [
       {
         "en": "Decide series length from complexity: two to three cards for a single point, four to six for a tutorial, seven to ten for a deep dive; one core message per card.",
-        "zh": "按复杂度定张数：单一观点两三张、教程四到六张、深度拆解七到十张；每张只讲一点。"
+        "zh": "按复杂度定张数：观点两三张、教程四到六张、拆解七到十张。"
       },
       {
         "en": "Write the cover hook and the one-sentence promise before generating anything; every inner card pays off part of that promise.",
@@ -1441,7 +1424,7 @@ export const moreGuides = [
       },
       {
         "en": "Choose the text strategy up front: keep on-image Chinese short and verify it, or generate clean space and typeset the copy yourself.",
-        "zh": "先定文字策略：图内中文写短并核对，或留白后期排版。"
+        "zh": "文字策略先定：图内写短并核对，或留白后排。"
       }
     ],
     "sections": [
@@ -1452,8 +1435,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Xiaohongshu visual notes are consumed by swiping. A single image can stop a scroll, but a series earns saves and follows: the reader taps the cover expecting a payoff, and each swipe is a small promise kept. Cartoon infographics work because they package one idea as a visual list — a clear title, one point per card, short text and friendly hand-drawn elements. The common mistake is to treat the prompt as an image-style request — cartoon infographic, hand-drawn, cute, 3:4 — and forget that the sequence needs structure. Six cards that repeat the same idea in different colours are worse than three cards that move the argument forward. The cover is the only card judged alone, so it must promise something specific enough to make the first swipe feel necessary.",
-            "zh": "小红书靠滑动消费：单图能截停，系列才带来收藏与关注。卡通信息图把观点变成清单：清晰标题、每页一点、短文字、手绘元素；只写风格词而忘了结构，六张重复不如三张层层推进。封面被单独评判，承诺要具体。"
+            "en": "Xiaohongshu visual notes are consumed by swiping. A single image can stop a scroll, but a series earns saves and follows: the reader taps the cover expecting a payoff, and each swipe is a small promise kept. Cartoon infographics work because they package one idea as a visual list — a clear title, one point per card, short text and friendly hand-drawn elements. The common mistake is to treat the prompt as an image-style request — cartoon infographic, hand-drawn, cute, 3:4 — and forget that the sequence needs structure. Six cards that repeat the same idea in different colours are worse than three cards that move the argument forward. The cover is the only card judged alone, so it must promise something specific enough to earn the first swipe.",
+            "zh": "小红书靠滑动消费：单图能截停，系列才带来收藏。信息图把观点变成清单：清晰标题、每页一点、短文字；只写风格词而忘了结构，重复不如推进。"
           }
         ],
         "bullets": []
@@ -1465,22 +1448,22 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Xiaohongshu Cartoon Infographic Series Planner (40) takes content and decomposes it into a sequence: the cover card carries the core title and hook, the middle cards each carry one core point at moderate density, and the last card closes with a summary, call to action or memorable line. It suggests two to three cards for a simple viewpoint, four to six for a tutorial and seven to ten for a multi-angle deep dive, then writes an independent generation prompt per image with a positioning, a one-sentence core message, the text content and the visual prompt. It also fixes the visual system: infographic, vertical 3:4 or 9:16, cartoon and hand-drawn, gentle Morandi or cream backgrounds, hand-drawn text, bold keywords, highlighter underlines, original icons and stickers, white space and no realistic elements. Its usage note says the output is for image tools such as Midjourney or Stable Diffusion; treat it as a shot list you will edit, not final copy.",
-            "zh": "《小红书卡通信息图系列策划人》（40）把内容拆成系列：封面带标题与钩子，中间每张一个核心点，末图总结或行动号召；按 2–3、4–6、7–10 张建议，并逐张给出定位、核心信息、文字与视觉提示词。风格固定为 3:4 或 9:16、卡通手绘、莫兰迪或奶油色、手绘字、高亮关键词、原创图标、留白。它输出的是待改的镜头清单。"
+            "en": "Xiaohongshu Cartoon Infographic Series Planner (40) takes content and decomposes it into a sequence: the cover carries the core title and hook, the middle cards each carry one core point, and the last card closes with a summary, call to action or memorable line. It suggests two to three cards for a simple viewpoint, four to six for a tutorial and seven to ten for a multi-angle deep dive, then writes an independent generation prompt per image with a positioning, a one-sentence core message, text content and visual prompt. It also fixes the visual system: infographic, vertical 3:4 or 9:16, cartoon and hand-drawn, Morandi or cream backgrounds, hand-drawn text, bold keywords, highlighter underlines, original icons, white space and no realistic elements. Its usage note says the output is for image tools such as Midjourney or Stable Diffusion; treat it as a shot list you will edit, not final copy.",
+            "zh": "《小红书卡通信息图系列策划人》（40）把内容拆成系列：封面带钩子，中间每张一个核心点，末图总结或行动号召；按 2–3、4–6、7–10 张建议，逐张给出定位、核心信息、文字与视觉提示词。风格为 3:4 或 9:16 手绘、柔和底色、原创图标。"
           }
         ],
         "bullets": [
           {
-            "en": "Brief the planner: topic, reader's starting and ending belief, one takeaway, desired action, card budget and visual direction.",
-            "zh": "先给简报：主题、读者认知变化、唯一收获、期望动作与张数。"
+            "en": "Brief it: topic, reader's starting and ending belief, one takeaway, desired action, card budget and visual direction.",
+            "zh": "简报：主题、认知变化、唯一收获与张数。"
           },
           {
-            "en": "Mark the three to five source passages that must survive; cut anything that becomes a generic tip.",
-            "zh": "标出必须保留的三到五段，删去泛泛建议。"
+            "en": "Mark the three to five source passages that must survive; cut generic tips.",
+            "zh": "标出必须保留的三到五段。"
           },
           {
-            "en": "It does not verify facts or know your brand: check claims, prices and product details before publishing.",
-            "zh": "它不核实事实：发布前自查宣称与价格。"
+            "en": "It does not verify facts or know your brand; check claims, prices and details before publishing.",
+            "zh": "它不核实事实，宣称与价格须自查。"
           }
         ]
       },
@@ -1491,8 +1474,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Each card's prompt needs a different emphasis. The cover should commit to one main title, one hook visual and one high-contrast accent; ask for the title large, the supporting line short and the composition readable at thumbnail size. The content cards should carry one point each: a short heading, a few keywords or a tiny list, and one simple visual metaphor or icon. Avoid paragraphs, because the reader meets each card for a few seconds while scrolling. The ending card should ask for a summary, a call to action or a memorable line, plus one clear action — save, follow, comment or visit the profile. Keep a fixed style line across every card — palette, line weight, font feel, icon style and margins — so the series looks like one set even when each card has its own illustration. If you plan to add real screenshots or product photos, reserve a clean panel or blank placeholder rather than asking the image model to draw an interface; generated UI is rarely accurate and invites invented data.",
-            "zh": "封面只押一个主标题、一个钩子画面与一处强调色，缩略图可读。内页每张一个点：短标题、几个关键词、一个图标，不写长段。结尾给总结或金句，只留一个动作。整套固定配色、线宽、字体与边距；要放截图或产品图就预留干净面板，别让模型硬画界面——生成的 UI 很少准确。"
+            "en": "Each card's prompt needs a different emphasis. The cover should commit to one main title, one hook visual and one high-contrast accent; ask for the title large, the supporting line short and the composition readable at thumbnail size. The content cards should carry one point each: a short heading, a few keywords and one simple visual metaphor or icon. Avoid paragraphs; the reader meets each card for a few seconds while scrolling. The ending card should ask for a summary, a call to action or a memorable line, plus one clear action — save, follow, comment or visit the profile. Keep a fixed style line across every card — palette, line weight, font feel, icon style and margins — so the series looks like one set. If you plan to add real screenshots or product photos, reserve a clean panel or blank placeholder rather than asking the image model to draw an interface; generated UI is rarely accurate and invites invented data.",
+            "zh": "封面只押一个主标题、一个钩子画面与一处强调色，缩略图可读。内页每张一个点：短标题、几个关键词、一个图标。结尾给总结或金句，只留一个动作。整套固定配色与边距；截图预留面板。"
           }
         ],
         "bullets": []
@@ -1504,20 +1487,11 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Not every Xiaohongshu note should become a cartoon card series. Hand-Drawn Photo Annotations (1768754234466157) turns a real photo — a café table, a desk, a weekend walk — into a visual note: list the objects in the frame, add loose one-stroke colour outlines, arrows or dashed lines, and short colloquial Chinese lines about taste, texture, atmosphere and mood, plus a few decorations such as steam, stars, hearts or simple emoticons. It fits daily sharing, reviews and personal essays, and can serve as a photo-led cover or an alternative inner-card style. Keep annotations sparse and sentences short; a photo covered in arrows and hearts loses the calm that made it worth sharing. Hyperrealistic Anime Portrait in Spotlight (17) is a different exception: a single dramatic cover for ACGN, story or character topics. It builds a dark, high-contrast image with a narrow spotlight on the face and deep falloff into black; replace the character details only with an original character or one you have clear rights to use, set the canvas to 3:4 where the tool allows it, and do not imitate a real person, celebrity or existing property. It is a cover style, not a substitute for the infographic's card structure.",
-            "zh": "不是每条笔记都要做卡通系列。《手绘照片标注指南》（1768754234466157）把真实照片变成视觉笔记：列物件、彩色一笔线描边、加箭头或虚线，配短口语中文写味道与氛围，再加少量装饰；适合日常与随笔，标注要稀、句子要短。《聚光灯下的超写实动漫肖像》（17）是另一条例外：黑底、窄束聚光、面部高对比，用于动漫或角色封面；只换成原创或已授权角色，不模仿真人、名人或既有作品。"
+            "en": "Not every Xiaohongshu note should become a cartoon card series. Hand-Drawn Photo Annotations (1768754234466157) turns a real photo — a café table, a desk, a weekend walk — into a visual note: list the objects in the frame, add loose one-stroke colour outlines, arrows or dashed lines, and short colloquial Chinese lines about taste, texture, atmosphere and mood, plus a few decorations such as steam, stars or hearts. It fits daily sharing, reviews and personal essays, and can serve as a photo-led cover. Keep annotations sparse and sentences short; a photo covered in arrows and hearts loses the calm that made it worth sharing. Hyperrealistic Anime Portrait in Spotlight (17) is a different exception: a single dramatic cover for ACGN, story or character topics. It builds a dark, high-contrast image with a narrow spotlight on the face and deep falloff into black; replace the character details only with an original character or one you have clear rights to use, set the canvas to 3:4 where the tool allows it, and do not imitate a real person, celebrity or existing property. It is a cover style, not a substitute for the infographic's card structure.",
+            "zh": "不是每条笔记都要做卡通系列。《手绘照片标注》（1768754234466157）把照片变成视觉笔记：列物件、彩色一笔线描边、加箭头或虚线，配短口语中文写味道与氛围；标注要稀。《聚光灯动漫肖像》（17）用于动漫或角色封面：黑底、窄聚光、面部高对比；只换成原创或授权角色。"
           }
         ],
-        "bullets": [
-          {
-            "en": "1768754234466157: three to five annotated objects, one summary line, a few decorations; do not cover faces or key details.",
-            "zh": "照片标注：三到五个物件、一句总结、少量装饰。"
-          },
-          {
-            "en": "17: one original character, 3:4, narrow spotlight; never a celebrity, real person or copyrighted character.",
-            "zh": "动漫肖像：原创角色、3:4、窄聚光，不模仿名人或版权角色。"
-          }
-        ]
+        "bullets": []
       },
       {
         "heading": {
@@ -1526,8 +1500,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A Xiaohongshu series can feed a WeChat article, but the cover rules change. WeChat Official Account Cover Generator (8) builds a 2.35:1 hand-drawn cover, not a 3:4 card: the main visual sits centred or slightly left, the title area is on the right, the title stays within eight characters, at most one subtitle or keyword tag is added, the palette uses strong contrast such as orange-yellow or blue-purple, and one or two original cartoon characters or icons carry the memory point. For the article body, the Xiaohongshu cards can be reflowed as a vertical image list; for the WeChat cover, take one hook from the series — usually the cover card's title — and translate it into a short right-aligned headline. Never stretch a 3:4 cover into 2.35:1; redesign the composition and keep the title area clean. The two formats share the topic, palette and character, not the layout.",
-            "zh": "小红书系列可以给公众号供图，但封面规则不同。《公众号封面图生成提示词》（8）做 2.35:1 手绘封面：主体偏左、右侧标题区、标题不超过八字、高对比撞色、一两个原创角色或图标。同一选题发公众号时，从系列里挑一个钩子改成右侧短标题；正文可把卡片重排为竖图。别把 3:4 硬拉成 2.35:1，重新构图；两种格式可共享选题、配色与角色，不能共用版式。"
+            "en": "A Xiaohongshu series can feed a WeChat article, but the cover rules change. WeChat Official Account Cover Generator (8) builds a 2.35:1 hand-drawn cover, not a 3:4 card: the main visual sits centred or slightly left, the title area is on the right, the title stays within eight characters, at most one subtitle or keyword tag is added, the palette uses strong contrast such as orange-yellow, and one or two original cartoon characters or icons carry the memory point. For the article body, reflow the cards as a vertical image list; for the cover, take one hook — usually the cover card's title — and make it a short right-aligned headline. Never stretch a 3:4 cover into 2.35:1; redesign the composition and keep the title area clean. The two formats share the topic, palette and character, not the layout.",
+            "zh": "《公众号封面图生成提示词》（8）做 2.35:1 手绘封面：主体偏左、右侧标题区、标题不超过八字、高对比撞色、一两个原创角色或图标。发公众号时从系列里挑一个钩子改成右侧短标题；别把 3:4 硬拉成 2.35:1；可共享选题与配色，不能共用版式。"
           }
         ],
         "bullets": []
@@ -1539,8 +1513,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Before: “小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。” It names a platform and a mood but not the topic, the reader, the hook, the text or the layout; typical results are generic stationery doodles, unreadable text and a cover that could promote any note. After, for a five-card series on a simple weekly review: “Image 1 of 5 — cover. 3:4 vertical hand-drawn cartoon infographic on a warm cream background. Main title in large dark-brown hand-drawn lettering, centred in the upper third: “周复盘只问 3 个问题”. Below it, one original cartoon character — a small round desk lamp with a face — sitting at a simple desk, thinking. On the right, a short hand-drawn label with an orange highlighter underline: “新手也能坚持”. Ample cream negative space, one or two small star doodles, no realistic objects, no photographic texture, no copyrighted characters, all elements in the same loose hand-drawn line style, readable at thumbnail size.” The second prompt fixes the topic, the hook, the exact title text, the layout and the style limits; the remaining four cards repeat the same style line and each gets one new point.",
-            "zh": "改写前：“小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。”只有平台与情绪，没有主题、钩子与版式，常得到通用涂鸦与不可读的字。改写后（五张周复盘第 1 张）：“3:4 竖版手绘卡通信息图，暖奶油底；上方居中深棕手绘大字标题‘周复盘只问 3 个问题’；下方原创卡通角色——带表情的小圆台灯——坐在简桌前提笔；右侧短标签‘新手也能坚持’，橙色高亮下划线；大面积留白；无写实物体、无照片质感、无版权角色。”第二版定死主题、钩子、标题、版式与风格边界。"
+            "en": "Before: “小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。” It names a platform and a mood but not the topic, hook, text or layout; typical results are generic doodles, unreadable text and a cover that could promote any note. After, for a five-card series on a simple weekly review: “Image 1 of 5 — cover. 3:4 vertical hand-drawn cartoon infographic on a warm cream background. Main title in large dark-brown hand-drawn lettering, centred in the upper third: “周复盘只问 3 个问题”. Below it, one original cartoon character — a small round desk lamp with a face — at a simple desk. On the right, a short hand-drawn label with an orange highlighter underline: “新手也能坚持”. Ample cream space, one or two small star doodles, no realistic objects or copyrighted characters, one loose hand-drawn line style, readable at thumbnail size.” The second prompt fixes the topic, hook, title text, layout and style limits; the other four cards repeat the style line with one new point each.",
+            "zh": "改写前：“小红书爆款信息图，手绘卡通风，可爱治愈，干货满满，3:4，封面，高级感。”只有平台与情绪，没有主题与钩子。改写后：“3:4 竖版手绘信息图，暖奶油底；上方深棕手绘标题‘周复盘只问 3 个问题’；下方原创卡通台灯角色；右侧短标签‘新手也能坚持’；大面积留白。”第二版定死主题、钩子、标题与版式。"
           }
         ],
         "bullets": []
@@ -1552,8 +1526,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Treat the planner's recommendations as defaults and tune deliberately. Length: choose the lower bound when points overlap; a tight five-card series is easier to finish and often saves better than a padded ten-card deck. Ratio: 3:4 for most feeds, 9:16 only for full-screen presence with text inside safe margins. Palette: one background family and one or two accents; Morandi, cream, beige, light pink and mint are starting points, not a rule. Text: keep on-image copy to a short title and keywords, verify every character at zoomed preview, or generate clean space and typeset yourself. Decoration: one to three simple original icons or stickers. For generation, start with a modest stylisation or guidance value when text and layout matter; the planner sets no sampler flags, so translate the intent.",
-            "zh": "张数取下限；多数用 3:4，需要全屏再用 9:16 并留安全边距；配色一个背景色系加一两个强调色；图内只留短标题与关键词，放大核对或留白后排；装饰一到三个原创小图标。文字与版式优先时风格化调低；策划人不带采样参数，要翻译意图。"
+            "en": "Treat the planner's recommendations as defaults and tune deliberately. Length: choose the lower bound when points overlap; a tight five-card series is easier to finish and saves better than a padded ten-card deck. Ratio: 3:4 for most feeds, 9:16 only for full-screen presence with text inside safe margins. Palette: one background family and one or two accents; Morandi, cream, beige and mint are starting points, not rules. Text: keep on-image copy to a short title and keywords, verify every character at zoomed preview, or generate clean space and typeset yourself. Decoration: one to three simple original icons or stickers. For generation, start with a modest stylisation or guidance value when text and layout matter; the planner sets no sampler flags, so translate the intent.",
+            "zh": "张数取下限；多数用 3:4，全屏才用 9:16 并留边距；图内只留短标题与关键词，放大核对或留白后排；装饰一到三个原创图标。文字优先时风格化调低；策划人无采样参数。"
           }
         ],
         "bullets": [
@@ -1563,23 +1537,19 @@ export const moreGuides = [
           },
           {
             "en": "Garbled Chinese: shorten the line, enlarge the type, or generate blank space and typeset; never publish unread text.",
-            "zh": "中文乱码：缩短、放大或留白后期排；错字不发布。"
+            "zh": "中文乱码：缩短、放大或留白后排；错字不发布。"
           },
           {
             "en": "Visual drift across cards: repeat the same palette, line style and margin rules in every prompt.",
-            "zh": "风格漂移：每条提示词重复同一配色与线描规则。"
+            "zh": "风格漂移：每条提示词重复同一配色与线描。"
           },
           {
-            "en": "Realistic or imitative elements: restate hand-drawn and original-character rules; reject celebrity, copyrighted or real-person likeness.",
+            "en": "Realistic or imitative elements: restate hand-drawn and original-character rules; reject celebrity or copyrighted likeness.",
             "zh": "写实或模仿：拒绝名人、版权角色与真人肖像。"
           },
           {
-            "en": "Pre-flight: every card has one message; the cover hook matches the first content card; count fits the topic.",
-            "zh": "发布前：封面钩子对应首张内页；照片与角色授权清楚。"
-          },
-          {
-            "en": "Pre-flight: on-image text verified at phone size; WeChat version (8) planned with its own 2.35:1 layout.",
-            "zh": "发布前：手机尺寸逐字核对；公众号版另按 2.35:1 规划。"
+            "en": "Pre-flight: one message per card; the cover hook matches the first content card; on-image text verified at phone size; photo and character rights clear; WeChat version planned at 2.35:1.",
+            "zh": "发布前：钩子对应首张内页；照片与角色授权清楚；公众号版另按 2.35:1 规划。"
           }
         ]
       }
@@ -1591,8 +1561,8 @@ export const moreGuides = [
           "zh": "信息图做几张合适？"
         },
         "a": {
-          "en": "Match the count to complexity: two or three cards for one viewpoint, four to six for a tutorial, seven to ten for a multi-angle analysis. Count the cover and ending inside that total, and choose the lower number when points overlap.",
-          "zh": "单一观点两三张、教程四到六张、多维分析七到十张；封面与结尾计入，观点重叠就取下限。"
+          "en": "Match the count to complexity: two or three cards for one viewpoint, four to six for a tutorial, seven to ten for a multi-angle analysis. Count the cover and ending, and choose the lower number when points overlap.",
+          "zh": "单一观点两三张、教程四到六张、拆解七到十张；封面与结尾计入，重叠取下限。"
         }
       },
       {
@@ -1601,8 +1571,8 @@ export const moreGuides = [
           "zh": "卡片中文为何总拼错？"
         },
         "a": {
-          "en": "Image models still struggle with Chinese, especially small or long lines and decorative fonts. Keep on-image text to a short title and a few keywords, verify every character in a zoomed preview, or generate clean space and set the type yourself. Never publish a card with a misspelled title.",
-          "zh": "图像模型对中文仍不稳，小字长句更易错。图内只留短标题与关键词，放大核对或留白后排；错字卡片不发布。"
+          "en": "Image models still struggle with Chinese, especially small or long lines. Keep on-image text to a short title and a few keywords, verify every character in a zoomed preview, or generate clean space and set the type yourself. Never publish a card with a misspelled title.",
+          "zh": "图像模型中文仍不稳。图内只留短标题与关键词，放大核对或留白后排；错字不发布。"
         }
       },
       {
@@ -1611,8 +1581,8 @@ export const moreGuides = [
           "zh": "能混用实拍和卡通吗？"
         },
         "a": {
-          "en": "Yes, but give the mix a rule. Use a real photo with hand-drawn annotations (1768754234466157) as a cover or one card, and keep the palette and line style consistent with the cartoon cards. A note that switches style on every card feels like three different posts.",
-          "zh": "能，但要有规则。用照片标注（1768754234466157）把实拍做成封面或其中一张，配色与线条与卡通页一致；每页换风格会像三条笔记。"
+          "en": "Yes, but give the mix a rule. Use a real photo with hand-drawn annotations (1768754234466157) as a cover or one card, and keep palette and line style consistent with the cartoon cards. Switching style on every card feels like three different posts.",
+          "zh": "能，但要有规则。用照片标注（1768754234466157）做封面或其中一张，配色与线条保持一致。"
         }
       },
       {
@@ -1622,7 +1592,7 @@ export const moreGuides = [
         },
         "a": {
           "en": "No. Hyperrealistic Anime Portrait in Spotlight (17) is a specialised cover style for ACGN, story or character notes, not an infographic template. Use an original character or one you have rights to, set 3:4 where possible, and never imitate a real person, celebrity or existing property.",
-          "zh": "不属于。17 是动漫或角色笔记的专用封面，不是信息图模板；只用原创或已授权角色，不模仿真人、名人或既有作品。"
+          "zh": "不属于。17 是动漫或角色笔记的专用封面；只用原创或授权角色，不模仿名人。"
         }
       },
       {
@@ -1631,8 +1601,8 @@ export const moreGuides = [
           "zh": "同组内容能发公众号吗？"
         },
         "a": {
-          "en": "Yes, but redesign the cover for WeChat rather than cropping the 3:4 card. WeChat Official Account Cover Generator (8) uses 2.35:1, a right-side title area and a title within eight characters. Keep the topic, palette and promise; reflow the cards as inline images in the article.",
-          "zh": "能，但封面要重做，别裁 3:4 卡片。8 用 2.35:1、右侧标题区、八字以内标题；共享选题与承诺，卡片重排为正文插图。"
+          "en": "Yes, but redesign the cover for WeChat rather than cropping the 3:4 card. WeChat Official Account Cover Generator (8) uses 2.35:1, a right-side title area and a title within eight characters. Keep the topic, palette and promise; reflow the cards as inline images.",
+          "zh": "能，但封面要重做，别裁 3:4 卡片。8 用 2.35:1、右侧标题区、八字标题；卡片重排为正文插图。"
         }
       }
     ],
@@ -1641,28 +1611,28 @@ export const moreGuides = [
         "id": "40",
         "title": {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
-          "zh": "小红书卡通信息图系列策划人"
+          "zh": "小红书信息图系列策划"
         }
       },
       {
         "id": "8",
         "title": {
           "en": "WeChat Official Account Cover Generator",
-          "zh": "公众号封面图生成提示词"
+          "zh": "公众号封面生成"
         }
       },
       {
         "id": "1768754234466157",
         "title": {
           "en": "Hand-Drawn Photo Annotations",
-          "zh": "手绘照片标注指南"
+          "zh": "手绘照片标注"
         }
       },
       {
         "id": "17",
         "title": {
           "en": "Hyperrealistic Anime Portrait in Spotlight",
-          "zh": "聚光灯下的超写实动漫肖像"
+          "zh": "聚光灯动漫肖像"
         }
       }
     ]
@@ -1678,7 +1648,7 @@ export const moreGuides = [
     },
     "description": {
       "en": "A practical workflow for WeChat Official Account covers: write a 2.35:1 cover brief, keep the title short and on the right, choose between hand-drawn, photo-annotation and process-board routes, and repurpose the article for Xiaohongshu.",
-      "zh": "公众号封面写法：2.35:1 构图与右侧标题区、手绘与照片标注及工艺板三条路线，附改写、参数与发布前检查。"
+      "zh": "公众号封面写法：2.35:1 构图与右侧标题区，手绘、照片标注与工艺板三条路线，附改写与检查。"
     },
     "kicker": {
       "en": "Guide",
@@ -1686,26 +1656,26 @@ export const moreGuides = [
     },
     "intro": [
       {
-        "en": "A WeChat Official Account cover has a narrow job: earn the open in a feed where the image is small, the title sits beside it and the reader decides in a second. That is why the 2.35:1 banner needs a different prompt from a square social post. The composition has to reserve a quiet title area, keep one clear subject on the other side, and still make sense when the image shrinks in a subscription list or a chat share.",
-        "zh": "公众号封面只干一件事：在订阅流里赢得打开。图片小、标题在旁、读者一秒决定，因此 2.35:1 横幅不能照搬方图：一侧留标题区，另一侧放明确主体。"
+        "en": "A WeChat Official Account cover has a narrow job: earn the open in a feed where the image is small, the title sits beside it and the reader decides in a second. That is why the 2.35:1 banner needs a different prompt from a square post: it must reserve a quiet title area, keep one clear subject on the other side, and still make sense when the image shrinks.",
+        "zh": "公众号封面只为在订阅流里赢得打开：图片小、标题在旁、一秒决定，因此 2.35:1 横幅不能照搬方图。"
       },
       {
-        "en": "This guide is built around WeChat Official Account Cover Generator (8), a hand-drawn 2.35:1 cover prompt with composition, text and colour rules. It also explains three companion routes: photo-annotation covers from Hand-Drawn Photo Annotations (1768754234466157), process-board covers from the Artisan Craft Process Board prompt (1768753792611459), and the Xiaohongshu Cartoon Infographic Series Planner (40) as a core-message stress test and a repurposing workflow after publishing.",
-        "zh": "本文以《公众号封面图生成提示词》（8）为核心，并说明三条配套路线：手绘照片标注（1768754234466157）做随笔封面，工匠流程板（1768753792611459）做工艺与教育封面，小红书信息图策划人（40）用于检验核心信息与发布后改写。"
+        "en": "This guide is built around WeChat Official Account Cover Generator (8), a hand-drawn 2.35:1 cover prompt with composition, text and colour rules. It also explains three companion routes: Hand-Drawn Photo Annotations (1768754234466157), the Artisan Craft Process Board (1768753792611459), and the Xiaohongshu Cartoon Infographic Series Planner (40) as a core-message test and repurposing workflow.",
+        "zh": "本文以《公众号封面图生成提示词》（8）为核心，并说明照片标注、工匠流程板与小红书策划人（40）三条配套路线。"
       }
     ],
     "takeaways": [
       {
-        "en": "Design for the feed: 2.35:1, one subject left of centre, a clean title area on the right and a title short enough to read at thumbnail size.",
-        "zh": "按信息流设计：2.35:1、主体偏左、右侧干净标题区、标题短到缩略图可读。"
+        "en": "Design for the feed: 2.35:1, one subject left of centre, a clean title area on the right, a thumbnail-readable title.",
+        "zh": "按信息流设计：2.35:1、主体偏左、右侧标题区、标题缩略图可读。"
       },
       {
-        "en": "Pick the route from the article type: hand-drawn for general knowledge and opinion, photo annotations for personal essays, a process board for craft or education.",
-        "zh": "按文章类型选路线：手绘适合观点干货，照片标注适合随笔，流程板适合工艺与教育。"
+        "en": "Pick the route from the article: hand-drawn for opinion and knowledge, photo annotations for personal essays, a process board for craft or education.",
+        "zh": "按文章类型选路线：手绘、照片标注或工艺板。"
       },
       {
-        "en": "Treat generated text and provenance as review items: keep titles short, verify every character and never invent maker names or hours.",
-        "zh": "图内文字与来源都要复核：标题短、逐字核对，不编造制作者与工时。"
+        "en": "Review generated text and provenance: keep titles short, verify characters and never invent maker names or hours.",
+        "zh": "图内文字与来源都要复核：标题短、逐字核对。"
       }
     ],
     "sections": [
@@ -1716,8 +1686,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "The cover is a thumbnail in a list, not a poster on a wall. In the subscription feed, image and title sit side by side; in a chat share, the card is even smaller. The cover has three tasks at once: give the article one visual subject, signal what kind of piece it is (guide, story, list, opinion), and leave room for a title that is not baked into the artwork. That last point is why WeChat Official Account Cover Generator (8) places the main visual centred or slightly left and reserves the right side for the title. It also sets the 2.35:1 canvas, vivid colours with strong contrast, hand-drawn illustration and one or two original cartoon characters or icons. Its hook logic — suspense, numbers, pain points, exaggerated contrast and high-contrast colour pairs — is there to win the tap, but it only works when the picture still says what the article is about.",
-            "zh": "封面是列表里的缩略图，不是墙上的海报。订阅流里图与标题并排，聊天分享里卡片更小。封面同时做三件事：给文章一个视觉主体、提示内容类型、为标题留出不嵌在图里的空间。提示词（8）因此把主体放中间或略偏左、右侧留标题区，设定 2.35:1、鲜艳高对比、手绘插画与原创角色；悬念、数字、痛点与撞色都为点击服务，但画面仍要说明文章讲什么。"
+            "en": "The cover is a thumbnail in a list, not a poster on a wall. Image and title sit side by side in the feed, and the card is smaller in a chat share. The cover has three tasks: give the article one visual subject, signal what kind of piece it is (guide, story, list, opinion), and leave room for a title that is not baked into the artwork. So WeChat Official Account Cover Generator (8) places the main visual centred or slightly left and reserves the right side for the title. It sets the 2.35:1 canvas, vivid colours with strong contrast, hand-drawn illustration and one or two original cartoon characters or icons. Its hook logic — suspense, numbers, pain points and high-contrast colour pairs — only works when the picture still says what the article is about.",
+            "zh": "封面是列表里的缩略图：图与标题并排、卡片很小，它要给出视觉主体、提示内容类型，并为标题留白。提示词（8）因此主体偏左、右侧标题区，2.35:1 高对比手绘。"
           }
         ],
         "bullets": []
@@ -1729,22 +1699,22 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Write every cover prompt in five blocks. Content: the article title or topic plus the one idea the cover must communicate; this is the placeholder you fill in. Composition: 2.35:1, main visual left or centre-left, a clean title area on the right, ample white space and a readable silhouette. Style: hand-drawn illustration, vivid colours and strong contrast, consistent hand-drawn texture, no realistic elements. Character: one or two simple original cartoon characters or icons that reinforce the memory point, with an explicit ban on real people, celebrities and copyrighted characters. Text: a title within eight characters, at most one subtitle or keyword tag, and hand-drawn lettering coordinated with the illustration. The order mirrors how a reader scans: what it is about, where to look, how it feels, who is in it, what it says. Add one visual anchor you actually want — a piggy bank and a small calendar for a budgeting piece — because a topic alone leaves the model to choose the props.",
-            "zh": "封面提示词分五段：内容（文章标题或主题加一个核心意思）、构图（2.35:1、主体偏左、右侧标题区、留白）、风格（手绘、鲜艳高对比、无写实）、角色（一两个原创卡通角色或图标，禁真人、名人与版权角色）、文字（标题不超过八字，至多一行副标题，手绘字体）。顺序对应读者扫视；再补一个真正想要的视觉锚点，例如讲省钱配存钱罐与小日历。"
+            "en": "Write every cover prompt in five blocks. Content: the article title or topic plus the one idea the cover must communicate; the placeholder you fill in. Composition: 2.35:1, main visual left or centre-left, a clean title area on the right, ample white space and a readable silhouette. Style: hand-drawn illustration, vivid colours and strong contrast, consistent hand-drawn texture, no realistic elements. Character: one or two simple original cartoon characters or icons, with an explicit ban on real people, celebrities and copyrighted characters. Text: a title within eight characters, at most one subtitle or keyword tag, and hand-drawn lettering coordinated with the illustration. The order mirrors how a reader scans: topic, focal point, mood, character, text. Add one visual anchor — a piggy bank and a small calendar for a budgeting piece — because a topic alone leaves props to the model.",
+            "zh": "封面提示词分五段：内容、构图、风格、角色、文字。构图 2.35:1、主体偏左、右侧标题区；角色用一两个原创形象，禁真人与版权角色；标题八字以内。"
           }
         ],
         "bullets": [
           {
             "en": "Fill the placeholder with a topic plus one visual anchor, not a mood word.",
-            "zh": "占位符写主题加视觉锚点，别写情绪词。"
+            "zh": "给一个视觉锚点，如存钱罐与小日历。"
           },
           {
             "en": "Keep the title within eight characters; the full headline lives in the article.",
-            "zh": "标题不超过八字，完整标题留给正文。"
+            "zh": "标题八字以内，完整标题留正文。"
           },
           {
-            "en": "Choose one hook, one accent palette and one or two original icons; remove the rest.",
-            "zh": "一个钩子、一套撞色、一两个原创图标。"
+            "en": "Choose one hook, one accent palette and one or two original icons.",
+            "zh": "一个钩子、一套撞色、一个原创图标。"
           }
         ]
       },
@@ -1755,8 +1725,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "The prompt is more specific than a style request. It asks for a hand-drawn illustration at 2.35:1, vivid colours and strong contrast so the image stays striking at small preview sizes, a main visual centred or slightly left with a title area on the right, one or two simple original characters or icons, ample white space and no crowded frame. On text, it limits the title to eight characters, allows one line of subtitle or a keyword tag, and asks for a font that matches the hand-drawn style. It also supplies hook options — suspense, numbers, pain points — and suggests high-contrast pairs such as orange-yellow, blue-purple and red-black. Chinese is the default output language unless you specify otherwise. In practice, replace the input placeholder with a specific title or topic and add the visual elements you actually want; “a cover about saving money” is weaker than “a cover about the three-envelope budgeting method, with a piggy bank and a small calendar”. Review the title text first: if the model adds extra words, cut them before judging the artwork.",
-            "zh": "它比风格词具体：2.35:1 手绘插画、鲜艳强对比、缩略图醒目；主体居中或略偏左，右侧标题区；一两个原创角色或图标；留白充足、画面不挤；标题限八字，可加一行副标题或关键词标签，字体与手绘协调；还给出悬念、数字、痛点等钩子方向与橙黄、蓝紫、红黑配色，默认中文输出。把占位符换成具体标题，再加真正想要的画面元素。“讲省钱”不如“三信封预算法，配存钱罐与小日历”具体。先审标题文字，多出来的字先删掉再看画面。"
+            "en": "The prompt is more specific than a style request. It asks for a hand-drawn illustration at 2.35:1, vivid colours and strong contrast so it stays striking at small sizes, a main visual centred or slightly left with a title area on the right, one or two simple original characters or icons, ample white space and no crowded frame. On text, it limits the title to eight characters, allows one line of subtitle or a keyword tag, and asks for a font that matches the hand-drawn style. It also supplies hook options — suspense, numbers, pain points — and suggests high-contrast pairs such as orange-yellow, blue-purple and red-black. Chinese is the default output language. Replace the placeholder with a specific title and the visual elements you want; “a cover about saving money” is weaker than “a cover about the three-envelope budgeting method, with a piggy bank and a small calendar”. Review the title first: cut extra words before judging the artwork.",
+            "zh": "它比风格词具体：2.35:1 手绘、强对比、缩略图醒目；标题八字以内可加副标题；钩子用悬念、数字、痛点，配色用橙黄、蓝紫、红黑。例：三信封预算法配存钱罐与小日历。"
           }
         ],
         "bullets": []
@@ -1768,8 +1738,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Hand-Drawn Photo Annotations (1768754234466157) is the route for personal essays, lifestyle pieces, café notes and travel diaries. It takes a real photo, lists the objects in it, outlines them loosely in colourful one-stroke lines, adds arrows or dashed lines to guide the eye, and overlays short colloquial Chinese about taste, texture, atmosphere and mood; the overall tone is a relaxed daily note, not a polished graphic. For a 2.35:1 cover, start from a landscape photo or a wide crop, keep the annotated objects on the left and the title on the right, and stop before the frame becomes a sticker sheet. The prompt's decoration list — steam, stars, hearts, simple emoticons — is a budget, not a target: two or three marks are enough. If the photo contains people, use one you have the right to publish. This route also works for an inner illustration or a secondary image in a WeChat article, where the smaller display size makes sparse annotations easier to read.",
-            "zh": "《手绘照片标注指南》（1768754234466157）适合随笔、生活方式、探店与旅行。它拿真实照片，列出物件，用彩色一笔线松散描边，加箭头或虚线，写短而口语的中文讲味道、氛围与情绪，整体是松弛的日常笔记。做 2.35:1 封面时从横图或宽裁切开始，标注物件放左侧、标题放右侧，别铺成贴纸墙；蒸汽、星星、爱心是预算不是目标，两三笔就够。照片里有人像要用有权发布的，否则选无脸场景。也可用于正文内页或次图。"
+            "en": "Hand-Drawn Photo Annotations (1768754234466157) is the route for personal essays, lifestyle pieces, café notes and travel diaries. It takes a real photo, lists the objects in it, outlines them loosely in colourful one-stroke lines, adds arrows or dashed lines to guide the eye, and overlays short colloquial Chinese about taste, texture, atmosphere and mood; the tone is a relaxed daily note, not a polished graphic. For a 2.35:1 cover, start from a landscape photo or a wide crop, keep the annotated objects on the left and the title on the right, and stop before the frame becomes a sticker sheet. The prompt's decoration list — steam, stars, hearts, simple emoticons — is a budget, not a target: two or three marks are enough. If the photo contains people, use one you have the right to publish.",
+            "zh": "《手绘照片标注》（1768754234466157）适合随笔与探店：拿真实照片，列物件，彩色一笔线描边，加箭头或虚线，配短口语中文写味道与氛围。做 2.35:1 封面时从横图开始，标注放左、标题放右。"
           }
         ],
         "bullets": []
@@ -1781,8 +1751,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Artisan Craft Process Board (1768753792611459) is the route for craft, food, design and education stories. It is a three-panel board: raw materials sourced and labelled on the left, the making documented in sequential stages in the centre with hands visible, tools identified, key decisions annotated and time noted, and the finished object in use on the right, with a title block naming the object, maker, location and hours. The usage note suggests a 3:2 ratio, version 6 and stylisation around 100; for a 2.35:1 WeChat cover, set the ratio if the tool allows it or crop carefully around the title block, and shorten the title block to the article's hook. Do not invent maker names, locations or hours: fill the placeholders with true values or label the output as a concept board. Xiaohongshu Cartoon Infographic Series Planner (40) is not a cover template, but it serves two useful roles. Before designing, it tests whether the article has one sharp core message: if the planner needs eight cards to explain the idea, the cover hook is probably still vague. After publishing, it turns the article into a vertical card series for Xiaohongshu while the WeChat cover stays 2.35:1; keep the same palette and promise so readers recognise the piece across platforms.",
-            "zh": "《手工制品的工匠工艺流程板》（1768753792611459）适合工艺、食品、设计与教育：左栏原料，中栏按工序展示制作并露出手与工具，右栏成品使用，标题块写物品、制作者、地点与工时；用法建议 3:2、v6、风格化约 100。改成 2.35:1 封面时能设比例就改，否则围绕标题块裁切并缩短标题块；制作者、地点、工时必须真实，或标为概念板。《小红书卡通信息图系列策划人》（40）不是封面模板，但有两个用途：设计前检验文章是否只有一个清晰核心信息；发布后把文章改成竖版卡片系列，公众号封面仍保持 2.35:1。"
+            "en": "Artisan Craft Process Board (1768753792611459) is the route for craft, food, design and education stories. It is a three-panel board: labelled raw materials on the left, making in stages in the centre with hands, tools and decisions noted, and the finished object in use on the right, plus a title block naming object, maker, location and hours. The usage note suggests a 3:2 ratio, version 6 and stylisation around 100; for a 2.35:1 WeChat cover, set the ratio if possible or crop around the title block, and shorten that block to the article's hook. Do not invent maker names, locations or hours: fill the placeholders with true values or label the output as a concept board. Xiaohongshu Cartoon Infographic Series Planner (40) is not a cover template, but it serves two roles. Before designing, it tests whether the article has one sharp core message: needing eight cards suggests a vague cover hook. After publishing, it turns the article into a vertical card series for Xiaohongshu while the WeChat cover stays 2.35:1; keep the same palette and promise across platforms.",
+            "zh": "《工匠流程板》（1768753792611459）适合工艺与教育：左栏原料，中栏按工序展示制作，右栏成品使用，标题块写物品与工时。改封面时改比例或围绕标题块裁切，制作者与工时须真实或标为概念板。40 可检验核心信息，发布后改成竖版卡片系列。"
           }
         ],
         "bullets": []
@@ -1794,8 +1764,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Before: “帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。” It gives a ratio and a mood, but no hook, subject, title placement or palette; typical results are a generic desk illustration, a tiny or misplaced title and a cover that could promote any productivity article. After: “WeChat Official Account cover, 2.35:1, hand-drawn illustration on a warm cream background with orange and deep-teal accents. Left two-thirds: a small original cartoon team of three around a round table, one person holding a marker, three sticky notes with simple icons of a clock, a question mark and a check mark. Right third: clean empty area reserved for the title, with one small hand-drawn arrow pointing to it. Title text: “小团队复盘法” (six characters), large hand-drawn lettering; a small tag line “3 个问题，30 分钟” below. Ample white space, strong contrast, no realistic faces or objects, no copyrighted characters, no extra text, no watermark.” The rewrite makes the hook countable, tells the model where the title goes and keeps the title short enough to read when the banner shrinks. The tag line is an editorial promise: use a number only if the article delivers it.",
-            "zh": "改写前：“帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。”只有比例与情绪，没有钩子、主体、标题位置与配色。改写后：“2.35:1 公众号封面，暖奶油底配橙与深青强调色，手绘插画。左侧三分之二：三个原创卡通小人围坐圆桌，一人拿马克笔，三张便签分别画时钟、问号与对勾。右侧三分之一：留干净空白放标题，一支小手绘箭头指向此处。标题‘小团队复盘法’六字，大号手绘字；下方小标签‘3 个问题，30 分钟’。留白充足、强对比；不画写实人脸，不用版权角色，不加多余文字与水印。”改写把钩子变得可数，明确标题位置；标签里的数字必须是文章真能兑现的承诺。"
+            "en": "Before: “帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。” It gives a ratio and a mood but no hook, subject, title placement or palette; typical results are a generic desk illustration, a misplaced title and a cover that could promote any productivity article. After: “WeChat Official Account cover, 2.35:1, hand-drawn illustration on a warm cream background with orange and deep-teal accents. Left two-thirds: a small original cartoon team of three around a round table, one holding a marker, three sticky notes with a clock, a question mark and a check mark. Right third: clean empty area reserved for the title, with one small hand-drawn arrow pointing to it. Title text: “小团队复盘法” (six characters), large hand-drawn lettering; a small tag line “3 个问题，30 分钟” below. Ample white space, strong contrast, no realistic faces or objects, no copyrighted characters, no extra text or watermark.” The rewrite makes the hook countable, places the title and keeps it readable when the banner shrinks. The tag line is an editorial promise: use a number only if the article delivers it.",
+            "zh": "改写前：“帮我做一张公众号封面，手绘风，高级感，干货满满，标题是《小团队复盘法》，2.35:1。”只有比例与情绪，没有钩子、主体与标题位置。改写后：“2.35:1 公众号封面，暖奶油底配橙与深青，手绘插画。左侧三分之二：三个原创卡通小人围坐圆桌；右侧留白放标题，小箭头指向此处。标题‘小团队复盘法’六字；小标签‘3 个问题，30 分钟’。不画写实人脸、不用版权角色、不加文字与水印。”改写让钩子可数。"
           }
         ],
         "bullets": []
@@ -1803,12 +1773,12 @@ export const moreGuides = [
       {
         "heading": {
           "en": "Parameters and failure modes",
-          "zh": "参数与常见失败"
+          "zh": "参数与失败"
         },
         "paragraphs": [
           {
-            "en": "Prompt 8 does not prescribe sampler values; its parameters are structural — 2.35:1, an eight-character title, one subtitle or keyword tag, one or two original characters or icons, high-contrast colour pairs and Chinese by default. Translate those into your tool's controls: set a custom 2.35:1 canvas when available; with only 16:9 or 3:2, generate wider and crop while keeping the subject left and the title area clear. Keep stylisation or guidance moderate when title and layout must stay controlled, and lower it if the render drifts toward realism. Use only your own character references or brand palette; do not feed another creator's work for imitation. For the process board, the prompt's usage note suggests 3:2, version 6 and stylisation around 100; change the ratio or crop around the title block for a WeChat cover. Check whether your feed or share placements also use a square crop; if they do, inspect the centre before publishing.",
-            "zh": "提示词 8 本身没有采样参数，它的参数是结构性的：2.35:1、标题八字以内、至多一行副标题、一两个原创角色或图标、高对比撞色、默认中文。能设自定义比例就设 2.35:1；只有 16:9 或 3:2 时生成更宽画面再裁。标题与版式要可控时风格化保持中等；画面滑向写实则调低。只喂自己的角色设定或品牌色，不拿他人作品做模仿。工匠流程板用法建议 3:2、v6、风格化约 100；做封面时改比例或围绕标题块裁切。还要确认信息流或分享位是否同时裁成方图，若有则检查横幅中央。"
+            "en": "Prompt 8 does not prescribe sampler values; its parameters are structural — 2.35:1, an eight-character title, one subtitle or keyword tag, one or two original characters or icons, high-contrast colour pairs and Chinese by default. Translate them into tool controls: set a custom 2.35:1 canvas; with only 16:9 or 3:2, generate wider and crop, keeping the subject left and the title area clear. Keep stylisation or guidance moderate when title and layout must stay controlled, and lower it if the render drifts toward realism. Use only your own character references or palette; do not feed another creator's work for imitation. For the process board, the usage note suggests 3:2, version 6 and stylisation around 100; change the ratio or crop around the title block. Check whether any placement uses a square crop; if so, inspect the centre before publishing.",
+            "zh": "提示词 8 的参数是结构性的：2.35:1、标题八字以内、至多一行副标题、一两个原创角色、高对比撞色、默认中文。能设比例就设 2.35:1；只有 16:9 或 3:2 时生成更宽再裁。只喂自己的角色设定或品牌色。工匠流程板建议 3:2、v6、风格化约 100。"
           }
         ],
         "bullets": [
@@ -1822,15 +1792,11 @@ export const moreGuides = [
           },
           {
             "en": "Crowded or stretched: cut props to one or two; regenerate at 2.35:1 instead of stretching a 3:4 card.",
-            "zh": "拥挤或变形：道具减到一两个，按 2.35:1 重画。"
+            "zh": "拥挤变形：道具减到一两个，按 2.35:1 重画。"
           },
           {
-            "en": "Imitation or rights risk: reject real people, celebrities and copyrighted characters; use original designs.",
-            "zh": "模仿风险：拒绝真人、名人与版权角色，换原创设计。"
-          },
-          {
-            "en": "Annotation clutter or invented provenance: keep three to five annotated objects; fill maker, location and hours with true values or mark the image as concept art.",
-            "zh": "标注太满或编造来源：标注三到五个物件；制作者与工时填真实值或标为概念图。"
+            "en": "Imitation or invented provenance: reject real people, celebrities and copyrighted characters; fill maker, location and hours with true values or mark the image as concept art.",
+            "zh": "编造来源：制作者与工时填真实值或标为概念图。"
           }
         ]
       },
@@ -1841,34 +1807,30 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Run the cover in a fixed order: write the article's one-line promise; choose the route; fill the prompt and generate two or three variants at 2.35:1; judge them at small preview size; fix title text and layout before polishing the illustration; compare the cover with the article; publish; then repurpose with the Xiaohongshu planner (40).",
-            "zh": "流程固定：先写文章的一句话承诺；按文章类型选路线；填提示词并按 2.35:1 生成两三个版本；按小预览尺寸筛选；先修标题文字与版式，再打磨插画；对照文章承诺检查封面；发布后用小红书策划人（40）把同一篇文章改成竖版系列。"
+            "en": "Run the cover in a fixed order: write the article's one-line promise; choose the route; generate two or three variants at 2.35:1; judge them at small preview size; fix title text and layout before polishing the illustration; compare with the article; publish; then repurpose with the Xiaohongshu planner (40).",
+            "zh": "流程：写承诺；选路线；按 2.35:1 生成两三版；按小预览筛选；先修标题与版式，再打磨插画；对照文章检查；发布后用 40 改成竖版系列。"
           }
         ],
         "bullets": [
           {
             "en": "Title within eight characters, readable at thumbnail size, not cut or covered.",
-            "zh": "标题：八字以内，缩略图可读，不被裁切遮挡。"
+            "zh": "标题八字以内，缩略图可读。"
           },
           {
             "en": "Subject left or centre-left, clean title area on the right, ample white space.",
-            "zh": "构图：主体在左或中左，右侧留白，画面不挤。"
-          },
-          {
-            "en": "Hand-drawn and high-contrast; no realistic or imitative elements.",
-            "zh": "风格：手绘统一、对比强；无写实与模仿元素。"
+            "zh": "主体偏左，右侧留白。"
           },
           {
             "en": "Original characters and icons; no real people, celebrities, copyrighted characters or copied compositions.",
-            "zh": "授权：原创角色与图标；无真人、名人、版权角色或他人构图。"
+            "zh": "原创角色与图标；无真人、名人或版权角色。"
           },
           {
             "en": "Hook and numbers match the article; maker names, locations and hours are true or marked as concept.",
-            "zh": "真实：钩子与数字对得上文章；制作者、地点、工时真实或标为概念。"
+            "zh": "钩子与数字对得上文章；工时真实。"
           },
           {
             "en": "2.35:1 banner and any square crop checked; Xiaohongshu repurposing planned.",
-            "zh": "投放：2.35:1 横幅与方图裁切已查；小红书改写已规划。"
+            "zh": "2.35:1 与方图裁切已查；小红书改写已规划。"
           }
         ]
       }
@@ -1880,8 +1842,8 @@ export const moreGuides = [
           "zh": "2.35:1 是唯一比例吗？"
         },
         "a": {
-          "en": "Prompt 8 uses 2.35:1 as the standard cover. Placements can also crop or request other shapes, so check the current editor and the feed or share views you care about. Design the 2.35:1 banner first and check any square crop.",
-          "zh": "提示词 8 以 2.35:1 为标准；不同展示位可能另有裁切，发布前查当前编辑器与信息流、分享效果，先做好 2.35:1 再检查方图裁切。"
+          "en": "Prompt 8 uses 2.35:1 as the standard cover. Placements can also crop or request other shapes; check the current editor and the views you care about, and design the 2.35:1 banner first.",
+          "zh": "提示词 8 以 2.35:1 为标准；展示位可能另有裁切，发布前查编辑器与信息流。"
         }
       },
       {
@@ -1890,8 +1852,8 @@ export const moreGuides = [
           "zh": "为什么限八字？"
         },
         "a": {
-          "en": "It is a legibility rule in the prompt, not a platform hard limit. A short cover title reads at thumbnail size and leaves room for the visual. If the title resists shortening, choose a sharper hook rather than shrinking the font.",
-          "zh": "这是提示词的易读规则，不是平台硬限制。短标题在缩略图下读得清，也给画面留空间；若压不短，就换更锋利的钩子，别缩字号。"
+          "en": "It is a legibility rule in the prompt, not a platform limit. A short title reads at thumbnail size and leaves room for the visual; if it resists shortening, choose a sharper hook instead of shrinking the font.",
+          "zh": "这是易读规则，不是平台限制。短标题缩略图读得清；压不短就换钩子。"
         }
       },
       {
@@ -1900,18 +1862,18 @@ export const moreGuides = [
           "zh": "封面中文怎么处理？"
         },
         "a": {
-          "en": "Image models can still garble Chinese, especially small or long lines. Keep the title short and bold, verify every character in a zoomed preview, or generate a blank title area and typeset the text yourself. A misspelled title is a defect.",
-          "zh": "图像模型中文仍可能出错，尤其小字长句。图内标题要短而粗，放大逐字核对，或留白后在设计工具里排版；错字是缺陷，不是风格。"
+          "en": "Image models can still garble Chinese, especially small or long lines. Keep the title short and bold, verify every character at zoomed preview, or generate a blank title area and typeset it yourself; a misspelled title is a defect.",
+          "zh": "图像模型中文仍可能出错。标题要短而粗，放大逐字核对，或留白后期排版。"
         }
       },
       {
         "q": {
           "en": "Can I use the Xiaohongshu planner (40) to make the WeChat cover?",
-          "zh": "能用 40 做公众号封面吗？"
+          "zh": "能用 40 做封面吗？"
         },
         "a": {
-          "en": "No. It plans a series of 3:4 or 9:16 cards and writes prompts for them; it is not a 2.35:1 cover generator. Use 8 for the cover, and use 40 to test whether the core message is sharp and to repurpose the article for Xiaohongshu.",
-          "zh": "不能。40 规划 3:4 或 9:16 的系列卡片，不是 2.35:1 封面生成器。封面用 8；40 用来检验核心信息是否够锋利，以及发布后改写小红书。"
+          "en": "No. It plans 3:4 or 9:16 card series, not a 2.35:1 cover. Use 8 for the cover and 40 to test whether the core message is sharp and to repurpose the article.",
+          "zh": "不能。40 规划竖版卡片系列，不是封面生成器。封面用 8；40 用来检验核心信息。"
         }
       },
       {
@@ -1920,8 +1882,8 @@ export const moreGuides = [
           "zh": "流程板怎么避免编造来源？"
         },
         "a": {
-          "en": "Fill the placeholders with true object, maker, location and hours, or frame the image as a concept board. For a cover, shorten the title block to the article's hook and keep the three-panel story readable after cropping. Never present invented provenance as fact.",
-          "zh": "占位符填真实物品、制作者、地点与工时，或标为概念板。做封面时缩短标题块、保留三栏叙事，裁切后仍可读；不把编造来源当事实。"
+          "en": "Fill the placeholders with true object, maker, location and hours, or label the image as a concept board. For a cover, shorten the title block to the article's hook and keep the three-panel story readable after cropping.",
+          "zh": "占位符填真实制作者与工时，或标为概念板；做封面时缩短标题块、保留三栏叙事。"
         }
       }
     ],
@@ -1930,28 +1892,28 @@ export const moreGuides = [
         "id": "8",
         "title": {
           "en": "WeChat Official Account Cover Generator",
-          "zh": "公众号封面图生成提示词"
+          "zh": "公众号封面生成"
         }
       },
       {
         "id": "40",
         "title": {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
-          "zh": "小红书卡通信息图系列策划人"
+          "zh": "小红书信息图系列策划"
         }
       },
       {
         "id": "1768754234466157",
         "title": {
           "en": "Hand-Drawn Photo Annotations",
-          "zh": "手绘照片标注指南"
+          "zh": "手绘照片标注"
         }
       },
       {
         "id": "1768753792611459",
         "title": {
           "en": "Artisan Craft Process Board for Handmade Objects",
-          "zh": "手工制品的工匠工艺流程板"
+          "zh": "工匠流程板"
         }
       }
     ]
@@ -1967,7 +1929,7 @@ export const moreGuides = [
     },
     "description": {
       "en": "How to prompt for pandas cleaning scripts you can trust: profile the file, write explicit cleaning rules, protect rows and types, validate the output and use companion prompts for research context, prompt critique and bilingual handoff.",
-      "zh": "用提示词写可靠的 Pandas 清洗脚本：先探查、写清规则、守住行数与类型、校验输出，再用配套提示词补研究背景、改提示词与做双语交付。"
+      "zh": "用提示词写可靠的 Pandas 清洗脚本：先探查、写清规则、守住行数与类型、校验输出，附研究背景与双语交付。"
     },
     "kicker": {
       "en": "Guide",
@@ -1975,26 +1937,26 @@ export const moreGuides = [
     },
     "intro": [
       {
-        "en": "A one-line cleaning request — messy CSV, missing values, inconsistent dates, duplicate rows, clean and export — will produce a script that runs. Running is the easy part. The hard part is knowing whether the script kept the rows it should, parsed dates the way the source defines them, merged duplicates on a sensible key and did not quietly turn missing values into zeros. Cleaning code can look tidy while changing the meaning of a dataset, which is why the prompt and the review around it matter as much as the code it generates.",
-        "zh": "一句“脏 CSV、缺失值、日期格式不一致、重复行，清洗后导出”的请求能生成跑得起来的脚本。跑起来容易，难的是确认它没删错行、没猜错日期、没把缺失值悄悄变成 0。清洗代码可以很整洁却改变数据含义。"
+        "en": "A one-line cleaning request — messy CSV, missing values, inconsistent dates, duplicate rows, clean and export — will produce a script that runs. Running is the easy part. The hard part is knowing whether the script kept the rows it should, parsed dates the way the source defines them, merged duplicates on a sensible key and did not quietly turn missing values into zeros. Cleaning code can look tidy while changing a dataset's meaning.",
+        "zh": "一句“脏 CSV、缺失值、日期格式不一致、重复行，清洗后导出”的请求能生成脚本。跑起来容易，难的是确认它没删错行、没猜错日期、没把缺失值变成 0。"
       },
       {
-        "en": "This playbook starts from Python Data Cleaner (5) and turns it into a repeatable workflow: profile the raw file, write a cleaning brief with explicit rules and invariants, review the generated script, validate the output and hand it off. Master Prompt Engineer Coach (6) sharpens the brief before you run it; Scientific Paper Summarizer (3) extracts definitions and limitations from a methods paper when the dataset comes from research; Full Stack Engineer (i18n & Layout) (7) is a downstream rule for any bilingual dashboard that displays the cleaned data. None of these prompts replaces reading your data, and none guarantees a clean or compliant dataset.",
-        "zh": "本文从《Python 数据清洗专家》（5）出发，变成可重复流程：探查原始文件、写清规则与不变量的简报、审阅脚本、校验输出、交付。《Prompt 工程师教练》（6）用于运行前打磨简报；《科研论文摘要助手》（3）用于从方法论文提取定义与局限；全栈工程师 i18n 规则（7）服务于展示结果的双语界面。这些提示词都不能替代你亲自读数据，也不保证数据合规。"
+        "en": "This playbook starts from Python Data Cleaner (5) and turns it into a workflow: profile the raw file, write a cleaning brief with explicit rules and invariants, review the generated script, validate the output and hand it off. Master Prompt Engineer Coach (6) sharpens the brief; Scientific Paper Summarizer (3) extracts definitions and limitations from a methods paper; Full Stack Engineer (i18n & Layout) (7) is a downstream rule for a bilingual dashboard. None replaces reading your data, and none guarantees a clean or compliant dataset.",
+        "zh": "本文从《Python 数据清洗专家》（5）出发：探查、写简报、审脚本、校验、交付。6 打磨简报；3 提取方法论文定义；7 用于双语界面。"
       }
     ],
     "takeaways": [
       {
         "en": "Profile the file and write the rules before prompting: column meanings, missing-value policy, date formats, duplicate key and row unit.",
-        "zh": "先探查再写提示词：列含义、缺失策略、日期格式、去重主键与行的单位。"
+        "zh": "先探查再写：列含义、缺失策略、日期格式与去重主键。"
       },
       {
-        "en": "Demand a cleaning report and assertions — input and output rows, dropped rows, nulls and duplicates per column — so silent data loss becomes visible.",
-        "zh": "要求清洗报告与断言：输入输出行数、删行数、各列空值与重复数，让静默丢数可见。"
+        "en": "Demand a report and assertions — input and output rows, dropped rows, nulls and duplicates per column — so silent data loss becomes visible.",
+        "zh": "要求清洗报告与断言：行数、删行、空值与重复数。"
       },
       {
         "en": "Never paste raw PII or secrets; run on a copy, inspect a sample, then reconcile the full output. A script is a draft until validated.",
-        "zh": "不贴原始隐私与密钥；在副本上跑、先看样本再核对全量；未校验的脚本只是草稿。"
+        "zh": "不贴隐私与密钥；副本运行，先看样本再核对全量。"
       }
     ],
     "sections": [
@@ -2005,8 +1967,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Python Data Cleaner (5) is a useful starting contract: write a pandas script for a messy CSV with missing values, inconsistent date formats and duplicate rows, clean thoroughly and export a standardised dataset. It names the common problems and the expected deliverable, and its usage note is honest that the generated code will need adjustment to your actual column names. The gaps are exactly where cleaning bugs live. Which duplicate policy — exact duplicates or a business key? Which date formats are valid, and what should happen to ambiguous values like 05-01-2024? Should a missing email be dropped, blanked or flagged? What is the unit of a row: an order, an order line or a customer? What should the script do with negative amounts, currency symbols, trailing spaces, mixed case or impossible dates? The prompt cannot infer those rules from your business, so the first job of the workflow is to write them down, and the second is to demand evidence that the script followed them.",
-            "zh": "《Python 数据清洗专家》（5）给了起点：为含缺失值、日期格式混乱和重复行的脏 CSV 写 Pandas 脚本，清洗并导出标准化数据集；用法说明也承认代码需按实际列名调整。缺口正是 bug 藏身处：去重按整行还是业务主键？05-01-2024 是 5 月 1 日还是 1 月 5 日？缺邮箱是删、留空还是标记？一行代表订单、订单行还是客户？提示词猜不出业务规则，所以第一步写清规则，第二步要脚本拿出遵循规则的证据。"
+            "en": "Python Data Cleaner (5) is a useful starting contract: write a pandas script for a messy CSV with missing values, inconsistent date formats and duplicate rows, clean thoroughly and export a standardised dataset. It names the common problems and the expected deliverable, and its usage note is honest that the generated code will need adjustment to your actual column names. The gaps are exactly where cleaning bugs live. Which duplicate policy — exact duplicates or a business key? Which date formats are valid, and what should happen to ambiguous values like 05-01-2024? Should a missing email be dropped, blanked or flagged? What is the unit of a row: an order, an order line or a customer? What should the script do with negative amounts, currency symbols, trailing spaces, mixed case or impossible dates? The prompt cannot infer those rules, so the workflow's first job is to write them down and its second is to demand evidence that the script followed them.",
+            "zh": "《Python 数据清洗专家》（5）为脏 CSV 写 Pandas 清洗脚本并导出标准化数据集。缺口正是 bug 藏身处：去重按整行还是业务主键？05-01-2024 是哪天？缺邮箱是删还是留空？一行代表订单还是客户？"
           }
         ],
         "bullets": []
@@ -2014,54 +1976,28 @@ export const moreGuides = [
       {
         "heading": {
           "en": "Step one: profile the file and write a data brief",
-          "zh": "先探查，再写简报"
+          "zh": "先探查再写简报"
         },
         "paragraphs": [
           {
-            "en": "Before you prompt, inspect the raw file in a small script or spreadsheet: row and column counts, dtypes, missing counts per column, exact duplicate rows, candidate keys and their uniqueness, samples of every date and amount format, category variants, and the encoding or delimiter. Then write a data brief the model can follow: for each column, its meaning, type, allowed values, missing policy and transformation rule. State the row unit and the key. Separate facts (what the file contains) from decisions (what you want done). Decisions are yours: for example, “keep the latest row per order_id when statuses conflict, but never drop rows that fail validation — send them to a reject file with a reason”. That last sentence is a good test of a cleaning brief: it says what happens to bad rows, not only what happens to good ones. If the file contains personal data, profile it on your machine and paste only the schema and a few redacted rows into the prompt.",
-            "zh": "先用小脚本或表格探查原始文件：行列数、类型、各列缺失数、整行重复、候选主键及唯一性、日期与金额格式样本、分类值变体、编码与分隔符。再写数据简报：每列的含义、类型、允许值、缺失策略与转换规则；说明行的单位与主键；区分文件事实与处理决定。例如“同一 order_id 状态冲突保留最新一行，校验失败的行写入带原因的拒绝文件”。文件含个人信息时只在本地探查，只把结构与被脱敏的少量样本贴进提示词。"
+            "en": "Before you prompt, inspect the raw file in a small script or spreadsheet: row and column counts, dtypes, missing counts per column, exact duplicate rows, candidate keys and their uniqueness, samples of every date and amount format, category variants, and the encoding or delimiter. Then write a data brief: for each column, its meaning, type, allowed values, missing policy and transformation rule. State the row unit and the key, and separate facts (what the file contains) from decisions (what you want done). Decisions are yours: for example, “keep the latest row per order_id when statuses conflict, but never drop rows that fail validation — send them to a reject file with a reason”. That last sentence is a good test of a cleaning brief: it says what happens to bad rows, not only good ones. If the file contains personal data, profile it locally and paste only the schema and a few redacted rows.",
+            "zh": "先探查原始文件：行列数、类型、各列缺失数、整行重复、候选主键、日期与金额样本。再写数据简报：每列的含义、类型、允许值、缺失策略与转换规则；说明行单位与主键，区分事实与决定。例如“同一 order_id 冲突保留最新行，失败行写入拒绝文件”。"
           }
         ],
-        "bullets": [
-          {
-            "en": "Profile output: shape, dtypes, nulls, duplicates, unique counts, top categories, date and amount samples.",
-            "zh": "探查输出：形状、类型、空值、重复、唯一值、分类频次、日期与金额样本。"
-          },
-          {
-            "en": "Data brief: one row per column with meaning, type, allowed values, missing rule and transformation.",
-            "zh": "数据简报：每列一行，写含义、类型、允许值、缺失规则与转换。"
-          },
-          {
-            "en": "Row unit and key: define what one row represents and which columns identify it.",
-            "zh": "行单位与主键：一行代表什么、由哪些列标识。"
-          }
-        ]
+        "bullets": []
       },
       {
         "heading": {
           "en": "The five-block cleaning prompt",
-          "zh": "五段式清洗提示词"
+          "zh": "五段式提示词"
         },
         "paragraphs": [
           {
-            "en": "A robust cleaning prompt has five blocks. Context: the domain, the source system, who will use the output and which decisions depend on it. Data contract: exact column names, sample values for each column, row unit and key. Cleaning rules: one rule per column or problem, with an explicit policy for ambiguous cases. Invariants: what must remain true — row counts reconciled, no silent drops, money held as decimal rather than float, dates stored in ISO format plus an issues column, and the raw file never modified. Outputs: a single pandas script that reads the raw file and writes a cleaned CSV, a machine-readable cleaning report, a reject file for rows that fail validation, and assertions that fail loudly. The prompt should also force a fail-fast schema check at the top of the script: if the actual columns differ from the contract, stop instead of guessing. Ask the model to state assumptions in comments and to list any rule it could not implement, so you know what to review.",
-            "zh": "稳健的清洗提示词分五段。背景：领域、来源系统、谁用结果。数据契约：准确列名、各列样本值、行的单位与主键。清洗规则：每列或每个问题一条，歧义情况给明确策略。不变量：行数可对账、不静默丢行、金额用 Decimal、日期存 ISO 并附问题列、原始文件只读。输出：一个 Pandas 脚本写出清洗 CSV、机器可读清洗报告、校验失败行的拒绝文件，以及会显式失败的断言；脚本开头做结构检查，实际列与契约不符就停。让模型在注释里写明假设，并列出未能实现的规则。"
+            "en": "A robust cleaning prompt has five blocks. Context: domain, source system and who will use the output. Data contract: exact column names, sample values, row unit and key. Cleaning rules: one rule per column or problem, with an explicit policy for ambiguous cases. Invariants: what must remain true — row counts reconciled, no silent drops, money held as decimal rather than float, dates stored in ISO format plus an issues column, and the raw file never modified. Outputs: a single pandas script that reads the raw file and writes a cleaned CSV, a machine-readable report, a reject file for rows that fail validation, and assertions that fail loudly. Force a fail-fast schema check at the top of the script: if actual columns differ from the contract, stop instead of guessing. Ask the model to state assumptions in comments and list any rule it could not implement.",
+            "zh": "清洗提示词分五段：背景、数据契约、清洗规则、不变量、输出。契约写准确列名、样本值与行主键；规则每列一条；不变量含行数对账、不静默丢行、金额用 Decimal、原始文件只读；输出含脚本、清洗 CSV、报告、拒绝文件与断言；开头做结构检查。"
           }
         ],
-        "bullets": [
-          {
-            "en": "Read-only raw input: the script writes new files and never overwrites the source CSV.",
-            "zh": "原始输入只读：只写新文件，不覆盖源 CSV。"
-          },
-          {
-            "en": "Reconciliation: log input rows, output rows, rejected rows and dropped duplicates with reasons.",
-            "zh": "对账：记录输入、输出、拒绝与去重行数及原因。"
-          },
-          {
-            "en": "Fail fast: assert expected columns and dtypes before any transformation.",
-            "zh": "快速失败：转换前先断言列与类型。"
-          }
-        ]
+        "bullets": []
       },
       {
         "heading": {
@@ -2070,20 +2006,11 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Three linked prompts support the workflow at different points. Master Prompt Engineer Coach (6) is the pre-flight critic: give it your draft cleaning brief and it reviews clarity, context, constraints and goal-orientation, then returns an optimized prompt. Use it when the first brief is vague or when a generated script keeps missing the same rule; add the exact column list, the ambiguous date policy and the reconciliation requirement to the draft before asking for a critique. Scientific Paper Summarizer (3) matters when the dataset is tied to a research paper or official methodology report: paste the methods section (the prompt's usage note suggests keeping pasted text within about 2,000 words) and ask for an ELI5 summary followed by a technical list of methodology, findings and limitations. That helps you carry the source's definitions of missing values, units and valid ranges into the cleaning rules, and know which conclusions the data cannot support. It summarises a paper; it does not write or verify your code. Full Stack Engineer (i18n & Layout) (7) is a downstream handoff rule: before asking a model to build a dashboard or admin table that displays the cleaned data in English and Chinese, send those layout-stability rules so buttons, cards and titles keep stable widths and heights when labels change length. It does not clean data, and it cannot fix a bad schema; it only keeps the presentation from jumping.",
-            "zh": "三条配套提示词在不同环节介入。《Prompt 工程师教练》（6）做运行前审稿：把清洗简报草稿给它，按清晰度、上下文、约束与目标导向点评并给出优化版本；简报含糊或脚本总漏同一条规则时用它，先补上准确列名、歧义日期策略与对账要求。《科研论文摘要助手》（3）用于数据来自论文或方法报告时：粘贴方法部分（用法建议控制在约 2000 字内），先要 ELI5 解释，再要方法、发现与局限的技术清单，把原始定义、单位与有效范围带进清洗规则；它只摘要论文，不写也不校验代码。全栈工程师 i18n 规则（7）是下游交付规则：做展示清洗结果的双语看板或表格前先发它，保证按钮、卡片与标题在中英文长度变化时不跳动；它不清洗数据，也修不了坏结构。"
+            "en": "Three linked prompts support different steps. Master Prompt Engineer Coach (6) is the pre-flight critic: give it your draft cleaning brief and it reviews clarity, context, constraints and goal-orientation, then returns an optimized version. Use it when the brief is vague or a script keeps missing the same rule; add the column list, date policy and reconciliation requirement to the draft first. Scientific Paper Summarizer (3) matters when the dataset is tied to a research paper or methodology report: paste the methods section (its usage note suggests keeping pasted text within about 2,000 words) and ask for an ELI5 summary followed by a technical list of methodology, findings and limitations. That carries the source's definitions of missing values, units and ranges into your rules, and flags unsupported conclusions. It summarises a paper; it does not write or verify your code. Full Stack Engineer (i18n & Layout) (7) is a downstream handoff rule: before building a bilingual dashboard from the cleaned data, send those layout-stability rules so buttons, cards and titles keep stable sizes when labels change length. It does not clean data or fix a bad schema; it only keeps the presentation from jumping.",
+            "zh": "6 在运行前审稿：给清洗简报草稿，按清晰度、上下文、约束与目标导向点评并优化；先补齐列名、歧义日期与对账要求。3 用于论文数据：粘贴方法部分，先要 ELI5，再要方法、发现与局限，把定义与范围带进规则。7 用于下游双语看板，保证按钮与卡片不跳动；它不清洗数据。"
           }
         ],
-        "bullets": [
-          {
-            "en": "6 reviews the brief before generation; ask for missing rules to be spelled out, not just praised.",
-            "zh": "6 在生成前审简报，要求补出缺失规则而非泛泛好评。"
-          },
-          {
-            "en": "3 reads the source methodology; 7 stabilises the bilingual view; neither cleans the CSV.",
-            "zh": "3 读来源方法，7 稳双语界面，两者都不清洗 CSV。"
-          }
-        ]
+        "bullets": []
       },
       {
         "heading": {
@@ -2092,8 +2019,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Before: “Write a Python script to clean my messy CSV with pandas. Handle missing values, inconsistent dates and duplicates, then export a clean CSV.” This lets the model choose every policy silently; common results drop every row containing a null, deduplicate on all columns, guess date formats and overwrite the input file. After: “Write a pandas cleaning script for orders_raw.csv. Expected columns: order_id (string, unique), customer_email (string, nullable), order_date (string), amount (string, currency), status (string), notes (nullable). One row is one order. Rules: trim and lowercase status, map paid variants to paid, refund variants to refunded, anything else to review; parse order_date with formats %Y-%m-%d, %Y/%m/%d and %b %d, %Y, and if a date is ambiguous or impossible, leave it NaT and record the reason instead of guessing; strip currency symbols and thousands separators from amount, convert parentheses to negative and store as Decimal; drop exact duplicate rows and report the count; on conflicting order_id, keep the row with the latest parseable order_date and write the others to rejected_rows.csv with a reason; a missing customer_email stays null and the row is kept. Begin with a schema check that fails if columns differ. Write orders_clean.csv, cleaning_report.json (input rows, output rows, dropped duplicates, rejected rows, null counts per column) and rejected_rows.csv; assert row reconciliation and unique order_id; read only from the raw file.” The second prompt is a specification, not a wish: its first action should be a schema check, and its report is what makes the result testable.",
-            "zh": "改写前：“用 pandas 写个脚本清洗我的脏 CSV，处理缺失值、日期不一致和重复行，导出干净 CSV。”这把所有策略交给模型猜：常见结果是见空就删、按全列去重、乱猜日期、覆盖源文件。改写后：写明 orders_raw.csv 的列、类型与行单位；状态统一小写并映射，未识别值进 review；日期按指定三种格式解析，歧义或不可能日期置 NaT 并记录原因，绝不猜；金额去符号与千分位、括号转负、用 Decimal；整行重复去重并计数；order_id 冲突保留可解析日期最新的一行，其余写入 rejected_rows.csv 并注明原因；customer_email 缺失保留为空不删行；开头做结构检查；输出清洗 CSV、JSON 报告与拒绝文件，加行数对账与主键唯一断言，只读原始文件。第二版是规格，输出第一步应是结构检查。"
+            "en": "Before: “Write a Python script to clean my messy CSV with pandas. Handle missing values, inconsistent dates and duplicates, then export a clean CSV.” This lets the model choose every policy silently; common results drop every row containing a null, deduplicate on all columns, guess date formats and overwrite the input file. After: “Write a pandas cleaning script for orders_raw.csv. Expected columns: order_id (string, unique), customer_email (string, nullable), order_date (string), amount (string, currency), status (string), notes (nullable). One row is one order. Rules: trim and lowercase status, map paid variants to paid, refund variants to refunded, anything else to review; parse order_date with formats %Y-%m-%d, %Y/%m/%d and %b %d, %Y, and if a date is ambiguous or impossible, leave it NaT and record the reason instead of guessing; strip currency symbols and thousands separators from amount, convert parentheses to negative and store as Decimal; drop exact duplicate rows and report the count; on conflicting order_id, keep the row with the latest parseable order_date and write the others to rejected_rows.csv with a reason; a missing customer_email stays null and the row is kept. Begin with a schema check that fails if columns differ. Write orders_clean.csv, cleaning_report.json (row counts, dropped duplicates, rejected rows, null counts), rejected_rows.csv and assertions for reconciliation and unique order_id; read only from the raw file.” The second prompt is a specification, not a wish; its report is what makes the result testable.",
+            "zh": "改写前：“用 pandas 清洗我的脏 CSV，处理缺失值、日期和重复行。”这把策略交给模型猜：见空就删、按全列去重、乱猜日期、覆盖源文件。改写后：写明列、类型与行单位；状态小写映射；日期按格式解析，歧义置 NaT；金额用 Decimal；整行重复去重计数；order_id 冲突保留最新行，其余写入拒绝文件；开头做结构检查；输出 CSV、报告、拒绝文件与对账断言，只读原始文件。"
           }
         ],
         "bullets": []
@@ -2105,30 +2032,26 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Data cleaning prompts benefit from low temperature, around zero to 0.3, because you want deterministic code and explicit rules rather than creative solutions. Give the schema and a handful of redacted sample rows rather than the full dataset, pin the stack (Python and pandas versions, allowed libraries), and specify output formats exactly: ISO dates, decimal strings or numbers, UTF-8 CSV and a report with named fields. Run on a 100-row sample before the full file; if the file is too large for memory, ask for chunked reading. If the model supports file upload or code execution, still run the script locally on a copy and inspect the outputs yourself.",
-            "zh": "清洗提示词适合低温度，约 0 到 0.3，因为你要的是确定性的代码与明确规则。给结构与少量脱敏样本，不必给整表；固定技术栈（Python 与 pandas 版本、允许的库），并精确指定输出格式：ISO 日期、Decimal 金额、UTF-8 CSV 与字段明确的报告。先跑 100 行样本再跑全量；文件太大就要求分块读取。即使模型支持上传或执行，也要在本地副本上重跑并亲自检查输出。"
+            "en": "Data cleaning prompts benefit from low temperature, around zero to 0.3, because you want deterministic code and explicit rules rather than creative solutions. Give the schema and a handful of redacted sample rows rather than the full dataset, pin the stack (Python and pandas versions, allowed libraries), and specify output formats exactly: ISO dates, decimal strings or numbers, UTF-8 CSV and a report with named fields. Run on a 100-row sample first; if the file is too large for memory, ask for chunked reading. If the model supports file upload or code execution, still run the script locally on a copy and inspect the outputs yourself.",
+            "zh": "清洗提示词适合低温度，约 0 到 0.3。给结构与少量脱敏样本；固定技术栈与输出格式；先跑 100 行样本再跑全量。"
           }
         ],
         "bullets": [
           {
-            "en": "Hallucinated column names: paste exact headers and dtypes and require a schema check that fails before any transformation.",
-            "zh": "列名编造：贴准确表头与类型，要求转换前做快速失败的结构检查。"
+            "en": "Hallucinated columns: paste exact headers and dtypes; require a schema check before any transformation.",
+            "zh": "列名编造：贴准确表头，转换前做结构检查。"
           },
           {
-            "en": "Silent row loss: demand input, output and rejected counts plus a reason for every dropped row; reconcile before trusting the output.",
-            "zh": "静默丢行：要求输入、输出、拒绝计数与每类丢弃原因；先对账再信结果。"
+            "en": "Silent row loss: demand input, output and rejected counts plus reasons; reconcile before trusting the output.",
+            "zh": "静默丢行：要求输入、输出、拒绝计数，先对账。"
           },
           {
-            "en": "Ambiguous dates or amounts parsed wrongly: list accepted formats, preserve ambiguous values as NaT with an issue note, and use Decimal for money.",
-            "zh": "日期金额解析错：列明可接受格式，歧义置 NaT 并记问题，金额用 Decimal。"
+            "en": "Ambiguous dates or amounts: list accepted formats, keep ambiguous values as NaT with an issue note, and use Decimal for money.",
+            "zh": "日期金额错：列明格式，歧义置 NaT 并记问题，金额用 Decimal。"
           },
           {
-            "en": "Over-aggressive deduplication: distinguish exact duplicates from business-key conflicts; keep rejected conflicts instead of deleting them.",
-            "zh": "过度去重：区分整行重复与主键冲突，冲突行保留到拒绝文件。"
-          },
-          {
-            "en": "Non-idempotent or destructive runs: read the raw file only, write versioned outputs, and rerun on the same input to confirm identical results.",
-            "zh": "破坏性或不可重跑：原始文件只读、输出带版本，同输入重跑验证结果一致。"
+            "en": "Destructive or non-idempotent runs: read the raw file only, write versioned outputs, and rerun the same input to confirm identical results.",
+            "zh": "破坏性运行：原始只读、输出带版本，重跑一致。"
           }
         ]
       },
@@ -2139,34 +2062,30 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Run the work in a fixed order: copy the raw file, profile it, write the brief, sharpen the brief with Master Prompt Engineer Coach (6), generate the script, run it on a sample, inspect the script and report, fix rules, run the full file, reconcile and hand off. For a research dataset, add Scientific Paper Summarizer (3) before writing the brief; for a bilingual dashboard, add Full Stack Engineer (i18n & Layout) (7) before UI generation. Record assumptions and known limitations in the report.",
-            "zh": "流程固定：复制原始文件、探查、写简报、用《Prompt 工程师教练》（6）打磨简报、生成脚本、样本试跑、审脚本与报告、修规则、跑全量、对账、交付。研究数据在写简报前加《科研论文摘要助手》（3）；双语看板在生成界面前加全栈工程师 i18n 规则（7）。把假设与已知局限写进报告。"
+            "en": "Run the work in a fixed order: copy the raw file, profile it, write the brief, sharpen it with Master Prompt Engineer Coach (6), generate the script, run it on a sample, inspect the script and report, fix rules, run the full file, reconcile and hand off. For a research dataset, add Scientific Paper Summarizer (3) before writing the brief; for a bilingual dashboard, add Full Stack Engineer (i18n & Layout) (7) before UI generation. Record assumptions and known limitations in the report.",
+            "zh": "流程：复制原始文件、探查、写简报、用 6 打磨、生成脚本、样本试跑、审脚本与报告、修规则、跑全量、对账、交付。研究数据加 3，双语看板加 7。"
           }
         ],
         "bullets": [
           {
             "en": "Schema check passes; no unexpected conversions or row counts.",
-            "zh": "结构检查通过；没有意外转换或行数变化。"
+            "zh": "结构检查通过；无意外转换或行数变化。"
           },
           {
-            "en": "Row reconciliation: input equals output plus rejected plus deduplicated, with each count explained.",
-            "zh": "行数对账：输入等于输出加拒绝加去重，各项计数都有说明。"
+            "en": "Row reconciliation: input equals output plus rejected plus deduplicated.",
+            "zh": "行数对账：输入等于输出加拒绝加去重。"
           },
           {
-            "en": "Types: dates ISO or flagged; money decimal; categories mapped to an explicit allow-list.",
-            "zh": "类型：日期为 ISO 或已标记；金额用 Decimal；分类映射到明确白名单。"
+            "en": "Types: dates ISO or flagged; money decimal; categories mapped to an allow-list.",
+            "zh": "日期 ISO 或标记；金额 Decimal；分类白名单。"
           },
           {
-            "en": "Raw file untouched; script reruns cleanly on the same input and produces the same output.",
-            "zh": "原始文件未动；同输入可干净重跑并得到相同输出。"
+            "en": "Raw file untouched; script reruns cleanly on the same input with the same output.",
+            "zh": "原始未动；同输入重跑一致。"
           },
           {
-            "en": "Privacy: no PII or secrets pasted into prompts; sample rows redacted; access and retention checked.",
-            "zh": "隐私：提示词中无隐私与密钥；样本已脱敏；访问与留存已核对。"
-          },
-          {
-            "en": "Handoff: report, reject file and assumptions documented; limits of the data stated.",
-            "zh": "交付：报告、拒绝文件与假设有文档；说明数据局限。"
+            "en": "No PII or secrets in prompts; sample rows redacted; report documents assumptions and limits.",
+            "zh": "无隐私密钥；样本脱敏；报告写明局限。"
           }
         ]
       }
@@ -2178,8 +2097,8 @@ export const moreGuides = [
           "zh": "能把整个 CSV 贴进去吗？"
         },
         "a": {
-          "en": "Prefer the schema and a few redacted rows. Pasting data may expose personal or confidential information and often adds noise; the model needs column names, types, sample formats and rules, not every record. Profile locally, run the script on a copy and inspect outputs on the full file.",
-          "zh": "优先贴结构与少量脱敏样本。整表可能泄露个人信息或机密，也增加噪声；模型需要列名、类型、样本格式与规则。本地探查、副本运行、全量核验。"
+          "en": "Prefer the schema and a few redacted rows. Pasting data may expose personal or confidential information; the model needs column names, types, sample formats and rules, not every record. Profile locally, run on a copy and inspect the full output.",
+          "zh": "优先贴结构与少量脱敏样本。整表可能泄露隐私；模型要的是列名、类型与规则。"
         }
       },
       {
@@ -2188,18 +2107,18 @@ export const moreGuides = [
           "zh": "为什么脚本会悄悄删行？"
         },
         "a": {
-          "en": "Many defaults silently drop or deduplicate data. Make row conservation an explicit invariant, require a report of input, output, rejected and duplicate counts, and add assertions. Review the script for dropna, deduplicate and filtering calls before running it on the full file.",
-          "zh": "默认的 dropna、去重等操作会静默丢数据。把行数守恒写成硬性不变量，要求输入、输出、拒绝、重复计数报告与断言；跑全量前先审这些调用。"
+          "en": "Many defaults silently drop or deduplicate data. Make row conservation an explicit invariant, require a report of input, output, rejected and duplicate counts, and add assertions. Review dropna, deduplicate and filtering calls before the full run.",
+          "zh": "默认的 dropna、去重会静默丢数据。把行数守恒写成不变量，要求计数报告与断言。"
         }
       },
       {
         "q": {
           "en": "How do I use the Scientific Paper Summarizer with a dataset?",
-          "zh": "论文摘要助手怎么配合数据集？"
+          "zh": "论文摘要助手怎么配合？"
         },
         "a": {
-          "en": "Use it when the dataset comes with a methods paper or methodology report. Summarise the paper first to extract definitions of missing values, units, valid ranges and limitations, then write those into the cleaning rules. It does not verify your data or replace reading the methods section.",
-          "zh": "数据集有方法论文或方法报告时使用：先摘要，提取缺失值定义、单位、有效范围与局限，再写进清洗规则。它不校验数据，也不能替代阅读方法部分。"
+          "en": "Use it when the dataset comes with a methods paper. Summarise the paper to extract definitions of missing values, units, valid ranges and limitations, then write them into the cleaning rules. It does not verify your data or replace reading the methods section.",
+          "zh": "数据集有方法论文时使用：摘要提取缺失值定义、单位与局限，再写进规则。"
         }
       },
       {
@@ -2208,8 +2127,8 @@ export const moreGuides = [
           "zh": "全栈工程师规则为何在这里？"
         },
         "a": {
-          "en": "It is the handoff step. Cleaned data often lands in a bilingual dashboard or report; the layout-stability rules keep buttons, cards and titles stable when English and Chinese labels change length. It does not clean data or validate numbers, and it is not a substitute for testing the view with real records.",
-          "zh": "它是交付环节：清洗结果常进入双语看板或报表，布局稳定规则让按钮、卡片与标题在中英文长度变化时不跳动。它不清洗数据也不校验数字，仍须用真实记录测试界面。"
+          "en": "It is the handoff step. Cleaned data often lands in a bilingual dashboard; layout-stability rules keep buttons, cards and titles stable when English and Chinese labels change length. It does not clean data or validate numbers.",
+          "zh": "它是交付环节：清洗结果常进入双语看板，布局稳定规则让按钮与卡片不跳动。"
         }
       },
       {
@@ -2218,8 +2137,8 @@ export const moreGuides = [
           "zh": "低温度能保证清洗正确吗？"
         },
         "a": {
-          "en": "No. Low temperature makes output more deterministic, not more correct; the model can still misread a rule or miss an edge case. Correctness comes from explicit rules, a schema check, sample runs, reconciliation and human review of the code and outputs.",
-          "zh": "不能。低温度只让输出更稳定，不代表正确；模型仍可能误读规则或漏边界。正确性来自明确规则、结构检查、样本试跑、对账与人工审阅。"
+          "en": "No. Low temperature makes output more deterministic, not more correct; the model can still misread a rule or miss an edge case. Correctness comes from explicit rules, a schema check, sample runs, reconciliation and human review.",
+          "zh": "不能。低温度只让输出更稳定，不代表正确；正确性来自规则、检查、试跑与人工审阅。"
         }
       }
     ],
@@ -2235,21 +2154,21 @@ export const moreGuides = [
         "id": "3",
         "title": {
           "en": "Scientific Paper Summarizer",
-          "zh": "科研论文摘要助手"
+          "zh": "论文摘要助手"
         }
       },
       {
         "id": "6",
         "title": {
           "en": "Master Prompt Engineer Coach",
-          "zh": "Prompt 工程师教练"
+          "zh": "提示词教练"
         }
       },
       {
         "id": "7",
         "title": {
           "en": "Full Stack Engineer (i18n & Layout)",
-          "zh": "全栈工程师 (i18n 与布局)"
+          "zh": "全栈工程师 i18n 规则"
         }
       }
     ]
@@ -2437,11 +2356,11 @@ export const moreGuides = [
           },
           {
             "en": "Completeness: “not stated” items visible; nothing lost to an output limit.",
-            "zh": "评审：决策前由专家读原文；摘要不能替代专家评审。"
+            "zh": "完整性：“未提及”项可见；没有被输出上限截断。"
           },
           {
             "en": "Review: a subject expert reads the paper before the summary informs a decision; a summary is not a substitute for expert review.",
-            "zh": "评审：用于决策前由领域专家读原文；摘要不能替代专家评审。"
+            "zh": "评审：决策前由专家读原文；摘要不能替代专家评审。"
           }
         ]
       }
@@ -2838,7 +2757,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Modern React Component Architect (1) is a strong base. It fixes the role (senior frontend engineer), the stack (TypeScript React with Tailwind CSS), the quality axes (accessibility, performance, clean code) and the deliverable (a complete, well-documented component). That removes a whole class of bad answers: no Vue, no inline CSS experiments, no half-file sketch. But every real decision is still delegated to the placeholder where you describe the requirement. “A responsive navigation bar with dark mode toggle and dropdown menu” is enough to get code that compiles; it is not enough to get a component that fits your app. There is no framework or React version, no props contract, no state list, no data shape, no test framework, no dependency policy and no definition of done.",
+            "en": "Modern React Component Architect (1) is a strong base. It fixes the role (senior frontend engineer), the stack (TypeScript React with Tailwind CSS), the quality axes (accessibility, performance, clean code) and the deliverable (a complete, well-documented component). That removes a whole class of bad answers: no Vue, no inline CSS, no half-file sketch. But every real decision is still delegated to the placeholder where you describe the requirement. “A responsive navigation bar with dark mode toggle and dropdown menu” is enough to get code that compiles; it is not enough to get a component that fits your app. There is no framework or React version, no props contract, no state list, no data shape, no test framework, no dependency policy and no definition of done.",
             "zh": "《现代 React 组件架构师》（1）固定了角色、技术栈与三条质量线，排除了一整类跑偏；但决策仍全压在“需求”占位符里。一句“响应式导航栏”只够得到能编译的代码，缺版本、props、状态、测试与完成标准。"
           }
         ],
@@ -2864,7 +2783,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Full Stack Engineer (i18n & Layout) (7) is a standing rule block rather than a generator. It asks for layout stability across languages: interactive elements such as buttons, tabs and nav items get a sensible min-width or fixed width so labels do not resize the container; cards in a grid or flex list use a column layout with a fixed text-area height, using line clamping and a minimum height, so rows align; a hero title container reserves enough minimum height for wrapping; fixed-size containers centre their content with flex so short text does not look stranded. Send it before component work or embed it in the spec, then restate the checks you will run: toggle between Chinese and English, try the longest realistic label, and watch for jumps, clipping and uneven cards.",
+            "en": "Full Stack Engineer (i18n & Layout) (7) is a standing rule block rather than a generator. It asks for layout stability across languages: interactive elements such as buttons, tabs and nav items get a sensible min-width or fixed width so labels do not resize the container; cards in a grid or flex list use a column layout with a fixed text-area height, using line clamping and a minimum height, so rows align; a hero title container reserves enough minimum height for wrapping; fixed-size containers centre their content with flex so short text does not look stranded. Send it before component work or embed it in the spec, then restate the checks: toggle between Chinese and English, try the longest realistic label, and watch for jumps, clipping and uneven cards.",
             "zh": "《全栈工程师 (i18n & 布局)》（7）是常驻规则块：按钮、标签页、导航项设 min-width；卡片固定文本区高度（line-clamp 加 min-height）；首屏标题留 min-height；固定容器用 Flex 居中。生成前发送，再用最长中英文验收跳动与裁切。"
           },
           {
@@ -2881,7 +2800,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Use a low temperature for component generation — around 0 to 0.2 where available — because you want the model to follow the spec, not riff on it. Give the response enough tokens to finish the files and tests; a truncated component is a common failure. Then verify with tools instead of impressions: run the TypeScript compiler in no-emit mode under strict settings, run the component tests, run lint and the production build. If the repo uses Vitest or Jest with Testing Library, say so in the spec and ask for tests that cover rendered states, callbacks, disabled and loading behavior, keyboard paths and the empty and error branches. Do not accept a claim that tests pass; look at the command output. When something fails, paste the exact error and the smallest relevant snippet and ask for a minimal fix. Re-prompting from scratch on each error loses what already worked.",
+            "en": "Use a low temperature for component generation — around 0 to 0.2 where available — because you want the model to follow the spec, not riff on it. Give the response enough tokens to finish the files and tests; truncated components are common failures. Then verify with tools instead of impressions: run the TypeScript compiler in no-emit mode under strict settings, run the component tests, run lint and the production build. If the repo uses Vitest or Jest with Testing Library, say so in the spec and ask for tests that cover rendered states, callbacks, disabled and loading behavior, keyboard paths and the empty and error branches. Do not accept a claim that tests pass; look at the command output. When something fails, paste the exact error and the smallest relevant snippet and ask for a minimal fix. Re-prompting from scratch on each error loses what already worked.",
             "zh": "生成用低温（约 0–0.2），输出上限要够；用工具验收：严格模式跑 tsc --noEmit、组件测试、lint 与构建；测试覆盖状态、回调、键盘与错误分支。别信“测试通过”，看命令输出；失败贴报错，要最小修复。"
           },
           {
@@ -2912,7 +2831,7 @@ export const moreGuides = [
         "paragraphs": [],
         "bullets": [
           {
-            "en": "Wrong stack or surprise imports: the model adds shadcn, lucide, next/link or a state library — state allowed dependencies explicitly, say no new packages, and quote the failing import when you ask for a minimal fix.",
+            "en": "Wrong stack or surprise imports: the model adds shadcn, lucide, next/link or a state library — state allowed dependencies, say no new packages, and quote the failing import when asking for a minimal fix.",
             "zh": "乱加依赖：写明允许依赖、不加新包，修错贴 import 报错。"
           },
           {
@@ -2963,11 +2882,11 @@ export const moreGuides = [
           },
           {
             "en": "Semantic HTML, labels, focus order and ARIA checked; keyboard path and a11y test or manual script done.",
-            "zh": "tsc、测试、lint、键盘与 ARIA 已查。"
+            "zh": "语义 HTML、标签、焦点顺序与 ARIA 已查，键盘路径与无障碍测试或手测完成。"
           },
           {
             "en": "tsc --noEmit, tests, lint and build outputs reviewed; iteration used the exact error and a minimal diff.",
-            "zh": "两版检查中英布局与裁切。"
+            "zh": "tsc --noEmit、测试、lint 与构建输出已查；迭代依据具体报错与最小改动。"
           }
         ]
       }
@@ -3099,7 +3018,7 @@ export const moreGuides = [
     "sections": [
       {
         "heading": {
-          "en": "What prompt 1797224101057 guarantees — and what it does not",
+          "en": "What prompt 1797224101057 enforces — and what it does not",
           "zh": "提示词 1797224101057 的边界"
         },
         "paragraphs": [
@@ -3146,7 +3065,7 @@ export const moreGuides = [
       },
       {
         "heading": {
-          "en": "Before and after: one paragraph, three quiet errors",
+          "en": "Before and after: one paragraph, four quiet errors",
           "zh": "改写前后：一段话里的三处暗伤"
         },
         "paragraphs": [
@@ -3198,7 +3117,7 @@ export const moreGuides = [
         "paragraphs": [
           {
             "en": "Master Prompt Engineer Coach (6) is for improving the editor prompt itself. Give it the editor prompt, the text type (API reference, README, landing page, release note), the audience, your termbase and one bad edit, then ask what is missing in clarity, context, constraints and goal-orientation; require the rewrite to keep the four-part output and the no-new-claims rule. Scientific Paper Summarizer (3) can prepare source material: when a technical post turns a paper or abstract into a plain-language summary, use 3 to condense the verified source, check every claim against the paper, then send the summary through the bilingual editor. It is a summarizer, not a translator or fact-checker, and the editor's verification list still applies. Cognitive Storyteller (2) writes a short fictional story around a psychological concept; use it only for a clearly labelled narrative sidebar or teaching illustration, match any psychological concept to a reliable source, and let the bilingual editor polish it without adding product claims. None of the three replaces the editor or the human review.",
-            "zh": "6 号改进编辑提示词：给它文本类型、读者、术语表与糟糕修改，检查四项标准；改写须保留四项输出与“不新增事实”。3 号把论文摘要浓缩成素材，先对照原文再交编辑；2 号写虚构故事用于标注清楚的教学示例；三条都不替代人工审阅。"
+            "zh": "6 号改进编辑提示词：给它文本类型、读者、术语表与糟糕修改，检查四项标准；改写须保留四项输出与“不新增事实”。3 号把论文摘要浓缩成素材，先对照原文再交编辑；2 号写虚构故事用于标注清楚的教学示例并核对概念；三条都不替代人工审阅。"
           }
         ],
         "bullets": []
@@ -3221,15 +3140,15 @@ export const moreGuides = [
           },
           {
             "en": "Termbase followed; new terms logged with a reason; no synonym drift.",
-            "zh": "遵循术语表；未新增主张或本地化产品名。"
+            "zh": "遵循术语表；新术语记录理由；无同义词漂移。"
           },
           {
             "en": "No new claims, statistics, links or localised product names; qualifiers and modality match the source.",
-            "zh": "标记事实由掌握信息的人解决。"
+            "zh": "未新增主张、数据、链接或本地化产品名；情态与原文一致。"
           },
           {
             "en": "Flagged claims resolved by a human with access to the facts, not by a fluent guess.",
-            "zh": "两版检查篇幅与语气；无保密内容。"
+            "zh": "标记事实由掌握信息的人解决。"
           }
         ]
       }
@@ -3327,11 +3246,11 @@ export const moreGuides = [
     "intro": [
       {
         "en": "Negative space in a product ad is not empty background. It is the area reserved for a headline, a price or a button, and its job is to carry type without competing with the product. Prompts that ask for “lots of negative space” often fail because they describe an absence, not a layout: the model does not know where the copy goes, so the product drifts small and props wander in.",
-        "zh": "负空间不是空白，而是留给标题、价格或按钮的版面；只说“大量留白”常让商品缩小、道具乱入。"
+        "zh": "负空间是留给标题、价格或按钮的版面；只说“大量留白”常让商品缩小、道具乱入。"
       },
       {
-        "en": "This guide treats negative space as a layout decision: define the copy zone first, write the product and light around it, then use the four linked prompts for the parts of a campaign. It ends with a type-overlay check, because a quiet area is only useful if real copy reads on top.",
-        "zh": "把留白当版面决策：先定文案区，再围绕它写商品与光线，最后按真实排版验收。"
+        "en": "This guide treats negative space as a layout decision: define the copy zone first, write the product and light around it, then use the four linked prompts for the parts of a campaign. It ends with a type-overlay check.",
+        "zh": "把留白当版面决策：先定文案区，再写商品与光线，最后按真实排版验收。"
       }
     ],
     "takeaways": [
@@ -3356,7 +3275,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A negative-space ad starts with a map: where the product sits, where the type sits and where the canvas edges fall. A 16:9 banner often puts the product in the right third and leaves the left half clean. A 4:5 feed ad can place the product low and reserve the top 35 to 40 percent for a short headline and price. In a 1:1 square, keep copy on one side; splitting it into top and bottom bands squeezes the product. Decide this map before writing style words, and describe the copy zone as one rectangle, not “some space around the product”.",
+            "en": "A negative-space ad starts with a map: where the product sits, where the type sits and where the canvas edges fall. A 16:9 banner often puts the product in the right third and leaves the left half clean. A 4:5 feed ad can place the product low and reserve the top 35 to 40 percent for a short headline and price. In a 1:1 square, keep copy on one side; splitting it into top and bottom bands squeezes the product. Decide this map before writing style words, and describe the copy zone as one rectangle.",
             "zh": "先画版面地图：16:9 左半留白，4:5 顶部 35%–40% 放标题，1:1 单侧留白。"
           }
         ],
@@ -3382,7 +3301,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A dependable prompt has six blocks in a fixed order. Product identity comes first: container, material, colour, label state and orientation, because the label is the first thing a clean layout loses. Placement and scale follow: where the product sits, how much of the frame it fills and which side stays empty. The copy-zone block names the side, percentage, safe margin and the rule that it stays clean, evenly lit and free of shadow or props. Light and separation describe a soft directional key, a subtle contact shadow and enough value contrast at the product edge. Palette and accent set brand colour without leaking into the quiet area. Camera, crop, ratio and exclusions close the prompt. If a designer could not draw the copy rectangle from your sentences, the model cannot either.",
+            "en": "A dependable prompt has six blocks. Product identity comes first: container, material, colour, label state and orientation, because the label is the first thing a clean layout loses. Placement and scale follow: where the product sits, how much of the frame it fills and which side stays empty. The copy-zone block names the side, percentage, safe margin and the rule that it stays clean, evenly lit and free of shadow or props. Light and separation describe a soft directional key, a subtle contact shadow and value contrast at the product edge. Palette and accent set brand colour without leaking into the quiet area. Camera, crop, ratio and exclusions close the prompt. If a designer could not draw the copy rectangle from your sentences, the model cannot either.",
             "zh": "六段：商品身份、位置比例、文案区、光线、配色、镜头与排除项；文案区写明方位、占比与边距。"
           }
         ],
@@ -3408,7 +3327,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Negative-Space Product Ad (1797224402442) is built around this split. It places the product on a surface at roughly one quarter of the frame and asks for generous negative space on the left, right or top for headline copy. Its direction block fixes accent colour, soft directional key light, clean background colour, lens, aperture, crop and mood. It also protects the product: label and material texture stay readable, the contact shadow stays subtle, and the frame carries no invented logos or claims, no extra props, no text and no watermark.",
+            "en": "Negative-Space Product Ad (1797224402442) is built around this split. It places the product on a surface at roughly one quarter of the frame and asks for generous negative space on the left, right or top for headline copy. Its direction block fixes accent colour, soft directional key light, clean background colour, lens, aperture, crop and mood. It also protects the product: label and material texture stay readable, the contact shadow stays subtle, and the frame excludes invented logos or claims, extra props, lettering and watermarks.",
             "zh": "“负空间产品广告”即此结构：商品约占四分之一，一侧留标题区，排除项保护标签。"
           },
           {
@@ -3434,12 +3353,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Luxury Product Photography (26) trades the clean studio field for a dark-water scene: the product floats with flowers arranged around it, and light creates reflections and ripples. It is a campaign prompt, not a layout template, so add negative space deliberately. Put the product and floral cluster in one half or one lower third, and state that the opposite upper area stays dark, calm and free of petals, ripples or bright reflections for the headline. Keep the reflection below the product and direct highlights away from the copy area. Protect the label: reflections and bokeh are happy to swallow small type.",
-            "zh": "“奢华产品摄影”以深色水面、漂浮商品与花卉造氛围，适合传播大片；要主动留白：商品与花集中一侧，对角上部留暗。"
+            "en": "Luxury Product Photography (26) trades the clean studio field for a dark-water scene: the product floats with flowers around it, and light creates reflections and ripples. It is a campaign prompt, not a layout template, so add negative space deliberately. Put the product and flowers in one half or lower third, and state that the opposite upper area stays dark, calm and free of petals, ripples or bright reflections for the headline. Keep the reflection below the product and direct highlights away from the copy area. Protect the label: reflections and bokeh are happy to swallow small type.",
+            "zh": "“奢华产品摄影”以深色水面、花卉造氛围，适合传播大片；要主动留白：商品与花集中一侧，对角上部留暗。"
           },
           {
             "en": "This suits a premium launch or brand-story ad, where atmosphere earns the scroll, and is usually wrong for a marketplace main image. Replace placeholder brand and product names with your own or leave the label blank; do not prompt for another company's bottle shape, label design or campaign look. If the scene must sit beside the layout template, share one accent colour and one background value.",
-            "zh": "它适合高端发布，不适合要求纯色背景的平台主图；占位品牌换成自有或留空标签，不模仿他人视觉。"
+            "zh": "它适合高端发布，不适合纯色背景的平台主图；占位品牌换成自有或留空标签，不模仿他人视觉。"
           }
         ],
         "bullets": [
@@ -3460,12 +3379,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Product campaigns often need a face: a founder note, creator endorsement, about panel or testimonial card. One-Click Business Photo (14) and Professional Headshot Creator (16) are not product prompts, and neither reserves copy space by default: the first uses a dark-grey gradient with a vignette, the second a solid #562226 backdrop. They are the right companions when a campaign pairs a product hero with a people-led frame. Generate the portrait separately from an uploaded photo to keep features consistent, then adapt the backdrop and crop to leave one side quiet for a name, role or quote. Match the product ad's accent colour and brightness so both images can share a carousel.",
-            "zh": "“一键生成商务照”和“专业头像生成器”默认不留文案区：前者深灰渐变加暗角，后者纯色 #562226；它们适合作为商品图旁的人物画面。"
+            "en": "Product campaigns often need a face: a founder note, creator endorsement or testimonial card. One-Click Business Photo (14) and Professional Headshot Creator (16) are not product prompts, and neither reserves copy space by default: the first uses a dark-grey gradient with a vignette, the second a solid #562226 backdrop. They are companions for people-led frames. Generate the portrait separately from an uploaded photo to keep features consistent, then adapt the backdrop and crop to leave one side quiet for a name, role or quote. Match the product ad's accent colour and brightness so both can share a carousel.",
+            "zh": "“一键生成商务照”和“专业头像生成器”默认不留文案区：前者深灰渐变加暗角，后者纯色 #562226；可做商品图旁的人物画面。"
           },
           {
-            "en": "Consent comes first. Only upload a photo of someone who has agreed to an AI image from their likeness and knows where it will run. Do not generate a celebrity or public figure, and do not try to make an original person resemble a famous face. Ask for a crop that leaves 35 to 45 percent of the frame as clean backdrop on one side, and keep any vignette away from the type. For the business portrait, shift the gradient lighter on the copy side; for the headshot template, place the subject on the opposite third of the flat backdrop.",
-            "zh": "同意优先：只上传同意用于 AI 形象的照片，不生成名人；人物画面单侧留 35%–45% 干净背景并避开暗角，商务照让文案侧更亮。"
+            "en": "Consent comes first. Only upload a photo of someone who has agreed to an AI image from their likeness and knows where it will run. Do not generate a celebrity or public figure, and do not try to make an original person resemble a famous face. Ask for a crop that leaves 35 to 45 percent clean backdrop on one side, and keep any vignette away from the type. For the business portrait, shift the gradient lighter on the copy side; for the headshot template, place the subject on the opposite third.",
+            "zh": "同意优先：只上传同意用于 AI 形象的照片，不生成名人；单侧留 35%–45% 干净背景并避开暗角，商务照让文案侧更亮。"
           }
         ],
         "bullets": [
@@ -3491,10 +3410,10 @@ export const moreGuides = [
           },
           {
             "en": "After: “Commercial product photograph of a matte amber glass dropper bottle on a pale limestone block, occupying roughly one quarter of the frame in the lower-right third; the left 45 percent is one clean, evenly lit warm off-white backdrop reserved for headline copy, free of props, reflections and hard shadows. Soft directional key from upper left, subtle contact shadow, label and glass texture readable, no invented logos or claims, no text or watermark, 4:5, 85mm at f/5.6, calm premium mood.” The rewrite sets the rectangle, anchors the product, protects the label and gives light a direction; it also stops using “minimal” as a stand-in for layout.",
-            "zh": "改后：琥珀滴管瓶在右下三分之一、约占四分之一；左侧 45% 为均匀暖白底，无道具与硬阴影；左上柔光、标签清晰；无编造 Logo、文字或水印；4:5、85mm、f/5.6。"
+            "zh": "改后：琥珀滴管瓶在右下三分之一、约占四分之一；左侧 45% 为均匀暖白底，无道具与硬阴影；左上柔光、标签清晰；无额外文字水印；4:5、85mm、f/5.6。"
           },
           {
-            "en": "Test the result like a designer: overlay the real headline, logo and price in the actual font and colour, not grey bars, then check contrast at full size and feed size. If type disappears, darken the copy-side value or move the product; if the product looks pasted in, add the contact shadow and a nameable light direction. Set type in a design tool; do not ask the model to render the headline.",
+            "en": "Test the result like a designer: overlay the real headline, logo and price, then check contrast at full size and feed size. If type disappears, darken the copy-side value or move the product; if the product looks pasted in, add the contact shadow and a nameable light direction. Set type in a design tool; do not ask the model to render the headline.",
             "zh": "用真实标题与 Logo 叠加测对比度；字不清就压暗文案侧，商品像贴上去就补阴影；标题后期排。"
           }
         ],
@@ -3507,26 +3426,42 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Ratios and stylisation do most of the work. Use 4:5 for feed ads, 1:1 for square social, 16:9 for web banners, 3:2 for editorial spreads and 9:16 only when the product can sit in the lower third with copy above. Start at low stylisation, around 100 to 250, when packaging must match a reference; move toward 400 to 600 for scene-led luxury frames. Lower reference weight if the model copies a reflection or prop from your photo. On models with a negative prompt, exclude text, watermark, extra props and clutter; otherwise write those exclusions into the main prompt.",
-            "zh": "信息流 4:5，方形 1:1，网页横幅 16:9；包装需还原时风格化 100–250，高端场景 400–600。参考权重过高致复制倒影时调低；无负向提示词就把排除项写进正文。"
+            "en": "Ratios and stylisation do most of the work. Use 4:5 for feed ads, 1:1 for square social, 16:9 for web banners and 3:2 for editorial spreads. Start at low stylisation, around 100 to 250, when packaging must match a reference; move toward 400 to 600 for scene-led luxury frames. Lower reference weight if the model copies a reflection or prop from your photo. On models with a negative prompt, exclude text, watermark, extra props and clutter; otherwise write those exclusions into the main prompt.",
+            "zh": "信息流 4:5，方形 1:1，网页横幅 16:9；包装需还原时风格化 100–250，高端场景 400–600。复制倒影或道具就调低参考权重；无负向提示词就把排除项写进正文。"
           }
         ],
         "bullets": [
           {
-            "en": "Product shrinks or squeezes: raise its share to a quarter and keep the copy zone contiguous.",
-            "zh": "商品变小：提高占比，文案区保持连续。"
+            "en": "Fix product shrink: raise its share to a quarter and keep the copy zone contiguous.",
+            "zh": "修商品变小：提高占比，文案区保持连续。"
           },
           {
-            "en": "Props, shadow or vignette invade the copy area: re-name the rectangle and move the set to the opposite side.",
-            "zh": "道具或暗角侵占：重写矩形，布景移对侧。"
+            "en": "Fix copy-zone invasion: re-name the rectangle and move props, shadow or vignette to the opposite side.",
+            "zh": "修文案区被侵占：重写矩形，布景移对侧。"
           },
           {
-            "en": "Label blur or misspelling: lock the reference and label state, lower stylisation, or set the final label in post.",
-            "zh": "标签模糊：锁参考、降风格化或后期贴标签。"
+            "en": "Fix label blur: lock the reference and label state, lower stylisation or set the final label in post.",
+            "zh": "修标签模糊：锁参考、降风格化或后期贴标签。"
           },
           {
-            "en": "Frame looks empty: add one surface cue and a subtle gradient, not three new props.",
-            "zh": "画面显空：加台面暗示与轻微渐变。"
+            "en": "Fix an empty frame: add one surface cue and a subtle gradient, not three new props.",
+            "zh": "修画面显空：加台面暗示与轻微渐变。"
+          },
+          {
+            "en": "Check product: shape, colour, count and label match the real item.",
+            "zh": "查商品：与实物形状、标签一致。"
+          },
+          {
+            "en": "Check copy zone: one clean rectangle, safe margins and contrast for the real headline.",
+            "zh": "查文案区：连续、边距足、对比够。"
+          },
+          {
+            "en": "Check type: overlay the real headline, price and logo at final size and feed size.",
+            "zh": "查排字：真实标题与 Logo 叠加测试。"
+          },
+          {
+            "en": "Check rights and claims: licensed product and label, consent for portraits, no invented badges or prices.",
+            "zh": "查授权：清权，不编造奖项或价格。"
           }
         ]
       }
@@ -3538,7 +3473,7 @@ export const moreGuides = [
           "zh": "产品广告该留多少负空间？"
         },
         "a": {
-          "en": "Aim for one contiguous area around 35 to 50 percent of the frame and keep the product near a quarter of the image. Below that, headlines compete with the product; above half, the label becomes hard to read. Measure the real layout first and round to a percentage the model can follow.",
+          "en": "Aim for one contiguous area around 35 to 50 percent of the frame and keep the product near a quarter. Below that, headlines compete with the product; above half, the label becomes hard to read. Measure the real layout first and round to a percentage the model can follow.",
           "zh": "连续区域约占 35%–50%，商品约占四分之一；过少文字抢位，过多标签难读。先量实际版式再写百分比。"
         }
       },
@@ -3548,7 +3483,7 @@ export const moreGuides = [
           "zh": "能让模型直接画标题吗？"
         },
         "a": {
-          "en": "You can, but do not rely on it. Image models treat lettering as texture and garble long or small type, especially next to gradients or busy surfaces. Generate the clean plate with “no text”, then set the headline, price and logo in a design tool; that also lets you test contrast without regenerating.",
+          "en": "You can, but do not rely on it. Image models still struggle with long or small lettering, especially near gradients or busy surfaces. Generate the clean plate with “no text”, then set the headline, price and logo in a design tool; that also lets you test contrast without regenerating.",
           "zh": "别依赖。模型仍会画错长句和小字；用“无文字”出底图，再用设计工具排标题与 Logo。"
         }
       },
@@ -3568,7 +3503,7 @@ export const moreGuides = [
           "zh": "留白模板与奢华摄影有什么区别？"
         },
         "a": {
-          "en": "Negative-Space Product Ad is a layout template: it fixes product scale and reserves a clean area for copy from the start. Luxury Product Photography is a scene template built on dark water, florals and reflections; it creates atmosphere, so you must add the copy zone and keep water action away from it. Use the first for performance ads and banners, the second for a premium campaign or brand story.",
+          "en": "Negative-Space Product Ad is a layout template: it fixes product scale and reserves a clean area for copy from the start. Luxury Product Photography is a scene template built on dark water, florals and reflections; it creates atmosphere, so add the copy zone and keep water action away from it. Use the first for performance ads, the second for a premium campaign or brand story.",
           "zh": "前者一开始就锁定商品比例并留文案区；后者用深色水面与花卉造氛围，需自行补留白。"
         }
       }
@@ -3684,7 +3619,7 @@ export const moreGuides = [
           },
           {
             "en": "Use original, non-celebrity subjects. Do not prompt for a public figure or a lookalike, and do not blend your reference with a celebrity's features. “Silicon Valley Style” describes a clean contemporary business look, not a licence to imitate a specific executive or campaign. For a fictional subject, write age range, hair, build, wardrobe and expression instead of naming anyone; for a real subject without a usable photo, generate a neutral reference, get approval and use it as the anchor.",
-            "zh": "只做原创非名人：不写公众人物或明星相似脸；“硅谷风格”指商务审美，不是模仿某位高管；虚构主体用年龄、发型、着装描述。"
+            "zh": "只做原创非名人：不写公众人物或明星相似脸；“硅谷风格”指商务审美，不是模仿高管；虚构主体用年龄、发型、着装描述。"
           },
           {
             "en": "Reference quality matters as much as the prompt. Choose a recent, sharp, front-facing photo with even light, visible eyes and hair away from the face; avoid heavy filters, sunglasses, hats and wide-angle selfies. Tell the model to preserve facial structure, identity and key features, and to keep the subject's age and features as they are rather than beautifying toward a generic ideal.",
@@ -3747,7 +3682,7 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "AI retouching causes most headshot rejections. Keep the skin real: pores, fine lines, a mole or scar in its usual place and natural under-eye shadows are features, not errors. Remove a temporary blemish or stray hair if the subject asks, balance colour and exposure, and tidy the background. Do not slim the jaw, enlarge the eyes, change the nose, lighten the skin, erase permanent marks or make the subject look ten years younger. Those changes create a likeness problem even when the image looks polished, and they can mislead on a professional page. The subject should approve the final frame, and uses alongside claims about their expertise must be truthful.",
+            "en": "AI retouching causes most headshot rejections. Keep the skin real: pores, fine lines, a mole or scar in its usual place and natural under-eye shadows are features, not errors. Remove a temporary blemish or stray hair if the subject asks, balance colour and exposure, and tidy the background. Do not slim the jaw, enlarge the eyes, change the nose, lighten the skin, erase permanent marks or make the subject look ten years younger. Those changes create a likeness problem even when the image looks polished, and they can mislead on a professional page. The subject should approve the final frame, and any use alongside claims about their expertise must be truthful.",
             "zh": "AI 修图是退稿主因。保留毛孔、细纹、痣疤与眼袋；可调色、去临时痘印；不要瘦脸、大眼、美白、去永久印记或年轻十岁。成片本人确认。"
           }
         ],
@@ -3786,7 +3721,7 @@ export const moreGuides = [
           },
           {
             "en": "The other two linked prompts are companions for the brand set, not headshot templates. Negative-Space Product Ad (1797224402442) supplies a product or service hero with a clean area for a headline; pair it with the portrait, share one accent colour, backdrop value and type style, and the landing page, pitch deck or press kit holds together. Luxury Product Photography (26) supplies a premium scene for a launch or gifting campaign. Do not swap the face into a product scene or imply an endorsement that does not exist; keep the portrait and product image as separate, accurately credited assets.",
-            "zh": "另两个关联提示词是品牌套图配套：“负空间产品广告”做带文案区的主视觉，“奢华产品摄影”做高端发布氛围；不把脸换进产品场景。"
+            "zh": "另两个关联提示词是品牌套图配套：“负空间产品广告”做带文案区的主视觉，“奢华产品摄影”做高端发布氛围；不把脸换进产品。"
           }
         ],
         "bullets": [
@@ -3837,7 +3772,7 @@ export const moreGuides = [
         },
         "a": {
           "en": "Cleanup is fine: colour balance, exposure, stray hairs, a temporary blemish if the subject agrees, and background tidying. Reconstruction is not: changing the jaw, nose, eyes, skin tone, age or permanent marks, or erasing under-eye shadows. The subject should approve the final image and know how it will be used. For regulated contexts, check your organisation's disclosure rules.",
-          "zh": "可调色、曝光、碎发、经同意的临时痘印与背景；不要改下颌、鼻子、肤色、年龄或永久印记。成片由本人确认。"
+          "zh": "可调色、曝光、碎发、经同意的临时痘印与背景；不要改下颌、鼻子、肤色或年龄。成片由本人确认。"
         }
       },
       {
@@ -3847,7 +3782,7 @@ export const moreGuides = [
         },
         "a": {
           "en": "No. A team page should show real, consenting people or clearly labelled illustrative imagery; do not present generated faces as employees or clients. Do not prompt for celebrities, public figures or a lookalike, and do not use the templates to imply an endorsement. The linked product prompts are companions for brand visuals, not a route to placing a face on products the person has not endorsed.",
-          "zh": "不能。团队页用真实且同意的人，或明确标注的示意形象；不生成名人或相似脸；关联产品提示词不是把脸贴到未代言产品上的工具。"
+          "zh": "不能。团队页用真实且同意的人，或明确标注的示意形象；不生成名人或相似脸；关联产品提示词不能把脸贴到未代言产品上。"
         }
       }
     ],
@@ -3930,8 +3865,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Start with the teaching job, not the texture. A lesson hook needs a frame that raises one question; a concept board needs one relationship, such as cause and effect or a three-step process; a workshop recap needs two or three takeaways; a launch storyboard needs a frame that shows a problem and a result. Pick the format from where it will appear: 4:3 for a classroom slide or handout, 16:9 for a video thumbnail or explainer frame, 1:1 for a social card. Then choose the board. Green chalkboard signals classroom, humanities and craft; glass whiteboard signals a meeting room, tech, strategy and process. The medium is part of the message, so do not mix the two in one series unless the story moves between settings.",
-            "zh": "先定任务：导入抛问题，概念图讲一个关系，复盘留两三个要点。课件用 4:3，视频用 16:9；绿黑板偏课堂人文，玻璃白板偏科技流程。"
+            "en": "Start with the teaching job, not the texture. A lesson hook needs a frame that raises one question; a concept board needs one relationship, such as cause and effect or a three-step process; a workshop recap needs two or three takeaways. Pick the format from where it will appear: 4:3 for a classroom slide or handout, 16:9 for a video thumbnail or explainer frame, 1:1 for a social card. Then choose the board. Green chalkboard signals classroom, humanities and craft; glass whiteboard signals a meeting room, tech, strategy and process. The medium is part of the message; do not mix the two in one series unless the story moves between settings.",
+            "zh": "先定任务：导入抛问题，概念图讲一个关系，复盘留要点。课件用 4:3，视频用 16:9；绿黑板偏课堂人文，玻璃白板偏科技流程。"
           }
         ],
         "bullets": []
@@ -3943,13 +3878,13 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A board prompt has six blocks: board and format; content and layout; medium texture; environment and scale; text and labels; capture. Content and layout state the one idea, the number of elements and where they sit — for example, one character on the left pointing at a three-box diagram on the right. Medium texture describes how the drawing sits on the surface: dusty matte chalk, visible hatching, smudged areas blended by hand; or slightly faded green marker, dry-erase sheen, ghost marks and glass reflections. Environment and scale give the board a room, such as a teacher's desk with coloured chalk. Text and labels are a constraint, not an afterthought. Capture fixes camera angle, lens and light so reflections stay off the content.",
-            "zh": "六段：板与画幅、内容布局、材质痕迹、环境比例、文字标签、拍摄。只写一个概念与位置；材质写粉笔灰、排线、晕染，或褪色马克笔与反光。"
+            "en": "A board prompt has six blocks: board and format; content and layout; medium texture; environment and scale; text and labels; capture. Content and layout state the one idea, the number of elements and where they sit — for example, one character on the left pointing at a three-box diagram on the right. Medium texture describes the surface marks: dusty matte chalk, visible hatching, smudged areas blended by hand; or slightly faded green marker, dry-erase sheen, ghost marks and glass reflections. Environment and scale give the board a room, such as a teacher's desk. Text and labels are a constraint, not an afterthought. Capture fixes camera angle, lens and light so reflections stay off the content.",
+            "zh": "六段：板与画幅、内容布局、材质痕迹、环境比例、文字标签、拍摄。只写一个概念与位置；材质写粉笔灰、排线或褪色马克笔与反光。"
           }
         ],
         "bullets": [
           {
-            "en": "Do not ask for a paragraph of notes: models treat lettering as texture and garble long strings.",
+            "en": "Do not ask for a paragraph of notes: long strings are where lettering breaks first.",
             "zh": "别要求整段笔记，长句会变乱码。"
           },
           {
@@ -3969,12 +3904,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Chalkboard Anime Art Documentation (19) is a JSON-style prompt whose structure is useful even as prose. Its frame block sets 4:3, a centred medium shot on the blackboard mural, the teacher's desk in the foreground for scale and the artwork dominating the background. The subject block asks for a large, intricate chalk drawing of one character on a standard green classroom blackboard, with dusty matte texture, visible hatching, smudged areas and vertical Japanese text to the right. The environment block adds a Japanese classroom and a wooden desk with coloured chalk.",
+            "en": "Chalkboard Anime Art Documentation (19) is a JSON-style prompt whose structure is useful even as prose. Its frame block sets 4:3, a centred medium shot on the blackboard mural, the teacher's desk in the foreground for scale and the artwork dominating the background. The subject block asks for a large chalk drawing of one character on a green classroom blackboard, with dusty matte texture, visible hatching, smudged areas and vertical Japanese text to the right. The environment block adds a Japanese classroom and a wooden desk with coloured chalk.",
             "zh": "该 JSON 结构可用：4:3、居中黑板、前景讲台给比例；主体是绿黑板上的单个人物粉笔画，带粉笔灰、排线与擦痕。"
           },
           {
-            "en": "For an explainer, adapt the content rather than the mood. Replace [CHARACTER NAME] with an original character description — a guide, student or mascot you have designed — not a franchise character or a real person. The board should carry one concept: a simple diagram, three labelled steps or an equation, with the character presenting it. The [TEXT] placeholder is fragile: vertical Japanese text is a difficult ask and often renders malformed, so for an English-speaking audience ask for a short horizontal title or leave that side blank for typesetting. Keep the classroom for a school context; strip it for a corporate series.",
-            "zh": "用于讲解时换成原创引导者，不写现有 IP 或真人；一块板只讲一个概念。竖排日文常画坏，英文受众改短横排标题或留白；企业培训可去掉教室。"
+            "en": "For an explainer, adapt the content rather than the mood. Replace [CHARACTER NAME] with an original character description — a guide, student or mascot you have designed — not a franchise character or a real person. The board should carry one concept: a simple diagram, three labelled steps or an equation. The [TEXT] placeholder is fragile: vertical Japanese text is a difficult ask and often renders malformed, so for English projects ask for a short horizontal title or leave that side blank for typesetting. Keep the classroom for school contexts; strip it for corporate series.",
+            "zh": "用于讲解时换成原创引导者，不写现有 IP 或真人；一块板只讲一个概念。竖排日文易坏，英文受众改短横排标题或留白。"
           }
         ],
         "bullets": []
@@ -3986,12 +3921,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Whiteboard Marker Art (34) is a one-line seed: a photo of [SUBJECT] drawn on a glass whiteboard in a slightly faded green marker. The medium is specific, but a short prompt leaves too many decisions open. Expand it into six blocks. Choose one subject a marker can draw simply: a three-step process, a two-column comparison, a timeline or a simple architecture. Name the marker palette — mostly faded green with one accent colour — and describe dry-erase marks, ghosting and a marker tray. Put the board in a room with a table reflected softly at the edge, not across the diagram. Ask for a straight-on camera, 16:9 framing, even daylight and reflections kept out of the centre.",
-            "zh": "原提示只有一句：用略褪色的绿马克笔在玻璃白板上画 [SUBJECT]。扩展时选单一主题，定褪色绿加一点缀色，写擦痕与笔槽，16:9 平视。"
+            "en": "Whiteboard Marker Art (34) is a one-line seed: a photograph of [SUBJECT] hand-drawn on a glass whiteboard with a slightly faded green marker. The medium is specific, but the prompt leaves too many decisions open. Expand it into six blocks. Choose one subject a marker can draw simply: a three-step process, a two-column comparison, a timeline or a simple architecture. Name the marker palette — mostly faded green with one accent colour — and describe dry-erase marks, ghosting and a marker tray. Put a table reflected softly at the edge of the room, not across the diagram. Ask for a straight-on camera, 16:9 framing and reflections kept out of the centre.",
+            "zh": "原提示只一句：用略褪色的绿马克笔在玻璃白板上画 [SUBJECT]。扩展时选单一主题，加点缀色，写擦痕与笔槽，16:9 平视。"
           },
           {
-            "en": "Dry-erase diagrams fail in two predictable ways. First, precise topology: boxes, arrows and connections drift past four or five nodes. Second, reflection: a large bright window can wash out the middle of the glass where the content sits. For a clean explainer, generate the board, room and a few shapes, then overlay the accurate diagram and labels in a design tool. If the diagram must be baked in, keep it to three nodes, name the connections and check every arrow. It is a good scene setter, not a diagram engine.",
-            "zh": "干擦图常败于节点一多连接就漂、大窗反光洗白中心；精确图示最好后期叠加，直接生成则控制三节点以内。"
+            "en": "Dry-erase diagrams fail in two predictable ways. Precise topology: boxes, arrows and connections drift past four or five nodes. Reflection: a bright window can wash out the middle of the glass where the content sits. For a clean explainer, generate the board, room and a few shapes, then overlay the accurate diagram and labels in a design tool. If the diagram must be baked in, keep it to three nodes, name the connections and check every arrow. It is a good scene setter, not a diagram engine.",
+            "zh": "干擦图常败于节点一多连接就漂、大窗反光洗白中心；精确图示后期叠加，直接生成则限三节点。"
           }
         ],
         "bullets": []
@@ -4003,12 +3938,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Hyperrealistic Anime Portrait in Spotlight (17) is not a board prompt. It is a dark, high-contrast portrait: a character against pure black, a narrow beam spotlight on the centre of the face, sharp edges and rapid falloff, long dark hair falling into shadow, one hand raised near the lips and a black knit sweater merging into darkness. Use it as key art — a cover, thumbnail or “meet your guide” card — not as the look of the classroom board. If your series has a recurring guide, design an original character first: age range, face shape, hair, one signature accessory and one wardrobe anchor. Do not use a franchise character, a real person's likeness or a named studio's style.",
-            "zh": "“聚光灯下的超写实动漫肖像”适合封面或角色介绍，不是黑板图。常驻角色先做原创设定：年龄、发型、配饰与服装锚点，不用现有 IP 或真人。"
+            "en": "Hyperrealistic Anime Portrait in Spotlight (17) is not a board prompt. It is a high-contrast key-art portrait: one figure isolated on black, a single tight spotlight on the face, deep shadow swallowing the hair and sweater. Use it as a cover, thumbnail or “meet your guide” card, not as the look of the classroom board. If your series has a recurring guide, design an original character first: age range, face shape, hair, one signature accessory and one wardrobe anchor. Do not borrow an existing franchise character, a real person's face or a named studio's look.",
+            "zh": "“聚光灯下的超写实动漫肖像”适合封面或角色介绍，不是黑板图；常驻角色先做原创设定：发型、配饰与服装锚点，不用现有 IP 或真人。"
           },
           {
-            "en": "Then translate the character into each medium instead of pasting key art everywhere. On the chalkboard, carry three or four anchors — hair silhouette, accessory, outfit and expression habit — and let chalk simplify the rest. Keep the dramatic spotlight out of the classroom unless the lesson opens with a dramatic beat; prompt 19's board is evenly lit. Across a series, hold board type, two or three colours, character anchors, label placement and any overlay typeface constant. Change one at a time so frames read as one course.",
-            "zh": "翻译到黑板保留三四个锚点，其余交给粉笔简化；课堂保持均匀光。全套固定板型、颜色、锚点与标签位置。"
+            "en": "Then translate the character into each medium instead of pasting key art everywhere. On the chalkboard, carry three or four anchors — hair silhouette, accessory, outfit and expression habit — and let chalk simplify the rest. Keep the dramatic spotlight out of the classroom; prompt 19's board is evenly lit. Across a series, hold board type, two or three colours, character anchors, label placement and any overlay typeface constant. Change one at a time so frames read as one course.",
+            "zh": "翻译到黑板保留三四个锚点，其余交给粉笔；课堂保持均匀光。全套固定板型、颜色与标签位置。"
           }
         ],
         "bullets": []
@@ -4020,51 +3955,63 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "Hand-Drawn Photo Annotations (1768754234466157) is a companion format, not a board prompt. It takes a real photograph and adds loose, colourful one-stroke outlines, arrows or dashed lines, short handwritten notes and a few small decorations — steam, stars, hearts, a simple face — leaving blank space so the scene breathes. The intended tone is casual daily sharing: notes describe a drink's temperature, a food's texture, the mood of a place, ending with a short summary. In a learning series it works as a field-notes card: a photo of the actual object, tool or workspace with two or three short observations.",
-            "zh": "“手绘照片标注指南”是配套形式：在真实照片上加彩色细线、箭头与短笔记，并留白；可做讲解系列的现场笔记卡，只写两三个观察。"
+            "en": "Hand-Drawn Photo Annotations (1768754234466157) is a companion format, not a board prompt. It takes a real photograph and adds loose, colourful one-stroke outlines, arrows or dashed lines, short handwritten notes and a few small decorations — steam, stars, hearts, a simple face — leaving blank space so the scene breathes. The tone is casual sharing: notes describe a drink's temperature, a food's texture or the mood of a place, ending with a short summary. In a learning series it works as a field-notes card: a photo of the actual object, tool or workspace with two or three short observations.",
+            "zh": "“手绘照片标注指南”是配套形式：在真实照片上加彩色细线、箭头与短笔记；可做讲解系列的现场笔记卡。"
           },
           {
             "en": "Two rules keep it useful. Keep notes short and specific; long sentences will not render cleanly in a handwritten style, so ask for blank bubbles if the wording must be exact. For an English audience, request English handwritten labels or leave them for overlays; the original prompt's Chinese handwriting style is a choice, not a requirement. Do not annotate photos of students or colleagues without consent, and keep annotations off the key evidence. Colour-code notes to match the board series so the recap belongs to the same lesson.",
-            "zh": "笔记要短，长句手写体易糊；文字要准就留空白气泡或后期叠字。不要标注未同意的学生照片，标注别压住关键证据。"
+            "zh": "笔记要短，长句手写体易糊；文字要准就留空白气泡或后期叠字。不要标注未同意的学生照片。"
           }
         ],
         "bullets": []
       },
       {
         "heading": {
-          "en": "Before and after, failure fixes and the checklist",
+          "en": "Before and after, common failures and the checklist",
           "zh": "前后对比、失败修复与检查清单"
         },
         "paragraphs": [
           {
-            "en": "Before: “chalkboard with an anime girl explaining photosynthesis, lots of notes, whiteboard, 8K, detailed, cinematic.” This mixes two media, gives the character no identity and asks for “lots of notes” that will almost certainly be garbled. Expect a generic anime face, a board that looks printed rather than chalked, cluttered handwriting and a diagram with no clear point.",
-            "zh": "改前：“黑板，动漫女孩讲光合作用，很多笔记，白板，8K。”混了材质，角色无身份，还要很多笔记，常得到乱码。"
+            "en": "Before: “chalkboard with an anime girl explaining photosynthesis, lots of notes, whiteboard, 8K, detailed, cinematic.” This mixes two media, gives the character no identity and asks for “lots of notes” that will be garbled. Expect a generic anime face, a printed-looking board, cluttered handwriting and a diagram with no point.",
+            "zh": "改前：“黑板，动漫女孩讲光合作用，很多笔记，白板，8K。”混了材质、角色无身份，常得到乱码。"
           },
           {
             "en": "After: “Documentary photograph of a green classroom chalkboard, 16:9, centred; on the left half, an original chalk drawing of a young guide with short curly hair and round glasses, pointing toward a simple three-box diagram on the right; three blank label boxes beneath; the right edge kept clean for a title overlay; dusty matte chalk, visible hatching and eraser smears; a wooden teacher's desk with coloured chalk in front; even classroom daylight, 50mm lens, no additional text or watermark.” The rewrite picks one board, one original character and one diagram, leaving exact words for later.",
-            "zh": "改后：绿色教室黑板 16:9，左半原创粉笔角色指向右侧三框图示，三个空白标签框，右缘留净；粉笔灰、排线、板擦痕，前景讲台，均匀日光，50mm，无额外文字。"
+            "zh": "改后：绿色教室黑板 16:9，左半原创粉笔角色指向三框图示，三个空白标签框，右缘留净；粉笔灰、排线、板擦痕，前景讲台，均匀日光，无额外文字。"
           }
         ],
         "bullets": [
           {
-            "en": "Garbled text: shorten labels, use blank boxes or overlay the words; do not regenerate.",
-            "zh": "文字乱码：缩标签、留空框或后期叠字。"
+            "en": "Fix garbled text: shorten labels, use blank boxes or overlay the words; do not regenerate.",
+            "zh": "修文字乱码：缩标签、留空框或后期叠字。"
           },
           {
-            "en": "Board looks digital: add chalk dust, hatching, smears and surface texture; remove “clean vector” language.",
-            "zh": "黑板像数字图：加粉笔灰、排线与擦痕。"
+            "en": "Fix a digital-looking board: add chalk dust, hatching, smears and surface texture; remove “clean vector” language.",
+            "zh": "修黑板太干净：加粉笔灰、排线与擦痕。"
           },
           {
-            "en": "Character drifts: repeat a short character block and an anchor image if the tool accepts one.",
-            "zh": "角色漂移：重复角色块，有图生图就加锚点图。"
+            "en": "Fix character drift: repeat a short character block and an anchor image if the tool accepts one.",
+            "zh": "修角色漂移：重复角色块，有图生图加锚点。"
           },
           {
-            "en": "Diagram is wrong or hidden by reflection: cut to three nodes, move the reflection or composite the diagram.",
-            "zh": "图示错或被反光挡：减到三节点或后期合成。"
+            "en": "Fix a wrong diagram or hidden reflection: cut to three nodes, move the reflection or composite the diagram.",
+            "zh": "修图示错或被反光挡：减到三节点或后期合成。"
           },
           {
-            "en": "Series looks inconsistent: fix board type, palette, character anchors and label position; check thumbnails.",
-            "zh": "系列不统一：固定板型、配色、锚点与标签位。"
+            "en": "Check the idea: one concept, one board and at most three short labels.",
+            "zh": "查概念：一块板、一个概念、最多三个短标签。"
+          },
+          {
+            "en": "Check the medium: chalk dust, hatching and smears, or faded marker with reflections kept off the content.",
+            "zh": "查材质：粉笔灰与擦痕，或褪色马克笔加受控反光。"
+          },
+          {
+            "en": "Check the character: original design, consistent anchors, no franchise character or real person.",
+            "zh": "查角色：原创、锚点一致，无现有 IP 或真人。"
+          },
+          {
+            "en": "Check text and audience: readable words are typeset and proofread, or the space is deliberately blank; board type and language fit the lesson.",
+            "zh": "查文字与受众：可读字已校对，板型与语言合场景。"
           }
         ]
       }
@@ -4076,7 +4023,7 @@ export const moreGuides = [
           "zh": "能让模型写完整课堂笔记吗？"
         },
         "a": {
-          "en": "No. Image models render lettering as visual texture, and long or small strings break; chalk and handwriting make it harder. Keep on-board words to one to four short words per label, use a flat, high-contrast area and set the real copy in a design tool afterwards. Diagrams with precise labels and arrows are cleaner when composited over a blank board.",
+          "en": "No. Image models render lettering as visual texture, and long or small strings break; chalk and handwriting make it harder. Keep on-board words to one to four short words per label, use a flat, high-contrast area and set the real copy in a design tool afterwards. Diagrams with precise labels are cleaner when composited over a blank board.",
           "zh": "不能。长句和小字会变乱码，粉笔手写更难；标签控制在一到四词，精确文字后期排。"
         }
       },
@@ -4086,8 +4033,8 @@ export const moreGuides = [
           "zh": "能用知名动漫角色上黑板吗？"
         },
         "a": {
-          "en": "Use an original character instead. Do not name a franchise character, a real person or a living artist's style; describe the visual traits you want and design your own guide. If you hold a licence, follow its terms and the generator's policies. Original characters also keep a series consistent.",
-          "zh": "用原创角色。不要写现有作品角色、真人或在世画家风格；有授权则遵守条款与平台规则。"
+          "en": "Use an original character instead. Do not name a franchise character, a real person or a living artist's style; describe the visual traits you want and design your own guide. If you hold a licence, follow its terms. Original characters also keep a series consistent.",
+          "zh": "用原创角色。不写现有作品角色、真人或在世画家风格；有授权则按条款与平台规则。"
         }
       },
       {
@@ -4106,7 +4053,7 @@ export const moreGuides = [
           "zh": "为什么链接了聚光灯动漫肖像？"
         },
         "a": {
-          "en": "Hyperrealistic Anime Portrait in Spotlight (17) is a key-art companion, not a board template. Use it for a cover, thumbnail or character introduction, then carry a few character anchors into the chalkboard prompt. Keep the dramatic spotlight on the key art rather than the classroom.",
+          "en": "Hyperrealistic Anime Portrait in Spotlight (17) is a key-art companion, not a board template. Use it for a cover, thumbnail or character introduction, then carry a few character anchors into the chalkboard prompt. Keep the dramatic spotlight on the key art, not the classroom.",
           "zh": "它是角色主视觉配套，不是黑板模板：做封面或角色介绍，再把发型、配饰等锚点带进黑板版。"
         }
       }
@@ -4165,7 +4112,7 @@ export const moreGuides = [
       },
       {
         "en": "This guide builds that workflow around four linked prompts: a spotlight key-art portrait, a chalkboard documentation piece, a 15-second ink-wash duel and a cyberpunk night cityscape. They are different deliverables: key art sets the character, an in-world artifact tests the medium, the city sets the world and the duel turns style into a shot list. Every stage assumes original characters and treats text as a compositing job.",
-        "zh": "四个关联提示词搭成流水线：主视觉、黑板记录、水墨对决与赛博夜景；角色必须原创，文字交给后期。"
+        "zh": "四个关联提示词搭成流水线：主视觉、黑板记录、水墨对决与赛博夜景；角色必须原创。"
       }
     ],
     "takeaways": [
@@ -4191,7 +4138,7 @@ export const moreGuides = [
         "paragraphs": [
           {
             "en": "Start by listing the assets the project needs. A teaser might need key art, an environment plate, one artifact and three shots; an article might need only the first two. Set format per asset: 4:5 or 1:1 for key art, 16:9 or 9:16 for environments, 4:3 or 3:2 for artifacts, 16:9 for animation. Then write a style kit in four to six lines: rendering blend, line weight, palette and accent, background detail level, and era or genre. Treat it as a constraint, not a mood board. Originality belongs here too: design an original character and world, and do not ask for a franchise character, a real person's likeness or a named studio's style. A clear kit makes the stages look related without making them the same picture.",
-            "zh": "先列素材：主视觉 4:5，环境 16:9，线索物 4:3。再写风格包：渲染、配色、线宽与背景细节；角色与世界必须原创，不写现有 IP。"
+            "zh": "先列素材：主视觉 4:5，环境 16:9，线索物 4:3。再写风格包：渲染、配色、线宽与细节；角色与世界必须原创。"
           }
         ],
         "bullets": []
@@ -4203,8 +4150,8 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "A single-frame anime illustration prompt stacks seven parts in order: character, action and pose, wardrobe and props, rendering style, light and atmosphere, camera and framing, environment. The character block is reusable: age range, face shape, hair, eye style, one signature accessory and one wardrobe anchor. Rendering is where most prompts go wrong: “anime style” alone is too broad, so name the finish — cel-shaded with clean line art, painterly brushwork, realistic-anime blending, or high-contrast ink-wash. Light and atmosphere do more than quality words: name the key source, direction, falloff and palette. Camera states shot size, angle, lens and depth of field. Close with a short negative list: extra fingers, merged hands, twisted weapons, text.",
-            "zh": "单帧七层：角色、动作、服装、渲染、光线、镜头、环境。角色块跨素材复用；渲染写明赛璐璐、厚涂、写实混合或水墨；结尾排除多余手指与文字。"
+            "en": "A single-frame anime illustration prompt stacks seven parts in order: character, action and pose, wardrobe and props, rendering style, light and atmosphere, camera and framing, environment. The character block is reusable: age range, face shape, hair, eye style, one signature accessory and one wardrobe anchor. Rendering is where most prompts go wrong: “anime style” alone is too broad, so name the finish — cel-shaded with clean line art, painterly brushwork, realistic-anime blending, or high-contrast ink-wash. Light and atmosphere do more for coherence than quality words: name the key source, direction, falloff and palette. Camera states shot size, angle, lens and depth of field. Close with a short negative list: extra fingers, merged hands, twisted weapons, text.",
+            "zh": "单帧七层：角色、动作、服装、渲染、光线、镜头、环境。角色块跨素材复用；渲染写明赛璐璐、厚涂、写实混合或水墨；排除多余手指与文字。"
           }
         ],
         "bullets": [
@@ -4218,7 +4165,7 @@ export const moreGuides = [
           },
           {
             "en": "Reference weight: high when matching the anchor, lower when the scene needs room.",
-            "zh": "参考权重：贴锚点调高，场景留白时调低。"
+            "zh": "参考权重：贴锚点调高，留白时调低。"
           },
           {
             "en": "Seed: fix it with the character block while testing light and camera variations.",
@@ -4238,7 +4185,7 @@ export const moreGuides = [
           },
           {
             "en": "Use it as key art and the series anchor, not the template for every scene. Replace the sample traits with your original character's hair, build, outfit and accessory, keep the light logic, and keep the frame text-free. Generate a second, evenly lit neutral portrait from the same character block if later stages need a clearer reference; the spotlight hides too much. Do not add a real person's likeness or a franchise character, and keep the pose and costume appropriate for the audience.",
-            "zh": "适合封面与系列锚点，不是所有场景模板；换成原创角色特征，不加文字；需清晰参考时另出均匀光中性肖像，不加真人相似脸或现有 IP。"
+            "zh": "适合封面与系列锚点，不是所有场景模板；换成原创角色特征，不加文字；需清晰参考时另出均匀光中性肖像，不加真人或现有 IP。"
           }
         ],
         "bullets": []
@@ -4250,12 +4197,12 @@ export const moreGuides = [
         },
         "paragraphs": [
           {
-            "en": "The chalkboard piece is a deliberate style test: an original character rendered as a large chalk mural on a green classroom blackboard and photographed as a documentary image. Prompt 19 uses a JSON structure with intent, frame, subject and environment: 4:3, a centred medium shot, the teacher's desk in the foreground for scale, one character dominating the board, dusty matte chalk, visible hatching and hand-blended smudges, and a wooden desk with chalk. It translates a character into a new medium rather than inventing a new character.",
-            "zh": "黑板图是风格测试：原创角色被画成绿色教室黑板上的粉笔画，再以纪实照片呈现；模板写清 4:3、居中中景、前景讲台给比例与粉笔灰排线。"
+            "en": "The chalkboard piece is a deliberate style test: an original character rendered as a large chalk mural on a green classroom blackboard and photographed as a documentary image. Prompt 19 uses a JSON structure with intent, frame, subject and environment: 4:3, a centred medium shot, a teacher's desk anchoring the foreground scale, one character dominating the board, dusty matte chalk, visible hatching and hand-blended smudges, and a wooden desk with chalk. It translates a character into a new medium rather than inventing a new character.",
+            "zh": "黑板图是风格测试：原创角色被画成绿色教室黑板上的粉笔画，再以纪实照片呈现；模板写清 4:3、居中中景与粉笔灰排线。"
           },
           {
-            "en": "Use it for an in-world artifact — a classroom story beat, a memory, a promotional insert — and change the medium cues, not the character anchors. Board writing is high-risk: vertical Japanese text is especially prone to malformed glyphs. For an English project, ask for a short horizontal title, or leave the area blank and set the words in a design tool. Do not write a known anime title or a real school's name on the board.",
-            "zh": "它适合做故事线索物：换材质不换角色锚点。板书文字风险高，竖排日文尤易坏；改短横排标题或留白后期排，不写现有作品名。"
+            "en": "Use it for an in-world artifact — a classroom story beat, a memory, a promotional insert — and change the medium cues, not the character anchors. Board writing is high-risk: vertical Japanese text is especially prone to malformed glyphs. For an English project, request a short horizontal line of title text, or leave that corner blank and set it later. Do not write a known anime title or a real school's name on the board.",
+            "zh": "它适合做故事线索物：换材质不换角色锚点。板书文字风险高，竖排日文易坏；改短横排标题或留白，不写现有作品名。"
           }
         ],
         "bullets": []
@@ -4289,23 +4236,23 @@ export const moreGuides = [
           },
           {
             "en": "Keep the city original: no recognisable franchise landmarks, real brand billboards or existing film compositions; ask for generic towers, wet asphalt and neon rather than a known skyline. Treat signage as a compositing problem: neon signs are the most likely place for garbled text, so ask for “no readable signage” or blank light panels and add signs later. For a vertical cover, re-stage the low-angle view for 9:16 instead of cropping the 16:9 plate; foreground bokeh and skyline will not survive.",
-            "zh": "城市要原创，不画可辨地标或真实品牌；霓虹招牌易乱码，要求无可读文字，后期加字。竖版按 9:16 重新构图。"
+            "zh": "城市要原创，不画可辨地标或真实品牌；霓虹招牌易乱码，要求无可读文字，后期加字。竖版重构图。"
           }
         ],
         "bullets": []
       },
       {
         "heading": {
-          "en": "Before and after, failure fixes and the checklist",
+          "en": "Before and after, failure modes, fixes and the checklist",
           "zh": "前后对比、失败修复与检查清单"
         },
         "paragraphs": [
           {
-            "en": "Before: “anime girl, cyberpunk city, wuxia duel, ink wash, masterpiece, best quality, 4K, detailed, dramatic.” This is four assets and three styles in one prompt. Expect an inconsistent character, generic concept-art city, a blend that is neither anime nor ink-wash, and failed hands or weapons. Quality tokens do not repair a missing brief.",
-            "zh": "改前：“动漫女孩，赛博城市，武侠对决，水墨，杰作，最高质量，4K。”四个素材、三种风格挤在一起，角色不统一、风格混杂。"
+            "en": "Before: “anime girl, cyberpunk city, wuxia duel, ink wash, masterpiece, best quality, 4K, dramatic.” This is four assets and three styles in one prompt. Expect an inconsistent character, generic concept-art city, a blend that is neither anime nor ink-wash, and failed hands or weapons. Quality tokens do not repair a missing brief.",
+            "zh": "改前：“动漫女孩，赛博城市，武侠对决，水墨，4K。”四个素材、三种风格挤在一起，角色不统一。"
           },
           {
-            "en": "After: pick one asset. For key art: “Hyperrealistic anime key visual of an original character, a young woman with a short black bob, one silver ear cuff and a charcoal technical jacket, standing against a pure black background. A narrow beam spotlight illuminates only the centre of her face; sharp light edges and rapid falloff; the ends of her hair fade into shadow. Direct gaze, calm expression, one hand resting at her collar, a black knit sweater merging into darkness. Dark, moody, high contrast within the lit area, 4:5, no text, no watermark.” That brief names character, light, crop and exclusions, so the model spends its effort on rendering, not guessing.",
+            "en": "After: pick one asset. For key art: “Hyperrealistic anime key visual of an original character, a young woman with a short black bob, one silver ear cuff and a charcoal technical jacket, standing against a pure black background. A narrow beam spotlight illuminates only the centre of her face; sharp light edges and rapid falloff; the ends of her hair fade into shadow. Direct gaze, calm expression, one hand resting at her collar, a black knit sweater merging into darkness. Dark, moody, high contrast within the lit area, 4:5, no text, no watermark.” The brief names character, light, crop and exclusions, so the model renders instead of guessing.",
             "zh": "改后：一次一个素材。主视觉写清原创角色（短黑发、银耳骨夹、炭灰外套、纯黑背景）、窄光束只照脸部、发梢入影、直视镜头、4:5、无文字。"
           }
         ],
@@ -4332,7 +4279,7 @@ export const moreGuides = [
           },
           {
             "en": "Check originals: original characters and world; no celebrity likeness, franchise character, named studio or living artist style.",
-            "zh": "查原创：原创角色与世界，无名人、现有 IP 或画家风格。"
+            "zh": "查原创：原创角色与世界，无名人或现有 IP。"
           },
           {
             "en": "Check style kit: palette, rendering blend, line and detail level match across all four assets.",
@@ -4366,7 +4313,7 @@ export const moreGuides = [
           "zh": "能生成知名角色或模仿名工作室吗？"
         },
         "a": {
-          "en": "Use original characters and worlds. Do not name a franchise character, a real person or a living artist or studio's style, and do not prompt for a lookalike; describe the visual properties you want — line weight, palette, era, rendering — and design your own. If you hold a licence, follow its terms. Original work also keeps a series coherent.",
+          "en": "Use original characters and worlds. A known franchise character, a real person's face or a living artist's style is not a prompt ingredient; build the look from visual properties — line weight, palette, era, finishing — and your own design. If you hold a licence, follow its terms. Original work also keeps a series coherent.",
           "zh": "用原创角色与世界；不写现有作品、真人或工作室风格，也不做相似脸。"
         }
       },
@@ -4376,8 +4323,8 @@ export const moreGuides = [
           "zh": "为什么链接赛博城市？"
         },
         "a": {
-          "en": "It supplies the environment plate for a city arc: perspective, neon palette and wet reflections. It is not character art and not an anime-specific template, so bridge it to your style kit through shared accent colour and light direction. Keep the city original, avoid recognisable landmarks and brand billboards, and composite readable signage afterwards.",
-          "zh": "它提供城市篇章的环境底板：透视、霓虹配色与雨后反光；用共用点缀色与光向接入，保持原创。"
+          "en": "It supplies the environment plate for a city arc: perspective, neon palette and wet reflections. It is not character art or an anime template, so bridge it to your style kit through shared accent colour and light direction. Keep the city original, avoid recognisable landmarks and brand billboards, and composite readable signage afterwards.",
+          "zh": "它提供城市篇章的环境底板：透视、霓虹配色与雨后反光；用共用点缀色与光向接入。"
         }
       },
       {
@@ -4386,8 +4333,8 @@ export const moreGuides = [
           "zh": "画面能出现可读文字吗？"
         },
         "a": {
-          "en": "Avoid relying on it. Models treat lettering as texture, and signs, boards and speech bubbles on detailed backgrounds are among the least reliable places. Keep text out, use short words on flat, high-contrast surfaces, or leave the area blank and typeset it in a design tool. It matters most for neon signs and board notes.",
-          "zh": "别依赖。模型把字当纹理，招牌与板书最不可靠；留空、只写短词或后期排字。"
+          "en": "Avoid relying on it. Models treat lettering as texture, and signs, boards and speech bubbles on detailed backgrounds are among the least reliable places. Keep text out, use short words on flat, high-contrast surfaces, or leave the area blank and typeset it in a design tool.",
+          "zh": "别依赖。模型把字当纹理，招牌与板书最不可靠；留空、写短词或后期排字。"
         }
       }
     ],
@@ -4418,6 +4365,1303 @@ export const moreGuides = [
         "title": {
           "en": "Cyberpunk Night Cityscape",
           "zh": "赛博朋克夜景城市景观"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "cinematic-storyboard-grid-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=PHOTOGRAPHY",
+    "collectionSlug": "video-prompts",
+    "title": {
+      "en": "Cinematic storyboard grid prompts: narrative panels, scale tricks and title frames",
+      "zh": "电影感分镜网格提示词：叙事画格、比例魔术与片名帧"
+    },
+    "description": {
+      "en": "A practical prompt workflow for cinematic storyboard stills — five-panel memory grids, forced-perspective covers, candid vertical snapshots, miniature dioramas and explainer inserts — with layout rules, tuning ranges, failure fixes and a pre-production checklist.",
+      "zh": "分镜提示词流程：五格记忆、强制透视、竖版抓拍、微缩场景与解释插图，附参数与检查清单。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A storyboard is not a folder of pretty pictures. It is a sequence of frames with jobs: establish the world, hold a face, show a gesture, reveal scale, land a title. Image models can render a mood; they need help with sequence. Decide each panel’s job first, then describe the frame the way a camera operator would follow it.",
+        "zh": "分镜不是美图合集，而是各有任务的画面：交代环境、给表情、显比例、落片名。先定任务再写提示词。"
+      },
+      {
+        "en": "This guide treats the five linked prompts as a storyboard kit: a five-panel narrative grid for the sequence, a forced-perspective composite and a pop-up book diorama for scale and title moments, a candid vertical for short-form covers, and a food-breakdown insert for explainer beats. The focus is still frames, not shot timing or camera moves, which belong to video prompts.",
+        "zh": "五个提示词组成分镜工具：五格叙事、强制透视、立体书、竖版抓拍、食物拆解；只做静帧，不涉及时长与运镜。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Choose the format by its job: a five-panel grid for sequence, a single composite or diorama for a cover, a vertical candid for short-form, and a labelled insert for explanation.",
+        "zh": "按任务选格式：五格、封面合成或立体书、竖版抓拍、解释插图。"
+      },
+      {
+        "en": "Write a panel list with one line per frame — shot size, subject, action, focus — before adding mood words.",
+        "zh": "逐格写景别、主体、动作与焦点。"
+      },
+      {
+        "en": "Keep cast, light and palette fixed across panels; vary the framing, not the person or the place.",
+        "zh": "人物、光线与色调全组固定，只变景别。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Pick the frame’s job before the style",
+          "zh": "先定任务，再谈风格"
+        },
+        "paragraphs": [
+          {
+            "en": "The fastest way to make a storyboard prompt fail is to ask one image to be a sequence, a poster and an explainer at once. Each fails differently: a grid collapses into one scene, a forced-perspective composite becomes a blurry collage, a 9:16 snapshot loses the face, a diorama fills with props. Write the frame’s job in one sentence first: a five-panel memory of waiting; a cover that makes one person giant and another tiny; a title card built from a story world. That sentence decides the layout, and the layout decides the prompt.",
+            "zh": "一张图别同时当序列、海报和解释。用一句话定任务：等车记忆、巨人封面、片名卡或甜点拆解；任务决定布局与提示词。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The five-panel narrative grid",
+          "zh": "五格记忆叙事"
+        },
+        "paragraphs": [
+          {
+            "en": "Nostalgic Memory Narrative Grid (1768753953011829) is the sequence template: a five-image non-linear narrative grid at 16:9, built around a quiet moment that feels remembered rather than staged — a young man waiting at an abandoned bus stop near a dried riverbed at late blue hour. A five-item shot list drives the layout: fingers on a bench, a face half distorted in scratched metal, a medium shot from behind, a profile through tall grass, a wide static frame. One subject and scene block plus 40–58mm documentary framing, low contrast and organic grain make the panels feel like one memory.",
+            "zh": "1768753953011829：16:9 五格等车记忆，手指、反光里的脸、背后中景、草丛侧脸与远景，共用低反差颗粒。"
+          },
+          {
+            "en": "Adapt it by writing five shots around one place and one person. Keep the non-linear order: hands, reflections and back views avoid five near-identical faces. State the grid arrangement explicitly — five equal panels in a row, or 3+2 for larger cells. At 16:9 each cell is wide and shallow; 3:2 or 4:3 gives more height. If cells merge, generate the frames separately with the same subject and grade block, then compose.",
+            "zh": "五条镜头围绕同一地点与人物；明确横排五格或 3+2，粘连就分图拼版。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Grid prompt (1768753953011829): write the five shots as five short lines, not five paragraphs.",
+            "zh": "五格模板：五个镜头各写一行。"
+          },
+          {
+            "en": "Continuity anchors: same age range, clothing, bag, bench and time of day; the place should register before the face.",
+            "zh": "锚点：年龄、衣着、背包与时间一致。"
+          },
+          {
+            "en": "Layout rule: “exactly five equal panels, thin clean gutters, no captions, no watermark”; if cells still merge, compose separate frames.",
+            "zh": "版式：五格等分、细留白、无字幕。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Scale, miniature worlds and the cover frame",
+          "zh": "比例、微缩与封面帧"
+        },
+        "paragraphs": [
+          {
+            "en": "Forced perspective is the cover-frame trick. Surreal Forced Perspective Composite (1768753942769179) places an extreme close-up profile of a man on the right, his open palm cradling a tiny figure on the left, shot with an 85mm lens and shallow depth of field. It uses an uploaded face as reference and asks for both figures to stay fully visible. Treat that reference as a consent boundary: use your own face, a generated character or a person who has consented, never a celebrity or an unconsenting person. State scale with a physical anchor — a miniature figure on a palm, a 1:87 model — and specify the hand pose. If the hand or scale warps, generate the two plates on matched light and composite.",
+            "zh": "1768753942769179：巨人侧脸在右、掌心托小人在左，85mm 浅景深。人脸参考须授权，用掌心小人写清比例，手崩坏就分拍合成。"
+          },
+          {
+            "en": "Pop-Up Book Diorama (1768753834423213) is the title-card frame: a leather book lies open on a desk, its pages mutate into a biome, 3D block letters rise from the landscape, miniature models play out a threat and a hero, and a brass desk lamp throws warm light across the scene. Its example borrows an existing franchise; replace that with an original story, antagonist and vessel, and never prompt for existing film characters, actor likenesses or studio logos. Keep the title short, or ask for a blank landscape and add lettering in a design tool.",
+            "zh": "1768753834423213：旧书页化成地貌，微缩模型演威胁与主角。示例借现成 IP，请换原创故事与角色，不写影视角色或片厂标志，片名后期排版。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Forced-perspective cover (1768753942769179): anchor both figures, state the scale, and use a face reference only with consent.",
+            "zh": "强制透视：两人入画，写清比例，人脸需授权。"
+          },
+          {
+            "en": "Diorama title frame (1768753834423213): invent your own antagonist, vessel and title; skip the franchise example.",
+            "zh": "立体书：原创角色、载具与片名。"
+          },
+          {
+            "en": "If the hand or scale wobbles, generate separate plates on matched light and composite.",
+            "zh": "手或比例不稳：分拍再合成。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Candid verticals and the photo-dump look",
+          "zh": "竖版抓拍质感"
+        },
+        "paragraphs": [
+          {
+            "en": "Candid Night Snapshot in a Retro Cinema Lobby (1768753876419715) goes the other direction: a 9:16 vertical, deliberately imperfect snapshot. An adult laughs mid-bite with popcorn on a red velvet bench; a phone flash freezes the kernels while warm neon from the lobby lightboxes fills the background; high ISO, soft focus in the falling popcorn, noise in the shadows. The prompt works because it names the light as phone flash plus ambient neon and lists imperfections instead of asking for polish. Keep the subject an original adult, and describe posters as original abstract art: real film titles, logos and lookalike celebrities create IP and likeness problems.",
+            "zh": "1768753876419715：9:16 竖版抓拍，成年人吃爆米花，手机直闪凝固碎屑，背景暖色霓虹，高 ISO 与失焦噪点。主体与海报须原创，不用真实片名、标志或相似名人。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Thumbnail rule: keep the face in the upper-middle third and leave the bottom for platform UI; 9:16 is not a crop of 16:9.",
+            "zh": "缩略图：脸放中上部，底部留给界面。"
+          },
+          {
+            "en": "Original setting, posters and person: no real film titles, logos, celebrities or lookalikes.",
+            "zh": "不用真实片名、标志或相似名人。"
+          },
+          {
+            "en": "If the flash looks like studio light, ask for “direct on-camera phone flash, hard frontal light, high ISO noise” and remove softbox words.",
+            "zh": "闪光太假：改手机直闪与硬光。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The explainer insert",
+          "zh": "解释性插图"
+        },
+        "paragraphs": [
+          {
+            "en": "Hyper-Realistic Exploded Food Infographic (1768753810480226) is a structured insert, not a story beat. It sets global rules — 3:4, 8K, shallow depth of field, soft directional key plus rim, gold ingredient names, thin golden indicator lines — then separate modules: a floating stack of cake slices on pastel pink, or a rolled dessert in a warm kitchen. In a storyboard, use it once as the “what is it?” beat after an appetite frame: story frames answer how it feels, the insert answers what is inside. Generate only the module you need, keep labels to three to five short ingredient names, and reset the type in a design tool; small label text breaks first. Label only real ingredients; no health claims.",
+            "zh": "1768753810480226：3:4 食物拆解插图，分模块写蛋糕或卷饼；只在食欲镜头后放一次，标签三到五个短词，只标真实食材。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Use at 3:4 beside a hero dish; budget one insert per sequence.",
+            "zh": "3:4 使用，放在主菜镜头旁。"
+          },
+          {
+            "en": "Labels: three to five short ingredient names, typeset later; no invented ingredients or health claims.",
+            "zh": "标签三到五个短词，后期排版。"
+          },
+          {
+            "en": "Keep backgrounds within the film’s palette so the insert belongs to the same world.",
+            "zh": "背景色控制在整体色调内。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: from a mood sentence to a shot list",
+          "zh": "改写前后：从情绪到镜头"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “cinematic storyboard of a lonely guy at a bus stop at night, emotional, film still, 5 panels, 8k, masterpiece, best quality.” It names a mood and a count but leaves the model to invent every shot, light, layout and world, so expect five variations of one pose and no readable grid. After: “Five-panel non-linear storyboard grid, 16:9, a quiet memory of waiting. Subject: a man in his twenties in a plain grey hoodie and worn backpack. Scene: a cracked concrete bus shelter beside a dried riverbed at late blue hour. Panels: extreme close-up of fingers tapping the bench; face half distorted in scratched metal; medium shot from behind; profile through tall grass; wide static shot, figure small in frame. Light: fading daylight, cool desaturated blue, very low contrast. Camera: 40–58mm observational lens, selective focus, off-centre framing. Grade: washed-out indie film, organic grain. Layout: five equal panels in one row, thin clean gutters, no captions or watermark.” The first asks for a feeling; the second is a shot list a photographer could execute and check.",
+            "zh": "前句只写“孤独男子、夜公交站、电影感、五格、8K”，模型只能编造镜头与版式；后句逐格写清五类镜头，固定蓝调暮光、40–58mm 镜头、低反差颗粒与五格细留白。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Settings, failure modes and the pre-production checklist",
+          "zh": "参数、失败模式与检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Flags in the usage notes are Midjourney-style starting points. Use 16:9 for narrative grids and title cards, 2:3 or 3:4 for forced-perspective covers, 9:16 for vertical snapshots and 3:4 for inserts. Stylisation around 100–200 suits the restrained memory and candid frames; 500–750 gives the diorama and food insert more texture. “--style raw” helps realism, and “--no text” protects a clean grid. Other models expose ratio, reference strength or guidance; translate the intent rather than copying flags. Change one variable at a time: layout first, then cast, then light and grade.",
+            "zh": "参数：网格 16:9，强制透视 2:3 或 3:4，竖版 9:16，插图 3:4；风格化 100–200 适合记忆与抓拍，500–750 给立体书与食物插图更多质感。一次只改一个变量。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fix — panel count wrong or merged: repeat the count and arrangement, name clean gutters, keep panel descriptions similar; if it persists, compose individual frames.",
+            "zh": "失败—格数不对：重申数量与留白，或分图合成。"
+          },
+          {
+            "en": "Fix — the same face drifts: repeat concrete anchors and use a character reference; hide identity with hands, reflections and backs.",
+            "zh": "失败—人脸漂移：重复锚点，用局部与背影。"
+          },
+          {
+            "en": "Fix — glossy, posed result: add candid imperfections and phone-flash wording, remove “masterpiece, 8K, cinematic”, lower stylisation.",
+            "zh": "失败—画面太油：补瑕疵，删“杰作、8K”。"
+          },
+          {
+            "en": "Fix — garbled titles or unwanted logos: ask for no text and original art, replace the franchise example, typeset later.",
+            "zh": "失败—文字乱码：要求无文字与原创美术。"
+          },
+          {
+            "en": "Check — each panel has one shot size, one action and one job; anchors repeat; count, layout and ratio are written out.",
+            "zh": "检查—每格一景别一任务，锚点重复。"
+          },
+          {
+            "en": "Check — original characters and art, no real people without consent, no existing IP or brands; review at thumbnail size and log prompt, seed and frames.",
+            "zh": "检查—原创角色，真人授权，按缩略图验收。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Do these prompts make a video storyboard or a comic page?",
+          "zh": "这些提示词做的是视频分镜还是漫画页？"
+        },
+        "a": {
+          "en": "They produce still frames: a storyboard lookbook, animatic panels, comic-style pages or thumbnail candidates. They do not assign duration, camera moves or transitions; use them as visual references when you write a video timeline prompt.",
+          "zh": "产出静帧：气氛板、分镜画格、漫画页或封面；不指定时长与运镜。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep one character consistent across all five panels?",
+          "zh": "五格中如何保持同一角色？"
+        },
+        "a": {
+          "en": "Repeat a short, concrete subject block and use a character reference. Rely on hands, reflections, backs and silhouettes for two or three panels so the grid does not demand five identical faces; if consistency fails, generate frames separately and compose.",
+          "zh": "重复人设并加角色参考；两三格用手、反光、背影与剪影，减少正脸；仍不一致就分图拼版。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I build the diorama around a famous film or novel?",
+          "zh": "立体书场景能用著名电影或小说吗？"
+        },
+        "a": {
+          "en": "Not as written. The linked prompt samples an existing franchise; swap in an original story, antagonist, vessel and title. If you adapt a public-domain work, design the characters yourself rather than borrowing a film’s or game’s designs, and set titles in a design tool.",
+          "zh": "示例引用现成 IP，请换成原创故事、反派、载具与片名；改编公版作品也请自行设计角色。"
+        }
+      },
+      {
+        "q": {
+          "en": "Which prompts are best for a YouTube thumbnail?",
+          "zh": "做 YouTube 封面选哪个？"
+        },
+        "a": {
+          "en": "Start with the two prompts the library labels as thumbnails: the candid 9:16 lobby snapshot and the 16:9 pop-up book diorama. Check the channel’s crop and text safe zones, keep the subject large, and add the title in post; the image should work without invented badges or fake urgency.",
+          "zh": "优先用两条缩略图提示词：9:16 影院抓拍与 16:9 立体书；确认裁切与安全区，主体放大，标题后期加。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768753953011829",
+        "title": {
+          "en": "Nostalgic Memory Narrative Grid (Five-Panel Storyboard)",
+          "zh": "五格记忆叙事分镜"
+        }
+      },
+      {
+        "id": "1768753942769179",
+        "title": {
+          "en": "Surreal Forced-Perspective Composite",
+          "zh": "超现实强制透视合成"
+        }
+      },
+      {
+        "id": "1768753876419715",
+        "title": {
+          "en": "Candid Night Snapshot in a Retro Cinema Lobby",
+          "zh": "复古影院夜拍抓拍"
+        }
+      },
+      {
+        "id": "1768753834423213",
+        "title": {
+          "en": "Pop-Up Book Diorama Title Frame",
+          "zh": "立体书场景片名帧"
+        }
+      },
+      {
+        "id": "1768753810480226",
+        "title": {
+          "en": "Hyper-Realistic Exploded Food Infographic",
+          "zh": "超写实食物拆解信息图"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "luxury-product-editorial-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "collectionSlug": "marketing-prompts",
+    "title": {
+      "en": "Luxury product editorial prompts: key visuals, 1+2 grids and lookbook sets",
+      "zh": "奢华产品编辑大片提示词：主视觉、1+2 网格与画册组图"
+    },
+    "description": {
+      "en": "A layout-first prompt workflow for luxury product editorials — reference-led key visuals, a 1+2 magazine grid, a range grid and a multi-image lookbook — with material direction, copy space, tuning ranges and a brand-safety checklist.",
+      "zh": "奢华产品编辑提示词：参考图主视觉、1+2 网格、系列矩阵与多图画册，附参数与品牌安全检查。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Luxury product imagery is usually briefed as a mood: quiet, expensive, editorial. In practice it is a set of layout decisions: a key visual needs one product, one light logic and space for a headline; a 1+2 grid needs a clear hierarchy between a hero cell and two supporting cells; a lookbook needs the same product to stay recognisable across textures. Those decisions belong in the prompt before words like “premium”.",
+        "zh": "奢华感不是滤镜，而是布局：主视觉要焦点、光路与留白；1+2 网格要主次；画册要让同一产品可辨。"
+      },
+      {
+        "en": "This guide is for brand pages, campaign key visuals, lookbooks and magazine-style ads, not marketplace listings; if you need a compliant white-background main image, use a listing workflow. The four linked prompts cover a reference-led hero, an irregular watch editorial grid, a chocolate range grid and a multi-image artisan set; the notes explain how to keep the product truthful while pushing the art direction.",
+        "zh": "本文面向品牌页、画册与广告，不替代上架图；四个提示词覆盖主视觉、1+2 网格、系列矩阵与多图组照。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Editorial luxury is a layout problem first: one focal product, controlled negative space, and a clear hierarchy between hero and supporting cells.",
+        "zh": "编辑感来自布局与克制，不是金黑滤镜。"
+      },
+      {
+        "en": "Preserve product identity from a real reference before tuning material and light; do not let “luxury” drift the shape, label or colour.",
+        "zh": "先用参考锁住产品，再调材质与光。"
+      },
+      {
+        "en": "Generate text, logos and signatures separately; replace sample brands and invented signatures with your own artwork and typeset them in a design tool.",
+        "zh": "文字、标志与签名后期加，示例品牌替换。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Editorial is a layout decision, not a finish",
+          "zh": "编辑感先看布局"
+        },
+        "paragraphs": [
+          {
+            "en": "Editorial luxury is often confused with a finish: gold light, black marble, soft glow. Those are props, and they age quickly. A stronger brief starts from restraint: one product as the focal point, a neutral field, a single light logic that describes material, and a palette with one accent. The magazine back-cover test: if a headline and a logo were placed on the frame, would the composition still feel calm? If not, the prompt is a product photo, not an editorial layout.",
+            "zh": "奢华常被误当成金黑滤镜；更稳的起点是克制：一个焦点、中性留白、一种光路、一个点缀色。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Reference-led key visual: keep the product, upgrade the room",
+          "zh": "参考图主视觉"
+        },
+        "paragraphs": [
+          {
+            "en": "Luxury Minimalist Product Photography from a Reference Image (1768754003597312) is the most reliable starting point when the real product already exists. It asks the model to preserve the uploaded product’s overall silhouette, proportions and dominant colours, then upgrade texture and atmosphere into a restrained studio still life: 4:5 vertical, a large neutral field, at most one or two simple geometric supports, material emphasis on frosted glass, ceramic or polished metal, softbox light with a crisp rim, and a near-macro viewpoint. The usage notes suggest 4:5, low stylisation and a raw style, which suits fidelity work.",
+            "zh": "1768754003597312：参考图保住形状、比例与主色，升级为 4:5 极简静物；中性留白、几何支撑、柔光加轮廓光。"
+          },
+          {
+            "en": "Treat the reference as the source of truth. Use a photo you own or have permission to use, and check the output against it: silhouette, cap and label placement, colour under neutral light, and the details that make the product recognisable. Models still invent fine label text and reflections, so ask for a blank label where possible and composite your own artwork later. Change the room, the support and the light, not the product; if the shape drifts, adjust reference weight or stylisation.",
+            "zh": "参考图须自有或授权；核对轮廓、标签与颜色。小字反光易编造，标签留白后期合成；走形先调参考强度。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Reference: upload the real product and ask for preserved shape and colour.",
+            "zh": "先上传实物，声明保留形状。"
+          },
+          {
+            "en": "Space: choose where the headline lives and say that area stays empty.",
+            "zh": "指定标题留白区。"
+          },
+          {
+            "en": "Material: name the finish — frosted glass, matte glaze, brushed metal — not “luxury”.",
+            "zh": "写磨砂、哑光、拉丝，不写“奢华”。"
+          },
+          {
+            "en": "Text: prompt “no text, no logo, blank label”; typeset copy in post.",
+            "zh": "空白标签，文字后期加。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The 1+2 editorial grid",
+          "zh": "1+2 编辑网格"
+        },
+        "paragraphs": [
+          {
+            "en": "Luxury Watch Editorial Layout (1768754057764426) is a compact example of magazine-style hierarchy: a 1:1 irregular grid with a hero cell on the left taking roughly 60% of the width and a full product on a wrist, plus two supporting cells stacked on the right at about 20% each, one a wrist detail and one a back view. A warm cream base, soft beige gradients, swatches, typography and a signature sit around the grid; the camera notes specify a Hasselblad X2D with 85mm and 100mm macro looks and soft studio light. Its usage note suggests 1:1, low stylisation and a static direction.",
+            "zh": "1768754057764426：1+2 网格，左 60% 主格放腕表全身，右侧两个 20% 辅格放细节与背面；暖奶油底、柔光与色卡。"
+          },
+          {
+            "en": "Adapt the structure, not the sample branding. Replace the watch with your own original product design, and remove the invented brand name, logo and signature; those placeholders create false provenance or trade-dress problems. Generate the hero and two supporting cells separately when layout accuracy matters, then assemble the grid in a design tool; one-pass grids drift in cell size, and the on-wrist cell can distort hands. For a magazine spread, change to 4:5 or 3:2; for a carousel, keep 1:1. Set swatches, prices and claims in post.",
+            "zh": "改结构不改品牌：换成原创腕表，删示例名、标志与签名。版式要准就分格生成再拼；跨页改 4:5 或 3:2，轮播 1:1。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Hero: one full product with a clear silhouette; a wrist only if anatomy stays checkable.",
+            "zh": "主格：完整产品。"
+          },
+          {
+            "en": "Support: a detail and a back or material view, not two near-identical angles.",
+            "zh": "辅格：细节与背面。"
+          },
+          {
+            "en": "Cells: write a percentage split and a cell count; if cells swap, compose separate renders.",
+            "zh": "写清格数与百分比。"
+          },
+          {
+            "en": "Brand: replace sample names, logos and signatures with your own artwork.",
+            "zh": "示例名、标志与签名替换。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Range grids and the multi-image lookbook",
+          "zh": "系列矩阵与多图组照"
+        },
+        "paragraphs": [
+          {
+            "en": "Minimalist Chocolate Packaging Grid (1768754069650841) handles the collection view: four wrapped bars in a two-by-two grid on an off-white surface, each centred in its quadrant, evenly spaced, straight-on at eye level, in soft diffused light. Each variant gets a wrapper colour, illustration and flavour name, which stops the model swapping variants. For an editorial collection page, keep the strict grid and replace the sample brand, flavours and colours with your own; if labels carry small type, generate blank wrappers and add the real artwork in post.",
+            "zh": "1768754069650841：四块包装 2×2 等距平视，柔光轻影；每格固定包装色、图案与口味名。1:1 使用，换成自己的 SKU，小字标签后期加。"
+          },
+          {
+            "en": "Artisan Chocolate Product Visuals (1768754103498539) is the opposite tool: a multi-image shot list. A shared ultra-realistic food-photography style is followed by separate blocks for a praline tower, a ruby chocolate tablet, white bonbons and a pistachio bar, each with its own composition, filling detail, light angle, background and mood. The usage note says to generate each image separately. Use two or three blocks as 2:3 spread pages, keep the grade and light direction consistent, and decide whether the varied backgrounds are a deliberate series or should be unified. Describe only fillings the real product has.",
+            "zh": "1768754103498539 是多图清单：共用写实风格，分块写果仁塔、红宝石巧克力与开心果棒；逐张生成，取两三张做画册页，统一色调，内馅只写真实成分。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Range grid (1768754069650841): one variable per cell, shared light and spacing.",
+            "zh": "一格只变一个变量。"
+          },
+          {
+            "en": "Lookbook (1768754103498539): treat blocks as a shot list, generate separately, unify grade.",
+            "zh": "逐张生成，统一色调。"
+          },
+          {
+            "en": "Labels: blank wrappers plus real artwork in post; never let the model invent copy.",
+            "zh": "空白包装加真实设计。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Copy space, typography and the finishing pass",
+          "zh": "留白与后期排版"
+        },
+        "paragraphs": [
+          {
+            "en": "Luxury advertising is layout plus type. Once the image is right, the finishing pass adds the headline, brand mark, product name, price qualifier and legal line. Design the prompt for that pass: state which side stays empty, keep the background even, and avoid high-contrast details where type will sit. Choose a short type system — an editorial serif for headlines, a clean sans for details — and hold it across the set. Do not ask the image model to invent logos, signatures, awards or “since 19xx” lines; those are real brand facts or invented claims. Add any required AI or retouching disclosure in the layout.",
+            "zh": "标题、品牌标与价格后期加。提示词为排版留位：哪侧留空、背景均匀；标题衬线、细节无衬线。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Keep a clear copy zone; test the frame at feed and thumbnail size.",
+            "zh": "留文案区，按缩略图测试。"
+          },
+          {
+            "en": "Typeset labels, swatches, prices and legal copy; proofread every string.",
+            "zh": "标签、价格与法务文案校对。"
+          },
+          {
+            "en": "Use only brand facts you can substantiate: heritage, awards, materials, origin.",
+            "zh": "品牌事实须可证实。"
+          },
+          {
+            "en": "Check platform and local rules for AI-image and retouching disclosure.",
+            "zh": "按规则加 AI 披露。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: from “luxury product photo” to an editorial page",
+          "zh": "改写前后：从产品图到跨页"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “luxury perfume bottle on marble, gold light, black background, 8K, magazine ad.” It names a category and a finish but not the product, layout or copy space, so expect a generic glossy bottle and no room for type. After: “Editorial key visual for an original fragrance bottle: 4:5 vertical studio still life, the bottle on the right third on a plain warm-white stone plinth, the left two-thirds clean off-white negative space for headline copy. Preserve the reference bottle’s shape, proportions and amber glass colour; upgrade the material detail — frosted glass, a brushed-metal cap, liquid with visible viscosity. Light: large diffused softbox from the front left, narrow rim light outlining the right edge, soft clean contact shadow. Background: seamless light beige, no props, no pattern. Palette: neutral, bottle colour as the single accent. Near-macro viewpoint, 85mm look, sharp focus on cap and glass, no text, no logo, no watermark.” The before is a mood; the after is a layout with a product, light and copy space.",
+            "zh": "改写前只写“奢华香水瓶、大理石、金色光、黑底”，常见通用亮面瓶与无处放字。改写后：4:5 主视觉，瓶放右侧、左侧留标题；保住原瓶形与琥珀色，写清磨砂玻璃、拉丝盖、柔光与轮廓光、浅米背景。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Settings, failure modes and the brand-safety checklist",
+          "zh": "参数、失败与品牌安全"
+        },
+        "paragraphs": [
+          {
+            "en": "Ratios follow the placement: 4:5 for key visuals and feed posts, 1:1 for 1+2 grids and carousels, 2:3 for lookbook pages, 3:2 or 16:9 for wide banners. Lower stylisation, around 100–250, when the product must match a reference; go higher, 500–750, for texture-led close-ups. A raw style helps realism, and a seed or reference helps keep a set stable. Flags are Midjourney-style starting points; other models expose ratio, reference strength or guidance, so translate the intent. Work in passes — reference, layout, material and light, then finishing — change one variable at a time and judge in a grid.",
+            "zh": "比例：主视觉 4:5，网格 1:1，画册 2:3；还原产品用 100–250 风格化，特写可升 500–750。其他模型换算比例与参考强度。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fix — product drifts: strengthen the reference and preservation language, lower stylisation.",
+            "zh": "失败—产品走形：强化参考，降风格化。"
+          },
+          {
+            "en": "Fix — plastic look: name the material behaviour and light setup; delete gold and glow.",
+            "zh": "失败—塑料感：写材质与光位。"
+          },
+          {
+            "en": "Fix — cells collapse or swap: simplify the layout, generate cells separately and compose.",
+            "zh": "失败—格子错位：分格生成再拼。"
+          },
+          {
+            "en": "Fix — garbled text or invented logos: ask for blank labels and no text; typeset later.",
+            "zh": "失败—乱字假标：空白标签后期排版。"
+          },
+          {
+            "en": "Fix — distorted hands: avoid on-wrist shots or generate product-only plates and composite.",
+            "zh": "失败—手腕变形：分拍再合成。"
+          },
+          {
+            "en": "Check — product truth: shape, material, colour and label match the item; claims are substantiated.",
+            "zh": "检查—产品形状、材质与标签真实。"
+          },
+          {
+            "en": "Check — layout: ratio, copy zone, hierarchy and margins hold at final size.",
+            "zh": "检查—比例、文案区与边距。"
+          },
+          {
+            "en": "Check — set consistency: one palette and light logic; every cell tests one variable.",
+            "zh": "检查—整组统一色调与光路。"
+          },
+          {
+            "en": "Check — rights: own references and artwork; no real brand marks, trade dress or celebrity likeness.",
+            "zh": "检查—素材自有，不用真实品牌与名人。"
+          },
+          {
+            "en": "Check — finishing: text proofread; AI or retouch disclosure added where required.",
+            "zh": "检查—文字校对，按需加 AI 披露。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Should I generate the 1+2 grid in one pass or assemble it?",
+          "zh": "1+2 网格一次生成还是后期拼？"
+        },
+        "a": {
+          "en": "One pass works for concepting, but cell sizes and on-wrist details can drift. When layout must be exact, generate the hero and two supporting cells separately and compose them; add swatches, type and the brand mark in a design tool.",
+          "zh": "概念稿可一次生成；版式要准就分格生成再拼。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use these prompts for a marketplace listing?",
+          "zh": "这些提示词能用于电商上架吗？"
+        },
+        "a": {
+          "en": "They are aimed at brand pages, lookbooks, ads and social. Marketplace main images have stricter rules — clean background, product scale, no promo text — so use a listing workflow and check current image rules.",
+          "zh": "面向品牌页、画册与广告；上架主图另有背景与禁促销字要求，请另走流程。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep the same product across a whole set?",
+          "zh": "整套图如何保持同一产品？"
+        },
+        "a": {
+          "en": "Start from one real reference photo and a fixed product block; keep the light and palette constant while changing only the staging. Compare every output against the physical product, and treat any change in silhouette or label placement as a reject.",
+          "zh": "用一张真实参考图和固定产品段，光与色调不变；轮廓或标签变就重做。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I prompt a real luxury brand or copy its campaign?",
+          "zh": "能写真实奢侈品牌或模仿其广告吗？"
+        },
+        "a": {
+          "en": "No. Do not use another company’s name, logo, packaging design or campaign composition, and do not prompt a celebrity or lookalike. Build original art direction around your own product; if you work for the brand, use their licensed assets and approval.",
+          "zh": "不能。不用他人品牌、包装或构图，不写名人或相似脸；品牌方项目用授权素材与审批。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754003597312",
+        "title": {
+          "en": "Reference-Led Luxury Minimalist Key Visual",
+          "zh": "参考图奢华极简主视觉"
+        }
+      },
+      {
+        "id": "1768754057764426",
+        "title": {
+          "en": "Luxury Watch Editorial Layout (1+2 Grid)",
+          "zh": "腕表编辑版式（1+2 网格）"
+        }
+      },
+      {
+        "id": "1768754069650841",
+        "title": {
+          "en": "Chocolate Range Packaging Grid (2x2)",
+          "zh": "巧克力系列包装矩阵"
+        }
+      },
+      {
+        "id": "1768754103498539",
+        "title": {
+          "en": "Artisan Chocolate Multi-Image Lookbook",
+          "zh": "手工巧克力多图组照"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "artisan-food-product-photography-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=PHOTOGRAPHY",
+    "title": {
+      "en": "Artisan food product photography prompts: texture, craft stories and menu-ready sets",
+      "zh": "手作食品摄影提示词：质感、工艺故事与菜单级组图"
+    },
+    "description": {
+      "en": "A food-first prompt workflow for bakeries, chocolatiers and small food brands: build appetite with texture and light, plan a 2x2 collage, a multi-image lookbook, a splash frame and a character bento — with food-truth rules and a menu-ready checklist.",
+      "zh": "手作食品摄影提示词：用质地与光线建立食欲，覆盖 2×2 拼贴、多图组照、飞溅与原创角色便当。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Food photography prompts often fail in a specific way: the image looks expensive and tastes like nothing. The chocolate is waxy, the crumbs are airbrushed away, the steam is a white smudge, and “artisan” is carried by a wood table and a linen napkin. Appetite comes from texture and light, not adjectives. A good prompt says where the gloss is, where crumbs fall, what the cut surface reveals and which light makes the surface look edible.",
+        "zh": "食物提示词常拍得贵却不可口：巧克力像蜡、碎屑被修掉，“手作”只靠木桌。食欲来自质地与光，不是形容词。"
+      },
+      {
+        "en": "This guide is for small food brands, patisseries, chocolatiers, cafés and menu teams producing stills for menus, packaging, social posts and marketplaces. It covers food styling and set consistency rather than splash physics or listing compliance; the four linked prompts cover a 2x2 chocolate collection, a coffee-and-chocolate splash, a multi-image artisan chocolate set and a character-themed bento, and the notes explain how to adapt each to real ingredients and real claims.",
+        "zh": "面向小食品品牌与菜单团队，讲食物造型与整组一致。四个提示词覆盖 2×2 拼贴、飞溅、多图组照与角色便当。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Lead with texture and light: crumb, gloss, filling, cut surface, condensation and directional light create appetite; “delicious” does not.",
+        "zh": "先写质地与光：碎屑、内馅、切面与侧光。"
+      },
+      {
+        "en": "Describe only ingredients, fillings and packaging that exist; treat artisan, organic and health-adjacent wording as claims that need evidence.",
+        "zh": "只写真实食材与包装；手作、有机须有依据。"
+      },
+      {
+        "en": "Use one shared style and light block across a set, generate multi-image prompts one frame at a time, and typeset labels, prices and claims in a design tool.",
+        "zh": "整组共用风格与光路；标签、价格与宣称后期排版。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What makes food look handmade",
+          "zh": "手作感从哪里来"
+        },
+        "paragraphs": [
+          {
+            "en": "Handmade cues are specific: irregular edges, uneven dusting, hand-tempered surfaces, natural drips, a few misplaced crumbs, real tools and worn surfaces. Cleanliness is not the goal; evidence of a human process is. Light does most of the work — side or back light rakes across texture, while flat front light erases it. Choose one supporting prop that tells a craft story (a linen edge, a knife, a tray) and let the food fill the frame. Keep the palette to two or three tones plus ingredient colours; oversaturation reads as candy, not craft.",
+            "zh": "手作感来自不规则边缘、撒粉不匀、自然滴落、少许碎屑与旧器具。侧光或逆光扫出纹理，平光会抹平；道具只留一两件，色调两三色。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The food shot brief: five layers",
+          "zh": "食物镜头五层"
+        },
+        "paragraphs": [
+          {
+            "en": "A food prompt that produces a usable frame has five layers: subject and ingredients, form and cut, surface and props, light and angle, capture and finish. They mirror how a stylist and photographer work and make a bad frame easy to diagnose: if the dish looks wrong, layer one is thin; if texture is missing, layer four is vague; if it feels like stock, layer three is too clean.",
+            "zh": "食物提示词分五层：食材、形态与切面、台面道具、光线角度、镜头收尾。哪层薄弱，问题就出在哪；质感缺失多半是光线没写清。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Subject: name the dish, real ingredients and count; no invented fillings or garnishes.",
+            "zh": "食材、数量与真实原料。"
+          },
+          {
+            "en": "Form: whole, broken, sliced, cross-section or mid-pour — one state per frame.",
+            "zh": "整块、掰开、切片或浇淋。"
+          },
+          {
+            "en": "Surface: board, marble, parchment, linen or steel; one or two props that explain craft.",
+            "zh": "台面与一两件工艺道具。"
+          },
+          {
+            "en": "Light: side or back light for texture, soft fill, 35 degrees to top-down.",
+            "zh": "侧光出纹理，写明角度。"
+          },
+          {
+            "en": "Capture: macro lens, aperture, crop, “no text, no watermark”; labels typeset later.",
+            "zh": "微距、画幅、无文字。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A 2x2 tasting grid: range and craft story",
+          "zh": "2×2 拼贴"
+        },
+        "paragraphs": [
+          {
+            "en": "Gourmet Chocolate Collection 2x2 Grid (1768754045995485) is a four-panel collage at 2:1: dark chocolate slabs with nuts and dried fruit on weathered wood; a gift box of twelve truffles in paper liners; a tiered chocolate fountain with strawberries; a chef pouring tempered chocolate into molds. Soft diffused studio light, rich browns and warm wood tones make it a wide banner. Its shot list is the useful part: each panel is a different proof point — ingredient, range or gift, occasion, and craft process.",
+            "zh": "1768754045995485 是 2:1 四格拼贴：坚果黑巧、松露礼盒、巧克力喷泉与主厨调温入模；柔光暖木色。四格分别证明原料、系列、场合与工艺。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Replace each panel with a real proof point; do not show a fountain or tempering room you do not have.",
+            "zh": "每格换成真实卖点。"
+          },
+          {
+            "en": "2:1 suits banners and menu covers; for a square 2x2, change the ratio and name quadrant positions.",
+            "zh": "2:1 适合横幅；方图写明象限。"
+          },
+          {
+            "en": "Generate panels separately when details matter, then compose; unify light and palette.",
+            "zh": "分格生成再拼，统一光色。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The multi-image lookbook: one set, four textures",
+          "zh": "多图组照"
+        },
+        "paragraphs": [
+          {
+            "en": "Artisan Chocolate Product Visuals (1768754103498539) is a structured multi-image prompt. One shared style line — hyper-real food photography with an editorial finish, macro-level detail and natural surfaces — is followed by four image blocks: a praline tower, a ruby chocolate tablet, white bonbons with a cutaway, and a pistachio bar with a clean cross-section. Each block sets composition, filling details, light angle, background and mood, and the usage note says to generate each image separately. That is the right way to use it: the blocks are a shot list for a lookbook or menu sequence, not one impossible frame.",
+            "zh": "1768754103498539 是多图组照：共用写实风格，分块写果仁塔、红宝石巧克力、白巧与开心果棒；每块交代构图、内馅与光位，并注明逐张生成。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Pick two or three blocks per page; keep one grade and light direction so the set reads as one shoot.",
+            "zh": "每页取两三块，统一色调与光向。"
+          },
+          {
+            "en": "Unify backgrounds or vary them deliberately by product family; a random mix looks like a stock folder.",
+            "zh": "背景统一或按系列有意区分。"
+          },
+          {
+            "en": "Match fillings and inclusions to the real recipe; never invent ingredients, allergens or “ruby” claims.",
+            "zh": "内馅与配料必须真实。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Motion, atmosphere and the splash frame",
+          "zh": "飞溅镜头"
+        },
+        "paragraphs": [
+          {
+            "en": "Ultra-Cinematic Splash Photography of Coffee and Chocolate (17687540091283) adds frozen motion: cascading coffee beans, floating bonbons, a mid-air cup with swirling latte art, milk and espresso splashes against a deep black background. Lighting is high-contrast studio, the liquids are glossy, and the camera notes specify a 105mm macro at f/4.0 with sharp subject focus; the usage note suggests 2:3 and high stylisation. Use it as the energy frame in a menu or campaign set, not as the packshot: one motion image, paired with a calm tabletop frame, gives the set rhythm.",
+            "zh": "17687540091283 是飞溅帧：咖啡豆、悬浮巧克力、拿铁、牛奶与浓缩飞溅，深黑背景、高反差影棚光、105mm 微距 f/4、2:3 高风格化。适合菜单的动感帧，别当主包装图。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Keep two or three splash elements; more turns into visual noise, and lower stylisation if it does.",
+            "zh": "飞溅元素两到三个。"
+          },
+          {
+            "en": "Say “frozen motion, crisp droplets” and name the liquid; keep the cup or product readable.",
+            "zh": "杯或产品要可辨。"
+          },
+          {
+            "en": "Dark backgrounds suit coffee and chocolate; adapt to warm cream and window light for bakeries.",
+            "zh": "烘焙店改用暖米色窗光。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Character bento and packaging: charm without IP trouble",
+          "zh": "角色便当与 IP"
+        },
+        "paragraphs": [
+          {
+            "en": "Character Ekiben (Lunch Box) Product Shot (1768754133847257) is a different craft: a compartmented lunch box on a table, shot from a slightly diagonal top-down angle, with the lid half open and a character built from rice, nori, sesame, egg and vegetables. The prompt specifies commercial packaging, print gloss and paper thickness, a warm outdoor side light and a “cute plus actually saleable” tone; the usage note suggests 1:1 and moderate stylisation. It is a strong template for delis and bento shops.",
+            "zh": "1768754133847257 是角色便当照：斜俯拍、盒盖半开、米饭海苔摆出角色，写清包装光泽与暖侧光；1:1、中等风格化。"
+          },
+          {
+            "en": "Two boundaries need to be written into your version. First, the character must be original: no existing anime, game or film characters, no celebrity caricature and no borrowed brand mascot; a reference image must be your own design. Second, the lid copy, price, character name and sales phrases belong to the real product: decide a true name and price and typeset them in post instead of trusting generated text. Generate the lid artwork separately for precise print, and keep the food realistic to what you actually sell. “Limited” and “handmade” only go on the packaging if they are true.",
+            "zh": "两条底线：角色必须原创，不用现成动漫影视角色、名人或品牌吉祥物；盒盖文案、价格与促销语必须真实，后期排版。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Original mascot only; use your own character sheet and keep the design recognisable.",
+            "zh": "只用原创吉祥物。"
+          },
+          {
+            "en": "Generate a blank lid or separate lid art; typeset the real name, price and claims later.",
+            "zh": "盒盖留白，文字后期。"
+          },
+          {
+            "en": "Food must match the menu; avoid fake “limited”, “handmade” or health claims.",
+            "zh": "食物与菜单一致。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: from “yummy chocolate” to an artisan brief",
+          "zh": "改写前后：从“好吃”到可拍"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “artisan handmade chocolate, delicious, luxury, rustic wood, cozy lighting, 8k, mouthwatering.” It names a category and a mood but not the chocolate, cut, surface, light direction or crop; “artisan” and “handmade” are claims without evidence, and “cozy lighting” tells the model nothing it can place. After: “Close-up food photograph of three hand-cut dark chocolate tablets on a worn walnut board, broken edges showing a dense crumb and embedded whole almonds; scattered cocoa nibs and a few sea-salt flakes, one tablet leaning against another. Camera at a 30-degree angle, 100mm macro look, focus on the broken edge, shallow depth of field. Light: soft window light from the left rear, gentle fill from the front, soft shadow across the board, no harsh highlights. Palette: deep cocoa brown, warm wood, a touch of cream. Natural imperfections, no glossy plastic shine, no props beyond the board and a linen edge. 4:5 crop, no text, no packaging, no watermark.” The after prompt is photographable: it tells a stylist what to place, a photographer where to put the light and a retoucher what to protect.",
+            "zh": "改写前只写“手作巧克力、美味、奢华、木桌、温馨光、8K”，缺切面、光向与画幅，“手作”无依据。改写后：手切黑巧放旧木板，断口露颗粒与杏仁，30 度角、100mm 微距、左后窗光加补光；4:5、无文字无包装，保留瑕疵与哑光。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Settings, fixes and the menu-ready checklist",
+          "zh": "参数、修复与交付"
+        },
+        "paragraphs": [
+          {
+            "en": "Ratios: 4:5 for menus and feed posts, 1:1 for square listings and bento covers, 2:3 for lookbook pages, 2:1 for the wide collage and 3:4 for an infographic insert. Stylisation around 250–500 keeps packaging and food shapes close to the product; 750 gives editorial texture and splash more bite. Macro lenses in the 90–105mm range, f/4–f/8, and side or back light are repeatable starting points. Use window light or a softbox with gentle fill; keep backgrounds seamless or lightly textured. Translate the flags for other models rather than copying them.",
+            "zh": "比例：菜单 4:5，方图 1:1，画册 2:3，拼贴 2:1；形态要准用 250–500 风格化，质感与飞溅 750。90–105mm 微距、f/4–f/8、侧光或逆光；其他模型换算参数。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fix — waxy chocolate: reduce gloss and contrast, ask for matte cocoa texture and hand-tempered imperfections, light from the side.",
+            "zh": "失败—像蜡：降光泽，写哑光侧光。"
+          },
+          {
+            "en": "Fix — wrong fillings or invented ingredients: list only real ones, name cutaway contents, reject frames with extra ingredients.",
+            "zh": "失败—食材错：只列真实原料。"
+          },
+          {
+            "en": "Fix — garbled packaging text: blank wrappers, own artwork in post; never generate prices or allergen text.",
+            "zh": "失败—包装乱码：空白后期排版。"
+          },
+          {
+            "en": "Fix — floating or melting chaos: cut splash elements to two or three, lower stylisation, add “frozen motion”.",
+            "zh": "失败—飞溅乱：减元素降风格化。"
+          },
+          {
+            "en": "Check — food truth: every visible ingredient exists; claims, allergens and artisan wording are accurate or removed.",
+            "zh": "检查—食材与宣称真实。"
+          },
+          {
+            "en": "Check — packaging: own artwork, original mascot, real name and price; no third-party marks or IP characters.",
+            "zh": "检查—包装与吉祥物原创。"
+          },
+          {
+            "en": "Check — rights and set: assets licensed; shared grade and light direction; check at menu size.",
+            "zh": "检查—素材授权，光色统一。"
+          },
+          {
+            "en": "Check — disclosure: follow platform and brand rules for AI-generated food imagery.",
+            "zh": "检查—按规则标注 AI 图。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Why does my chocolate look waxy or plastic?",
+          "zh": "巧克力为什么像蜡或塑料？"
+        },
+        "a": {
+          "en": "The prompt probably over-specified gloss and contrast. Ask for matte cocoa texture, hand-tempered imperfections and soft side light; remove “glossy, shiny, 8K” and lower stylisation. Real chocolate has slight bloom and unevenness, so keep those.",
+          "zh": "光泽与对比写过头。改哑光可可与柔和侧光，删“亮面、8K”，降风格化。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I put real packaging text in the prompt?",
+          "zh": "包装文字能直接写进提示词吗？"
+        },
+        "a": {
+          "en": "Short large words sometimes survive, but small labels, prices, ingredient lists and allergen text are not reliable. Generate blank wrappers or a blank lid, then typeset the real copy and proofread it. Never let the model invent a price, weight or claim.",
+          "zh": "大而短的词偶尔可成；小标签、价格与过敏原不可靠，留白包装后期排版。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should I generate the 2x2 collage in one pass?",
+          "zh": "2×2 拼贴要一次生成吗？"
+        },
+        "a": {
+          "en": "One pass can hold light and palette together, which is useful for a cohesive look. If each panel needs specific details, generate them separately with the same style and light block, then assemble; for a square grid, state the quadrant positions.",
+          "zh": "一次生成利于统一光色；细节多就分格生成再拼，方图写明象限。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use an existing cartoon character on the bento lid?",
+          "zh": "便当盒盖能用现成卡通角色吗？"
+        },
+        "a": {
+          "en": "No. Use an original mascot or your own licensed character; existing anime, game or film characters, celebrity likenesses and brand mascots create IP and likeness risk. Keep your character sheet and generated lid artwork, and avoid implying an endorsement.",
+          "zh": "不能。用原创吉祥物或已授权角色；现成动漫影视角色、名人或品牌吉祥物都有侵权风险。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754045995485",
+        "title": {
+          "en": "Gourmet Chocolate Collection 2x2 Grid",
+          "zh": "四格手工巧克力拼贴"
+        }
+      },
+      {
+        "id": "17687540091283",
+        "title": {
+          "en": "Ultra-Cinematic Coffee and Chocolate Splash",
+          "zh": "咖啡与巧克力飞溅"
+        }
+      },
+      {
+        "id": "1768754103498539",
+        "title": {
+          "en": "Artisan Chocolate Multi-Image Lookbook",
+          "zh": "手工巧克力多图组照"
+        }
+      },
+      {
+        "id": "1768754133847257",
+        "title": {
+          "en": "Character Ekiben (Lunch Box) Product Shot",
+          "zh": "原创角色便当产品照"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ad-copy-compliance-prompts",
+    "readTime": "12 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "collectionSlug": "marketing-prompts",
+    "title": {
+      "en": "Ad copy compliance prompts: honest claims, clear disclosures and a reviewable workflow",
+      "zh": "广告文案合规提示词：真实宣称、清晰披露与可复核流程"
+    },
+    "description": {
+      "en": "A practical, non-legalistic prompt workflow for reviewing ad copy and creative before launch: build a claim inventory, edit without adding facts, pair hooks with evidence, place disclosures in readable space, and audit the landing page — with platform policy checks and no approval guarantees.",
+      "zh": "广告合规提示词：清点宣称、保真编辑、钩子对应证据、留白放披露、审计落地页。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Ad copy compliance is usually taught as a list of forbidden words. Most disputed ads fail because the hook promises something the landing page does not support, a disclosure is buried in small print, or a claim appears in a headline without evidence. Ask not “is this word banned?” but “what does this ad promise, what proves it, and what does the viewer need to know?”",
+        "zh": "合规不只是违禁词：钩子无支撑、披露被埋、说法没证据都会出问题。多问承诺、证据与受众知情。"
+      },
+      {
+        "en": "This guide is a practical review workflow, not legal advice and not a way to get an ad approved by hiding problems. Platform policies differ by market and date, and regulated categories need qualified professional review. The five linked prompts cover a fact-preserving copy edit, two social creative planners, a product-ad layout with copy space and a site-readiness audit; together they form a loop from claim inventory to logged evidence.",
+        "zh": "本文是复核流程，不是法律意见，也不教藏问题过审；五个提示词组成复核闭环。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Review the promise, not just the wording: every number, outcome and superlative needs a source and a matching statement on the landing page.",
+        "zh": "审承诺：数字与结果须有来源并对应落地页。"
+      },
+      {
+        "en": "Use the editing prompt to tighten copy without adding claims, stats or links; it should flag uncertain facts rather than invent them.",
+        "zh": "编辑不新增宣称或数据。"
+      },
+      {
+        "en": "Put disclosures where they can be read at feed speed; the audit prompt is a self-check, not an approval guarantee.",
+        "zh": "披露要可读；自检不保证过审。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Compliance is a review loop, not a magic prompt",
+          "zh": "合规是闭环"
+        },
+        "paragraphs": [
+          {
+            "en": "Compliance is the sum of three things: an honest claim, evidence that supports it, and a disclosure that explains the context. A prompt can help you find gaps and rewrite copy cleanly, but it cannot verify your numbers, approve your ad, or make an unprovable claim safe by paraphrasing it. If a claim cannot be substantiated, change the offer or drop the claim; hiding it in a footnote or hashtag is evasion, not compliance. Treat the review as a loop with a record: inventory, edit, creative check, landing-page check and human sign-off.",
+            "zh": "合规看三点：真实宣称、证据、看懂语境的披露。提示词能查漏，但不核数据、不保过审；证不了就改活动或删宣称。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Build a claim inventory and edit without adding facts",
+          "zh": "清点与保真编辑"
+        },
+        "paragraphs": [
+          {
+            "en": "Bilingual Technical Copy Editor (1797224101057) is the accuracy-first edit in the loop. It preserves product names, figures, URLs and API names; fixes grammar, ambiguity and tone; holds length within about ±10%; forbids new claims, statistics or links; and returns the edited text, a diff-style change list, three terminology decisions and a list of claims that need human verification. That last output turns a vague draft into a short evidence checklist.",
+            "zh": "1797224101057 保真编辑：保留产品名、数字与链接，不新增宣称或数据；输出改稿、修改清单与待核实事实。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Feed it the ad draft plus offer facts; keep numbers exact and set tone to concise or formal, not promotional.",
+            "zh": "喂入文案与真实事实。"
+          },
+          {
+            "en": "Move every flagged claim into a claims register with an owner, evidence link and status.",
+            "zh": "宣称记入清单：证据与负责人。"
+          },
+          {
+            "en": "Do not ask it to rephrase an unproven claim into a softer promise; if evidence is missing, change the offer.",
+            "zh": "无证据就改活动。"
+          },
+          {
+            "en": "For bilingual campaigns, edit each language from the same facts and compare claims line by line.",
+            "zh": "双语逐条比对。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Hooks that keep the promise: covers and social cards",
+          "zh": "钩子要兑现"
+        },
+        "paragraphs": [
+          {
+            "en": "WeChat Official Account Cover Generator (8) builds a 2.35:1 hand-drawn cover with a title of eight characters or fewer, one or two original cartoon icons, high-contrast colours and hook devices — suspense, a concrete number, a familiar pain point. Those hooks attract attention and carry risk: a number or “pain point” on the cover must be true and delivered by the article. A cover that promises a result the article never supports is clickbait, even if the body is carefully worded. Apply the ad label at placement level.",
+            "zh": "8 生成 2.35:1 手绘封面：标题不超 8 字、原创图标，用悬念、数字、痛点做钩子。封面数字与痛点须真实且正文兑现。"
+          },
+          {
+            "en": "Xiaohongshu Cartoon Infographic Series Planner (40) decomposes a topic into one to ten vertical cards: a cover, content cards with one idea each, and an ending card. It asks for hand-drawn text, a soft palette and original cartoon elements, not real people or copyrighted characters. For a sponsored series, keep one claim per card, verify any figure on the card, and avoid fabricated screenshots, fake before-and-after pairs or invented testimonials. Label commercial content with the platform’s disclosure tools and local requirements.",
+            "zh": "40 拆成 1–10 张竖卡：封面、一卡一观点、结尾卡；原创卡通，不用真人或版权角色。付费系列每卡一宣称，核验数字，不做假图并按平台标注。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Every hook number, result or “secret” must appear, and be supported, in the landing page or article.",
+            "zh": "钩子数字须有依据。"
+          },
+          {
+            "en": "Original characters only: no existing IP, celebrity likeness or borrowed mascot; no fake endorsements.",
+            "zh": "只用原创角色，不用现成 IP。"
+          },
+          {
+            "en": "Commercial content: use the platform’s paid-partnership or ad label.",
+            "zh": "商业内容加广告标识。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Design the visual so the disclosure fits",
+          "zh": "让披露有位置"
+        },
+        "paragraphs": [
+          {
+            "en": "Negative-Space Product Ad (1797224402442) is a compact layout prompt: the product occupies roughly a quarter of the frame, with clean negative space on the left, right or top for a headline; accent colour, light, background and crop are variables; the label and material stay readable; and the image contains no invented logos, claims, extra props, text or watermark. The negative space is where your headline and disclosure live. Reserve one area for the claim and one for the qualifier or ad label; do not fill the space with props and squeeze the disclosure into a corner.",
+            "zh": "1797224402442 留白版式：产品约占四分之一，一侧留白放标题；无虚构标志。留白放主宣称与限定条件或广告标识。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Ad disclosure: place the platform’s ad label or clear local wording where it stays legible at feed size.",
+            "zh": "标识在信息流下清晰。"
+          },
+          {
+            "en": "Qualifiers: keep “starting at”, “results vary”, “terms apply” beside the claim, not cropped out.",
+            "zh": "限定语紧邻宣称。"
+          },
+          {
+            "en": "Product truth: label and material must match the real item; no invented awards or badges.",
+            "zh": "标签与实物一致。"
+          },
+          {
+            "en": "Resize: check the disclosure survives every crop before trafficking.",
+            "zh": "裁切后仍留披露。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The landing page is part of the ad",
+          "zh": "落地页也是广告"
+        },
+        "paragraphs": [
+          {
+            "en": "AdSense Compliance and Technical Audit Expert (9) reviews a site for AdSense readiness: privacy policy with cookie and advertiser statements, terms and disclaimer, a working contact route, an about page, dead links, empty categories, navigation depth, mobile layout, loading speed, unique titles and descriptions, sitemap and robots, and explanatory content on tool pages. It returns critical issues, warnings and code fixes. Use it as a pre-launch audit: the destination page must deliver the promise, show pricing and terms clearly and make contact easy.",
+            "zh": "9 做 AdSense 自检：隐私政策、条款、联系、关于页、死链、空分类、导航、移动端、速度、meta、sitemap 与工具页说明。"
+          },
+          {
+            "en": "Two boundaries matter. First, the prompt is a self-audit, not an approval guarantee: platforms review actual content, behaviour and policy compliance, and criteria change; check the current official policy before you apply or launch. Second, it is AdSense-specific and code-focused. It does not verify cookie consent, advertising disclosures, local consumer law or your evidence file; check those separately. When it flags thin pages or dead links, fix the experience, not the link.",
+            "zh": "两条边界：自检非过审保证，平台看真实内容与行为；它不核 cookie 同意、广告披露或当地消费者法。被指薄内容或死链时，修体验。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Map the checklist to your platform; add its specific disclosure rules.",
+            "zh": "按平台裁剪并补披露。"
+          },
+          {
+            "en": "Fix real issues: thin content, broken navigation and missing policies are user problems.",
+            "zh": "薄内容先修体验。"
+          },
+          {
+            "en": "Re-run when the offer, pricing or site structure changes.",
+            "zh": "变更后重跑。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "What the prompts cannot decide: disclosures, evidence and regulated claims",
+          "zh": "提示词管不到"
+        },
+        "paragraphs": [
+          {
+            "en": "No prompt can determine the law in your market or the current policy of every platform. Disclosures depend on where the ad runs and how the audience could be misled; paid partnerships, influencer posts, native ads and endorsements have specific rules and platform tools. Regulated categories — health, finance, legal, alcohol, gambling, supplements, children’s products — need qualified professional review before launch. Testimonials need permission and honest context; comparative claims, savings and “best” statements need a basis; environmental and organic claims need proof.",
+            "zh": "提示词无法判断当地法律或平台政策；付费合作与原生广告各有规则与平台工具。健康、金融、法律等受监管品类需专业审查。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Keep a claims register: exact wording, evidence link, owner and where the claim appears.",
+            "zh": "宣称清单记证据与负责人。"
+          },
+          {
+            "en": "No fake reviews, ratings, expert titles or before-and-after imagery; no celebrity or brand lookalikes implying endorsement.",
+            "zh": "不做假评价或假对比。"
+          },
+          {
+            "en": "If you cannot substantiate a claim, change the offer or remove it; do not move it to small print.",
+            "zh": "证不了就改活动或删宣称。"
+          },
+          {
+            "en": "Paid partnerships and influencer posts: use platform disclosure tools and local rules; keep the label prominent.",
+            "zh": "付费合作显眼标注。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: from a “guaranteed” promise to a reviewable ad",
+          "zh": "改写前后：从包过到可复核"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Boost sales 300% in 7 days — guaranteed! Join 10,000 happy clients. No effort required. Limited spots!” For illustration, assume a task-planning app with only these verified facts: a 30-day no-card trial, a real count of paying teams, and a median onboarding time from internal data. The before line fails on every count: an outcome guarantee, an invented number, a contradictory “no effort”, false scarcity, and no ad label. After: “Turn your open tasks into a daily plan in one sitting. Our task-planning app is built for small teams; try it free for 30 days, no card required. Used by ⟨verified count⟩ teams; median setup time from onboarding data is ⟨measured time⟩. Results vary by team and workload.” Angle-bracket figures mark numbers you must verify. Add a visible “Ad” label and a landing page that repeats the trial terms, privacy notice and contact route. “One sitting” and “no card required” stay only if true; if not, rewrite the offer, not the adjective.",
+            "zh": "改写前：“7 天提升 300% 销量，保证有效！10,000 位满意客户，零投入，名额有限！”问题：保证、编造、虚假稀缺与缺标识。改写后：“把待办排成每日计划。30 天免费试用，无需绑卡。已有〈核实数量〉个团队，开通中位〈核实时间〉。”加“广告”标识。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "A pre-launch workflow, common fixes and checklist",
+          "zh": "上线前流程、修复与检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the same loop every time. Write the offer and verified facts; list every claim; edit with 1797224101057; build covers or cards with 8 or 40; design the layout and disclosure with 1797224402442; audit the destination with 9; then have a human sign-off. Save the version, evidence links and policy date; after launch, monitor complaints and pause if a claim is challenged.",
+            "zh": "每次同一闭环：列清事实与宣称；1797224101057 编辑；8 或 40 做封面卡片；1797224402442 排版放披露；9 审计落地页；人工签核留档。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Settings — target language, audience and tone for 1797224101057; URL or file list for 9; platform, ratio, copy zone and disclosure zone for the creative prompts.",
+            "zh": "设置：1797224101057 选语言与语气；9 给网址；创意提示词定平台与披露区。"
+          },
+          {
+            "en": "Check — claims: each number, outcome, superlative and “free” has current evidence and matches the landing page.",
+            "zh": "检查—宣称有证据且对应落地页。"
+          },
+          {
+            "en": "Check — disclosure: ad or partnership label, qualifiers and terms are visible at phone size in every placement.",
+            "zh": "检查—披露与限定语手机可见。"
+          },
+          {
+            "en": "Check — landing page: pricing, trial terms, privacy, contact and terms are accurate.",
+            "zh": "检查—条款与隐私准确。"
+          },
+          {
+            "en": "Check — rights and policy: assets and testimonials licensed; no lookalikes; current official rules checked per platform and market.",
+            "zh": "检查—素材授权，规则已查。"
+          },
+          {
+            "en": "Check — record: archive approved copy, creative, evidence and screenshots; re-check on change.",
+            "zh": "检查—版本与证据留档。"
+          },
+          {
+            "en": "Fix — a claim is challenged or unprovable: pause the ad, change the offer or remove the claim, update copy and page, and log it.",
+            "zh": "修复—宣称被质疑：停投，改活动或删宣称，更新文案与页面。"
+          },
+          {
+            "en": "Fix — a disclosure does not fit or the page does not match: re-layout with a reserved copy zone, never crop qualifiers, and hold the ad until pricing and terms align.",
+            "zh": "修复—披露放不下或页面不符：重排版留披露区，未改好先停投。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Do these prompts guarantee my ad will be approved?",
+          "zh": "这些提示词能保证广告过审吗？"
+        },
+        "a": {
+          "en": "No. Review is a human and platform decision based on the actual ad, landing page, account history and current policy. These prompts help you prepare, document claims and catch gaps; they cannot promise approval.",
+          "zh": "不能。审核看实际广告、落地页与政策；提示词只帮你查漏。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is this guide legal advice?",
+          "zh": "这是法律意见吗？"
+        },
+        "a": {
+          "en": "No. It is an editorial and review workflow. Advertising, consumer, privacy and sector rules vary by country and change over time, and regulated products need qualified professional review. Organise evidence here, then get the sign-off your market requires.",
+          "zh": "不是。规则因国家而异，受监管产品需专业审查。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use the AdSense audit prompt for other ad platforms?",
+          "zh": "AdSense 自检能用于其他平台吗？"
+        },
+        "a": {
+          "en": "It is a site-readiness checklist written for AdSense; treat it as a reusable landing-page audit, not a platform approval guide. Map its checks to your platform, add disclosure requirements and verify current policy. It does not check cookie consent or local consumer law.",
+          "zh": "可当落地页体检表，按平台裁剪并补披露；不查 cookie 同意或当地法律。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can AI rewrite a claim I cannot prove so it stays compliant?",
+          "zh": "AI 能把证不了的宣称改到合规吗？"
+        },
+        "a": {
+          "en": "No. Rewording does not create evidence. If you cannot support an outcome, a number or a superlative, change the offer, narrow the claim to what you can prove, or remove it. Softer language around a misleading promise is exactly the policy evasion this workflow should catch.",
+          "zh": "不能。换词不产生证据；证不了就改活动或删除，软措辞保留误导仍是规避。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 站点合规自检"
+        }
+      },
+      {
+        "id": "40",
+        "title": {
+          "en": "Xiaohongshu Cartoon Infographic Series Planner",
+          "zh": "小红书卡通信息图系列"
+        }
+      },
+      {
+        "id": "8",
+        "title": {
+          "en": "WeChat Official Account Cover Generator",
+          "zh": "公众号手绘封面"
+        }
+      },
+      {
+        "id": "1797224101057",
+        "title": {
+          "en": "Bilingual Technical Copy Editor",
+          "zh": "中英技术文案编辑"
+        }
+      },
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "留白产品广告版式"
         }
       }
     ]

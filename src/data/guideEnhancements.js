@@ -386,6 +386,44 @@ export const guideEnhancements = {
             "zh": "记录：版本、设置与唯一测试变量。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "Final pre-generation edit: spend words where the model cannot guess",
+          "zh": "出图前终检：把字数花在模型猜不到处"
+        },
+        "paragraphs": [
+          {
+            "en": "Before you generate, do one editing pass with a budget rule: every phrase should pin down something the model cannot guess, such as subject identity, material, light direction or a reserved empty area, or be cut. A long prompt leaning on \"stunning, dramatic, highly detailed\" hands composition to generic taste. Keep subject and action in the first clause, then spend the remaining words on two or three decisions that make this image different from a stock version. When two clauses say the same thing, keep the more concrete one.",
+            "zh": "生成前做一次删改：每句要么锁定模型猜不到的事，要么删。堆“震撼、电影感”只会交出构图；首句留住主体与动作，其余花在区别于素材的两三个决定上。"
+          },
+          {
+            "en": "Then lock the settings text cannot fix: aspect ratio, model version, any reference, and what it must preserve. Run two to four images with everything else unchanged and compare them with the brief before editing wording again. If the first clause survives and one detail slips, fix the clause behind that detail. If the whole composition drifts, the prompt is carrying competing nouns and needs a cut, not another adjective. When a frame meets the brief, stop and save the prompt with its settings.",
+            "zh": "再锁定文字管不了的设置：比例、版本与参考图。先跑二到四张，其余不动，对照简报改措辞。只偏一个细节就改对应句；整体漂移多半是名词互抢，该删而非加形容词。达标即停并存档。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Put subject and action first; hold style until they are pinned.",
+            "zh": "首句写主体和动作，先别谈风格。"
+          },
+          {
+            "en": "Spend words on identity, material, light direction and empty space before adjectives.",
+            "zh": "字数优先给材质、光向与留白。"
+          },
+          {
+            "en": "Merge duplicate cues and keep the more concrete one.",
+            "zh": "重复线索合并，留更具体那句。"
+          },
+          {
+            "en": "Set ratio, model version and reference controls before the first run.",
+            "zh": "首轮前定比例、版本与参考图。"
+          },
+          {
+            "en": "Run two to four images, fix the clause behind a repeated defect, and stop when the brief is met.",
+            "zh": "同缺陷重复才改句，达标即停。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -417,6 +455,16 @@ export const guideEnhancements = {
         "a": {
           "en": "Use a clear reference where supported, describe shape, proportions, material, colour and label layout, and separate the fixed identity block from styling. Say what may change and what may not. Small label text stays unreliable, so plan to composite or retouch, and compare every candidate with the real product.",
           "zh": "附参考图，写清形状、材质、颜色与标签，固定身份与风格分开；小字不可靠，需后期合成并对照实物。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I know when to stop editing an image prompt?",
+          "zh": "图像提示词改到何时能停？"
+        },
+        "a": {
+          "en": "Stop when a small batch meets the brief and further edits only shuffle taste. Give a prompt two or three runs; if one defect repeats, fix the clause responsible, and if the images look unrelated, cut competing nouns or style cues. Save the working version with its settings so you can return to it.",
+          "zh": "小批量达标即停，再改只是换口味。同一缺陷反复出现就改对应句；画面互不相干就删竞争的名词或风格词。"
         }
       }
     ],
@@ -1079,6 +1127,44 @@ export const guideEnhancements = {
             "zh": "节奏：首月每周，之后每月复盘。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "Final sign-off: what a delivered prompt should include",
+          "zh": "最终验收：可交付的提示词带什么"
+        },
+        "paragraphs": [
+          {
+            "en": "A prompt is ready for team use when a colleague can fill the intake and run it on a real request without asking the author questions. Before sign-off, watch that handoff once and note every pause. Each pause is either a missing field, an unstated assumption or a review rule that exists only in the author's head; fix the intake or the template rather than relying on memory. This test exposes more problems than another round of wording edits.",
+            "zh": "提示词何时算团队可用？同事拿表就能跑通真实需求、无需问作者。验收时看一次交接：缺字段、未写明的假设，或作者脑中的规则；该补表或模板，而非靠记性。"
+          },
+          {
+            "en": "Make sign-off an explicit decision: approve for shared use, keep as a pilot with a named owner, or retire. Approve only when the template clears the review rubric on typical, messy and edge-case inputs, the must-fix checks are written down, and the record names the version, owner, model tested, last review date and known limits. A prompt that looks good on one demo stays in pilot. Also state what triggers a re-review: a model upgrade, a policy change, a new failure pattern or the next review date. Deliver the template with its intake, examples, rubric and changelog, so the next person inherits a working asset, not a chat thread.",
+            "zh": "验收要成明确决定：批准共享、试点或退役。典型与边界输入都过标准、记录含版本与负责人，才批准共享；只经得起演示的留试点。写明重审条件；交付时连输入表、示例与变更记录一起给。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "A colleague runs the intake and template without asking for context.",
+            "zh": "同事无需追问即可填表跑通。"
+          },
+          {
+            "en": "Results pass the rubric on typical, messy and edge-case inputs.",
+            "zh": "典型与边界输入均过评审标准。"
+          },
+          {
+            "en": "Version, owner, model tested and known limits travel with the prompt.",
+            "zh": "版本、负责人与局限随文交付。"
+          },
+          {
+            "en": "Reviewers can see must-fix checks and the escalation path.",
+            "zh": "评审人看得到必改项与上报路径。"
+          },
+          {
+            "en": "Status is pilot or approved, with a review date and re-review trigger.",
+            "zh": "标明状态、评审日与重审条件。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -1111,6 +1197,16 @@ export const guideEnhancements = {
           "en": "Rerun your golden set and compare against criteria before editing anything. Classify the cause: an ambiguous prompt, changed model behavior or a changed requirement. Fix one thing at a time, record the result, and keep the previous version so you can roll back. Note which version was validated on which model.",
           "zh": "先跑黄金集对照标准，再判断是提示词模糊、模型变化还是需求变化；一次改一处并保留旧版可回滚。"
         }
+      },
+      {
+        "q": {
+          "en": "When is a prompt ready to share with the whole team?",
+          "zh": "提示词何时能交给全团队？"
+        },
+        "a": {
+          "en": "When someone who did not write it can run it on a real request without asking for context. Confirm it clears the review rubric on typical and edge-case inputs, and that version, owner, examples and escalation rules travel with it. If it only works on a demo, keep it in pilot.",
+          "zh": "没写过的人能直接跑通真实需求；典型与边界输入都过标准，版本、负责人与示例随文交付；只经得起演示则留在试点。"
+        }
       }
     ],
     "promptLinks": [
@@ -1140,6 +1236,963 @@ export const guideEnhancements = {
         "title": {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
           "zh": "小红书卡通信息图系列策划人"
+        }
+      }
+    ]
+  },
+  "image-prompt-anatomy": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: the exploded food infographic, layer by layer",
+          "zh": "案例：逐层看信息图"
+        },
+        "paragraphs": [
+          {
+            "en": "The Hyper-Realistic Exploded Food Infographic (1768753810480226) looks like a JSON spec, but it is the four layers sorted into blocks. The global settings fix light and lens — studio food photography, shallow depth of field, soft directional key with subtle rim, 3:4, no crop — while the first module names the subject: a vertical stack of cake, cream, fruit and macarons above a white plate.",
+            "zh": "《爆炸食物信息图》（1768753810480226）实为四层分块：全局固定棚拍光、浅景深与 3:4 不裁切，模块写主体与粉色渐变。"
+          },
+          {
+            "en": "The Elemental Physics Spill Collage (1768753813700719) applies the same anatomy with a different background job. Four Polaroid frames each hold one element, so the subject is a repeatable panel rule. The lens layer is macro — sand grains, snow clumps, cooling lava crust — and golden-hour backlight and a wooden table supply light, contact and reflection.",
+            "zh": "《物理溢出拼贴》（1768753813700719）同理：四张宝丽来各放一种元素，微距写沙粒雪团，逆光与木桌给光与倒影。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Subject: countable items only — layered sponge cake, three cream layers, five labels.",
+            "zh": "主体：只写可数项。"
+          },
+          {
+            "en": "Light and lens: “soft directional key, subtle rim, shallow depth of field, 3:4, no crop”.",
+            "zh": "镜头：浅景深、3:4、凝固悬浮。"
+          },
+          {
+            "en": "Background: “pastel pink smooth gradient, crumbs suspended in air”.",
+            "zh": "背景：粉渐变加悬浮碎屑。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Reference image as the subject layer",
+          "zh": "参考图当主体层"
+        },
+        "paragraphs": [
+          {
+            "en": "The Luxury Minimalist Product Photography Based on a Reference Image (1768754003597312) reverses the order of work. The uploaded photo already defines the subject layer — shape, proportions, main colours — so the prompt spends its words on the other three: 4:5 vertical, neutral negative space, softbox key with a precise rim, near-macro detail on frosted glass and polished metal, and simple geometric supports.",
+            "zh": "《参考图产品摄影》（1768754003597312）先锁商品：形状、比例、主色不动；文字只写 4:5 留白、柔光箱主光与轮廓光。"
+          },
+          {
+            "en": "Freeze the layer that matters most and rewrite the rest. That also tells you how to diagnose a miss: if the silhouette drifts, strengthen the preservation instruction or tighten the crop, not the light adjectives; if the frame feels like a cheap catalogue shot, remove props, soften the key and add one clean rim before touching product words. “Quiet and expensive” needs fewer objects, not more styling.",
+            "zh": "轮廓漂移就加强保留或收紧裁切；画面廉价先减道具、柔化主光、加干净轮廓光，再动商品描述。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Preserve list: name exactly what must not move — shape, proportions, main colours.",
+            "zh": "保留：形状、比例、主色。"
+          },
+          {
+            "en": "Change list: background, supports, light and finish are safe to rewrite.",
+            "zh": "可改：背景、支撑、光线。"
+          },
+          {
+            "en": "Rights: use a product photo you own or are authorised to depict; no lookalike branding.",
+            "zh": "版权：只用自有或授权商品图。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Scale as a fifth variable: the pop-up book diorama",
+          "zh": "尺度：弹出书西洋镜"
+        },
+        "paragraphs": [
+          {
+            "en": "The Pop-Up Book Diorama Generator (1768753834423213) adds a variable the four layers leave implicit: scale. The subject is a whole scene — an open leather book whose pages become a biome, a 3D block-letter title, a tiny vessel in front and a looming antagonist behind. It holds because the prompt states model-kit scale and puts a visible brass desk lamp inside the frame as the key light.",
+            "zh": "《弹出书西洋镜》（1768753834423213）多一个变量：尺度。书页化作地貌，套件比例与画内台灯让暖光有来源。"
+          },
+          {
+            "en": "When a frame mixes a giant and a miniature, write scale into the lens and light layers at once. Name the ratio (1:87 model kit), the object that makes it legible (book edge, desk, lamp) and the focus that keeps the miniature sharp while the desk falls off. If the scene flattens, add a familiar scale object or visible lamp; if title letters garble, shorten the text.",
+            "zh": "巨物与微缩同框时，比例（1:87）、参照物和焦点一起写；画面平就加参照或灯，标题糊就缩短文字。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Scale anchor: one familiar object and a ratio — “high-end model kit, 1:87 scale”.",
+            "zh": "尺度锚点：模型套件 1:87。"
+          },
+          {
+            "en": "In-frame light: a visible desk lamp, window or phone explains direction and warmth.",
+            "zh": "画内光源：可见台灯或窗。"
+          },
+          {
+            "en": "Text rule: a short title in one material reads better than a sentence in three.",
+            "zh": "文字：短标题用单一材质。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: which layer to change first",
+          "zh": "故障排查：先改哪层"
+        },
+        "paragraphs": [
+          {
+            "en": "When a frame misses, name the symptom before reaching for new words. A missed action is a subject problem: the verb is vague or two actions compete. A pasted-on object is a light problem: no shared contact shadow or stated direction. Odd proportions point to the lens layer; a busy frame to the background. Style words come last, because they change finish without fixing the assignment.",
+            "zh": "先列症状：动作没发生改主体；贴上去补接触阴影与光向；比例怪改镜头；画面乱减背景；风格词最后加。"
+          },
+          {
+            "en": "Keep a one-line log per layer and change one line per test. That turns “the model cannot do this” into a checkable note: subject unchanged, light moved from soft front to hard side, focus shifted to the left eye. Before a batch, run the quick check; after it, compare frames at thumbnail size to see whether the action survives the crop.",
+            "zh": "每层记一行日志，一次只改一行；批量前快检，生成后缩图验动作与裁切。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Action missing: rewrite the subject as one visible verb; delete the second action.",
+            "zh": "动作缺失：一个可见动词。"
+          },
+          {
+            "en": "Pasted-on look: add a contact shadow and light direction; remove conflicting light words.",
+            "zh": "贴上去：补接触阴影与光向。"
+          },
+          {
+            "en": "Wrong proportions: restate lens and distance; step back or soften the wide-angle cue.",
+            "zh": "比例怪：重写镜头与距离。"
+          },
+          {
+            "en": "Thumbnail check: can you name the action in one second without reading the prompt?",
+            "zh": "缩略图：一秒能说出动作？"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Do I have to write all four layers for a short prompt?",
+          "zh": "短提示词也要写全四层吗？"
+        },
+        "a": {
+          "en": "No. A one-line prompt can still follow the order — subject and action, light direction, lens or viewpoint, background — in a few words per layer. That makes the short version easier to expand and diagnose. A word like “cinematic” is not a layer, because it does not tell the model what to make.",
+          "zh": "不必。一句话仍可按主体、光向、镜头、背景排序，每层几个词；“电影感”不算一层。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why do extra quality words sometimes make an image worse?",
+          "zh": "多加质量词为何反而更差？"
+        },
+        "a": {
+          "en": "Quality words describe a finish, not a cause. “8K, masterpiece, best quality” cannot tell the model where light comes from or what the camera sees, and a pile of them competes with concrete lines. Add a finish phrase only after subject, light, lens and background are settled.",
+          "zh": "质量词只描述成品，说不清光源与镜头；堆多了会抢注意力。四层定下后再补质感词。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use the four-layer method with JSON-formatted prompts?",
+          "zh": "JSON 提示词也能用四层法吗？"
+        },
+        "a": {
+          "en": "Yes. Put shared light, lens and capture rules in the global block, then give each scene module a subject line and a background line. Check that the blocks do not contradict each other — a global soft key and a module harsh noon sun produce neither. Change one block at a time.",
+          "zh": "可以。光线、镜头、拍摄规则放全局块，各模块写主体行与背景行，并检查是否矛盾。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768753810480226",
+        "title": {
+          "en": "Hyper-Realistic Exploded Food Infographic",
+          "zh": "超写实爆炸食物信息图"
+        }
+      },
+      {
+        "id": "1768753813700719",
+        "title": {
+          "en": "Elemental Physics Spill Collage",
+          "zh": "元素物理溢出拼贴"
+        }
+      },
+      {
+        "id": "1768754003597312",
+        "title": {
+          "en": "Luxury Minimalist Product Photography Based on a Reference Image",
+          "zh": "基于参考图像的奢华简约产品摄影"
+        }
+      },
+      {
+        "id": "1768753834423213",
+        "title": {
+          "en": "Pop-Up Book Diorama Generator",
+          "zh": "弹出书西洋镜生成器"
+        }
+      }
+    ]
+  },
+  "video-prompt-timeline": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: a 15-second ink-wash duel",
+          "zh": "案例：15 秒水墨武侠"
+        },
+        "paragraphs": [
+          {
+            "en": "Mythical Wuxia Duel in Ink (1768754234466156) is a timeline in all but name. It sets a 15-second budget, fixes the world in one line — ink-wash, white ground, black ink, high contrast, misty bamboo — and names the cast: a young swordsman with a long sword, an elder in a bamboo hat with a staff. Then it splits the clip into three five-second shots: low-angle tracking, handheld macro zoom, reverse zoom out.",
+            "zh": "《水墨武侠对决》（1768754234466156）定 15 秒、白底黑墨雾竹林，再切三段各 5 秒：低角度跟拍、手持微距、反向拉远。"
+          },
+          {
+            "en": "Each shot names a camera behaviour, a speed and a place to stop. The final shot is the clearest lesson: the swordsman sheathes his sword, the elder holds his staff horizontally, dust settles back into a calm ink-wash frame. That end state gives the edit a landing pad. A short negative list — blur, distorted characters, extra fingers, Western architecture, twisted limbs — targets how motion breaks a fight.",
+            "zh": "每镜写清运镜、速度与终点；末镜收剑横杖、尘埃落定。负面词只列动作畸变。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Budget: three five-second shots for setup, collision, resolution.",
+            "zh": "三镜分别承担起、撞、收。"
+          },
+          {
+            "en": "Style anchors repeated: white ground, black ink, mist, bamboo.",
+            "zh": "锚点：白底、黑墨、雾、竹。"
+          },
+          {
+            "en": "Negative list targets motion artefacts, not general quality words.",
+            "zh": "负面词针对动作畸变。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "From still image to keyframe: three prompts that are not timelines yet",
+          "zh": "静帧变关键帧"
+        },
+        "paragraphs": [
+          {
+            "en": "Three linked prompts are still images. The Nostalgic Memory Narrative Grid (1768753953011829) is a five-panel storyboard of a young man at an abandoned bus stop; the Surreal Forced Perspective Composite (1768753942769179) stages an 85mm portrait with a miniature figure on a giant palm; the Candid Night Snapshot in a Retro Cinema Lobby (1768753876419715) is a 9:16 peak-action moment, a phone flash freezing popcorn against warm neon.",
+            "zh": "三条仍是静帧：怀旧记忆网格是五格分镜；强制透视拍掌上微缩人；影院抓拍定格爆米花。"
+          },
+          {
+            "en": "To turn a still into a shot, add a duration, a camera behaviour with a stop, and an end state. For the forced-perspective frame, protect the scale relationship and keep the man fully in frame; a slow pull-back is safer than a fast orbit. For the lobby snapshot, decide whether the flash freeze is the whole beat or the peak of a short push-in. For the grid, treat the five panels as cuts and use the bench, backpack and grass as match anchors.",
+            "zh": "转镜头补时长、终点与结束状态；强制透视保比例与全身，慢拉远胜快环绕；抓拍定冻结是否整拍；网格配秒数。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Still to shot: add duration, camera path and stop, end state.",
+            "zh": "静→动：补时长、终点、结束状态。"
+          },
+          {
+            "en": "Forced perspective: keep the scale cue and full figure; prefer small moves.",
+            "zh": "强制透视：保比例与全身。"
+          },
+          {
+            "en": "Grid to timeline: give each panel seconds and a match anchor.",
+            "zh": "网格：每格配秒数与匹配锚。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Failure triage: when the clip does not match the timeline",
+          "zh": "故障排查：时间线对不上"
+        },
+        "paragraphs": [
+          {
+            "en": "Most failures look like one of five symptoms. A camera move that never stops means the path lacks an end state. A cut mid-gesture means the shot ended before the action completed. A character or outfit change means an anchor was stated once or contradicted by new scene text. A style jump means the look was set in the header and crowded out by local detail. A tangled fight needs fewer simultaneous limbs.",
+            "zh": "症状：运镜不停缺终点；中段切是没拍完；人物变是锚点只写一次；风格跳是设定被挤掉；打斗乱是手脚动太多。"
+          },
+          {
+            "en": "Fix one cause per generation. If the cut jumps, change the end state or insert a neutral shot; if the face drifts, repeat the identity anchors and reduce new motion; if the style drifts, restate palette and light in every shot instead of trusting the opening line. When the tool generates shorter clips, cut the sequence into separate generations and match the join on a held pose and the same props.",
+            "zh": "一次只修一个因：切得跳改结束状态或插中性镜；脸漂重复锚点；风格漂每镜重申色调与光；工具太短就分段接。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "No stop: write the final frame — “stops when the label fills the frame”.",
+            "zh": "运镜不停：写明终点帧。"
+          },
+          {
+            "en": "Cut feels wrong: end on contact or a held pose; add an insert if needed.",
+            "zh": "切得跳：停在接触或定格。"
+          },
+          {
+            "en": "Identity drift: repeat changing anchors; keep the character block verbatim.",
+            "zh": "脸漂：照抄角色块。"
+          },
+          {
+            "en": "Style jump: restate palette, light and medium in each shot.",
+            "zh": "风格跳：每镜重申色调与光。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "A timeline workflow and the playback review",
+          "zh": "时间线流程与回看"
+        },
+        "paragraphs": [
+          {
+            "en": "Build the sheet in five passes: write the beats without timecodes; assign seconds and count shots; give each shot one camera behaviour with a start and stop; add the end state and the anchors the next shot inherits; then read the timecodes aloud and check the total. Ten seconds often sits at two or three shots, fifteen at three or four.",
+            "zh": "分五遍：写无时间码节拍；分秒数、数镜头；给每镜运镜与起止；补结束状态与继承锚；朗读并核对总长。"
+          },
+          {
+            "en": "Review with sound off at normal speed, then frame by frame around each cut, then on a phone at final size. Ask whether the action reads without captions, whether light and palette hold, whether any limb or prop changes identity, and whether the last frame is a usable still. For public-facing work, check rights: use your own face or a consenting adult’s, do not imitate a celebrity’s likeness, and keep characters original or cleared.",
+            "zh": "回看：静音常速、逐帧查切点、手机看尺寸；查动作能否读懂、光色与道具有无变样。发布前查肖像与版权：本人或同意者，不模仿名人。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Read the sheet aloud; timecodes that sound wrong usually are.",
+            "zh": "朗读时间码并核对总长。"
+          },
+          {
+            "en": "Check each cut for pose, prop, light and direction continuity.",
+            "zh": "逐切点查姿势、道具、光线与方向。"
+          },
+          {
+            "en": "Rights: consent for real faces, original or cleared characters.",
+            "zh": "权利：真人同意，角色原创。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "How many shots should a ten- or fifteen-second clip have?",
+          "zh": "10 秒或 15 秒该切几镜？"
+        },
+        "a": {
+          "en": "There is no fixed number. A working guide is one action and one camera behaviour per shot: two or three shots in ten seconds, three or four in fifteen. If a beat cannot fit, add a shot or cut a beat; read the timecodes aloud and listen for the squeeze.",
+          "zh": "没有定数。一镜一动作一运镜；10 秒常两到三镜，15 秒三到四镜。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I write a video prompt as one paragraph instead of a timecoded list?",
+          "zh": "能写成一段话吗？"
+        },
+        "a": {
+          "en": "Yes, but you are asking the model to invent the cut structure. Keep the order of beats, put each duration, camera behaviour and end state in its own sentence; a timecoded sheet is easier to edit and compare between runs.",
+          "zh": "可以，但等于让模型自己切镜。保留节拍顺序，每句写时长、运镜与结束状态；表格式更好改。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I use the linked still-image prompts in a video workflow?",
+          "zh": "静帧提示词怎么用？"
+        },
+        "a": {
+          "en": "Treat them as keyframes or style boards: the grid is already a storyboard, the forced-perspective composite works as an opening or closing tableau, and the lobby snapshot is a single peak-action beat. Add motion only where it serves the beat, keep the original anchors, and use only a consented face for reference-driven shots.",
+          "zh": "可当关键帧或风格板：网格是现成分镜，强制透视可作开合画面，抓拍适合单拍高潮。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768753953011829",
+        "title": {
+          "en": "Nostalgic Memory Narrative Grid",
+          "zh": "怀旧记忆叙事网格"
+        }
+      },
+      {
+        "id": "1768753942769179",
+        "title": {
+          "en": "Surreal Forced Perspective Composite",
+          "zh": "超现实强制透视复合"
+        }
+      },
+      {
+        "id": "1768753876419715",
+        "title": {
+          "en": "Candid Night Snapshot in a Retro Cinema Lobby",
+          "zh": "复古电影院大厅的夜景快照"
+        }
+      },
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      }
+    ]
+  },
+  "image-model-comparison": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: the same headshot brief in three dialects",
+          "zh": "案例：头像的三种方言"
+        },
+        "paragraphs": [
+          {
+            "en": "Two linked prompts make a useful pair: the Professional Headshot Creator (16) and the One-Click Business Photo (14). Both take an uploaded face, ask for an 85mm portrait lens, name a tailored jacket or suit, preserve natural skin and add catchlights. Their light designs differ: one is a high-angle frame with bright, airy, diffused studio light against a solid colour backdrop; the other uses classic three-point lighting with a rim light separating hair and shoulders from a dark grey vignette. Treat them as two briefs to translate, not one look to copy.",
+            "zh": "16、14 两条头像提示词都传脸、用 85mm；光却不同：一条高角度柔散光配纯色背景，一条三点布光加轮廓光，从暗角分出头肩。"
+          },
+          {
+            "en": "Translate the brief, not the light. In the Midjourney dialect, lead with the image and compress: subject and framing, then two or three cues — high angle, soft diffused light, seamless backdrop, 85mm. In the Seedream dialect, use ordered sentences: camera height, gaze, exact garment, background colour, key and rim placement. In the Nano Banana dialect, start from the reference and one base frame, then change one thing at a time. Check current documentation rather than copying old parameter strings. When you compare outputs, hold the reference constant and vary only the dialect: a plain frame that keeps the face, camera height and light is doing the job, while a glamorous frame that swaps the light or drifts toward another person has failed the brief.",
+            "zh": "译简报不译灯位：Midjourney 压成短句；Seedream 按顺序写机位与服装；Nano Banana 从参考图出发一次改一处，并查当前文档。对比只换方言，保住脸、机位与光。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Shared skeleton: preserved face, 85mm, tailored jacket, natural skin, catchlight.",
+            "zh": "骨架：保脸、85mm、自然肤质、眼神光。"
+          },
+          {
+            "en": "Differing light: high-angle airy diffusion versus three-point plus rim.",
+            "zh": "光：高角度柔光 vs 三点加轮廓。"
+          },
+          {
+            "en": "Only use your own photo or a consenting adult’s; reject likeness drift or borrowed identity.",
+            "zh": "只用本人或同意者照片，拒绝换脸与名人模仿。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Template stress test: luxury product and negative-space ad",
+          "zh": "模板压力测试：产品与留白"
+        },
+        "paragraphs": [
+          {
+            "en": "The Luxury Product Photography prompt (26) is a fill-in template: brand and product, bottle shape, label, liquid colour, flower types, lighting style, mood adjectives, camera angle. The Negative-Space Product Ad (1797224402442) is tighter: product at roughly one quarter of the frame, a named copy side, accent colour, key light direction, lens and aperture, crop, and a cleanliness rule for logos, claims, text and watermark. Both ask for a product that reads at a glance, and both fail when the brackets stay vague.",
+            "zh": "《奢华产品摄影》（26）要填品牌、瓶形、液体色、花种、光型与机位；《负空间产品广告》（1797224402442）更紧：产品占四分之一、指定文案侧、主光方向、镜头与画幅。"
+          },
+          {
+            "en": "Translate them by what each tool needs to hold position. Midjourney benefits from an image-first sentence: product, surface, one light and a strong compositional cue — “product in the lower right, open copy space on the left”. Seedream benefits from explicit counts and positions: one bottle, waterline one third up, three flowers on the right, nothing in the copy zone. Nano Banana benefits from staged edits: establish the composition, then remove props or change the surface in separate turns. Leave labels blank or short and typeset the rest yourself.",
+            "zh": "按工具写死位置：Midjourney 用一句画面加构图提示；Seedream 写清数量与位置；Nano Banana 分步改，先定构图再撤道具；标签留空，排版自己来。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fill every bracket and delete any bracket you cannot supply.",
+            "zh": "括号填满，填不了就删。"
+          },
+          {
+            "en": "Negative-space test: copy area empty, headline fits without covering the product.",
+            "zh": "留白测试：标题不压产品。"
+          },
+          {
+            "en": "Count props and positions explicitly; “some flowers” changes every run.",
+            "zh": "数量与位置写死，别写“一些花”。"
+          },
+          {
+            "en": "Keep claims, labels and logos truthful; never imitate another brand.",
+            "zh": "不仿冒品牌，不做虚假宣称。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Scene-density stress test: the cyberpunk night cityscape",
+          "zh": "场景密度测试：赛博朋克夜景"
+        },
+        "paragraphs": [
+          {
+            "en": "The Cyberpunk Night Cityscape prompt (1768754234466155) is the opposite of a template: a dense build of perspective, palette and atmosphere. Low-angle close shot, strong perspective, blue-purple neon with local saturation, light streaks, wet street reflections, fog and particles, out-of-focus foreground lights with motion blur, strong contrast and an oppressive mood. Every clause is a visual decision, which makes it a good stress test for how much sequence a tool can hold at once.",
+            "zh": "《赛博朋克夜景城市景观》（1768754234466155）反模板：低角度、强透视、蓝紫霓虹、光轨、湿街倒影、雾、前景虚化与强对比。"
+          },
+          {
+            "en": "In the compact dialect, group the build into three anchors — camera, colour and weather — and prune the rest; a short prompt that keeps the low angle, the neon palette and the wet reflections reads more clearly than a pile of synonyms. In the ordered dialect, keep the spatial sequence: foreground blurred lights, midground street, background towers. In the conversational dialect, build in layers and restate camera height and vanishing direction if the perspective flattens. Whichever dialect you use, log which of the three anchors survived: a frame that misses one anchor needs a wording fix, while a frame that keeps all three but still looks flat may need a different tool or a less literal scene.",
+            "zh": "压缩归三锚——机位、色彩、天气；有序方言保空间顺序；对话方言分层搭，透视变平就重申机位与消失点。记下哪几个锚点活下来：缺锚改措辞，全在仍平就换工具或让场景别太写实。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Camera anchor: low angle, strong perspective, foreground blur.",
+            "zh": "机位：低角度、强透视、前景虚化。"
+          },
+          {
+            "en": "Palette anchor: blue-purple dominant, one saturated accent.",
+            "zh": "色彩：蓝紫为主，一处高饱和。"
+          },
+          {
+            "en": "Weather anchor: rain-wet street, fog and suspended particles.",
+            "zh": "天气：湿街、雾、悬浮颗粒。"
+          },
+          {
+            "en": "Log which anchors survived; choose a rewrite or a tool change.",
+            "zh": "记录锚点存活，决定改写或换工具。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Final review: convert the comparison into a routing decision",
+          "zh": "最终复盘：把对比变成选型决定"
+        },
+        "paragraphs": [
+          {
+            "en": "A comparison is only useful if it ends in a decision the team can reuse. Once the runs are scored, hide the model labels and ask a colleague to pick the frames that meet the brief. Disagreement usually points to a vague criterion or a missed requirement, not a bad model. Then check editability on the leading frame: can a retoucher fix the hands, clean the background or extend the crop without regenerating the whole image? A frame that needs a full reroll costs more than a slightly less polished one that can be repaired in a few minutes.",
+            "zh": "对比要落成团队可复用的决定。打完分后遮住模型名，让同事挑符合简报的画面；分歧多半说明标准模糊。再看领先画面能否局部修改：修手、清背景、扩画幅，而非整张重来。"
+          },
+          {
+            "en": "Test the chosen result at the size and shape it will actually ship: a thumbnail, a listing image, a wide banner crop. Detail that looks impressive at full screen can vanish at placement size or fall apart when cropped. Confirm practical delivery constraints too: aspect ratio, output resolution, text or label handling, and whether the reference is cleared for commercial use. Then write a one-line routing rule: which model for which recurring task, which settings, which fallback. Review that rule after a version update instead of assuming the current order holds.",
+            "zh": "选中结果放到实际投放尺寸里看：缩略图、列表图、横幅裁切，并看裁切后是否散掉。再确认比例、分辨率与授权；写一条选型规则：哪类任务用哪个模型、备选是谁，版本更新后复查。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Blind-score frames against the brief before revealing model names.",
+            "zh": "先按简报盲评，再揭开模型名。"
+          },
+          {
+            "en": "Prefer the frame that can be edited, not only the one that looks best.",
+            "zh": "选能修的画面，不只看最好看。"
+          },
+          {
+            "en": "Judge at placement size: thumbnail, listing image and wide crop.",
+            "zh": "按投放尺寸判断：缩略图与横幅。"
+          },
+          {
+            "en": "Confirm ratio, resolution, text handling and reference rights before delivery.",
+            "zh": "交付前确认比例、文字与授权。"
+          },
+          {
+            "en": "Record a primary and fallback model per recurring task, then re-test on updates.",
+            "zh": "重复任务记主选与备选。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Which model should I use for headshots or product images?",
+          "zh": "头像或产品该选哪个模型？"
+        },
+        "a": {
+          "en": "There is no universal winner, and any answer ages quickly. Run the same brief on the tools you can access, several samples each, and score adherence and editability; route headshots, product frames and atmospheric scenes according to your own results. Record model versions, because an update can change the balance.",
+          "zh": "没有通吃答案，且答案会过期。同简报多跑几张，按符合度与可编辑性分流，并记录版本。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I paste one prompt into all three tools?",
+          "zh": "一条提示词能通用吗？"
+        },
+        "a": {
+          "en": "You can start from one source brief, but not the same wording. Translate the brief — compress for Midjourney, order and specify for Seedream, stage and iterate for Nano Banana — and check the current documentation for parameters and reference features before relying on them.",
+          "zh": "可以共用简报，但措辞要译：压缩、有序、分步对话；参数与参考功能先查当前文档。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use a celebrity or a competitor’s product as the reference?",
+          "zh": "能用名人或竞品做参考吗？"
+        },
+        "a": {
+          "en": "No. Use photos you own or have consent to use, from the subject or rights holder, and products you own or are authorised to depict. Do not imitate a celebrity’s likeness, another brand’s packaging or logo, or a protected character; keep any licence and its scope on file.",
+          "zh": "不行。只用自有或获同意的人像与商品，不模仿名人、品牌或受保护角色，授权范围留档。"
+        }
+      },
+      {
+        "q": {
+          "en": "Our comparison is a tie. How do we choose a model?",
+          "zh": "对比打平怎么选模型？"
+        },
+        "a": {
+          "en": "Let the delivery context break the tie. Prefer the frame that is easiest to repair and crop at shipping size, then confirm resolution, aspect ratio, text handling and reference rights. If both pass, set one as primary and the other as fallback, record the settings and revisit after the next version update.",
+          "zh": "看交付场景：选更易修图、更易按投放尺寸裁切的那张，再确认分辨率、文字与授权。都过关就定一主一备，版本更新后复查。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      },
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      }
+    ]
+  },
+  "portrait-lighting-prompt-cheatsheet": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: two studio headshots, two light designs",
+          "zh": "案例：两种棚拍光"
+        },
+        "paragraphs": [
+          {
+            "en": "The Professional Headshot Creator (16) and the One-Click Business Photo (14) share a skeleton: a preserved face, a tailored jacket, an 85mm lens with shallow focus, natural skin and catchlights. Their light differs: one is a high-angle frame with bright, airy, diffused studio light against a solid colour backdrop; the other uses classic three-point lighting, a soft key and a rim separating hair and shoulders from a dark grey vignette.",
+            "zh": "16、14 都保脸、用 85mm、留肤质与眼神光；光不同：一条高角度柔散光配纯色背景，一条三点布光加轮廓光，从暗角分出头肩。"
+          },
+          {
+            "en": "Fill the four slots before generating. Airy: a large soft source near the camera, slightly above eye level, gradual falloff, a pale background bouncing light into the shadow. Classic three-point: key near forty-five degrees, softer fill, rim behind and to one side, backdrop darker than the face. Use only a photo you took yourself or an adult subject consented to share; do not aim for a celebrity likeness.",
+            "zh": "柔光版近机位大光源、略高于眼；经典版主光四十五度、补光更低、轮廓光在后侧。只用本人或同意者。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Airy: large diffused source, open shadow, clean backdrop.",
+            "zh": "柔光：大光源、开暗部。"
+          },
+          {
+            "en": "Classic: key, fill and rim each with a stated job.",
+            "zh": "经典：主光、补光、轮廓分工。"
+          },
+          {
+            "en": "Consent: own photo or documented permission; no celebrity likeness.",
+            "zh": "同意：本人或许可，不模仿名人。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Extreme falloff: writing a narrow-beam spotlight",
+          "zh": "极限衰减：窄光束"
+        },
+        "paragraphs": [
+          {
+            "en": "The Hyperrealistic Anime Portrait in Spotlight (17) is the opposite exercise: one narrow-beam spotlight aimed at the centre of the face, sharp light edges, rapid falloff, and everything outside the beam almost invisible against black. The prompt says “not soft lighting” outright, which works because it is paired with concrete geometry. Hair strands fall across the face and fade into shadow; the sweater and body disappear.",
+            "zh": "《聚光灯下的超写实动漫肖像》（17）：窄光束只照脸中央、锐边、迅速入黑，并写“不要柔光”。"
+          },
+          {
+            "en": "Write the beam and falloff positively: “narrow beam from slightly above, sharp shadow edges, light concentrated on the centre of the face, shoulders and hair falling into black.” Name what must stay readable — eyes, catchlight — and let the rest go. If the model softens the look, repeat the sharp edge and beam width, remove fill words, and state a black background. Keep the character original and non-sexualized.",
+            "zh": "正面写略高处窄光束、锐利阴影边、光在脸中央，肩发入黑；保留眼与眼神光。变柔就重申锐边与束宽，删补光词。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Beam first: source, width, aim and distance.",
+            "zh": "光束：来源、宽度、方向。"
+          },
+          {
+            "en": "Falloff second: “sharp edges”, “falls quickly into black”, “not soft”.",
+            "zh": "衰减：锐边、快入黑、非柔光。"
+          },
+          {
+            "en": "Readability: keep eyes and catchlight; let hair and clothes disappear.",
+            "zh": "可读：留眼与眼神光，发与衣可入黑。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Ambient naturalism: lighting an artwork inside a room",
+          "zh": "环境光：拍黑板上的画"
+        },
+        "paragraphs": [
+          {
+            "en": "The Chalkboard Anime Art Documentation prompt (19) is a portrait of a drawing, not a person, and its light comes from the classroom. The frame is 4:3, a centred medium shot of a chalk mural on a green blackboard, with a teacher’s desk in the foreground for scale. The style is documentary realism, texture-focused and ambient: chalk dust, hatching, smudges and blended colour do the work skin texture does in a headshot.",
+            "zh": "《黑板动漫艺术记录》（19）拍的是画：4:3 居中、绿黑板粉笔画、讲台入前景；粉笔灰与排线代替皮肤质感。"
+          },
+          {
+            "en": "The four slots still apply; only the source changes. Name the ambient source — daylight from windows, overhead classroom fixtures, or both — and the direction and softness it gives; describe the dust haze and how chalk catches light; keep the room unremarkable. Consistency now lives in character design: choose an original character, keep silhouette, hair and one signature detail readable, and keep written text short and verified or blank for later typesetting.",
+            "zh": "四格照旧，只换光源：写窗光或顶灯。一致性转到角色：原创设计，剪影、发型与标志细节在粉笔画里仍可读；文字短或留空。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Source: ambient classroom daylight or overhead fixtures; say which.",
+            "zh": "光源：教室窗光或顶灯。"
+          },
+          {
+            "en": "Texture: chalk dust, hatching, smudges, matte green slate.",
+            "zh": "质感：粉笔灰、排线。"
+          },
+          {
+            "en": "Frame: 4:3, centred board, desk in the foreground for scale.",
+            "zh": "画幅：4:3，讲台入前景。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Consent, likeness and the pre-shoot review",
+          "zh": "同意、肖像与开拍前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Before any reference-driven portrait, settle permission. Use your own photo or a photo of an adult who has agreed to the specific use; record what the image may be used for, how long it may be kept and who else may see it. Do not use a client’s or friend’s photo outside the agreed scope, do not create a celebrity or public-figure likeness, and do not present an AI-edited portrait as an unedited photograph.",
+            "zh": "用参考图先定许可：本人照片或成年人明确同意该用途的照片，记录用途与期限；不造名人肖像，不把 AI 改图当原片。"
+          },
+          {
+            "en": "Then run the pre-shoot review on the lighting line itself. Read the four slots back: source and size, direction and height, quality and falloff, shadow fill. Confirm background separation, contrast ratio, lens, crop and realism cues, and check that the fill, rim and background light each have a stated job. The prompt is a plan; the review is how you notice which line of the plan was never written.",
+            "zh": "再查四格：来源与大小、方向与高度、光质与衰减、暗部补光；并查背景分离、镜头裁切，确认补光、轮廓光、背景光各有任务。哪行没写一眼可见。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Permission on file: scope, duration and storage agreed.",
+            "zh": "许可留档：范围、期限。"
+          },
+          {
+            "en": "No celebrity or third-party likeness; no deceptive edits.",
+            "zh": "不碰名人或第三方肖像。"
+          },
+          {
+            "en": "Four slots present; no conflicting fill and “no soft lighting”.",
+            "zh": "补光不与“不要柔光”冲突。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I use a friend’s or client’s photo for a headshot prompt?",
+          "zh": "能用朋友或客户照片吗？"
+        },
+        "a": {
+          "en": "Only with their informed consent for that use; agree the scope, duration and who sees the files. Never use a celebrity or public figure’s photo, and do not let a client’s image drift into someone else’s likeness.",
+          "zh": "须本人知情同意，约定用途与范围；不用名人照片。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I choose between the two linked headshot prompts?",
+          "zh": "两条头像提示词怎么选？"
+        },
+        "a": {
+          "en": "Use the Professional Headshot Creator (16) when you want a bright, airy, high-angle frame with a solid colour backdrop and a smart-casual blazer; use the One-Click Business Photo (14) when you want classic three-point lighting, a rim light and a dark vignette around a navy suit. Both need a consented photo of the person and both preserve the face; pick by use case, not by which sounds more premium.",
+          "zh": "想明亮高角度配纯色背景选 16；想三点布光、轮廓光与深色暗角选 14。都要本人或同意照片并保脸。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep a spotlight portrait’s dark areas from turning to mush?",
+          "zh": "聚光灯暗部怎么不糊？"
+        },
+        "a": {
+          "en": "State what stays readable: the eyes, a catchlight, the edge of the nose or cheek. Keep the beam narrow but not pinpoint, remove fill words and state a black background; if the face still loses shape, widen the beam slightly or raise it.",
+          "zh": "写清可读处：眼、眼神光、鼻缘；束窄而不成点，删补光词，背景写黑。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      },
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      }
+    ]
+  },
+  "character-consistency-prompts": {
+    "extraSections": [
+      {
+        "heading": {
+          "en": "Case study: one character, two worlds",
+          "zh": "案例：一个角色，两个世界"
+        },
+        "paragraphs": [
+          {
+            "en": "Put the same character into the Cyberpunk Night Cityscape (1768754234466155) and the Mythical Wuxia Duel in Ink (1768754234466156) to see where the block must be protected. The cyberpunk prompt is a dense environment: low-angle close shot, strong perspective, blue-purple neon, rain-wet streets and fog. A face can vanish in that palette, so state a modest facial key and one saturated wardrobe accent, and put the block before the scene text.",
+            "zh": "同一角色放进《赛博朋克夜景城市景观》（1768754234466155）与《水墨武侠对决》（1768754234466156）：霓虹里脸易被吞，需面部主光与高饱和服饰。"
+          },
+          {
+            "en": "The wuxia prompt carries two characters through a 15-second, three-shot duel — a young swordsman with a long sword, an elder in a bamboo hat with a staff. Identity has to survive motion, mist and ink-wash contrast, so lean on silhouette markers: hat brim, staff, sword length, sleeve shape, hairline. Repeat the two blocks in a fixed order and check the final held pose against the anchor; the end frame is where a swapped face or missing hat is easiest to spot.",
+            "zh": "武侠 15 秒三镜、两人；身份靠剪影：斗笠、竹杖、剑长、袖形；各写一块、固定左右，末镜定格对照锚点。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Block before scene; keep a facial key and one wardrobe accent.",
+            "zh": "角色块放在场景前。"
+          },
+          {
+            "en": "Silhouette markers travel through motion: hat, staff, sword, sleeve shape.",
+            "zh": "剪影：帽、杖、剑、袖。"
+          },
+          {
+            "en": "Check the final held pose against the anchor; the end frame exposes swaps.",
+            "zh": "末镜定格对照锚点，最易看出换脸。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Cross-medium consistency: realistic-anime spotlight and chalk mural",
+          "zh": "跨媒介一致：写实动漫与粉笔画"
+        },
+        "paragraphs": [
+          {
+            "en": "Styles change, identity does not. The Hyperrealistic Anime Portrait in Spotlight (17) turns the same design into a realistic-anime face; the Chalkboard Anime Art Documentation (19) turns it into a large chalk drawing. Choose a few portable markers that survive any medium — face shape, hair silhouette and parting, brow thickness, eye shape, one signature accessory — and carry them into the style prompt unchanged. Keep style words in a separate sentence, never inside the identity block.",
+            "zh": "17 变写实动漫脸，19 变黑板粉笔画；标记——脸型、发型、眉眼、配饰——原样带进风格句，风格词单写。"
+          },
+          {
+            "en": "The spotlight portrait is a poor anchor because the beam hides hair, clothing and body; generate an evenly lit anchor first, then use the dramatic shot as a variant. For the chalkboard, identity lives in silhouette, line and pose; the prompt already asks for documentary realism. Replace the character-name placeholder with your original design, keep written text short and verified or leave it blank.",
+            "zh": "聚光把头发与衣服藏进黑暗，不宜当锚：先出均匀光中性锚。粉笔画靠剪影与姿势；占位符换原创角色，文字短或留空。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Portable markers: face shape, hair silhouette, brows, eyes, one signature item.",
+            "zh": "标记：脸型、发型、眉眼。"
+          },
+          {
+            "en": "Keep style and identity in separate sentences; style never overwrites a marker.",
+            "zh": "风格句与身份句分开。"
+          },
+          {
+            "en": "Spotlight shot is a variant; neutral even light is the anchor.",
+            "zh": "中性光是锚，聚光是变体。"
+          },
+          {
+            "en": "Original design only; no existing franchise character or real-person likeness.",
+            "zh": "只画原创，不画现有角色或真人。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Reference drag, style override and the final review",
+          "zh": "漂移排查、套件与终检"
+        },
+        "paragraphs": [
+          {
+            "en": "Reference images introduce their own failures. A face reference often drags its outfit, background crop and head angle into every scene: state what must not transfer — “same face and hair; ignore the reference clothing, pose and background” — and describe wardrobe in words. A reference shot in harsh light or heavy makeup can bias every result; prefer a neutral, evenly lit, minimal-makeup source.",
+            "zh": "脸参考会拖入自带服装、背景与头角；写明只取脸与发型，服装用文字写。强光或浓妆的参考照会带偏结果，优先均匀光、淡妆。"
+          },
+          {
+            "en": "Style and model changes are the other silent source of drift. A heavily weighted style prompt can rewrite eye shape and face proportions; test a new style on the neutral anchor before a whole scene, and record the model version beside each accepted frame. When a frame fails, change one thing and note which axis moved — reference, block, scene text, style or version. If two consecutive changes do not help, rebuild the anchor rather than adding more descriptors.",
+            "zh": "风格与模型也会漂移：权重过高的风格句会改眼形脸型；新风格先在锚点试再上整场，并记版本。失败只改一处并记下动的轴，两次无效重建锚点。"
+          },
+          {
+            "en": "Package the work so the next person can hold the character too: one neutral anchor image, the verbatim block, a conflict list (hair, age, makeup, lighting), a pass log, and a portrait sheet if the project needs full-body or profile shots. Review each accepted frame against the anchor at the same crop: check face geometry, the portable markers, and context leakage — did the anchor’s outfit, backdrop or head angle follow the character where the scene did not want it? Lay approved frames out in shot order to catch slow drift. No prompt or seed guarantees identity across every angle, version and style; cap failed attempts and choose a rebuild or a small edit.",
+            "zh": "打包：锚图、逐字角色块、冲突清单与通过记录；真人参考附同意与范围。同裁切对照查骨相、标记与泄漏；排开看序列漂移，设上限，宁重建或小修。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Reference: take face and hair only; describe the outfit in words.",
+            "zh": "参考只取脸与发型。"
+          },
+          {
+            "en": "Style: test on the anchor before the scene; record the model version.",
+            "zh": "风格：先试锚点，再上整场。"
+          },
+          {
+            "en": "Debug one axis at a time; two failed tries trigger an anchor rebuild.",
+            "zh": "失败：一次一轴，两次无效重建锚点。"
+          },
+          {
+            "en": "Rights: original designs only, documented consent for real references, no celebrity likeness or sexualized framing.",
+            "zh": "权利：只做原创，真人参考须同意，不碰名人或性化内容。"
+          },
+          {
+            "en": "Review at the same crop for geometry, markers, leakage and sequence drift.",
+            "zh": "同裁切查骨相、标记、泄漏与序列漂移。"
+          }
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": {
+          "en": "Can I keep a character consistent without reference images?",
+          "zh": "不用参考图能一致吗？"
+        },
+        "a": {
+          "en": "To a point. An anchor image plus a verbatim block is steadier across angles, outfits and styles. Text alone can carry a character through a short set of similar shots, but unstated details are open to re-invention; check against the first approved frame and do not assume a seed holds identity.",
+          "zh": "有限。锚图加逐字块更稳；纯文字只适合相近镜头。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I make a character who looks like a celebrity or an existing anime character?",
+          "zh": "能做像名人或现有动漫的角色吗？"
+        },
+        "a": {
+          "en": "No. Build original characters; do not prompt for a real person’s likeness or reproduce a protected character design. For real-person references, use only your own or a consenting adult’s image within the agreed scope and do not imply endorsement; check the platform’s fan-art rules.",
+          "zh": "不行。做原创角色；真人参考只用本人或同意者，不暗示代言。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I keep a character recognizable when the outfit or age changes?",
+          "zh": "换服装或年龄还认得出吗？"
+        },
+        "a": {
+          "en": "Change one axis at a time and keep the face structure and portable markers locked. Introduce a new outfit in a separate sentence and name one signature item that stays. Age is the most fragile axis: state the target age and the structure you keep, or leave age unchanged for the project.",
+          "zh": "一次只改一轴：保脸型与标记；新装单写并留标志物；年龄写明目标或干脆不改。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      },
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
         }
       }
     ]
@@ -2264,11 +3317,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Imagine a skincare label launching six serums in identical frosted glass bottles. The first pass gives every SKU its own background — marble, linen, a sunset gradient for the hero — and each frame looks fine alone while the set reads like six brands. The fix is a style block written before the product: warm grey seamless backdrop, soft light from upper left, shallow shelf shadow, and a reserved upper third for copy.",
-            "zh": "设想护肤品牌连推六支同瓶精华：首版各配背景，合看却像六个品牌。解法是先定一份风格段。"
+            "zh": "设想护肤品牌用同款瓶连推六支精华：第一版各配背景，合看却像六个品牌。解法是先定一份风格段。"
           },
           {
             "en": "The second pass moves one variant onto a travertine riser and the palette splits. Either lock the surface family or budget one deliberate exception and record why. Put all six results at thumbnail size on a grey interface: the set works when the warm grey reads as one room and the labels stay distinct. Retouchers also need a flat copy zone, so specify no props and a smooth gradient.",
-            "zh": "第二版换洞石台面，色板裂开。要么锁死材质家族，要么只留一次有理由的例外，并在缩略图下确认。"
+            "zh": "第二版换洞石台面，色板裂开。要么锁死材质家族，要么只留一次有理由的例外，并在缩略图下确认仍像一个房间。"
           }
         ],
         "bullets": [
@@ -2298,7 +3351,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "When a product shot feels off, resist adding more description. Name the symptom first, then trace it to the clause that caused it. Most background problems fall into a few families: the edge merges with the backdrop, the copy space is eaten, the palette shifts, a reflection competes with the product, or the background implies another product category.",
-            "zh": "图别扭时先别加描述。先说症状，再追溯：边缘融进背景、文案区被吃、色板跑偏、倒影抢戏。"
+            "zh": "产品图别扭时，先别急着加描述。先说症状，再追溯：边缘融进背景、文案区被吃、色板跑偏、倒影抢戏。"
           },
           {
             "en": "Two symptoms deserve special care. A background that looks busy at thumbnail size is usually a value problem, not a colour problem, so reduce texture and streaks before dimming it. A backdrop that looks pasted on usually lacks a contact shadow or light falloff; a soft shadow under the product and a gentle gradient toward one edge help more than another material adjective.",
@@ -2369,6 +3422,44 @@ export const guideEnhancements = {
             "zh": "与实物比对标签与边缘。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "Final pre-generation review: read the prompt back for conflicts",
+          "zh": "生成前终检：倒着读提示词找冲突"
+        },
+        "paragraphs": [
+          {
+            "en": "Before generating, read the prompt back one block at a time and ask what decision each clause makes. If a phrase can be deleted without changing the picture, it is decoration, not direction; cut it or replace it with the visual fact you would check in review. Then read the blocks against each other for conflicts. A glossy surface with \"no reflection\", a bright top corner next to a quiet copy zone, or a dark product against a dark backdrop without an edge light will fail however good the finish sounds.",
+            "zh": "生成前逐段读回，问每句在做什么决定。删掉不影响画面的词，就换成能核对的事实。再对照各段找冲突：亮面配“不要倒影”、文字区挨着高光、深色背景无轮廓光，会翻车。"
+          },
+          {
+            "en": "When adding a new SKU to an existing set, change only the product block first, and touch the surface only if that product needs a different base. Generate one frame and check three things before running the batch: does the product's edge separate from the locked backdrop, does the palette still match the style block, and is the reserved copy area still empty after the new material's shadows and reflections land? If any answer is no, fix the product clause or the camera clause rather than brightening the whole scene.",
+            "zh": "加新 SKU 时先只改产品段，需要不同台面才动表面段。先出一张再查三件事：边缘能否从背景分离、配色是否仍在风格段内、新材质阴影落下后留白区是否仍空。任一项为否就改产品句或镜头句。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Delete any mood phrase that changes nothing visible in the frame.",
+            "zh": "删掉不改变画面的氛围词。"
+          },
+          {
+            "en": "Replace vague finish words with the visual fact you will check.",
+            "zh": "含糊表面词换成可核对事实。"
+          },
+          {
+            "en": "Check the copy zone against highlights, props and texture in every block.",
+            "zh": "逐段查留白区是否被侵占。"
+          },
+          {
+            "en": "Match shadow and reflection choices to the surface and finish clauses.",
+            "zh": "阴影倒影与台面处理一致。"
+          },
+          {
+            "en": "For a new SKU, change the product clause first and test one frame before the batch.",
+            "zh": "新 SKU 先改产品段、试一张。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -2400,6 +3491,16 @@ export const guideEnhancements = {
         "a": {
           "en": "Add specificity where it cannot compete with the product: the direction and falloff of the light, one small asymmetry such as a shadow stretching right, a surface with a readable finish, and a palette that belongs to the brand. Remove generic elements — floating geometry, uniform spotlights, unearned sparkle — and keep the product edge sharpest in frame.",
           "zh": "在主体之外加具体性：光向、衰减、一处小不对称、表面处理；删掉放哪都成立的通用元素。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I review a background prompt before generating a full set?",
+          "zh": "背景提示词整套生成前怎么查？"
+        },
+        "a": {
+          "en": "Read the four blocks back and ask what each clause decides. Confirm the product edge separates from the backdrop, the copy zone stays quiet in every block, and no highlight, prop or reflection contradicts the light. Then generate one frame; run the full set only once edge, palette and copy area hold.",
+          "zh": "逐段读回：边缘能否分离、文字区是否被侵占、高光倒影是否违背光线；先给新 SKU 试一张，稳了再跑整批。"
         }
       }
     ],
@@ -2444,7 +3545,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Take one brief: a courier in a yellow jacket crosses a rain-slick night market street. The opening shot must establish the street, keep the courier readable and end on a specific storefront. The scene clause stays fixed; only the movement line changes. Push-in: the camera pushes slowly from a wide to a medium shot on a 35mm lens, keeping the courier centered, and settles as a storefront sign enters the upper right.",
-            "zh": "穿黄外套的快递员穿过雨夜夜市。场景句固定，只换运镜句：35mm 从全景缓推到中景，落定时店招入右上。"
+            "zh": "黄外套快递员穿过雨夜夜市。场景句固定，只换运镜句：35mm 从全景缓推到中景，落定时店招入右上。"
           },
           {
             "en": "Track: the camera trucks left at walking pace beside the courier, keeping him in the left third while stalls slide past and the storefront enters frame. Arc: the camera arcs a quarter turn at knee height on a 24mm lens, keeping him in the lower third, and ends facing the storefront. Each fills the same four slots but reveals a different relationship: the push-in narrows attention, the track links courier to street, the arc turns a person toward a place.",
@@ -2478,11 +3579,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Movement failures usually trace back to a missing slot, not a missing adjective. Before rewriting, check which of the four slots is empty. A verb and a speed with no fixed point lets the subject slide out of frame; start and end framing with no path produces a zoom when you wanted a dolly. When the move is ignored, the scene is probably too cluttered or the instructions contradict each other.",
-            "zh": "失败多是槽位缺失：无参照物，主体滑出画外；无路径，推轨变变焦。被忽略常因场景太杂或指令矛盾。"
+            "zh": "失败多是槽位缺失：无参照物，主体滑出画外；无路径，推轨变成变焦。被忽略常因场景太杂或指令矛盾。"
           },
           {
             "en": "Some failures are physics problems. A full orbit needs room on all sides; a crane rise needs vertical space; a whip pan needs a clean background to smear. In a narrow corridor, an arc is more plausible than an orbit. Another trap is asking for a move and a cut in the same clip: models interpolate between states, so a cut becomes a morph. Split the shot, or accept one continuous move.",
-            "zh": "有些是物理问题：环绕要四周空间，摇臂要垂直空间，甩镜要干净背景；窄走廊里弧线更合理。同镜既运镜又切镜会变形，应拆镜头。"
+            "zh": "有些是物理问题：环绕要四周空间，摇臂要垂直空间，甩镜要干净背景；窄走廊里弧线更合理。同一镜头既运镜又切镜会变形，应拆镜头。"
           }
         ],
         "bullets": [
@@ -2523,7 +3624,7 @@ export const guideEnhancements = {
             "zh": "运动稳定后可叠加变化：推进写成“揭示”，说明露出什么；横移写成“跟随”，以主体到框边的间隙为参照；移焦锁定相机。"
           },
           {
-            "en": "Decide which element owns the frame: camera, subject or focus. If the subject crosses while the camera stays locked, the motion belongs to the subject and the frame is a stage; if the camera tracks, the subject holds its place while the background streams past. Mixing all three usually muddies the result. Review each clip against the movement line: one verb, direction, distance, rate, fixed point, start and end framing, and support; save line and seed together.",
+            "en": "Decide which element owns the frame: camera, subject or focus. If the subject crosses while the camera stays locked, the motion belongs to the subject and the frame is a stage; if the camera tracks, the subject holds its place while the background streams past. Mixing all three usually muddies the result. Review each clip against the movement line: one verb, direction, distance, rate, fixed point, start and end framing, and support; save the line and seed together.",
             "zh": "先定画面由谁主导：相机、主体还是焦点；混写多半糊成一团。定稿前核对：一个动词、方向、速率、参照物、起止景别与支撑。"
           }
         ],
@@ -2624,7 +3725,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Take a fictional ceramic diffuser with a pale stone base and a slim reed bundle. The 9:16 version needs one depth column: diffuser in the lower two-thirds on a tall shelf, a narrow window above, clean wall at the top for a caption. The prompt adds tall, stacked and upper negative space; it removes the table spread that would widen the frame.",
-            "zh": "以浅色石底香薰为例：9:16 要纵深列，香薰放下三分之二高架，上方窄窗，顶部留字幕。"
+            "zh": "以浅色石底香薰为例：9:16 要纵深列，香薰位于下三分之二的高架，上方窄窗，顶部留字幕。"
           },
           {
             "en": "The 1:1 version cuts to the diffuser alone plus one reed, centered, all four edges clear, the base shadow contained inside the square. The 16:9 version keeps the same palette, moves the diffuser to the right third of a long low table and leaves the left half as quiet wall for a headline. Only occupancy, thirds and supporting elements change; object, light direction and finish stay identical.",
@@ -2695,8 +3796,8 @@ export const guideEnhancements = {
             "zh": "竖幅主体太小，多是照搬宽场景没写占位；宽幅像窄带，多是竖向元素与画框打架。"
           },
           {
-            "en": "Square frames fail at the edges: clipped corner props, a horizontal object forcing the subject smaller, or a centred subject with no breathing room. 16:9 fails at the horizon: too high, too low or lost in clutter. A common cross-format failure is letting platform interface land on the subject; name the safe zone and check it at real display size.",
-            "zh": "方形常败在角落被切或横向物体逼小主体；16:9 常败在地平线。界面上压主体也要防。"
+            "en": "Square frames fail at the edges: clipped corner props, a horizontal object forcing the subject smaller, or a centred subject with no breathing room. 16:9 fails at the horizon: too high, too low or lost in clutter. A common cross-format failure is letting platform interface elements land on the subject; name the safe zone and check it at real display size.",
+            "zh": "方形常败在角落被切或横向物体逼小主体；16:9 常败在地平线。界面元素压主体也要防。"
           }
         ],
         "bullets": [
@@ -2769,7 +3870,7 @@ export const guideEnhancements = {
         },
         "a": {
           "en": "Sometimes, when the subject is a single centred object with generous margins and no edge props. It fails when the story depends on the wide environment or a prop sits near a corner. Generating natively keeps the layout built for that shape; keep the crop as a fallback.",
-          "zh": "主体居中、余量足且无边缘道具时可行；依赖宽环境或道具靠角时失败。原生生成保留为该形状搭的布局。"
+          "zh": "主体居中、余量足且无边缘道具时可行；依赖宽环境或道具靠角时失败。原生生成会保留为该形状搭的布局。"
         }
       },
       {
@@ -2827,7 +3928,7 @@ export const guideEnhancements = {
             "zh": "先规划空白表面：招牌或海报区干净、正面光均匀、表面平整，并留足文字面积。"
           },
           {
-            "en": "Set the words in a vector or raster editor, then make them belong: match surface perspective, sample local colour for fill and shadow, add the surrounding light falloff, and apply grain and slight blur at the image scale. On weathered signs, add wear and shadow where type meets the plane. Use licensed fonts, never a brand logotype.",
+            "en": "Set the words in a vector or raster editor, then make them belong in the scene: match surface perspective, sample local colour for fill and shadow, add the surrounding light falloff, and apply grain and slight blur at the image scale. On weathered signs, add wear and shadow where type meets the plane. Use licensed fonts, never a brand logotype.",
             "zh": "字在矢量或位图软件里排，再匹配透视、取色、光衰减与颗粒；做旧面加磨损。"
           }
         ],
@@ -3068,7 +4169,7 @@ export const guideEnhancements = {
             "zh": "同一套提示词也能反向用：导出 URL、意图与查询，让模型按问题分组，标出争抢同一问题的页面并给出处理建议。"
           },
           {
-            "en": "A refresh brief is different from a new brief. It names the page as it stands, the sections still accurate, the claims that need verification, the links that point in and out today, and the new question the page should answer. Run these audits in small batches — one cluster per prompt — and spot-check the model reading of your pages; it does not know your business or your editorial standards. Avoid any instruction that produces near-identical pages with swapped words; that is the opposite of a cluster.",
+            "en": "A refresh brief is different from a new brief. It names the page as it stands, the sections still accurate, the claims that need verification, the links that point in and out today, and the new question the page should answer. Run these audits in small batches — one cluster per prompt — and spot-check the model's reading of your pages; it does not know your business or your editorial standards. Avoid any instruction that produces near-identical pages with swapped words; that is the opposite of a cluster.",
             "zh": "刷新任务书要写页面现状、仍准确部分、待核实说法与内链，别下“换词批量产近似页”的指令。"
           }
         ],
@@ -3128,6 +4229,44 @@ export const guideEnhancements = {
             "zh": "计划不保证排名。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "Final delivery checklist: hand the plan over as a working queue",
+          "zh": "最终交付清单：把计划交成队列"
+        },
+        "paragraphs": [
+          {
+            "en": "A cluster plan is finished when a writer can pick up the first brief without asking what to do next. Turn the approved map into a queue: one row per page with an owner, status, target question, inbound and outbound links, and due date. Order the queue so pages answering the earliest reader questions or unblocking links ship first, and mark pages that depend on another as blocked until it is live. Keep a short decision log of what was cut, merged or deferred and why, so a dropped idea does not return next quarter.",
+            "zh": "计划完成的标志，是写作者拿到首份任务书就能动手。把地图变成队列：先发回答最早问题或打通内链的页面，依赖页等对方上线再解锁。另留决策记录，写明砍、并、推迟的原因。"
+          },
+          {
+            "en": "Before handoff, agree on how the work will be checked. A draft passes when it answers its brief's question in the promised format with links in place; it fails when it drifts into a neighbouring page's question, so revise the brief or merge the pages. Choose a review date and name triggers for reopening the plan: a brief that no longer matches search results, a page that duplicates a stronger one, or a reader question smaller than expected. These checks keep the plan honest; they are not a forecast of search performance.",
+            "zh": "交接前约定怎么检查：草稿答对任务书的问题便通过；跑偏就改任务书或合并。定评审日与重开条件：证据变了、与更强页面重复或问题太小。这些检查让计划可审，并不预测搜索表现。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "One row per page: owner, status, target question, link path and due date.",
+            "zh": "每页一行：负责人、问题、内链、截止日。"
+          },
+          {
+            "en": "Order the queue by reader journey and dependencies, not keyword volume alone.",
+            "zh": "按读者旅程与依赖排序。"
+          },
+          {
+            "en": "Hold pages blocked until their dependency is live.",
+            "zh": "依赖页上线前先阻塞。"
+          },
+          {
+            "en": "Log every cut, merge and deferral with a one-line reason.",
+            "zh": "砍、并、推迟都记一行原因。"
+          },
+          {
+            "en": "Review drafts against their brief; reopen the plan when evidence changes.",
+            "zh": "按任务书审草稿，证据变就重开。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -3137,7 +4276,7 @@ export const guideEnhancements = {
           "zh": "能保证排名或预测流量吗？"
         },
         "a": {
-          "en": "No. The prompts organize questions, briefs and overlap; they do not know what search engines will rank. Ranking depends on many factors outside the prompt, including the finished page, site credibility, competition and technical health. Use real search results and reader feedback to test the plan, and treat every cluster as a hypothesis.",
+          "en": "No. The prompts organize questions, briefs and overlap; they do not know what search engines will rank. Ranking depends on many factors outside the prompt, including the finished page, the site's credibility, competition and technical health. Use real search results and reader feedback to test the plan, and treat every cluster as a hypothesis.",
           "zh": "不能。提示词只整理问题与任务书，不知道搜索引擎会排什么。排名取决于成品质量、站点可信度与竞争；把集群当假设。"
         }
       },
@@ -3147,7 +4286,7 @@ export const guideEnhancements = {
           "zh": "一个集群该有几篇文章？"
         },
         "a": {
-          "en": "There is no correct number. Start from the reader journey and the questions that genuinely deserve separate pages; a few strong, distinct pages beat a long list of overlapping ones. Use a do-not-split list to keep small questions inside stronger pages, add a pillar only when the spokes are clear, and let the business ability to say something credible set the ceiling.",
+          "en": "There is no correct number. Start from the reader journey and the questions that genuinely deserve separate pages; a few strong, distinct pages beat a long list of overlapping ones. Use a do-not-split list to keep small questions inside stronger pages, add a pillar only when the spokes are clear, and let the business's ability to say something credible set the ceiling.",
           "zh": "没有标准数量。从读者旅程与真正值得单独成页的问题出发：几篇扎实、彼此不同的页面胜过一长串重叠页。"
         }
       },
@@ -3157,8 +4296,18 @@ export const guideEnhancements = {
           "zh": "列关键词会变成堆砌吗？"
         },
         "a": {
-          "en": "Ask for reader questions and intents rather than keyword density. A brief should name one question per page, and the draft should answer it in the reader language; repeating a phrase in every heading is a quality problem and can conflict with search quality guidance. Review drafts for repeated phrases and rewrite for clarity.",
+          "en": "Ask for reader questions and intents rather than keyword density. A brief should name one question per page, and the draft should answer it in the reader's language; repeating a phrase in every heading is a quality problem and can conflict with search quality guidance. Review drafts for repeated phrases and rewrite for clarity.",
           "zh": "要问题与意图，不要关键词密度。每份任务书只定一个问题，用读者语言回答；标题重复短语是质量问题。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do we keep a cluster plan from becoming a document nobody uses?",
+          "zh": "集群计划怎么避免没人用？"
+        },
+        "a": {
+          "en": "Turn it into a working queue: every page has an owner, target question, link path and status, and the first brief is ready for a writer. Review on a set date, log cuts and merges, and revise when search results or the business change. Treat it as a hypothesis, not a promise of rankings.",
+          "zh": "变成可执行队列：每页有负责人、问题与状态，首份任务书可直接开写；证据变了就改。计划是待验证假设，不是排名承诺。"
         }
       }
     ],
