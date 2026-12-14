@@ -2905,6 +2905,752 @@
           }
         ]
       }
+    },
+    {
+      "id": "1768754045995485",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This prompt treats a chocolate collage as four separate shoots sharing a page. Each quadrant gets a position, subject, and material details: thick tempered slabs with nuts on weathered wood, twelve truffles in paper liners, a tiered fountain with strawberries, and a chef pouring chocolate into molds. A shared aesthetic block holds lighting, palette, and mood across all four cells, so the grid reads as one set rather than four unrelated stock photos.",
+              "The JSON-like layout also spreads attention evenly: models latch onto the first noun in a long prompt, while separate panel objects give each scene its own budget. What is missing is as important to add: no text, no labels, no logos, and no hands outside the kitchen panel. The metadata title is bookkeeping, not on-canvas copy."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Decide the deliverable first: one 2x2 collage, or four independent 1:1 shots for listing galleries. The prompt supports both, not in one generation.",
+              "For a collage, add hard layout language: 'exactly four equal quadrants, thin warm-white gutters, no overlap, no drawn borders'.",
+              "Replace the Midjourney flags with your model's real controls: --ar and --stylize work in Midjourney; Gemini/Nano Banana-style tools take ratio in the interface and negatives in prose. Note that 2:1 makes each quadrant wide; for square cells, use 1:1.",
+              "Tighten per-panel details: tempered sheen, countable truffles, fresh fruit, one chef action; remove keys illustrated literally, like 'title'.",
+              "Judge the grid before the food: equal dividers, no duplicates, no merged panels; inspect each quadrant at full size and composite the weakest one."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Canvas: 2:1 gives a wide editorial banner with four 2:1 cells; 1:1 gives square cells for a carousel. Ask for equal quadrants with 12 to 16 pixel warm-white gutters and expect to straighten dividers in post.",
+              "Light and palette: soft diffused light with warm browns, deep reds, cream, and wood suits the bars and gift box. Give the fountain scene its own bokeh and party depth, and the kitchen a directional key, while keeping the shared warm look.",
+              "Model settings: start at stylize 250 to 350 and raise toward 500 only if textures look flat; beyond that chocolate reads as painted plastic. Instruction-following models honor the panel map and avoid stray text; Midjourney-style models give richer texture but need the layout in prose. Fix a reference and seed for product consistency."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Panels collapse or drift: one buffet instead of a grid, or three cells plus a strip. Repeat 'four equal quadrants, thin gutters, straight-on' and regenerate.",
+              "Fake labels on the gift box: 'title' and 'packaging' invite lettering. Add 'unbranded box, blank lid, no text, no logos'.",
+              "Chocolate reads as brown plastic: no snap or temper gloss. Specify glossy tempered snap, visible crumb and nuts; inspect edges.",
+              "Count drift: twelve truffles become nine or fifteen. Accept a plausible count or retouch, and keep toppings distinct.",
+              "Extra hands or the chef's face takes over. Frame as 'hands and torso only, one pitcher, one mold tray, no faces' or crop to the pour.",
+              "The fountain becomes chrome sculpture or chocolate volcano. Describe tiered basin, flowing ribbon, strawberries and marshmallows; if it fails, use a simple pour."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Create a 2x2 collage of gourmet chocolate: dark chocolate bars, a box of truffles, a chocolate fountain, and a chef making chocolate. Rich browns, high resolution, professional food photography.' No cell boundaries, quantities, or material cues; expect one crowded dessert table or a repeated scene.",
+              "After: '2x2 collage, exactly four equal quadrants with 12px warm-white gutters, straight-on framing, soft studio light, warm browns and cream, no text or labels. Top left: thick tempered dark slabs with almonds, walnuts, cranberries, and cashews on weathered wood, 100mm macro, glossy snap visible. Top right: unbranded brown gift box with cream base, twelve truffles in paper liners, five varieties. Bottom left: tiered steel fountain, flowing milk chocolate, strawberries, marshmallows, shallow bokeh. Bottom right: chef's hands pouring tempered chocolate into clear molds, torso only. All four cells equally sharp, no hands elsewhere.' The rewrite adds the grid contract, product cues, and negative edges; split per panel if scenes still blend."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示词把巧克力拼贴拆成四场拍摄：黑巧厚砖配坚果、十二颗松露礼盒、巧克力喷泉、主厨浇模；四格各有材质，末尾统一灯光与棕红奶油色，避免像四张无关素材。分栏让注意力分散到每格，还需补边界：四等分、细缝、无字无标志；标题只是元数据。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定交付：一张 2x2 拼贴，还是四张 1:1 单图。",
+              "写死四等分、细暖白缝、不重叠；2:1 每格偏宽，方格式用 1:1。",
+              "把 Midjourney 参数换成目标模型设置，删掉会被画成字的 title 键。",
+              "先验网格再验食物；坏格重出或裁切拼回。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "画幅：2:1 是宽幅编辑图，每格各 2:1；1:1 接近方形货架图，直线通常后期校。",
+              "光线：全局柔光配棕红奶油色；喷泉补虚化纵深，厨房补侧光。",
+              "风格化 250 到 350 起步，最多 500；指令型模型守分栏少乱码，Midjourney 类质感强；系列固定种子或参考图。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "拼贴塌成一桌菜：重申四等分与细缝，先出干净网格。",
+              "礼盒冒乱码：写无品牌空盒、无文字无标志。",
+              "巧克力像塑料、松露数漂移：补回火脆面，数量后期修。",
+              "厨房多手或露脸：只拍手与上身；喷泉变雕塑就改浇注特写。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：做 2x2 巧克力拼贴，含黑巧棒、松露礼盒、喷泉与主厨制作，浓郁棕色。缺分格、数量与材质，常见一桌堆满。",
+              "改写后：四等分、细暖白缝、平视、柔光、棕红奶油色、无文字；左上回火黑巧厚砖配坚果置旧木，右上无品牌深棕礼盒十二颗松露，左下钢制喷泉配草莓棉花糖，右下主厨手部浇模只拍上身；四格同样清晰。仍串格就拆四次生成。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754057764426",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This brief is built around a layout: a 1:1 editorial with a 60% hero on the left and two stacked detail cells on the right, on warm cream. Deciding the grid before the product is right: 1+2 gives one full-wrist hero plus macro proof of case, dial, and strap, and fixed 85mm and 100mm camera notes plus one light direction keep the three cells looking like one shoot.",
+              "The copy needs cleanup. 'Bias cut', 'elegant neckline', 'soft expression', and 'standing with slight turn' describe a fashion model, not a watch, and pull the model toward faces and clothing. '3D render' and 'Hasselblad X2D' point to different pipelines, while the 'brand logo' and 'Willy' signature are unresolved: one is a placeholder, the other a fake autograph no product page needs."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fix the grid: left hero 60% width full height; right column 40% split 50/50; 14px cream gutters; 1:1 canvas; all cells on one set.",
+              "Rewrite cells in watch terms: hero on a wrist, three-quarter angle, dial and clasp visible; top-right macro of bezel and crown; bottom-right strap and clasp. Delete fashion-model phrases.",
+              "Choose photo or render, not both: 'Hasselblad X2D, 85mm and 100mm macro, soft studio light' or 'studio CGI, softboxes, no camera language'.",
+              "Reserve type for post: top-left wordmark space and a band for four color dots; do not ask for headline, tagline, and four color names in one pass.",
+              "QA at full size: grid proportions, one finish, wrist anatomy, gibberish text, no signature; rebuild the grid in a layout tool if dividers or type fail."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Grid and ratio: 1:1 suits 1+2; 4:5 carries the same structure for social; 16:9 turns the right cells into strips. Lock cell percentages; 'irregular grid' alone often yields three equal columns.",
+              "Product consistency: chrome on cream needs edge separation. Add soft rim light on the case, a gentle wrist shadow, and a seamless cream-to-beige background; forbid a second finish, extra crowns, or dial text. Swatch dots should match real variants; with one finish, keep the dots abstract.",
+              "Stylize and model: 100 to 200 keeps layout, dial, and hands conservative; raise it only for glow and metal. Midjourney-style models give creamy light but treat type and grids loosely; Gemini/Nano Banana-style models follow the cell map, short lettering, and a watch reference. Fix a seed, add type in post, drop 'Willy', and require 'no signature, no watermark'."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Three equal columns or a 2x2 instead of 1+2: specify 'left 60% width full height, two stacked images each half of the right column'; attach a sketch if supported.",
+              "Hero turns into a fashion portrait: remove garment words, specify 'product only on a neutral wrist, cropped at the sleeve, no face'.",
+              "Watch changes between cells: fix case, dial, and strap in one line, reuse a reference, reject drift.",
+              "Dial and headline turn to letter soup: keep the dial text-free, reserve the headline for post, proofread any in-model type.",
+              "Swatches become blobs or labels misspell: generate four unlabeled circles, typeset names yourself, verify against real options.",
+              "Signature or pseudo-logo appears: remove 'Willy', add 'no signature, no watermark', use an original wordmark you own."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: the original hero cell 'Full shot of luxury watch on a neutral wrist, standing with slight turn, elegant pose, soft expression', supporting 'bias cut visible' and 'elegant neckline', plus a 'Willy' signature. The model hears a fashion shoot, crops to a torso, and invents lettering.",
+              "After: '1:1 editorial, warm cream #FAF6F0, 1+2 grid with 14px gutters: left cell 60% width full height, steel watch with champagne dial on a neutral wrist, three-quarter view, clasp visible, 10:10 hands, 85mm soft studio light; right column 40% split 50/50, top macro of bezel and crown, bottom macro of strap and clasp on cream; consistent chrome finish, soft rim light, no face, no second watch, no dial text, no signature, no watermark. Leave top-left 15% empty for a wordmark and a bottom band for four flat dots.' The rewrite swaps garment terms for watch detail, fixes the grid math, kills the fake signature, and moves type to a layout tool."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示词先定版式：1:1、左 60% 主视觉加右侧两张细节、暖奶油底。1+2 给上手全貌与两张微距，同棚光让三格统一。但文案要清理：斜裁、领口、柔和表情写的是时装模特，会把模型拉向脸和衣服；渲染与哈苏也矛盾，商标与 Willy 签名未交代。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "写死网格：左 60% 通高，右列 40% 对半，缝同底色，三格同棚。",
+              "三格只写手表：上手三分之四角度；右上表圈表冠微距；右下表带表扣；删时装置语。",
+              "摄影或渲染二选一，删签名；商标留位，标题与色名后期加。",
+              "出图查网格、表壳统一、手腕与指针；错字或网格错用排版工具重拼。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "版式：1:1 适合 1+2；4:5 可复用，16:9 会压窄右列。",
+              "一致性：银壳配奶油底需边缘分离，加柔轮廓光、腕下浅影、无缝米色渐变；禁止第二只表、多余表冠与盘面字。",
+              "风格化 100 到 200 保版式与指针；Midjourney 类光感好但网格松，Nano Banana 类守分格短字，可传参考表；固定种子，字体后期加。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "三等分或变 2x2：写死左 60% 通高、右列各半。",
+              "主角变时装人像：删服装词，只拍手腕与袖口、不露脸。",
+              "三格手表不一致：统一表壳表盘表带并传参考图。",
+              "盘面与标题乱码：盘面留白，标题后期加；签名与假标志删净。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：主视觉写手表在手腕上、微微转身、柔美表情；辅图写斜裁与领口，再要标志与 Willy 签名。模型易裁到上身并自造文字。",
+              "改写后：1:1 暖奶油底、14 像素缝；左格 60% 通高，钢壳香槟盘上手三分之四角度、表扣可见、十点十分、85 毫米柔光；右列上下各半，上表圈表冠微距，下表带表扣微距；统一银壳与轮廓光，不露脸、不多表、盘面无字、无签名水印；商标位与色点带留白，文字后期排。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754069650841",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is a packaging-system prompt wearing a grid. The four flavors share one wrapper template: same flat rectangular paper, same bold uppercase sans, same hierarchy of brand, cacao percentage, and flavor, differing only in wrapper color, text color, and a small ingredient illustration. That shared skeleton lets the set read as a product line, and the parallel fields make the differences explicit.",
+              "The studio setup is deliberate: off-white seamless background, straight-on eye-level view, even spacing, soft diffused light, subtle shadows. That look survives a marketplace thumbnail and leaves room for a price badge. Two cautions: 'AGI BAR' and '80% CACAO' are commercial claims, so use your own brand and a true percentage; and the prompt asks for twelve small text strings across four bars, where image models stumble."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Replace brand, cacao percentage, and flavors with real SKU data; shorten long flavors on-pack and keep the claim truthful.",
+              "Fix bar geometry once: flat rectangular paper wrapper, same size and orientation in every cell, folded ends, no box, no foil, no tilt.",
+              "Generate with minimal text first: brand and '80% CACAO' only, or blank labels. Once wrappers are even and colors match, add flavor names and refine icons in an editor.",
+              "Choose one 2x2 image for a category card, or four separate renders on the same background for detail crops and precise typesetting.",
+              "Inspect like a print proof: four equal wrappers, identical type size and baseline, aligned rows and columns, colors close to the swatches, consistent icons, no props or crumbs, no stray text."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Canvas: 1:1 suits the 2x2 grid and marketplace main image, each cell holding a square-ish bar with breathing room. For portrait wrappers, 4:5 gives taller cells; keep one gutter width and equal margins.",
+              "Light and color: soft diffused light with gentle contact shadows keeps paper matte and colors true. Avoid glossy highlights, gradients, wooden tables, and scattered ingredients, which break the comparison. If mustard and muted red sit too close after grading, separate warm from cool rather than brightening all four.",
+              "Text and model: start around 250 stylize, keep creativity low, and prefer an instruction-following model when the wordmark and numbers matter; Midjourney-style models give better paper texture but treat small copy loosely. Expect '80% CACAO' to survive more often than flavor names; keep the brand to eight characters or fewer."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Wrappers change size or material: one boxed bar, one foil pouch. Repeat 'flat paper wrappers, same size and orientation, no foil, no box'.",
+              "Colors drift or swap quadrants: mustard turns orange, pastel blue turns teal. Name each quadrant's color and position, fix in post.",
+              "Small text turns to gibberish: flavor names, cacao number, or a fake logo sprout. Use minimal copy and proofread brand and percentage.",
+              "The bars stop looking like a family: different fonts, icon weights, or layouts. Keep one typography block; vary only color and icon.",
+              "The grid grows a fifth bar, crumbs, or props: write 'exactly four bars, no props, no crumbs, no hands' and a clean off-white background.",
+              "Icons turn cartoonish: a pepper with a flame looks like a kids' snack. Ask for 'small vintage line-art spot illustration, single ink, same size'."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Minimalist chocolate packaging, four flavors in a 2x2 grid, brand AGI BAR, 80% CACAO, premium studio photography, different colors, clean background.' The model may give four unrelated bars, inconsistent sizes, a wooden table, and fake text.",
+              "After: '1:1 studio product photo, flat 2x2 grid, exactly four identical flat rectangular paper-wrapped chocolate bars, same size and portrait orientation, straight-on eye-level, off-white seamless background, soft diffused light, gentle contact shadows, equal spacing, no props, no crumbs, no hands. Shared wrapper typography: bold rough-textured uppercase sans, brand AGI BAR at top, 80% CACAO below, flavor name near bottom. Top left: mustard yellow wrapper, dark brown type, caramel cube. Top right: muted red, jalapeño and flame. Bottom left: pastel blue, cacao pod and salt. Bottom right: cream, vanilla flower and pods. All four share one layout and type size; no extra text, logos, or watermarks.' Generate wrappers first, then typeset flavor names and add the brand mark."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "四种口味共用一张平式纸包模板：同样的粗体无衬线、品牌、含量与口味层级，只变包装色、字色与配料小图。影棚克制：米白无缝底、平视、等距、柔光浅影，适合缩略图。两处要改：品牌与含量换成自有真实数据；十二处小字极易出错。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "品牌、含量与口味换成真实 SKU；长名缩短，含量真实。",
+              "定死包装：同尺寸同朝向平式纸包、可见折角、无盒无箔无透视。",
+              "先少字出网格，齐整后后期加口味名与插画；一张 2x2 或四张单图皆可。",
+              "按印前标准查等大、基线、对齐、颜色与杂字。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "画幅：1:1 适合 2x2 与平台主图；竖版包装改 4:5，缝宽边距统一。",
+              "光色：柔光加浅接触影保纸面哑光与颜色；避开高光、木桌与散落原料。",
+              "文字与模型：风格化约 250，创作度调低；品牌与数字重要时选指令型。80% CACAO 比口味名稳；品牌不超八字符，首轮后再加原创标志。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "包装变形换材质：重申同尺寸朝向平纸包，弃异类。",
+              "配色漂移换格：每格写明位置与颜色，偏差后期修。",
+              "小字乱码、多第五块：少字出图、写死恰好四块无道具。",
+              "不成系列或插画太卡通：只变包装色、字色与一枚复古线描小图标。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：极简巧克力包装，四种口味 2x2，品牌 AGI BAR，80% CACAO，高级棚拍。常见四块不相关、大小不一、木桌与乱码。",
+              "改写后：1:1 平铺，恰好四块同尺寸同竖向平式纸包，正面平视，米白无缝底、柔光浅影、等距；共用粗体微糙大写无衬线：AGI BAR、80% CACAO、口味名；左上芥末黄配焦糖块，右上暗红配辣椒苗，左下粉蓝配可可果盐晶，右下奶油色配香草花荚；版式字号一致，无多余文字标志水印。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754086132197",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This single-paragraph hero recipe orders things well: label first, then camera angle, motion, lighting, and palette — crucial for a floating can, where one object must stay intact amid chaos. The monochrome purple palette is the unsung hero: splashes, berries, ice, mist, and neon share one hue family, so the scene reads as premium, not a fruit salad with a can.",
+              "Physics cues are strong: 'frozen in time', 'rim lights tracing the can edges', and 'condensation on aluminum' are more actionable than '8K, ultra-detailed'. The weaknesses are load and text: twenty-odd objects compete, black headphones merge into dark or wrap awkwardly around the can, and 'INFINITY ENERGY DRINK – NIGHT KING' is too long for a curved surface; a name echoing an existing franchise should be replaced."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Trim the scene: keep the can, one splash arc, one accessory group, and two or three fruits; drop volumetric rays or mist for the first pass.",
+              "Shorten the label, separate from the scene: brand plus two-word flavor, bold white condensed sans, upper half of the can, straight wrap; 'no other text, no logos'.",
+              "Set the canvas: 4:5 for marketplace and paid social, 3:2 for banners; center the can at 55 to 65% of height, splashes inside an 8% margin.",
+              "Fix the headphones' geometry: 'black over-ear headphones around the upper third, band behind, earcups flanking, matte, no branding'; if the can bends, drop them.",
+              "Generate several seeds, pick the cleanest can silhouette, fix the label in post, and check the product reads at thumbnail size."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Format: 4:5 is the safest e-commerce crop; 3:2 suits banners but invites side clutter; 1:1 is the feed fallback.",
+              "Light and color: top key plus rim lights is right, but deep shadows plus black headphones can swallow the accessory. Require a visible rim on the band and earcups and a cool rim on the can's right edge. Keep a deep violet-to-indigo gradient with radial glow, not black; the label should be the brightest white.",
+              "Stylize and model: 250 to 350 keeps label and can geometry honest; 500 gives dramatic splash curls but more text noise. Midjourney-style models excel at rim-lit splash; instruction-following or editing models handle label copy and can shape better. For brand work, generate an unlabeled can with a clean label band and composite artwork."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Label becomes pseudo-letters: shorten to a two-line lockup, set type face-on, or add copy to a blank label in post.",
+              "Can bends, stretches, or doubles: reduce splash and accessory load, specify 'standard 330ml aluminum can, straight cylinder, single can', and regenerate.",
+              "Headphones melt into the can or vanish into the dark: state the spatial relationship and light the band; after two failures, remove them.",
+              "Scene reads as paint, not liquid: 'thick, creamy, whipped' turns to frosting. Use 'glossy pink cream splash with torn liquid sheets and droplets'.",
+              "Can lost in purple haze: raise background value, lower glow, keep label brightest, review at 200 pixels wide.",
+              "Stray hands, extra fruit, or a watermark: add negatives, inspect edges, check fruit realism — raspberry drupelets, blueberry bloom, strawberry seeds."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Ultra-cinematic product photo of a purple energy drink can labeled INFINITY ENERGY DRINK – NIGHT KING floating mid-air with black headphones, explosive splashes, ice, berries, neon glow, 8K.' Expect a muddy label, headphones fused to the can, and fruit confetti.",
+              "After: '4:5 studio ad shot: one standard 330ml matte purple aluminum can floating upright at a three-quarter angle, centered, filling 60% of frame height; label reads INFINITY in bold white condensed sans, NIGHT PULSE beneath, unbroken by water; fine condensation on metal. One thick glossy violet-pink splash arc curls behind the can, frozen, with droplets; three blueberries, two raspberries, two ice cubes; black over-ear headphones rest behind the upper third, earcups flanking, matte, no logos. Top key and rim lights, deep violet background with soft radial glow, shallow depth of field. No other text, logos, hands, extra cans, or watermark.' Keep the label in post if it garbles; the rewrite cuts props and separates type."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示词顺序对：标签、机位、动态、灯光、色调。单色紫让飞溅、浆果、冰块与霓虹同色系，才像高级广告；冻结、飞溅、轮廓光、冷凝水比 8K 有效。弱点是元素过多与文字：黑耳机易融进暗底或包罐变形，长品名在曲面必糊；名字近似现有 IP 须换原创。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先删元素：留罐、一道飞溅、一组配件、两三种水果。",
+              "缩短标签：品牌加两词口味、白色粗窄体、罐身上半部平贴。",
+              "4:5 用于平台，3:2 用于横幅；罐高约六成，飞溅留边距。",
+              "耳机写上三分之一后侧、耳罩夹罐、无标；仍变形就只留冰块浆果。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "画幅：4:5 最稳；3:2 横幅易乱。",
+              "光色：顶主光加轮廓光对，但深影会吞掉黑耳机；头梁与耳罩要有轮廓，罐右缘带冷边光。背景深紫到靛蓝渐变加径向光，别纯黑，标签最亮。",
+              "风格化 250 到 350 保标签与罐形，500 更戏剧但字更乱；Midjourney 类擅长飞溅，指令型更守标签；品牌项目可出无字罐后期叠标。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "标签糊成伪字母：缩成两行正面字，或空标签后期加字。",
+              "罐弯曲或多一罐：删元素，写明直筒铝罐、仅一罐。",
+              "耳机融进罐体或沉暗部：写清位置并打亮；不行就删。",
+              "液体像油漆或罐淹没紫雾：改成撕裂液膜飞溅，提亮背景、标签最亮。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：超电影感紫色能量罐印 INFINITY ENERGY DRINK – NIGHT KING，配黑耳机漂浮与飞溅、冰块、浆果、霓虹。常见糊标签、耳机粘连。",
+              "改写后：4:5 棚拍，单只 330 毫升哑光紫铝罐直立三分之四角度居中；标签上行 INFINITY、下行 NIGHT PULSE；一道厚亮紫粉飞溅绕到罐后冻结带液滴；底部悬浮蓝莓、覆盆子与冰块；黑耳机停在上三分之一后侧，耳罩夹罐无标；顶主光加轮廓光，浅景深；无其他文字、标志、手、多罐或水印。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "176875409197683",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This prompt is a template, not a single picture. A global block fixes 3:4 vertical, high-speed freeze, and cinematic light; its '8K' and 'no artifacts' lines are wishes, not controls. Two product modules each cover subject, pose, liquid, floaters, background, and base. That split suits splash photography: a black can's pink cream splash and a blue bottle's milk swirl are different problems, and separate modules keep them from bleeding together.",
+              "The content needs a hard edit. Module one is built around a real candy brand and near-words ('STOUTT', 'BERRY WHIPT'); copying a real brand's can and trade dress is a rights problem. Module two's label says 'mock up' and 'SEPARATED SHADOWS', placeholder debris the model may render; and two products in one JSON do not become two images."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fork the JSON per product: keep global_settings, copy one module, and generate each SKU separately; both modules at once tends to yield two cans side by side or a hybrid.",
+              "Replace brand and label text with original short strings: brand plus flavor for the can, brand/product/size for the bottle. Delete 'mock up', 'SEPARATED SHADOWS', and near-words.",
+              "Choose the real container: matte black 330ml can with a clean label zone; deep blue opaque bottle with cap and label band. With a real product, attach a reference and keep its silhouette.",
+              "Set 3:4, center the subject with 8% margin, use moderate stylize, and lock a seed; generate both modules from the same settings for one campaign.",
+              "Judge physics before styling: liquid thickness, arcs connecting to the product, droplets front and back, reflection aligned under the base; fix the label in post."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Structure and framing: keep the global block for a matched pair, but generate one module at a time. 3:4 vertical suits marketplace images; center the subject and keep splashes inside 85 to 90% of the width.",
+              "Liquid and product: 'thick, creamy, whipped' can drift into frosting. Add 'glossy strawberry cream, wet, torn edges, fine droplets' and keep it off the label; require one straight cylindrical can and a rigid blue bottle with cap and slight tilt.",
+              "Stylize and model: the tips suggest 750, but start at 300 to 400 and pull back if the product distorts. Midjourney-style models give lush splash and gloss; instruction-following or editing models respect module fields and label strings. Negatives: extra cans, second bottle, hands, logos, melted plastic, errors, watermark."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Brand imitation: a wordmark, stripe, or color block resembles the source brand. Replace it with an original lockup; never recreate existing packaging.",
+              "Literal placeholder text: 'mock up' or 'SEPARATED SHADOWS' printed on the bottle. Delete those strings and add 'no placeholder text, no watermarks'.",
+              "Two products in one frame: split the modules; for a deliberate pair, state a clear two-subject layout.",
+              "Splash swallows the label or looks like paint: state 'splash behind and to the sides, label fully visible' and describe wet torn edges.",
+              "Floating elements look like rubble: limit chocolate, nuts, and berries to a few recognizable pieces.",
+              "Bottle deforms, loses its cap, or tilts too far: specify 'upright, slight right tilt, cap on, label band level'; regenerate."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A matte black can branded SNICKERS with STOUTT and BERRY WHIPT, pink creamy splash, berries, chocolate, nuts, purple-blue gradient, reflective base; a blue protein bottle labeled mock up and SEPARATED SHADOWS; 8K, 3:4.' Expect brand imitation, literal placeholder text, or both products mashed together.",
+              "After, split into two prompts. Can: '3:4 commercial splash photo; one standard 330ml matte black can, upright and centered, slight forward angle, upper label reading NOVA and BERRY WHIP in cream type, fine condensation on metal only; glossy strawberry-cream splash arcs upward behind and around the can, torn wet edges and droplets, label fully visible; floating raspberries, blackberries, blueberries, three chocolate chunks, a few nuts; deep violet-to-indigo gradient with soft radial glow; glossy black reflective base with darker mirrored reflection and faint ripple; top key and rim light, high-speed freeze, shallow depth of field. No other text, logos, cans, hands, or watermark.' Reuse the same settings for the bottle with original label lines; add type in post."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "这是模板而非单图：全局块锁住 3:4、冻结与棚光，8K 与无伪影只是愿望；两个产品模块各写主体、液体与台面。黑罐粉奶油飞溅与蓝瓶牛奶旋涡是两道题，分模块才不串味。内容要改：模块一撞真实糖果品牌与近形词，照搬包装有版权风险；模块二标签写着 mock up 与 SEPARATED SHADOWS，模型可能照印；两产品同放一份 JSON 也不自动出两张图。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "按产品拆 JSON：保留全局块，每次只带一个模块。",
+              "换原创品牌与短标签，删掉占位词与近形词。",
+              "定真实容器：黑罐留干净标签区，蓝瓶带盖与标签带；有实物传参考。",
+              "设 3:4、居中、固定种子；先看液体与倒影，再修标签。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "结构：全局块当默认值，一次一模块；主体居中、飞溅不超九成宽。",
+              "液体：粉液写光泽草莓奶油、湿润、撕裂边，避开标签；罐直筒单只，瓶带盖略右倾；倒影比产品暗。",
+              "风格化 300 到 400 起步；Midjourney 类光泽好，指令型守字段与标签；负面词写多罐、手、融塑料、水印。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "撞真实品牌：换原创组合，别复刻现有包装。",
+              "占位词被印出：删 mock up 等串，写无占位文字。",
+              "一帧两产品：拆模块生成；飞溅盖标或像油漆：缩小覆盖面、写标签可见。",
+              "瓶体变形丢盖、悬浮物像碎石：写明直筒单只、带盖右倾、每种只留几块。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：哑光黑罐印 SNICKERS、STOUTT、BERRY WHIPT，粉奶油飞溅配浆果；蓝色蛋白瓶印 mock up 与 SEPARATED SHADOWS；8K、3:4。常见撞品牌、印占位词或两产品糊在一起。",
+              "改写后：拆两段。罐：3:4 商业飞溅，单只 330 毫升哑光黑罐直立居中，标签印 NOVA 与 BERRY WHIP；光泽草莓奶油飞溅绕后上卷，标签完整可见；悬浮覆盆子、蓝莓与三块巧克力；深紫到靛蓝渐变；亮黑台面带暗镜像；无其他文字标志多罐手或水印。瓶沿用同设置。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754103498539",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is a campaign system disguised as JSON. A shared style line — ultra-realistic food photography, luxury editorial, macro detail — sits above a list of scenes, each with subject, composition, fillings, lighting with clock directions, background, and mood. The specificity is the point: 'raspberry gel naturally puddled' and 'one bonbon sliced vertically showing gel core with real fruit speckles' tell the model what a cross-section looks like, where food imagery usually fails.",
+              "The source needs repair first: it starts mid-object without an opening brace, jumps from image_3 to image_5 (image_4 is missing), and cuts off inside the pistachio bar's cross-section with no lighting, background, mood, or closing braces. It also asks for 'metallic gold nut' accents and 'suspended gold motes', which read as hardware or glitter. Fix the JSON, choose four or five images, and make every filling a real ingredient."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste the prompt into a JSON formatter, add braces, choose four or five images, complete the truncated bar entry, and renumber ids.",
+              "Audit ingredients: every filling and cutaway should exist in the real product. Replace 'metallic gold nut' with 'gold-dusted hazelnut' or remove it; cut 'gold motes' or delete them.",
+              "Generate one image per prompt, not the whole array; keep the shared style line and light setup, set 2:3, and center the subject with crop room.",
+              "Hold the series with a seed, style reference, or the same lighting approach; check whether teal-navy, black-pink, taupe, and granite still feel like one brand.",
+              "Inspect food physics at full size: tempered gloss, crumb, gel, cutaway layers, glass refraction, praline stacking; reject inedible details, then grade the set together."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Structure and ratio: one scene per generation is the reliable route; asking for all five usually returns a collage or picks one. Feed one object at a time, set 2:3 vertical, and leave room above the tower and around the falling nibs.",
+              "Light and texture: the clock-angle lighting is the strongest part — 35° side light for filling refractions, top-down key plus pink rim for ruby translucency, high-key front plus rear rim for white marbling, dark granite for the pistachio bar. Keep them, simplify one layer if a scene turns busy, and avoid teal backgrounds.",
+              "Stylize and model: the note suggests 750; treat that as a ceiling. Start at 300 to 450 so the food stays photographic. Midjourney-style models excel at macro gloss; instruction-following models follow scene fields and cutaways more literally. Negatives: text, logos, hands, plastic food, wax, watermark."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "JSON parse failure or only one image appears: repair braces, close the last entry, send one scene at a time.",
+              "Hex segments fly out of frame or fuse into a bar: say 'six hexagonal segments, thin gaps, hovering above black paper, one tilted, nibs falling from its edge'.",
+              "Ruby chocolate looks like red wax: add 'hand-tempered ruby, satin top, translucent edges catching pink rim light, visible cacao nibs'.",
+              "White chocolate turns gray or marbling becomes paint: raise the key light and specify real fruit gels and one clean cut with a glossy gel core.",
+              "Cutaways show impossible layers, gold nuts turn into hardware, or teal tints chocolate: number layers, say 'edible gold-dusted nut', keep one dark base."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: the raw fragment 'style: ultra-realistic food photography...; images: [praline tower, ruby tablet, white bonbons, ... image_5 ... cross_section: precision side cut revealing layered pista' — invalid JSON, a missing image, no ending.",
+              "After: a valid single-scene object, for example `{ \"style\": \"ultra-realistic food photography, luxury editorial, macro-detail\", \"images\": [ { \"id\": \"image_2\", \"subject\": \"ruby chocolate tablet\", \"composition\": \"six hexagonal segments floating above black textured paper, one tilted, ruby nibs falling in a gravity arc\", \"details\": { \"surface\": \"hand-tempered ruby chocolate, satin top, translucent edges\", \"inclusions\": \"embedded fruit flecks visible through the chocolate\" }, \"lighting\": { \"key\": \"top-down at 12 o'clock\", \"rim\": \"soft pink rim light at 3 o'clock\", \"effects\": \"true shadows, translucent edge glow\" }, \"background\": \"black to warm-pink radial gradient, a few specks\", \"mood\": \"modern, vibrant, floating tension\" } ] }` — then set 2:3, generate alone, and inspect translucency and nib arcs before the next scene."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "这是藏在 JSON 里的广告片系统：共享风格行写超写实与微距，每景各有主体、细节、光向、背景与情绪。价值在细节：覆盆子凝胶自然摊开、切开糖果露出果粒凝胶芯，食物才像真的。源文件要先修：缺开头括号，从 image_3 跳到 image_5，棒剖面写到一半就断；金属金坚果与金粒易读成五金或金粉。先补齐 JSON、定四或五张。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "补 JSON：补括号、定四或五张、补完棒剖面，编号改连续。",
+              "审配料：馅料与剖面须真实；金属金坚果改可食金粉榛子，金粒减量或删。",
+              "一次只生成一张，保留共享风格与光位；2:3 居中。",
+              "用种子或风格参考拉住系列；全尺寸查光泽、凝胶与剖面。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "结构：一次一景；五张同发常出拼贴，数组当清单发。",
+              "画幅 2:3；塔上方留白，果粒弧线留画内，棒贴近切面。",
+              "光与质感：35 度侧光看馅料折射，顶光加粉轮廓看红宝石半透，高调前光加后轮廓看白巧纹，黑花岗岩托深巧棒。",
+              "风格化 750 是上限；从 300 到 450 起；指令型更守剖面；负面词写文字、手、水印。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "解析失败：补括号闭合最后一项，逐场发送。",
+              "六边形飞出或粘成整条：写明六块、细缝、悬空、一块倾斜。",
+              "红宝石像红蜡、白巧发灰：补回火、半透粉光、真果胶，提亮主光。",
+              "剖面层不可能、金饰变五金：写清层序与可食金粉，统一深底。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：片段从 style 开始，列果仁塔、红宝石片、白巧糖果，image_5 写到半截就断——非法 JSON、缺一张。",
+              "改写后：合法的单场景对象：style 写超写实美食摄影；images 只含 image_2 红宝石片，写六块六边形悬在黑纹纸上、一块倾斜、果粒沿重力弧落下；表面手工回火、边缘半透；光为十二点顶光加三点粉轮廓；背景黑到暖粉渐变。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754127973529",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This prompt builds a world before a picture: reclaimed wood, living moss, translucent bio-plastic, a living wall of vines and solar leaves, golden-hour sun through tall windows, and a soft bioluminescent glow inside each device. Warm daylight plus cool organic light makes solarpunk read as optimistic; elevated three-quarter view, wide-angle lens, shallow depth of field, and leading lines give it a composition.",
+              "The gap is the product: 'sustainable technology products' and 'bio-engineered devices' are categories, not objects, so the model invents glowing capsules and fantasy gadgets. The scene is also overloaded — bioluminescence, golden hour, volumetric rays, lens flares, bokeh, roots, water channels, and vines compete — and the 'Willy' signature has no place in a commercial shot. Name real SKUs, cut atmosphere layers, and remove the signature."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "List three to five real products with shapes, materials, and arrangement: a solar power bank, plant-fiber speaker, filter bottle, and palm-sized air sensor on a 2x2 grid. Otherwise the grid is decoration.",
+              "Choose one light story: golden-hour window light with a faint glow accent, or bioluminescence as key with low warm fill; keep the other subtle.",
+              "Remove 'Willy' and add 'no text, no logos, no watermarks, no people'; leave clean label bands for post.",
+              "Set the camera: slightly elevated 24 to 35mm, all products sharp, only background foliage blurred, soft rim light on product edges; 3:2 for banners, 4:5 or 1:1 for marketplace cards.",
+              "Audit like a catalog photo: are objects identifiable, is the grid aligned, does foliage hide anything, is the glow blowing highlights? Rebuild or relight in post."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Ratio and grid: 3:2 works for a campaign banner; 4:5 and 1:1 are safer for marketplace and social, where 3:2 gets cropped. A 2x2 grid fits square best; for a wide banner, one row of three products.",
+              "Light and depth: golden hour from back-left gives warm rays and long shadows; add a soft front fill so white products do not turn green. 'Shallow depth of field' applies to the background only: 'every product tack sharp, background foliage softly blurred'.",
+              "Stylize and model: 200 to 300 keeps structure; higher settings push flowers and glow into illustration. Translate 'minimalist Korean design' into rounded white casings and restrained detail, not a vague mood. Midjourney-style models shine at foliage and cinematic color; instruction-following or editing models follow a named grid and accept reference images. For a catalog, composite products on a matched background."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Products vanish into glowing pods or fantasy gadgets: name each object and function, require 'recognizable manufactured products', and reduce glow.",
+              "Glow blows out detail or turns neon: cut intensity, keep it to seams or a base ring, and lower stylize.",
+              "Plants eat the products: state 'moss at the base and corners only, vines on the wall behind, no foliage over product fronts'.",
+              "Grid misaligns or products change size: ask for 'straight-on grid, equal spacing, no perspective distortion', generate at 1:1, or composite.",
+              "Color conflict or HDR halos: pick two dominant colors plus cream, use a neutral fill, and prefer 'natural dynamic range' over 'HDR'.",
+              "Signature, watermark, fake label, or an unverified 'air-purifying' claim appear: delete 'Willy', add 'no signature, no watermark, no text', and keep eco claims out of the artwork."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'A stunning solarpunk product showcase: sustainable tech products with bioluminescence, translucent bio-plastic, moss, living wall, golden hour, wide-angle, shallow depth of field, grid, signature Willy.' With no product list, expect a glowing greenhouse of unidentifiable objects.",
+              "After: '3:2 commercial product photo of four real devices on a reclaimed-wood table in a 2x2 grid: a matte cream solar power bank, a white plant-fiber speaker, a steel filter bottle, and a palm-sized moss-green air sensor. Each has one thin cyan seam or base ring; no other glow. A living wall with vines and solar-leaf panels; moss only at the table corners. Golden-hour sun from back-left, soft warm fill, all four products sharp, background foliage gently blurred. Muted emerald, warm gold, and cream palette, subtle film grain, no text, no logos, no people, no signature, no watermark.' Add labels in post; if the glow overwhelms, lower it to one seam."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示词先造世界：旧木、活苔、半透生物塑料、植物墙、金色窗光与设备内荧光。暖日光配冷荧光让 solarpunk 乐观；广角与浅景深给出构图。缺口在产品：'可持续科技产品'是品类不是物件，模型会发明发光胶囊；场景过载，荧光、金色光与藤蔓抢戏，Willy 签名不该出现。点名真实 SKU、删签名。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "列三到五件真实产品，写形状、材质与排布，如充电宝、音箱、滤水瓶组成 2x2。",
+              "只选一种主光：金色窗光配弱荧光，或荧光为主加暖补光；删签名。",
+              "略高 24 到 35 毫米，产品全锐、只虚背景；横幅 3:2，平台 1:1。",
+              "验收：物件可辨、网格对齐、植被不挡、光不炸。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "画幅 3:2 做首屏；4:5 与 1:1 更稳；宽幅用单排三件。",
+              "光：左后金色光给暖光条与长影，加柔前补光防白产品泛绿；浅景深只给背景。",
+              "风格化 200 到 300 保结构；把'韩式极简'落成圆润白壳与克制细节；Midjourney 类植被强，指令型守网格；跑偏写无发光蘑菇。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "产品消失：点名物品与功能，写可辨工业制品，压低光。",
+              "光过曝变霓虹：减光强，只留细缝或底环，降风格化。",
+              "植物吞掉产品：苔只在底部角落，不遮正面。",
+              "网格歪斜、产品大小不一：写正面平视、等距，改 1:1 或后期拼。",
+              "白产品泛绿或光晕重、出现签名：限定两主色加奶油色；删 Willy 与未核实的环保宣称。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：solarpunk 产品展示，可持续科技产品配荧光、植物墙、金色光与 Willy 签名。没有产品清单，常见发光温室与难辨物件。",
+              "改写后：3:2 商业照，旧木桌 2x2 放四件真实设备：奶油色充电宝、白色植物纤维音箱、钢制滤水瓶、苔绿空气传感器；每件仅一道细青缝隙或底环；桌后植物墙，苔只在桌角；左后金色光加暖补光，产品全锐；无文字签名水印。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1768754133847257",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This prompt does something harder than food photography: it translates a character into edible material. Face and body come from rice; expression and outline from nori, sesame, egg, and chopped vegetables; and the color rule is the smartest line — do not copy reference colors, translate into natural food colors, and recognize the character by texture and shape.",
+              "The risks: the reference character, text, and food realism. A reference may be an existing character or likeness, so use an original design you own and never imitate a known character. The lid carries a name, catchphrase, price, and illustration, partly hidden, so plan type in post; require cooked food: real rice grains, crisp nori, glazed chicken, not fondant."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Create an original character: simple silhouette, two or three marks, a name you own; write those features in text even with a reference.",
+              "Define the bento: box type, dividers, rice base, three or four sides, and which items form the face and body; keep the character readable from above; if the name is spelled in food, keep it to two or three characters.",
+              "Design the lid as packaging: paper lid half-open on the right, an original, slightly humorous product name, one short tagline, price, and character art; generate it text-free and typeset it.",
+              "Set the shot: 1:1 or 4:5, 45 to 60 degrees top-down diagonal, box filling 70 to 80% of frame, outdoor table, side daylight; oil sheen, rice moisture, no hands.",
+              "Inspect: is the character recognizable as food, not a toy; are grains, nori, egg, and chicken distinct; does the lid look like paper? Fix type, then grade warm."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Format: 1:1 for marketplace and social, 4:5 for the open lid and table. The diagonal top-down angle is essential: flat overhead flattens the rice face; a low angle hides contents.",
+              "Food and color: limit the palette to rice white, nori black, egg yellow, golden-brown fried food, greens, and a red accent. Avoid blue or purple food coloring; if a side looks raw, name its cooking method and cut sides.",
+              "Text and model: the lid is text-heavy — brand, name, price, illustration. Instruction-following or editing models with a reference image handle character consistency and short copy; Midjourney-style models invent lettering. Keep on-lid copy to a name, one short phrase, and a price; add type in post. Try 1:1, stylize 200 to 350; negatives: non-food decorations, plastic toys, extra hands, gibberish text, watermark."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Character turns generic or plastic: write marks in food terms — 'triangular nori ears, fish-floss cheeks, egg-sheet stripe' — and delete inedible extras.",
+              "Reference is a known character and the result edges toward imitation: use an original mascot and state 'original character only'.",
+              "Face covered by sides or lid: put the character in the upper half, sides at lower and edges, with 'lid open to the right'.",
+              "Food looks like clay or plastic: add individual rice grains, toasted nori, egg layers, crisp crumb, warm oil sheen.",
+              "Lid text is gibberish or looks like a sticker: generate the lid with only an original brand mark, then typeset name and price.",
+              "Box turns round or tiered, or '[Character Name]' leaks: specify a rectangular container and replace the placeholder."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Character Name: [Character Name]. A character-themed lunch box, lid half open, cute, 8K ultra-realistic food photography, commercial packaging, price and catchphrase on lid.' Expect random faces and invented lettering.",
+              "After: 'Original mascot Mochi, a round cream-colored fox with one black ear tip and a sesame-dot forehead. 1:1 product photo, 45-degree diagonal top-down, rectangular black bento box with dividers filling 75% of frame on an outdoor table, side daylight. Inside: white rice face with nori eyes, a sesame nose, nori ear triangles, egg-sheet cheek stripes, glazed fried chicken, broccoli, rolled omelette, pickled plum. A cream paper lid with folded edges and print gloss is propped half-open on the right, showing an original Mochi logo and label area. Warm natural colors, visible rice grains, crisp nori, oil sheen, no hands, no utensils, no extra boxes, no watermark.' Typeset name, catchphrase, and a plausible price in post; if the face reads as plastic, cut sides."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "这比美食摄影更难：把角色做成食物。脸与身体用米饭，表情与轮廓用海苔、芝麻与碎菜；颜色规则最聪明——不照搬参考色，转成自然食材色，靠质感与形状辨认。风险：参考角色、文字与真实感；参考图可能是既有角色，须用原创；盖字多被半遮，宜后期排。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "定原创角色：轮廓简单、两三个特征、自有名字。",
+              "定便当：盒型、分隔、米饭底与配菜，写明哪些构成脸；若用食材拼名字，限两三个字。",
+              "盖子：纸盖向右半开，印原创幽默品名、短标语与价格。",
+              "四十五度斜俯拍，占画面七成，侧光。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "画幅 1:1 做平台卡，4:5 留开盖；斜俯拍出米饭立体感。",
+              "食物与色彩：限米白、海苔黑、蛋黄、炸物金棕、蔬菜绿与一点红；别用蓝紫色素，配菜像生的就写做法。",
+              "文字：先出场景，盖字后期排；能传参考图的指令型最稳；风格化 200 到 350；负面词写塑料玩具、乱码。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "角色变普通动物或塑料吉祥物：用食材写特征——海苔耳、鱼松腮。",
+              "参考是知名角色或占位符泄漏：换原创并先替换方括号。",
+              "脸被配菜或盖挡住：角色放上半，配菜放下方与边缘。",
+              "食物像黏土、盖字乱码：补单粒米、烤海苔、蛋层；价格后期排。",
+              "便当变圆盒：写长方形量产盒与分隔。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：角色名填占位符；角色便当，盖半开，可爱，8K 美食摄影，盖上有价格与标语。常见随机脸与自造字。",
+              "改写后：原创吉祥物 Mochi，圆脸奶油色狐狸，一只黑耳尖。1:1 斜俯拍，黑便当盒占七成，户外侧光；米饭脸配海苔眼、芝麻鼻、三角海苔耳与蛋皮腮红，配照烧炸鸡、西兰花与玉子烧；奶油纸盖带折边，右侧半开，露出原创标志与标签区，暂不生成文字；无手无餐具。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
