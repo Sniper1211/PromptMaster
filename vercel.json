@@ -29,6 +29,102 @@
       "source": "/zh/prompt/1768753870717307",
       "destination": "/zh/prompt/1768753866882212",
       "statusCode": 301
+    },
+    {
+      "source": "/:path((?!zh(?:/|$)).+)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "zh"
+        }
+      ],
+      "destination": "/zh",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "en"
+        }
+      ],
+      "destination": "/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "en"
+        }
+      ],
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!zh(?:/|$)).+)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "en"
+        }
+      ],
+      "destination": "/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lng",
+          "value": "en"
+        }
+      ],
+      "destination": "/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
