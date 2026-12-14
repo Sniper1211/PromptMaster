@@ -2788,5 +2788,1638 @@ export const moreGuides = [
         }
       }
     ]
+  },
+  {
+    "slug": "react-component-prompt-spec",
+    "collectionSlug": "coding-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=CODING",
+    "title": {
+      "en": "React component prompt spec: a complete brief for AI-generated TypeScript UI",
+      "zh": "React 组件提示词规格：让 AI 写出可验收的 TypeScript 组件"
+    },
+    "description": {
+      "en": "A spec-first prompt structure for AI-generated React components: props and states, accessibility, stable i18n layout, low-temperature generation and an acceptance loop of typecheck, tests and review, built around prompt 1, 7, 5 and 9.",
+      "zh": "规格化 React 提示词：写清 props、状态、无障碍与 i18n 布局，低温生成，再用类型检查、测试与评审验收。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A React component prompt rarely fails because the model cannot write JSX. It fails because the brief leaves out what makes a component shippable: the props API, the states, the data shape, the accessibility behavior, the layout rules under different languages, and how the result will be verified. The model fills the silence with plausible defaults: an invented prop name, a hard-coded label, a missing loading state, a card that jumps when text length changes.",
+        "zh": "React 提示词失败常因需求漏项：props、状态、无障碍、多语言布局与验收；模型便用默认值填空，文字一变布局就跳。"
+      },
+      {
+        "en": "This guide turns the component request into a spec prompt: one part architecture, one part acceptance criteria. It starts from Modern React Component Architect (1), embeds the layout-stability rules from Full Stack Engineer (i18n & Layout) (7), and adds deliverables, low-temperature settings and a typecheck-and-test loop. The last section explains how two adjacent prompts — Python Data Cleaner (5) and AdSense Compliance and Technical Audit Expert (9) — fit around the component work without pretending to be React generators.",
+        "zh": "本文以《现代 React 组件架构师》（1）为底，嵌入 7 号的布局规则，补上交付物、低温与测试闭环，并说明 5、9 两条相邻提示词的位置。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "A component prompt is a mini spec: environment, props API, states, data shape, layout and i18n rules, accessibility, deliverables and acceptance checks.",
+        "zh": "组件提示词就是小规格：环境、props、状态、布局、无障碍与验收。"
+      },
+      {
+        "en": "Send layout-stability rules before component work and generate at low temperature; ambiguity and drift cost more than stylistic flair.",
+        "zh": "先发布局稳定规则、用低温；含糊与漂移代价高于风格。"
+      },
+      {
+        "en": "Accept only what passes typecheck, tests, lint and a keyboard/layout review; when it fails, fix the spec or quote the exact error.",
+        "zh": "只接受过类型检查、测试与 lint 的结果；失败改规格或贴报错。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What prompt 1 gives you, and what it leaves open",
+          "zh": "提示词 1 给了什么，还缺什么"
+        },
+        "paragraphs": [
+          {
+            "en": "Modern React Component Architect (1) is a strong base. It fixes the role (senior frontend engineer), the stack (TypeScript React with Tailwind CSS), the quality axes (accessibility, performance, clean code) and the deliverable (a complete, well-documented component). That removes a whole class of bad answers: no Vue, no inline CSS experiments, no half-file sketch. But every real decision is still delegated to the placeholder where you describe the requirement. “A responsive navigation bar with dark mode toggle and dropdown menu” is enough to get code that compiles; it is not enough to get a component that fits your app. There is no framework or React version, no props contract, no state list, no data shape, no test framework, no dependency policy and no definition of done.",
+            "zh": "《现代 React 组件架构师》（1）固定了角色、技术栈与三条质量线，排除了一整类跑偏；但决策仍全压在“需求”占位符里。一句“响应式导航栏”只够得到能编译的代码，缺版本、props、状态、测试与完成标准。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The six-block component spec",
+          "zh": "六段式组件规格"
+        },
+        "paragraphs": [
+          {
+            "en": "Write the spec in six blocks. Environment: React and framework versions, TypeScript strictness, Tailwind version, router, icon and state libraries, existing components and design tokens. Contract: component name, file path, exported types, every prop with type, default and purpose, controlled versus uncontrolled behavior, callbacks and event signatures. States and behavior: default, hover, focus-visible, active, disabled, loading, empty, error, selected, and the transitions between them; keyboard handling; async cancellation. Layout: mobile-first breakpoints, grid or flex rules, min and max widths, truncation, overflow and i18n behavior. Accessibility: semantics first, labels, roles, ARIA state, focus order, focus return, contrast and reduced motion. Deliverables and acceptance: files to produce, allowed dependencies, tests, a usage example, typecheck and lint commands, and known limits. If a block is empty, the model improvises; if all six are present, you can review line by line.",
+            "zh": "规格六块：环境（版本、TS 严格、Tailwind、库与 token）；契约（组件名、导出类型、props 与默认值、回调）；状态（默认、聚焦、禁用、加载、空、错误）；布局（断点、截断、i18n）；无障碍（语义、ARIA、焦点）；交付（文件、依赖、测试、typecheck）。缺一块，模型就即兴。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Paste the layout-stability block before the component",
+          "zh": "生成前先贴布局稳定规则"
+        },
+        "paragraphs": [
+          {
+            "en": "Full Stack Engineer (i18n & Layout) (7) is a standing rule block rather than a generator. It asks for layout stability across languages: interactive elements such as buttons, tabs and nav items get a sensible min-width or fixed width so labels do not resize the container; cards in a grid or flex list use a column layout with a fixed text-area height, using line clamping and a minimum height, so rows align; a hero title container reserves enough minimum height for wrapping; fixed-size containers centre their content with flex so short text does not look stranded. Send it before component work or embed it in the spec, then restate the checks you will run: toggle between Chinese and English, try the longest realistic label, and watch for jumps, clipping and uneven cards.",
+            "zh": "《全栈工程师 (i18n & 布局)》（7）是常驻规则块：按钮、标签页、导航项设 min-width；卡片固定文本区高度（line-clamp 加 min-height）；首屏标题留 min-height；固定容器用 Flex 居中。生成前发送，再用最长中英文验收跳动与裁切。"
+          },
+          {
+            "en": "The rules are not a licence for hard-coded heights. A fixed height that clips a long German or English label is worse than a jump. Check the longest and shortest strings, choose min-height over height where content can grow, add truncation with a title or tooltip only when losing text is acceptable, and confirm keyboard focus is not hidden by overflow clipping.",
+            "zh": "固定高度裁掉长文案更糟，能用 min-height 就不写死 height。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Low temperature, typecheck and tests",
+          "zh": "低温、类型检查与测试"
+        },
+        "paragraphs": [
+          {
+            "en": "Use a low temperature for component generation — around 0 to 0.2 where available — because you want the model to follow the spec, not riff on it. Give the response enough tokens to finish the files and tests; a truncated component is a common failure. Then verify with tools instead of impressions: run the TypeScript compiler in no-emit mode under strict settings, run the component tests, run lint and the production build. If the repo uses Vitest or Jest with Testing Library, say so in the spec and ask for tests that cover rendered states, callbacks, disabled and loading behavior, keyboard paths and the empty and error branches. Do not accept a claim that tests pass; look at the command output. When something fails, paste the exact error and the smallest relevant snippet and ask for a minimal fix. Re-prompting from scratch on each error loses what already worked.",
+            "zh": "生成用低温（约 0–0.2），输出上限要够；用工具验收：严格模式跑 tsc --noEmit、组件测试、lint 与构建；测试覆盖状态、回调、键盘与错误分支。别信“测试通过”，看命令输出；失败贴报错，要最小修复。"
+          },
+          {
+            "en": "Typecheck and tests also shape the prompt: a prop typed as a union of variants is easier to test than a stringly-typed mess, and a callback that receives a typed event is easier to verify than one that receives `any`. Ask for no `any`, no implicit casts and no client-only APIs unless the component declares it. If tests are not part of the deliverable, at least request a short manual test script: which states to render, which keys to press and what should happen.",
+            "zh": "类型用联合类型与明确事件，比 `any` 好验证。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: from “make a pricing card” to a testable brief",
+          "zh": "改写前后：从“做个价格卡片”到可验收"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Act as a senior frontend engineer. Build a responsive pricing card component with Tailwind. Make it modern.” You will get a single component with invented props, hard-coded plan names and dollar amounts, no states, no keyboard handling and no tests; “modern” is not a requirement anyone can check. After: “Use Modern React Component Architect. Environment: React 18, Vite, TypeScript strict, Tailwind 3, no new dependencies, reuse the existing Button. Props: plan (name, description, price, currency, billing period, features, highlighted, badge?), ctaLabel, onSelect; export a PricingCardProps type. States: default, highlighted, disabled, loading, error; disable the CTA while loading and keep its width stable. Layout: three cards in a responsive grid, equal height; use min-height and line-clamp for the feature list; card buttons use a min-width and stay centred; test the longest English and Chinese labels. Accessibility: semantic section with heading level 3, a real button for the CTA, visible focus styles, aria-busy on loading and an aria-live error message. Deliverables: PricingCard.tsx, PricingCard.test.tsx with tests for states, CTA click and loading/error behaviour, and a usage example. Acceptance: tsc --noEmit, tests and lint pass; no hard-coded locale strings; no layout shift between zh and en.” The second prompt is longer; the length is the specification.",
+            "zh": "改写前：“用 Tailwind 做响应式价格卡片，现代一点。”常得到编造的 props、写死的价格、缺状态与测试。改写后：指定环境与依赖；定义 props 与导出类型；列出各状态与 CTA 行为；三卡等高，feature 用 min-height 加 line-clamp；补语义标题、真实 button 与 aria；交付组件、测试与示例；验收为 tsc、测试、lint 通过且中英不跳动。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Failure modes and fixes",
+          "zh": "常见失败与修正"
+        },
+        "paragraphs": [],
+        "bullets": [
+          {
+            "en": "Wrong stack or surprise imports: the model adds shadcn, lucide, next/link or a state library — state allowed dependencies explicitly, say no new packages, and quote the failing import when you ask for a minimal fix.",
+            "zh": "乱加依赖：写明允许依赖、不加新包，修错贴 import 报错。"
+          },
+          {
+            "en": "Invented props or leaked internals: the contract was thin — publish the prop table and exported types, ban `any`, and let typecheck surface mismatches.",
+            "zh": "props 编造：公布 prop 表与导出类型，禁用 `any`。"
+          },
+          {
+            "en": "Missing states: only the happy path is implemented — enumerate states in a table, require an empty or error branch, and test each one.",
+            "zh": "只做正常路径：列状态表，补空态与错误分支。"
+          },
+          {
+            "en": "Layout jumps or clipped text: apply prompt 7, test the longest zh and en strings, replace fixed heights with min-height, and clamp only when truncation is acceptable.",
+            "zh": "布局跳动或裁切：用最长中英文测试，固定高度改 min-height。"
+          },
+          {
+            "en": "Accessibility bolted on: divs with onClick, no label, no focus ring — require semantic elements, visible focus, keyboard operation and ARIA state, then test with Tab, Enter and Escape.",
+            "zh": "无障碍后补：要求语义、焦点与键盘，手测 Tab/Enter/Escape。"
+          },
+          {
+            "en": "Over-engineering or scope creep: the model rewrites surrounding files or adds abstractions — bound the task to the named files, ask for the smallest diff on iteration and review the diff before accepting.",
+            "zh": "过度设计：任务限定文件，迭代要最小 diff。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Acceptance checklist and the two adjacent prompts",
+          "zh": "验收清单与两条相邻提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "Two linked prompts are not component generators. Python Data Cleaner (5) writes a Pandas script for a messy CSV with missing values, inconsistent date formats and duplicate rows. It becomes relevant when the component ingests or previews imported data: borrow its edge-case list for the component's validation and error states, keep the cleaning rules in a tested function or server step rather than in JSX, and do not treat a generated script as verified until you run it on a sample with known problems. AdSense Compliance and Technical Audit Expert (9) is a site-level audit prompt covering compliance pages, navigation, technical SEO and content layout; use it after a public tool or content page is built to check the page around the component — unique meta tags, footer links, explanatory copy, dead links. It cannot see everything from code alone, and AdSense approval is Google's decision.",
+            "zh": "另两条不是组件生成器：5 号清洗 Pandas 数据，组件导入数据时可借其边界清单做 props 校验；9 号审计合规页面、导航、技术 SEO 与内容布局，公开页搭好后查组件之外的 meta、页脚链接与死链；通过与否由 Google 决定。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Environment pinned; dependencies allowed or banned by name; no secrets or keys in the prompt.",
+            "zh": "环境与依赖名单固定，无密钥。"
+          },
+          {
+            "en": "Props, data shape, states and callbacks explicit; usage example included.",
+            "zh": "props、状态、数据与回调写清。"
+          },
+          {
+            "en": "Prompt 7 rules applied; longest zh/en strings tested; no clipping or layout jump.",
+            "zh": "已套用 7 的规则，用最长中英文测试。"
+          },
+          {
+            "en": "Semantic HTML, labels, focus order and ARIA checked; keyboard path and a11y test or manual script done.",
+            "zh": "tsc、测试、lint、键盘与 ARIA 已查。"
+          },
+          {
+            "en": "tsc --noEmit, tests, lint and build outputs reviewed; iteration used the exact error and a minimal diff.",
+            "zh": "两版检查中英布局与裁切。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Do I need all six spec blocks for a small component?",
+          "zh": "小组件也要写全六块吗？"
+        },
+        "a": {
+          "en": "Scale them down, don't drop them. A presentational badge may need only environment, props, layout and deliverables; a form or data table needs all six. The test is whether a reviewer could verify the result without asking you what you meant.",
+          "zh": "可压缩，别省略；评审者不问你就验收才算够。"
+        }
+      },
+      {
+        "q": {
+          "en": "What temperature should I use for React code?",
+          "zh": "React 代码用什么温度？"
+        },
+        "a": {
+          "en": "Low, roughly 0 to 0.2 where available. You want adherence to the spec, not creative variation. Temperature alone does not prevent invented imports or missing states, which is why typecheck, tests and the acceptance checklist matter.",
+          "zh": "低温约 0–0.2；仍需类型检查、测试与验收。"
+        }
+      },
+      {
+        "q": {
+          "en": "The model ignores my “no new dependencies” rule. What do I change?",
+          "zh": "模型无视“不加新依赖”怎么办？"
+        },
+        "a": {
+          "en": "Make the allowlist explicit, name the libraries you already have, and paste the exact import error when asking for a fix. Low temperature plus a minimal-diff instruction helps; check package.json in the diff before accepting.",
+          "zh": "写清允许清单与已有库；修错贴 import 报错；接受前查 diff 里的 package.json。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is prompt 5 or 9 part of the React prompt chain?",
+          "zh": "提示词 5 或 9 属于 React 生成链吗？"
+        },
+        "a": {
+          "en": "No. Prompt 1 generates the component and prompt 7 supplies layout rules. Prompt 5 is a Python data-cleaning script prompt that helps define edge cases for data-facing components; prompt 9 audits a built page for AdSense readiness. Using either as if it generated React components will disappoint.",
+          "zh": "不属于。1 生成组件，7 提供布局规则；5 是清洗脚本，9 审计页面。"
+        }
+      },
+      {
+        "q": {
+          "en": "Are the linked prompts a guarantee of accessibility or compliance?",
+          "zh": "这些提示词能保证无障碍或合规吗？"
+        },
+        "a": {
+          "en": "No. They are checklists and scaffolds. Accessibility needs semantic implementation and testing; AdSense approval is decided by Google against policies that change. Treat both as review aids and verify with tools and, where stakes are high, a human reviewer.",
+          "zh": "不保证。无障碍要语义实现与测试；AdSense 由 Google 按政策决定；都需工具与人工复核。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1",
+        "title": {
+          "en": "Modern React Component Architect",
+          "zh": "现代 React 组件架构师"
+        }
+      },
+      {
+        "id": "7",
+        "title": {
+          "en": "Full Stack Engineer (i18n & Layout)",
+          "zh": "全栈工程师 (i18n & 布局)"
+        }
+      },
+      {
+        "id": "5",
+        "title": {
+          "en": "Python Data Cleaner",
+          "zh": "Python 数据清洗专家"
+        }
+      },
+      {
+        "id": "9",
+        "title": {
+          "en": "AdSense Compliance and Technical Audit Expert",
+          "zh": "AdSense 审核合规与技术审计专家"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bilingual-technical-copy-editing-prompts",
+    "collectionSlug": "writing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=WRITING",
+    "title": {
+      "en": "Bilingual technical copy editing prompts: preserve terms, meaning and claims",
+      "zh": "双语技术文案编辑提示词：守住术语、含义与事实"
+    },
+    "description": {
+      "en": "A controlled editing workflow for English and Chinese technical copy: lock a termbase, protect identifiers, numbers and links, review diff-style changes and flag claims that need human verification — built around Bilingual Technical Copy Editor.",
+      "zh": "中英技术文案的受控编辑流程：锁定术语表，保护标识符、数字与链接，审阅 diff 清单，标记待核实事实。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Bilingual technical copy fails quietly. A translated API name breaks a command; a modal “should” becomes a promise “will”; “some users” turns into “all users”; a number gains a unit it never had; a hedge disappears during polishing. The result reads smooth and native, which is exactly why the drift is dangerous: reviewers skim it, engineers miss the changed identifier, and the claim ships in two languages.",
+        "zh": "双语技术文案的失真很安静：API 名被译坏，“应该”变“将会”，“部分”变“全部”，限定词在润色中消失。"
+      },
+      {
+        "en": "This guide treats bilingual editing as a controlled pass rather than a translation or a style polish. It centres on Bilingual Technical Copy Editor (1797224101057), which edits without changing technical meaning and returns the edited text, a diff-style change list, three terminology decisions and claims that need human verification. It also covers how Master Prompt Engineer Coach (6), Scientific Paper Summarizer (3) and Cognitive Storyteller (2) fit at the edges — and what they cannot do. Scope: README, API docs, product pages, release notes and technical posts in English and Chinese.",
+        "zh": "本文以《中英技术文案编辑》（1797224101057）为核心：不改技术含义，输出修改稿、diff 清单、术语决策与待核实事实。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Technical editing is preservation first: product names, code identifiers, numbers, links and API names stay exact; grammar, ambiguity and tone are what change.",
+        "zh": "技术编辑先保留：产品名、标识符、数字、链接与 API 名不动，改语法与歧义。"
+      },
+      {
+        "en": "Give the editor a termbase, audience, tone and do-not-translate list; without them it will normalise your terms into something inconsistent.",
+        "zh": "给编辑术语表、读者、语气与不翻译清单。"
+      },
+      {
+        "en": "Review the diff, not just the edited text; flag ambiguous claims for a human instead of accepting a fluent guess, and keep the original for comparison.",
+        "zh": "看 diff 而不只看成稿；歧义事实交人核实，并保留原文。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "What prompt 1797224101057 guarantees — and what it does not",
+          "zh": "提示词 1797224101057 的边界"
+        },
+        "paragraphs": [
+          {
+            "en": "Bilingual Technical Copy Editor (1797224101057) is compact and unusually well-bounded. You set target language, audience, tone and the text. The prompt tells the model to improve the text without changing technical meaning, preserve product names, code identifiers, numbers, links and API names exactly, fix grammar, ambiguity and tone, stay within roughly ten percent of the original length, add no new claims, statistics or links, and flag factually ambiguous sentences instead of guessing. The four-part return format is the part most editors skip: edited text, diff-style change list, three terminology decisions with reasons, and claims needing human verification. Those outputs are the audit trail. The prompt does not verify facts, convert a rough draft into a new argument, or replace a subject-matter reviewer; it narrows changes and makes them visible.",
+            "zh": "1797224101057 边界清楚：保留产品名、代码标识、数字、链接与 API 名；修语法、歧义与语气，±10%，不新增事实，歧义要标出。输出修改稿、diff 清单、术语决策与待核实事实；它不核实事实，也不能替代领域审阅。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Build the termbase and brief before the first edit",
+          "zh": "先备术语表与简报"
+        },
+        "paragraphs": [
+          {
+            "en": "The editor prompt has tone, audience and target language placeholders; the rest of the brief is yours. Build a termbase: preferred term for each concept, banned or deprecated synonyms, and a do-not-translate list for product names, CLI commands, flags, environment variables, file paths, error codes, status enums and API names. Add style decisions that the model would otherwise guess: sentence or title case for English headings, full-width punctuation and spacing between Chinese and Latin text, date and number formats, units and currency, “you” versus imperative, US or UK spelling, Simplified or Traditional Chinese. State the text type and reading context (README skimmed by developers, landing page read by buyers), the content that must not change, and the facts you already know. Then run each section with the same termbase; keep its version beside the draft.",
+            "zh": "简报补：术语表与不翻译清单（产品名、CLI、环境变量、路径、错误码、API 名）、风格决定（大小写、标点、中拉空格、单位、简繁）、文本类型与不可改内容；各节共用术语表。"
+          },
+          {
+            "en": "Do not paste confidential roadmaps, unreleased pricing or customer data into a tool your organization has not cleared for that material. Redact secrets, tokens and internal URLs. If the copy is long, split it by heading and keep identifiers stable; editing a whole document at once makes the diff unreadable and invites silent rewrites.",
+            "zh": "保密内容别贴进未获准的工具；先脱敏。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Review the diff, terminology decisions and flags",
+          "zh": "审 diff、术语决策与疑点标记"
+        },
+        "paragraphs": [
+          {
+            "en": "Read the output in a fixed order. First the change list: what changed and why. Look for meaning drift — dropped hedges, strengthened modals, quantifiers changed from “some” to “all”, numbers or units altered, links rewired, identifiers “corrected”, sentences that now assert more than the original. Second, the terminology decisions: compare each choice against your termbase; if a new term was chosen, record the reason and update the termbase. Third, the verification list: these are the sentences the model could not resolve; send them to the author or subject expert rather than choosing a plausible reading. Then read the edited text in the target language as a fresh reader, and compare it against the original line by line for high-stakes sections. Back-translation can be a spot-check for meaning, but it is not evidence of accuracy and should not replace reading the source.",
+            "zh": "先看修改清单找意义漂移：限定词丢失、“部分”变“全部”、数字或链接被改、标识符被“纠正”；再对照术语表看术语决策；第三把核实清单交作者或专家。高风险段落对照原文。"
+          },
+          {
+            "en": "Use a low temperature for editing, roughly 0 to 0.2, so the model makes the narrowest change that satisfies the brief. If the diff is full of stylistic rewrites, tighten the instruction: minimal edits, preserve voice, keep the length within ten percent, do not restructure headings. If the output sounds translated, give a short paragraph of preferred style and ask for natural phrasing while preserving meaning and terminology.",
+            "zh": "编辑用低温（约 0–0.2）；若 diff 满是重写，就收紧为最小编辑、保留语气、±10%。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: one paragraph, three quiet errors",
+          "zh": "改写前后：一段话里的三处暗伤"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Our API gateway now supports rate limiting and will automatically retry failed requests to make the system more robust. Simply set the MAX_RETRY config to enable it and check the dashboard for real-time stats.” The problems are easy to skim past: “will automatically retry” asserts unconditional behavior, “more robust” is an unverifiable promise, “real-time stats” may overstate dashboard latency, and it is unclear whether MAX_RETRY is a config key or an environment variable. After: “The API gateway supports rate limiting. When retries are enabled, failed requests are retried up to the configured limit. Set the MAX_RETRY environment variable to configure the retry limit; see the dashboard for current retry statistics.” The edited version keeps the identifier and makes the conditions explicit; the diff notes the modal change, the removal of “more robust” and “real-time”, and the clarification of the variable type. The verification list asks: is the default retry limit documented, do retries apply to all failed requests, and how fresh are the dashboard statistics? The Chinese version needs the same discipline: “大幅提升稳定性” and “实时统计所有请求” are claims, not style, and should be checked or softened. The editor may produce all of this; a human still has to answer the verification list.",
+            "zh": "改写前：“API 网关支持限流，并会自动重试失败请求，让系统更稳定。设 MAX_RETRY 即可启用，仪表盘可看实时统计。”问题：“会自动重试”无条件，“更稳定”无法验证，“实时”可能夸大，MAX_RETRY 是配置键还是环境变量也不清楚。改写后写明条件、保留标识符、删去无法验证的承诺；核实清单问默认上限、适用范围与统计延迟。中文版：“大幅提升稳定性”是事实主张，须核实。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Failure modes and fixes",
+          "zh": "常见失败与修正"
+        },
+        "paragraphs": [],
+        "bullets": [
+          {
+            "en": "Term drift: the same concept appears as three different phrases — enforce the termbase, log terminology decisions, and require preferred terms; technical terms should not be varied for elegance.",
+            "zh": "术语漂移：用术语表统一并记录决策。"
+          },
+          {
+            "en": "Identifier mutation: backticks removed, camelCase “corrected”, env vars translated — put them on the do-not-translate list, diff the identifiers, and grep the original and edited files.",
+            "zh": "标识符被改：列入不翻译清单，用 grep 对比。"
+          },
+          {
+            "en": "Claim inflation or hedge loss: “may” becomes “will”, “some” becomes “all”, a caveat disappears — compare modal verbs and quantifiers, reject the change, and restore the original strength.",
+            "zh": "主张拔高：对照情态量词并恢复。"
+          },
+          {
+            "en": "New facts or links: the model adds a statistic, a customer name or a URL — the prompt forbids it; check the diff and remove anything not traceable to the source or author.",
+            "zh": "新增事实：查 diff，删无法追溯内容。"
+          },
+          {
+            "en": "Over-editing and tone flattening: the voice and structure are rewritten — ask for minimal edits, cap the change at roughly ten percent length, and preserve headings, examples and code blocks.",
+            "zh": "过度编辑：最小编辑、±10%、保留标题。"
+          },
+          {
+            "en": "Translationese: grammar is correct but phrasing is unnatural — supply audience context and a short preferred-style sample, and let the editor restructure sentences without moving meaning.",
+            "zh": "翻译腔：给风格示例，允许重组句子。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Where the other three prompts fit",
+          "zh": "另外三条提示词的位置"
+        },
+        "paragraphs": [
+          {
+            "en": "Master Prompt Engineer Coach (6) is for improving the editor prompt itself. Give it the editor prompt, the text type (API reference, README, landing page, release note), the audience, your termbase and one bad edit, then ask what is missing in clarity, context, constraints and goal-orientation; require the rewrite to keep the four-part output and the no-new-claims rule. Scientific Paper Summarizer (3) can prepare source material: when a technical post turns a paper or abstract into a plain-language summary, use 3 to condense the verified source, check every claim against the paper, then send the summary through the bilingual editor. It is a summarizer, not a translator or fact-checker, and the editor's verification list still applies. Cognitive Storyteller (2) writes a short fictional story around a psychological concept; use it only for a clearly labelled narrative sidebar or teaching illustration, match any psychological concept to a reliable source, and let the bilingual editor polish it without adding product claims. None of the three replaces the editor or the human review.",
+            "zh": "6 号改进编辑提示词：给它文本类型、读者、术语表与糟糕修改，检查四项标准；改写须保留四项输出与“不新增事实”。3 号把论文摘要浓缩成素材，先对照原文再交编辑；2 号写虚构故事用于标注清楚的教学示例；三条都不替代人工审阅。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The release workflow and editing checklist",
+          "zh": "发布流程与编辑清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Run the pass in order: gather the source and termbase; identify the text type and stakes; edit section by section at low temperature; inspect the diff for meaning drift and identifier changes; resolve terminology decisions; send flagged claims to author, engineer or subject expert; compare the edited text with the original; check length and layout in both languages; archive original, edited text, termbase version and verification notes.",
+            "zh": "流程：收齐原文与术语表；低温逐节编辑；审 diff 找漂移与标识符改动；处理术语决策；标记事实交作者或专家；归档原文、成稿、术语表版本与核实记录。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Every product name, code identifier, number, link and API name matches the original; identifier grep returned no unintended change.",
+            "zh": "产品名、标识符、数字、链接与 API 名与原文一致。"
+          },
+          {
+            "en": "Termbase followed; new terms logged with a reason; no synonym drift.",
+            "zh": "遵循术语表；未新增主张或本地化产品名。"
+          },
+          {
+            "en": "No new claims, statistics, links or localised product names; qualifiers and modality match the source.",
+            "zh": "标记事实由掌握信息的人解决。"
+          },
+          {
+            "en": "Flagged claims resolved by a human with access to the facts, not by a fluent guess.",
+            "zh": "两版检查篇幅与语气；无保密内容。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Is this translation or editing?",
+          "zh": "这是翻译还是编辑？"
+        },
+        "a": {
+          "en": "It is controlled editing. The prompt can work on same-language copy or on a bilingual pair, and it is often used after a draft translation. It preserves technical meaning and terms, fixes grammar, ambiguity and tone, and reports changes; it is not a substitute for a full localisation workflow or a translator's judgement on culture and market fit.",
+          "zh": "是受控编辑。可处理同语种或双语对照，也常用在初译后；不能替代本地化流程或市场判断。"
+        }
+      },
+      {
+        "q": {
+          "en": "What if the editor rewrites too much or changes the meaning?",
+          "zh": "编辑改得太多或改了意思怎么办？"
+        },
+        "a": {
+          "en": "Reject the change and tighten the brief: minimal edits, preserve voice, ten-percent length guard, do-not-translate list, low temperature, and a requirement to explain each change in the diff. Then compare modal verbs, quantifiers and numbers against the original before accepting.",
+          "zh": "拒绝并收紧：最小编辑、保留语气、±10%、不翻译清单、低温，diff 逐条说明。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use the editor prompt for legal, medical or financial copy?",
+          "zh": "能用于法律、医疗或财务文案吗？"
+        },
+        "a": {
+          "en": "It can improve clarity and consistency, but it must not be treated as legal, medical or financial review. Flagged claims need a qualified human reviewer, and regulated content often has approved wording that must be followed exactly; do not let the model rephrase commitments or guarantees.",
+          "zh": "它能提升清晰度，但不能当法律、医疗或财务审阅；标记事实需合格人工复核，受监管内容常有批准措辞。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do prompts 3 and 2 fit with editing?",
+          "zh": "提示词 3 和 2 怎么配合编辑？"
+        },
+        "a": {
+          "en": "They are upstream helpers, not editors. Prompt 3 summarizes a paper or abstract into a shorter source, which you verify against the original before editing. Prompt 2 writes a fictional story around a psychological concept for a labelled narrative or teaching piece; check the concept and keep the label. Prompt 6 refines the editor prompt itself.",
+          "zh": "3 把论文摘要浓缩成素材，先回原文核实；2 写虚构故事用于标注清楚的教学内容；6 改进编辑提示词。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224101057",
+        "title": {
+          "en": "Bilingual Technical Copy Editor",
+          "zh": "中英技术文案编辑"
+        }
+      },
+      {
+        "id": "2",
+        "title": {
+          "en": "Cognitive Storyteller",
+          "zh": "认知心理学故事家"
+        }
+      },
+      {
+        "id": "3",
+        "title": {
+          "en": "Scientific Paper Summarizer",
+          "zh": "科研论文摘要助手"
+        }
+      },
+      {
+        "id": "6",
+        "title": {
+          "en": "Master Prompt Engineer Coach",
+          "zh": "Prompt 工程师教练"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "negative-space-product-ad-prompts",
+    "collectionSlug": "marketing-prompts",
+    "readTime": "10 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "title": {
+      "en": "Negative-space product ad prompts: copy-safe frames that still sell the product",
+      "zh": "负空间产品广告提示词：留白给文案，商品仍醒目"
+    },
+    "description": {
+      "en": "A layout-first workflow for negative-space product ads: reserve a copy-safe zone, keep the product readable, tune ratios and light, adapt four linked prompts, and test the frame before typography goes on.",
+      "zh": "负空间产品广告的版式写法：预留文案区、保住商品辨识度，附四个提示词改法与检查清单。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Negative space in a product ad is not empty background. It is the area reserved for a headline, a price or a button, and its job is to carry type without competing with the product. Prompts that ask for “lots of negative space” often fail because they describe an absence, not a layout: the model does not know where the copy goes, so the product drifts small and props wander in.",
+        "zh": "负空间不是空白，而是留给标题、价格或按钮的版面；只说“大量留白”常让商品缩小、道具乱入。"
+      },
+      {
+        "en": "This guide treats negative space as a layout decision: define the copy zone first, write the product and light around it, then use the four linked prompts for the parts of a campaign. It ends with a type-overlay check, because a quiet area is only useful if real copy reads on top.",
+        "zh": "把留白当版面决策：先定文案区，再围绕它写商品与光线，最后按真实排版验收。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Reserve one contiguous copy zone before describing the product: name its side, share of the frame and safe margin.",
+        "zh": "先定连续文案区：方位、占比、安全边距。"
+      },
+      {
+        "en": "Keep the product near a quarter of the frame and protect label, silhouette and contact shadow.",
+        "zh": "商品约占四分之一，守住标签与轮廓。"
+      },
+      {
+        "en": "Generate the clean plate, then typeset headlines in a design tool and review at final placement size.",
+        "zh": "底图出图后排版，按投放尺寸验收。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start from the copy zone, not the background",
+          "zh": "先定文案区，再选背景"
+        },
+        "paragraphs": [
+          {
+            "en": "A negative-space ad starts with a map: where the product sits, where the type sits and where the canvas edges fall. A 16:9 banner often puts the product in the right third and leaves the left half clean. A 4:5 feed ad can place the product low and reserve the top 35 to 40 percent for a short headline and price. In a 1:1 square, keep copy on one side; splitting it into top and bottom bands squeezes the product. Decide this map before writing style words, and describe the copy zone as one rectangle, not “some space around the product”.",
+            "zh": "先画版面地图：16:9 左半留白，4:5 顶部 35%–40% 放标题，1:1 单侧留白。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Name the rectangle: left 45 percent, right 45 percent or top 38 percent.",
+            "zh": "矩形写具体：左 45% 或顶部 38%。"
+          },
+          {
+            "en": "Keep a 5–8 percent safe margin from the trim edge.",
+            "zh": "距裁切边留 5%–8% 边距。"
+          },
+          {
+            "en": "Draft the headline first; the product composition follows its length.",
+            "zh": "先排标题，再定商品构图。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The six-block negative-space prompt",
+          "zh": "六段式留白提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "A dependable prompt has six blocks in a fixed order. Product identity comes first: container, material, colour, label state and orientation, because the label is the first thing a clean layout loses. Placement and scale follow: where the product sits, how much of the frame it fills and which side stays empty. The copy-zone block names the side, percentage, safe margin and the rule that it stays clean, evenly lit and free of shadow or props. Light and separation describe a soft directional key, a subtle contact shadow and enough value contrast at the product edge. Palette and accent set brand colour without leaking into the quiet area. Camera, crop, ratio and exclusions close the prompt. If a designer could not draw the copy rectangle from your sentences, the model cannot either.",
+            "zh": "六段：商品身份、位置比例、文案区、光线、配色、镜头与排除项；文案区写明方位、占比与边距。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Product: exact item, material, label state, orientation and one clear scale.",
+            "zh": "商品：材质、标签、朝向与比例。"
+          },
+          {
+            "en": "Copy zone: side or band, percentage, clean tone, no props or hard shadow.",
+            "zh": "文案区：方位、占比、干净底色。"
+          },
+          {
+            "en": "Exclusions: no text, logo, watermark or extra objects in the quiet area.",
+            "zh": "排除项：无文字、Logo、水印或杂物。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "The core template: Negative-Space Product Ad",
+          "zh": "核心模板：负空间产品广告"
+        },
+        "paragraphs": [
+          {
+            "en": "Negative-Space Product Ad (1797224402442) is built around this split. It places the product on a surface at roughly one quarter of the frame and asks for generous negative space on the left, right or top for headline copy. Its direction block fixes accent colour, soft directional key light, clean background colour, lens, aperture, crop and mood. It also protects the product: label and material texture stay readable, the contact shadow stays subtle, and the frame carries no invented logos or claims, no extra props, no text and no watermark.",
+            "zh": "“负空间产品广告”即此结构：商品约占四分之一，一侧留标题区，排除项保护标签。"
+          },
+          {
+            "en": "Fill the placeholders with decisions rather than adjectives. A 4:5 ad might put a matte amber dropper bottle on pale limestone in the lower-right third, with the left 45 percent held as a warm off-white field. A 16:9 banner might put a stainless steel kettle at the right edge and reserve the left half for a two-line headline. Keep the product near a quarter of the frame; for a tall bottle, reserve the top band instead. Upload the real product as a reference and start stylisation low, around 100 to 250, with a 50mm to 85mm lens at f/4 to f/8.",
+            "zh": "4:5 可让琥珀滴管瓶落在右下、左侧 45% 暖白底；高瓶改留顶部。上传实物，风格化 100–250，50–85mm、f/4–f/8。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Left or right space suits 16:9, 3:2 and 1:1; top space suits tall bottles and 4:5.",
+            "zh": "16:9、3:2、1:1 适合左右；高瓶适合顶部。"
+          },
+          {
+            "en": "Keep the prompt's exclusions: each one protects the later typography.",
+            "zh": "排除项保护后期排字。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Premium scene variant: Luxury Product Photography",
+          "zh": "高端场景变体：奢华产品摄影"
+        },
+        "paragraphs": [
+          {
+            "en": "Luxury Product Photography (26) trades the clean studio field for a dark-water scene: the product floats with flowers arranged around it, and light creates reflections and ripples. It is a campaign prompt, not a layout template, so add negative space deliberately. Put the product and floral cluster in one half or one lower third, and state that the opposite upper area stays dark, calm and free of petals, ripples or bright reflections for the headline. Keep the reflection below the product and direct highlights away from the copy area. Protect the label: reflections and bokeh are happy to swallow small type.",
+            "zh": "“奢华产品摄影”以深色水面、漂浮商品与花卉造氛围，适合传播大片；要主动留白：商品与花集中一侧，对角上部留暗。"
+          },
+          {
+            "en": "This suits a premium launch or brand-story ad, where atmosphere earns the scroll, and is usually wrong for a marketplace main image. Replace placeholder brand and product names with your own or leave the label blank; do not prompt for another company's bottle shape, label design or campaign look. If the scene must sit beside the layout template, share one accent colour and one background value.",
+            "zh": "它适合高端发布，不适合要求纯色背景的平台主图；占位品牌换成自有或留空标签，不模仿他人视觉。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Adaptation: product lower left, flowers lower right, upper right 40 percent quiet.",
+            "zh": "商品左下、花右下，右上 40% 安静。"
+          },
+          {
+            "en": "Keep reflections and petals out of the copy zone.",
+            "zh": "倒影与花瓣不入文案区。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "People-led frames: founder and spokesperson portraits",
+          "zh": "人物画面：创始人与代言人肖像"
+        },
+        "paragraphs": [
+          {
+            "en": "Product campaigns often need a face: a founder note, creator endorsement, about panel or testimonial card. One-Click Business Photo (14) and Professional Headshot Creator (16) are not product prompts, and neither reserves copy space by default: the first uses a dark-grey gradient with a vignette, the second a solid #562226 backdrop. They are the right companions when a campaign pairs a product hero with a people-led frame. Generate the portrait separately from an uploaded photo to keep features consistent, then adapt the backdrop and crop to leave one side quiet for a name, role or quote. Match the product ad's accent colour and brightness so both images can share a carousel.",
+            "zh": "“一键生成商务照”和“专业头像生成器”默认不留文案区：前者深灰渐变加暗角，后者纯色 #562226；它们适合作为商品图旁的人物画面。"
+          },
+          {
+            "en": "Consent comes first. Only upload a photo of someone who has agreed to an AI image from their likeness and knows where it will run. Do not generate a celebrity or public figure, and do not try to make an original person resemble a famous face. Ask for a crop that leaves 35 to 45 percent of the frame as clean backdrop on one side, and keep any vignette away from the type. For the business portrait, shift the gradient lighter on the copy side; for the headshot template, place the subject on the opposite third of the flat backdrop.",
+            "zh": "同意优先：只上传同意用于 AI 形象的照片，不生成名人；人物画面单侧留 35%–45% 干净背景并避开暗角，商务照让文案侧更亮。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Pair product and portrait with one palette, one light direction and one headline style.",
+            "zh": "商品与人物共用配色与标题风格。"
+          },
+          {
+            "en": "Reserve the copy side in the portrait prompt; do not rely on cropping a centered headshot.",
+            "zh": "肖像提示词里预留文案侧。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before and after: rewriting a vague ad prompt",
+          "zh": "前后对比：把模糊提示词改成版式简报"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “premium product photo with lots of negative space for text, minimal, 4:5, ad campaign.” This names a mood but leaves the rectangle to the model: expect a small product, props in the empty side, a vignette over the type area and a soft label.",
+            "zh": "改前：“高端产品图，大量留白放文字，极简，4:5。”没定矩形，常见商品偏小、道具占满空白、暗角压住排字区。"
+          },
+          {
+            "en": "After: “Commercial product photograph of a matte amber glass dropper bottle on a pale limestone block, occupying roughly one quarter of the frame in the lower-right third; the left 45 percent is one clean, evenly lit warm off-white backdrop reserved for headline copy, free of props, reflections and hard shadows. Soft directional key from upper left, subtle contact shadow, label and glass texture readable, no invented logos or claims, no text or watermark, 4:5, 85mm at f/5.6, calm premium mood.” The rewrite sets the rectangle, anchors the product, protects the label and gives light a direction; it also stops using “minimal” as a stand-in for layout.",
+            "zh": "改后：琥珀滴管瓶在右下三分之一、约占四分之一；左侧 45% 为均匀暖白底，无道具与硬阴影；左上柔光、标签清晰；无编造 Logo、文字或水印；4:5、85mm、f/5.6。"
+          },
+          {
+            "en": "Test the result like a designer: overlay the real headline, logo and price in the actual font and colour, not grey bars, then check contrast at full size and feed size. If type disappears, darken the copy-side value or move the product; if the product looks pasted in, add the contact shadow and a nameable light direction. Set type in a design tool; do not ask the model to render the headline.",
+            "zh": "用真实标题与 Logo 叠加测对比度；字不清就压暗文案侧，商品像贴上去就补阴影；标题后期排。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Parameters, failure modes and pre-flight checklist",
+          "zh": "参数、常见失败与投放前检查"
+        },
+        "paragraphs": [
+          {
+            "en": "Ratios and stylisation do most of the work. Use 4:5 for feed ads, 1:1 for square social, 16:9 for web banners, 3:2 for editorial spreads and 9:16 only when the product can sit in the lower third with copy above. Start at low stylisation, around 100 to 250, when packaging must match a reference; move toward 400 to 600 for scene-led luxury frames. Lower reference weight if the model copies a reflection or prop from your photo. On models with a negative prompt, exclude text, watermark, extra props and clutter; otherwise write those exclusions into the main prompt.",
+            "zh": "信息流 4:5，方形 1:1，网页横幅 16:9；包装需还原时风格化 100–250，高端场景 400–600。参考权重过高致复制倒影时调低；无负向提示词就把排除项写进正文。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Product shrinks or squeezes: raise its share to a quarter and keep the copy zone contiguous.",
+            "zh": "商品变小：提高占比，文案区保持连续。"
+          },
+          {
+            "en": "Props, shadow or vignette invade the copy area: re-name the rectangle and move the set to the opposite side.",
+            "zh": "道具或暗角侵占：重写矩形，布景移对侧。"
+          },
+          {
+            "en": "Label blur or misspelling: lock the reference and label state, lower stylisation, or set the final label in post.",
+            "zh": "标签模糊：锁参考、降风格化或后期贴标签。"
+          },
+          {
+            "en": "Frame looks empty: add one surface cue and a subtle gradient, not three new props.",
+            "zh": "画面显空：加台面暗示与轻微渐变。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "How much negative space should I request for a product ad?",
+          "zh": "产品广告该留多少负空间？"
+        },
+        "a": {
+          "en": "Aim for one contiguous area around 35 to 50 percent of the frame and keep the product near a quarter of the image. Below that, headlines compete with the product; above half, the label becomes hard to read. Measure the real layout first and round to a percentage the model can follow.",
+          "zh": "连续区域约占 35%–50%，商品约占四分之一；过少文字抢位，过多标签难读。先量实际版式再写百分比。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I ask the model to render the headline inside the negative space?",
+          "zh": "能让模型直接画标题吗？"
+        },
+        "a": {
+          "en": "You can, but do not rely on it. Image models treat lettering as texture and garble long or small type, especially next to gradients or busy surfaces. Generate the clean plate with “no text”, then set the headline, price and logo in a design tool; that also lets you test contrast without regenerating.",
+          "zh": "别依赖。模型仍会画错长句和小字；用“无文字”出底图，再用设计工具排标题与 Logo。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why are two headshot prompts linked to a product ad guide?",
+          "zh": "为什么链接了两个头像提示词？"
+        },
+        "a": {
+          "en": "They are companions for people-led frames, not product templates. Campaigns often pair a product hero with a founder note, creator portrait or testimonial card. Use them to create the person's frame with consistent features and a quiet side for a name or quote, keeping palette and light close to the product creative.",
+          "zh": "它们是人物画面的配套模板：用上传照片保五官，并在单侧留姓名或引语位置。"
+        }
+      },
+      {
+        "q": {
+          "en": "What is the difference between the negative-space prompt and the luxury product prompt?",
+          "zh": "留白模板与奢华摄影有什么区别？"
+        },
+        "a": {
+          "en": "Negative-Space Product Ad is a layout template: it fixes product scale and reserves a clean area for copy from the start. Luxury Product Photography is a scene template built on dark water, florals and reflections; it creates atmosphere, so you must add the copy zone and keep water action away from it. Use the first for performance ads and banners, the second for a premium campaign or brand story.",
+          "zh": "前者一开始就锁定商品比例并留文案区；后者用深色水面与花卉造氛围，需自行补留白。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      },
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "professional-headshot-business-photo-prompts",
+    "collectionSlug": "marketing-prompts",
+    "readTime": "11 min",
+    "libraryHref": "/?category=COMMERCIAL",
+    "title": {
+      "en": "Professional headshot prompts: business photos that still look like the person",
+      "zh": "专业头像提示词：商务照要专业，也要像本人"
+    },
+    "description": {
+      "en": "A consent-first workflow for turning a selfie or reference photo into a credible professional headshot: the six-block brief, two linked templates, natural retouching limits and a pre-publish checklist.",
+      "zh": "从自拍或参考照生成可信商务头像：同意与肖像规则、六段式简报、两个模板与修图边界。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A good professional headshot does two jobs: it looks like the person in it, and it signals how they want to be seen at work. Many AI headshot prompts optimise only the second. They add a sharp suit, a studio backdrop and a flattering angle, then quietly change the face, smooth the skin and turn a colleague into a generic founder. The result may look expensive, but a portrait is not usable if the subject's own team does not recognise them.",
+        "zh": "好头像要像本人，也要传达职业气质；多数提示词只顾后者，换脸磨皮后本人不认。"
+      },
+      {
+        "en": "This guide treats a headshot as an identity-sensitive production task: consent and likeness rules first, then a reference packet and a six-block brief. Two linked templates cover the approachable modern headshot and the formal corporate portrait; later sections cover retouching limits, failure fixes, a checklist and companion brand visuals.",
+        "zh": "本文先讲同意与参考照，再给六段式简报、两个关联模板、修图边界与发布清单。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Get explicit consent from the person whose photo you upload; use original, non-celebrity subjects, never a public figure.",
+        "zh": "只上传本人同意照片，用原创非名人主体。"
+      },
+      {
+        "en": "Lock identity with a clean reference and natural skin; change wardrobe, backdrop and crop before changing the face.",
+        "zh": "用干净参考照锁五官，再换服装背景。"
+      },
+      {
+        "en": "Treat retouching as cleanup, not reconstruction: colour, stray hairs and temporary blemishes only, with the subject's approval.",
+        "zh": "修图只做清理，成片由本人确认。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Choose the headshot slot and look",
+          "zh": "先定头像位与风格"
+        },
+        "paragraphs": [
+          {
+            "en": "A headshot is a family of crops with different jobs. A profile photo needs a tight head-and-shoulders frame that reads at 64 pixels. A team page or speaker card needs a consistent frame across several people, often a wider chest-up crop on a common backdrop. A founder portrait may carry more context, such as an office or workshop, but the face must still be the first thing found. Decide the slot, crop, wardrobe and backdrop before writing style words, because a prompt tuned for a moody magazine portrait will not produce a clean team grid. Then pick a template: Professional Headshot Creator for the approachable modern look or One-Click Business Photo for formal corporate.",
+            "zh": "资料页要紧凑头肩，团队页要统一背景，演讲卡要留头部空间；先定图片位与裁切，再选现代亲和或正式商务模板。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Profile: tight crop, direct gaze, a plain backdrop that survives a small circle.",
+            "zh": "资料页：紧凑裁切、直视镜头。"
+          },
+          {
+            "en": "Team page: shared backdrop, crop and brightness; one wardrobe level across the group.",
+            "zh": "团队页：统一背景与亮度。"
+          },
+          {
+            "en": "Speaker card: chest-up framing with headroom for a name and title.",
+            "zh": "演讲卡：胸上取景、留姓名空间。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Consent, likeness and the reference photo",
+          "zh": "同意、肖像权与参考照"
+        },
+        "paragraphs": [
+          {
+            "en": "Consent is not a formality. Only upload a photo of a person who has agreed to have an AI image generated from their likeness, understands where it will be published, and knows it may be edited. An employer's request for a team page still needs the employee's agreement, and a photo from a previous company does not follow them. Keep a record of consent, references and the approved frame.",
+            "zh": "同意不是形式：只上传同意用于 AI 形象并知晓渠道的照片，雇主做团队页也需员工同意，留存记录。"
+          },
+          {
+            "en": "Use original, non-celebrity subjects. Do not prompt for a public figure or a lookalike, and do not blend your reference with a celebrity's features. “Silicon Valley Style” describes a clean contemporary business look, not a licence to imitate a specific executive or campaign. For a fictional subject, write age range, hair, build, wardrobe and expression instead of naming anyone; for a real subject without a usable photo, generate a neutral reference, get approval and use it as the anchor.",
+            "zh": "只做原创非名人：不写公众人物或明星相似脸；“硅谷风格”指商务审美，不是模仿某位高管；虚构主体用年龄、发型、着装描述。"
+          },
+          {
+            "en": "Reference quality matters as much as the prompt. Choose a recent, sharp, front-facing photo with even light, visible eyes and hair away from the face; avoid heavy filters, sunglasses, hats and wide-angle selfies. Tell the model to preserve facial structure, identity and key features, and to keep the subject's age and features as they are rather than beautifying toward a generic ideal.",
+            "zh": "参考照要近期、正面、清晰、光线均匀；写明保留面部结构与年龄特征，不向通用审美“美化”。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The six-block headshot brief",
+          "zh": "六段式头像简报"
+        },
+        "paragraphs": [
+          {
+            "en": "Write the brief in six blocks: identity lock, crop and framing, wardrobe, backdrop, light and optics, and finish with retouching limits. Identity lock repeats the reference's face, hairline, age and distinguishing features. Crop states chest-up or head-and-shoulders, headroom, eye line and body turn. Wardrobe names fabric, colour and fit, and keeps accessories minimal so the face stays primary. Backdrop sets a solid or gently graded studio field and says “no other objects”. Light and optics describe a soft key, a rim or fill, catchlights and a portrait lens with shallow depth of field. Finish asks for natural skin texture and an explicit ban on airbrushing. If a frame misses, change one block at a time.",
+            "zh": "简报六段：身份、裁切、着装、背景、光线与镜头、完成度；身份重复参考照五官，背景写纯色无杂物，完成度要自然皮肤纹理，改图一次只动一段。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The two linked templates: approachable and corporate",
+          "zh": "两个模板：现代亲和与正式商务"
+        },
+        "paragraphs": [
+          {
+            "en": "Professional Headshot Creator (16) is the contemporary, approachable end. It preserves exact facial structure and identity, frames the subject from the chest up with ample headroom, and puts them in a premium charcoal-grey blazer against a solid #562226 studio backdrop. The look comes from bright, airy diffused light, a subtle catchlight, an 85mm f/1.8 rendition with sharp eye focus, and visible fabric, hair and skin detail. It is a strong default for a profile, about page or speaker card. Swap the backdrop and jacket colour to match a brand, and ask for 1:1 for a profile slot or 4:5 for a card.",
+            "zh": "“专业头像生成器”走现代亲和：保身份，胸上取景，炭灰西装，纯色 #562226 背景；柔和漫射光、85mm f/1.8、自然皮肤纹理，按需出 1:1 或 4:5。"
+          },
+          {
+            "en": "One-Click Business Photo (14) is the formal corporate end: a navy suit with a white shirt, a dark-grey studio backdrop that is lighter behind the subject and darker toward the edges, 85mm f/1.4 portrait compression, classic three-point lighting, a soft defining key, a subtle rim light and natural skin with visible pores. It is built for image-to-image work, because the prompt assumes an uploaded photo. The vignette suits an executive portrait, but if the frame must sit on a dark website, shoulders and hair can merge into the page; keep the rim light and check the edge against the actual background colour.",
+            "zh": "“一键生成商务照”走正式商务：藏青西装白衬衫、中心稍亮的深灰渐变、85mm f/1.4、三点布光与轮廓光；依赖上传照片，用于深色网页时保留轮廓光。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after: from “look like a CEO” to a usable brief",
+          "zh": "前后对比：从“像 CEO”到可用简报"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “Make me look like a confident CEO, handsome, powerful, 8K, cinematic studio lighting, LinkedIn headshot.” This asks for a status and a compliment, not a likeness or a brief. Typical results: the jaw and eyes change, the smile becomes someone else's, skin is airbrushed, the suit has a synthetic sheen, and the backdrop looks like an ad rather than a team page.",
+            "zh": "改前：“让我看起来像自信的 CEO，帅气、8K、电影感棚拍。”要的是标签与夸奖：下颌变样、笑容换人、皮肤磨平。"
+          },
+          {
+            "en": "After: “Professional headshot from the uploaded reference, preserving the subject's exact facial structure, identity, age and key features. Chest-up framing with ample headroom, body turned 15 degrees to camera left, head facing the camera, direct gaze and a relaxed, approachable expression. Navy wool blazer over a white shirt, minimal jewellery, hair styled as in the reference. Plain dark-grey studio backdrop with a soft centre gradient and no objects. Large soft key from camera left, subtle rim light separating shoulders and hair, gentle fill on the shadow side, natural catchlights. 85mm lens, shallow depth of field, sharp focus on the eyes, natural skin texture with visible pores and fine lines, no airbrushing, no face reshaping, no beauty filters, no text or watermark, 4:5.”",
+            "zh": "改后：保留参考照面部结构、身份与年龄；胸上构图、直视镜头；藏青羊毛西装白衬衫；纯深灰背景；左侧柔光加轮廓光；85mm、浅景深、自然毛孔与细纹、不喷枪不瘦脸、无文字水印、4:5。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Realistic retouching limits and failure fixes",
+          "zh": "真实修图边界与失败修复"
+        },
+        "paragraphs": [
+          {
+            "en": "AI retouching causes most headshot rejections. Keep the skin real: pores, fine lines, a mole or scar in its usual place and natural under-eye shadows are features, not errors. Remove a temporary blemish or stray hair if the subject asks, balance colour and exposure, and tidy the background. Do not slim the jaw, enlarge the eyes, change the nose, lighten the skin, erase permanent marks or make the subject look ten years younger. Those changes create a likeness problem even when the image looks polished, and they can mislead on a professional page. The subject should approve the final frame, and uses alongside claims about their expertise must be truthful.",
+            "zh": "AI 修图是退稿主因。保留毛孔、细纹、痣疤与眼袋；可调色、去临时痘印；不要瘦脸、大眼、美白、去永久印记或年轻十岁。成片本人确认。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Face drifts: re-upload a clean reference, quote “preserve exact facial structure and identity”, lower stylisation and drop beauty adjectives.",
+            "zh": "脸变了：重传参考照并声明保身份。"
+          },
+          {
+            "en": "Plastic skin: add “natural skin texture with visible pores”, remove “flawless” and “airbrushed”, and reduce any retouch or denoise strength.",
+            "zh": "皮肤塑料：加“自然毛孔”，删“无瑕”。"
+          },
+          {
+            "en": "Suit or backdrop looks synthetic: name the fabric and keep the backdrop plain; avoid busy gradients and props.",
+            "zh": "西装假：写羊毛材质与纯色背景。"
+          },
+          {
+            "en": "Head looks pasted on: ask for a visible neck and shoulder line, rim light on hair and shoulders, and a subtle contact shadow.",
+            "zh": "像拼贴：补颈肩衔接与轮廓光。"
+          },
+          {
+            "en": "Crop fails on the team page: generate 1:1 and 4:5 from the same reference and check eye line and headroom at thumbnail size.",
+            "zh": "裁切错：同参考出 1:1 与 4:5。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Workflow, checklist and companion brand frames",
+          "zh": "工作流、发布清单与品牌套图"
+        },
+        "paragraphs": [
+          {
+            "en": "Run headshots as a small production line: collect consent and two or three references; write the six-block brief; generate a small batch at low stylisation and pick the frame closest to the real face; review with the subject; retouch only what is needed; export the sizes each channel requires.",
+            "zh": "流程：收同意与参考照；写六段简报；低风格化小批量挑最像的；本人审核；按渠道导出。"
+          },
+          {
+            "en": "The other two linked prompts are companions for the brand set, not headshot templates. Negative-Space Product Ad (1797224402442) supplies a product or service hero with a clean area for a headline; pair it with the portrait, share one accent colour, backdrop value and type style, and the landing page, pitch deck or press kit holds together. Luxury Product Photography (26) supplies a premium scene for a launch or gifting campaign. Do not swap the face into a product scene or imply an endorsement that does not exist; keep the portrait and product image as separate, accurately credited assets.",
+            "zh": "另两个关联提示词是品牌套图配套：“负空间产品广告”做带文案区的主视觉，“奢华产品摄影”做高端发布氛围；不把脸换进产品场景。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Consent: the subject agreed to AI generation, knows the channels and approved the final frame.",
+            "zh": "同意：本人知晓用途并确认终稿。"
+          },
+          {
+            "en": "Identity: eyes, nose, hairline, age, skin tone, permanent marks and expression match; no celebrity or lookalike.",
+            "zh": "身份：五官、年龄、肤色与印记一致。"
+          },
+          {
+            "en": "Retouch: no face reshaping, skin lightening, eye enlargement or age reduction; temporary fixes only.",
+            "zh": "修图：不瘦脸、不美白、不显年轻。"
+          },
+          {
+            "en": "Technical and rights: eyes sharp, 1:1 and 4:5 crops correct, backdrop clean at thumbnail size, references cleared, no false credentials or implied endorsements.",
+            "zh": "授权：参考与服装可用，不暗示虚假资质。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Do I need a real photo to use these headshot prompts?",
+          "zh": "必须用真人照片吗？"
+        },
+        "a": {
+          "en": "For a real person, yes, or at least a neutral reference approved by them. Both templates are designed for image-to-image work: the prompt keeps the face from an uploaded image while changing wardrobe, light and backdrop. Used as pure text prompts, they generate a fictional person, so remove identity claims and treat the result as a stock-style portrait.",
+          "zh": "真人需要，或用本人确认的中性参考照；纯文本只会生成虚构人物，应去掉身份宣称。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I stop the model from changing the subject's face?",
+          "zh": "怎样避免模型改五官？"
+        },
+        "a": {
+          "en": "Start with a sharp, front-facing reference and keep stylisation low. Repeat the preserve-identity line and remove words such as handsome, glamorous, younger or perfect. When the face still drifts, check whether the reference itself has filters or a strong angle; a neutral photo usually fixes more than extra adjectives. Do not combine the subject with another person's features.",
+          "zh": "用清晰正面参考照并降低风格化，保留“保身份”句，删“帅气”“年轻”等词；脸漂移先查参考照。"
+        }
+      },
+      {
+        "q": {
+          "en": "What retouching is acceptable on an AI headshot?",
+          "zh": "AI 头像可以修到什么程度？"
+        },
+        "a": {
+          "en": "Cleanup is fine: colour balance, exposure, stray hairs, a temporary blemish if the subject agrees, and background tidying. Reconstruction is not: changing the jaw, nose, eyes, skin tone, age or permanent marks, or erasing under-eye shadows. The subject should approve the final image and know how it will be used. For regulated contexts, check your organisation's disclosure rules.",
+          "zh": "可调色、曝光、碎发、经同意的临时痘印与背景；不要改下颌、鼻子、肤色、年龄或永久印记。成片由本人确认。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use these prompts to build a fake team or a celebrity lookalike?",
+          "zh": "能做虚拟团队或明星相似脸吗？"
+        },
+        "a": {
+          "en": "No. A team page should show real, consenting people or clearly labelled illustrative imagery; do not present generated faces as employees or clients. Do not prompt for celebrities, public figures or a lookalike, and do not use the templates to imply an endorsement. The linked product prompts are companions for brand visuals, not a route to placing a face on products the person has not endorsed.",
+          "zh": "不能。团队页用真实且同意的人，或明确标注的示意形象；不生成名人或相似脸；关联产品提示词不是把脸贴到未代言产品上的工具。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "16",
+        "title": {
+          "en": "Professional Headshot Creator",
+          "zh": "专业头像生成器"
+        }
+      },
+      {
+        "id": "14",
+        "title": {
+          "en": "One-Click Business Photo (Silicon Valley Style)",
+          "zh": "一键生成商务照（硅谷风格）"
+        }
+      },
+      {
+        "id": "1797224402442",
+        "title": {
+          "en": "Negative-Space Product Ad",
+          "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "26",
+        "title": {
+          "en": "Luxury Product Photography",
+          "zh": "奢华产品摄影"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "chalkboard-whiteboard-explainer-art-prompts",
+    "readTime": "10 min",
+    "libraryHref": "/?category=ART",
+    "title": {
+      "en": "Chalkboard and whiteboard explainer art prompts: board visuals that teach at a glance",
+      "zh": "黑板与白板讲解图提示词：一眼看懂的教学画面"
+    },
+    "description": {
+      "en": "A practical workflow for chalkboard and glass-whiteboard explainer art: prompt structure by medium, two board templates, original character continuity, text-rendering limits and a pre-publish checklist.",
+      "zh": "黑板与玻璃白板讲解图写法：按材质写提示词、两个模板、原创角色、文字上限与检查清单。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "A chalkboard explainer image has one advantage over a clean digital diagram: it looks like someone worked through the idea by hand. That is also the risk. Board art invites clutter — a character here, a diagram there, three sentences of notes — and image models are happy to supply all of it, usually with garbled handwriting. The viewer gets the atmosphere of a lesson without the lesson.",
+        "zh": "黑板讲解图好在手写痕迹，也容易堆满角色、图示与乱码笔记，只剩课堂氛围。"
+      },
+      {
+        "en": "This guide treats board art as an explainer asset: one idea per frame, a medium that matches the audience, and labels that survive a thumbnail. It covers two linked board templates, one chalkboard and one glass whiteboard; a key-art portrait for series continuity; and a hand-drawn annotation prompt for recap cards. Text limits, original characters and style coherence recur throughout.",
+        "zh": "本文把讲解图当教学素材：一帧一个概念，按材质选模板，文字后期排，角色保持原创。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Write one idea, one board and at most three short labels; dense notes belong in the voiceover or slide copy.",
+        "zh": "一帧一概念、一块板、最多三个短标签。"
+      },
+      {
+        "en": "Describe the medium by its physical marks: chalk dust and smears, or faded marker and glass reflections, plus the room that gives scale.",
+        "zh": "用粉笔灰、板擦痕或褪色马克笔写材质。"
+      },
+      {
+        "en": "Generate blank or short-label plates, typeset final words and precise diagrams in a design tool, and keep every character original.",
+        "zh": "文字与精确图示后期排；角色必须原创。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Start from the teaching job and the board type",
+          "zh": "先定讲解任务与板型"
+        },
+        "paragraphs": [
+          {
+            "en": "Start with the teaching job, not the texture. A lesson hook needs a frame that raises one question; a concept board needs one relationship, such as cause and effect or a three-step process; a workshop recap needs two or three takeaways; a launch storyboard needs a frame that shows a problem and a result. Pick the format from where it will appear: 4:3 for a classroom slide or handout, 16:9 for a video thumbnail or explainer frame, 1:1 for a social card. Then choose the board. Green chalkboard signals classroom, humanities and craft; glass whiteboard signals a meeting room, tech, strategy and process. The medium is part of the message, so do not mix the two in one series unless the story moves between settings.",
+            "zh": "先定任务：导入抛问题，概念图讲一个关系，复盘留两三个要点。课件用 4:3，视频用 16:9；绿黑板偏课堂人文，玻璃白板偏科技流程。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The six-block board prompt",
+          "zh": "六段式讲解图提示词"
+        },
+        "paragraphs": [
+          {
+            "en": "A board prompt has six blocks: board and format; content and layout; medium texture; environment and scale; text and labels; capture. Content and layout state the one idea, the number of elements and where they sit — for example, one character on the left pointing at a three-box diagram on the right. Medium texture describes how the drawing sits on the surface: dusty matte chalk, visible hatching, smudged areas blended by hand; or slightly faded green marker, dry-erase sheen, ghost marks and glass reflections. Environment and scale give the board a room, such as a teacher's desk with coloured chalk. Text and labels are a constraint, not an afterthought. Capture fixes camera angle, lens and light so reflections stay off the content.",
+            "zh": "六段：板与画幅、内容布局、材质痕迹、环境比例、文字标签、拍摄。只写一个概念与位置；材质写粉笔灰、排线、晕染，或褪色马克笔与反光。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Do not ask for a paragraph of notes: models treat lettering as texture and garble long strings.",
+            "zh": "别要求整段笔记，长句会变乱码。"
+          },
+          {
+            "en": "Keep labels to one to four words; put longer explanations in the caption or voiceover.",
+            "zh": "标签一到四词，长解释放旁白。"
+          },
+          {
+            "en": "Ask for blank label boxes or an empty title area when the wording must be exact.",
+            "zh": "文字要准就留空白框。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Chalkboard template: Chalkboard Anime Art Documentation",
+          "zh": "黑板模板：动漫艺术记录"
+        },
+        "paragraphs": [
+          {
+            "en": "Chalkboard Anime Art Documentation (19) is a JSON-style prompt whose structure is useful even as prose. Its frame block sets 4:3, a centred medium shot on the blackboard mural, the teacher's desk in the foreground for scale and the artwork dominating the background. The subject block asks for a large, intricate chalk drawing of one character on a standard green classroom blackboard, with dusty matte texture, visible hatching, smudged areas and vertical Japanese text to the right. The environment block adds a Japanese classroom and a wooden desk with coloured chalk.",
+            "zh": "该 JSON 结构可用：4:3、居中黑板、前景讲台给比例；主体是绿黑板上的单个人物粉笔画，带粉笔灰、排线与擦痕。"
+          },
+          {
+            "en": "For an explainer, adapt the content rather than the mood. Replace [CHARACTER NAME] with an original character description — a guide, student or mascot you have designed — not a franchise character or a real person. The board should carry one concept: a simple diagram, three labelled steps or an equation, with the character presenting it. The [TEXT] placeholder is fragile: vertical Japanese text is a difficult ask and often renders malformed, so for an English-speaking audience ask for a short horizontal title or leave that side blank for typesetting. Keep the classroom for a school context; strip it for a corporate series.",
+            "zh": "用于讲解时换成原创引导者，不写现有 IP 或真人；一块板只讲一个概念。竖排日文常画坏，英文受众改短横排标题或留白；企业培训可去掉教室。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Glass whiteboard template: Whiteboard Marker Art",
+          "zh": "玻璃白板模板：白板马克笔艺术"
+        },
+        "paragraphs": [
+          {
+            "en": "Whiteboard Marker Art (34) is a one-line seed: a photo of [SUBJECT] drawn on a glass whiteboard in a slightly faded green marker. The medium is specific, but a short prompt leaves too many decisions open. Expand it into six blocks. Choose one subject a marker can draw simply: a three-step process, a two-column comparison, a timeline or a simple architecture. Name the marker palette — mostly faded green with one accent colour — and describe dry-erase marks, ghosting and a marker tray. Put the board in a room with a table reflected softly at the edge, not across the diagram. Ask for a straight-on camera, 16:9 framing, even daylight and reflections kept out of the centre.",
+            "zh": "原提示只有一句：用略褪色的绿马克笔在玻璃白板上画 [SUBJECT]。扩展时选单一主题，定褪色绿加一点缀色，写擦痕与笔槽，16:9 平视。"
+          },
+          {
+            "en": "Dry-erase diagrams fail in two predictable ways. First, precise topology: boxes, arrows and connections drift past four or five nodes. Second, reflection: a large bright window can wash out the middle of the glass where the content sits. For a clean explainer, generate the board, room and a few shapes, then overlay the accurate diagram and labels in a design tool. If the diagram must be baked in, keep it to three nodes, name the connections and check every arrow. It is a good scene setter, not a diagram engine.",
+            "zh": "干擦图常败于节点一多连接就漂、大窗反光洗白中心；精确图示最好后期叠加，直接生成则控制三节点以内。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Character key art and series coherence: 17 and 19",
+          "zh": "角色主视觉与系列连贯：17 + 19"
+        },
+        "paragraphs": [
+          {
+            "en": "Hyperrealistic Anime Portrait in Spotlight (17) is not a board prompt. It is a dark, high-contrast portrait: a character against pure black, a narrow beam spotlight on the centre of the face, sharp edges and rapid falloff, long dark hair falling into shadow, one hand raised near the lips and a black knit sweater merging into darkness. Use it as key art — a cover, thumbnail or “meet your guide” card — not as the look of the classroom board. If your series has a recurring guide, design an original character first: age range, face shape, hair, one signature accessory and one wardrobe anchor. Do not use a franchise character, a real person's likeness or a named studio's style.",
+            "zh": "“聚光灯下的超写实动漫肖像”适合封面或角色介绍，不是黑板图。常驻角色先做原创设定：年龄、发型、配饰与服装锚点，不用现有 IP 或真人。"
+          },
+          {
+            "en": "Then translate the character into each medium instead of pasting key art everywhere. On the chalkboard, carry three or four anchors — hair silhouette, accessory, outfit and expression habit — and let chalk simplify the rest. Keep the dramatic spotlight out of the classroom unless the lesson opens with a dramatic beat; prompt 19's board is evenly lit. Across a series, hold board type, two or three colours, character anchors, label placement and any overlay typeface constant. Change one at a time so frames read as one course.",
+            "zh": "翻译到黑板保留三四个锚点，其余交给粉笔简化；课堂保持均匀光。全套固定板型、颜色、锚点与标签位置。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Hand-drawn recap cards: Hand-Drawn Photo Annotations",
+          "zh": "手绘照片标注：复盘卡片"
+        },
+        "paragraphs": [
+          {
+            "en": "Hand-Drawn Photo Annotations (1768754234466157) is a companion format, not a board prompt. It takes a real photograph and adds loose, colourful one-stroke outlines, arrows or dashed lines, short handwritten notes and a few small decorations — steam, stars, hearts, a simple face — leaving blank space so the scene breathes. The intended tone is casual daily sharing: notes describe a drink's temperature, a food's texture, the mood of a place, ending with a short summary. In a learning series it works as a field-notes card: a photo of the actual object, tool or workspace with two or three short observations.",
+            "zh": "“手绘照片标注指南”是配套形式：在真实照片上加彩色细线、箭头与短笔记，并留白；可做讲解系列的现场笔记卡，只写两三个观察。"
+          },
+          {
+            "en": "Two rules keep it useful. Keep notes short and specific; long sentences will not render cleanly in a handwritten style, so ask for blank bubbles if the wording must be exact. For an English audience, request English handwritten labels or leave them for overlays; the original prompt's Chinese handwriting style is a choice, not a requirement. Do not annotate photos of students or colleagues without consent, and keep annotations off the key evidence. Colour-code notes to match the board series so the recap belongs to the same lesson.",
+            "zh": "笔记要短，长句手写体易糊；文字要准就留空白气泡或后期叠字。不要标注未同意的学生照片，标注别压住关键证据。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after, failure fixes and the checklist",
+          "zh": "前后对比、失败修复与检查清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “chalkboard with an anime girl explaining photosynthesis, lots of notes, whiteboard, 8K, detailed, cinematic.” This mixes two media, gives the character no identity and asks for “lots of notes” that will almost certainly be garbled. Expect a generic anime face, a board that looks printed rather than chalked, cluttered handwriting and a diagram with no clear point.",
+            "zh": "改前：“黑板，动漫女孩讲光合作用，很多笔记，白板，8K。”混了材质，角色无身份，还要很多笔记，常得到乱码。"
+          },
+          {
+            "en": "After: “Documentary photograph of a green classroom chalkboard, 16:9, centred; on the left half, an original chalk drawing of a young guide with short curly hair and round glasses, pointing toward a simple three-box diagram on the right; three blank label boxes beneath; the right edge kept clean for a title overlay; dusty matte chalk, visible hatching and eraser smears; a wooden teacher's desk with coloured chalk in front; even classroom daylight, 50mm lens, no additional text or watermark.” The rewrite picks one board, one original character and one diagram, leaving exact words for later.",
+            "zh": "改后：绿色教室黑板 16:9，左半原创粉笔角色指向右侧三框图示，三个空白标签框，右缘留净；粉笔灰、排线、板擦痕，前景讲台，均匀日光，50mm，无额外文字。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Garbled text: shorten labels, use blank boxes or overlay the words; do not regenerate.",
+            "zh": "文字乱码：缩标签、留空框或后期叠字。"
+          },
+          {
+            "en": "Board looks digital: add chalk dust, hatching, smears and surface texture; remove “clean vector” language.",
+            "zh": "黑板像数字图：加粉笔灰、排线与擦痕。"
+          },
+          {
+            "en": "Character drifts: repeat a short character block and an anchor image if the tool accepts one.",
+            "zh": "角色漂移：重复角色块，有图生图就加锚点图。"
+          },
+          {
+            "en": "Diagram is wrong or hidden by reflection: cut to three nodes, move the reflection or composite the diagram.",
+            "zh": "图示错或被反光挡：减到三节点或后期合成。"
+          },
+          {
+            "en": "Series looks inconsistent: fix board type, palette, character anchors and label position; check thumbnails.",
+            "zh": "系列不统一：固定板型、配色、锚点与标签位。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "Can the model write my full lesson text on the chalkboard?",
+          "zh": "能让模型写完整课堂笔记吗？"
+        },
+        "a": {
+          "en": "No. Image models render lettering as visual texture, and long or small strings break; chalk and handwriting make it harder. Keep on-board words to one to four short words per label, use a flat, high-contrast area and set the real copy in a design tool afterwards. Diagrams with precise labels and arrows are cleaner when composited over a blank board.",
+          "zh": "不能。长句和小字会变乱码，粉笔手写更难；标签控制在一到四词，精确文字后期排。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I use a famous anime character on the board?",
+          "zh": "能用知名动漫角色上黑板吗？"
+        },
+        "a": {
+          "en": "Use an original character instead. Do not name a franchise character, a real person or a living artist's style; describe the visual traits you want and design your own guide. If you hold a licence, follow its terms and the generator's policies. Original characters also keep a series consistent.",
+          "zh": "用原创角色。不要写现有作品角色、真人或在世画家风格；有授权则遵守条款与平台规则。"
+        }
+      },
+      {
+        "q": {
+          "en": "Chalkboard or glass whiteboard for an explainer?",
+          "zh": "讲解图选黑板还是玻璃白板？"
+        },
+        "a": {
+          "en": "Choose by audience and setting. Chalk suits classrooms, workshops, humanities, craft and warm analog stories; glass whiteboard suits meetings, product, tech, strategy and clean modern explainers. Both need legible contrast and a camera angle that keeps reflections off the content.",
+          "zh": "课堂、工作坊、人文与手工选黑板；会议、产品、科技与流程选玻璃白板。两者都要避开反光。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why is a spotlight anime portrait linked in a board-art guide?",
+          "zh": "为什么链接了聚光灯动漫肖像？"
+        },
+        "a": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight (17) is a key-art companion, not a board template. Use it for a cover, thumbnail or character introduction, then carry a few character anchors into the chalkboard prompt. Keep the dramatic spotlight on the key art rather than the classroom.",
+          "zh": "它是角色主视觉配套，不是黑板模板：做封面或角色介绍，再把发型、配饰等锚点带进黑板版。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "34",
+        "title": {
+          "en": "Whiteboard Marker Art",
+          "zh": "白板马克笔艺术"
+        }
+      },
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      },
+      {
+        "id": "1768754234466157",
+        "title": {
+          "en": "Hand-Drawn Photo Annotations",
+          "zh": "手绘照片标注指南"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "anime-illustration-prompt-workflow",
+    "readTime": "11 min",
+    "libraryHref": "/?category=ART",
+    "title": {
+      "en": "Anime illustration prompt workflow: key art, environment, in-world artifacts and motion",
+      "zh": "动漫插画提示词工作流：主视觉、场景、线索与动态"
+    },
+    "description": {
+      "en": "A staged prompt workflow for original anime-style illustration: a reusable character and style block, four linked prompts for key art, medium translation, environment and motion, plus text limits, failure fixes and a coherence checklist.",
+      "zh": "原创动漫插画分阶段写法：角色与风格块、四个关联提示词、文字上限与连贯检查。"
+    },
+    "kicker": {
+      "en": "Guide",
+      "zh": "指南"
+    },
+    "intro": [
+      {
+        "en": "Anime illustration rarely fails because the model cannot draw an anime face. It fails because one prompt is asked to be a portrait, a poster, a background and a 15-second animation at once. The result is style soup: glossy synthetic skin, a generic uniform, garbled neon and a character whose hair changes between frames. The fix is not a longer quality string; it is a workflow that separates assets and shares a small style kit.",
+        "zh": "动漫插画常败在一个提示词同时要肖像、海报、背景与动画，结果风格混杂、角色漂移。"
+      },
+      {
+        "en": "This guide builds that workflow around four linked prompts: a spotlight key-art portrait, a chalkboard documentation piece, a 15-second ink-wash duel and a cyberpunk night cityscape. They are different deliverables: key art sets the character, an in-world artifact tests the medium, the city sets the world and the duel turns style into a shot list. Every stage assumes original characters and treats text as a compositing job.",
+        "zh": "四个关联提示词搭成流水线：主视觉、黑板记录、水墨对决与赛博夜景；角色必须原创，文字交给后期。"
+      }
+    ],
+    "takeaways": [
+      {
+        "en": "Write a small style kit and character block before generating; one prompt should produce one asset, not a whole campaign.",
+        "zh": "先写风格包与角色块；一个提示词只做一个素材。"
+      },
+      {
+        "en": "Use key art as the identity anchor, then translate the character into each medium without importing the wrong lighting or era.",
+        "zh": "以主视觉定身份，再按材质转换。"
+      },
+      {
+        "en": "Keep text out of the prompt or short and blank; keep characters original; change one variable per iteration.",
+        "zh": "文字留短或留空，角色原创。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Plan the asset set and the style kit",
+          "zh": "先列素材与风格包"
+        },
+        "paragraphs": [
+          {
+            "en": "Start by listing the assets the project needs. A teaser might need key art, an environment plate, one artifact and three shots; an article might need only the first two. Set format per asset: 4:5 or 1:1 for key art, 16:9 or 9:16 for environments, 4:3 or 3:2 for artifacts, 16:9 for animation. Then write a style kit in four to six lines: rendering blend, line weight, palette and accent, background detail level, and era or genre. Treat it as a constraint, not a mood board. Originality belongs here too: design an original character and world, and do not ask for a franchise character, a real person's likeness or a named studio's style. A clear kit makes the stages look related without making them the same picture.",
+            "zh": "先列素材：主视觉 4:5，环境 16:9，线索物 4:3。再写风格包：渲染、配色、线宽与背景细节；角色与世界必须原创，不写现有 IP。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "The anime illustration prompt stack",
+          "zh": "单帧动漫提示词的七层"
+        },
+        "paragraphs": [
+          {
+            "en": "A single-frame anime illustration prompt stacks seven parts in order: character, action and pose, wardrobe and props, rendering style, light and atmosphere, camera and framing, environment. The character block is reusable: age range, face shape, hair, eye style, one signature accessory and one wardrobe anchor. Rendering is where most prompts go wrong: “anime style” alone is too broad, so name the finish — cel-shaded with clean line art, painterly brushwork, realistic-anime blending, or high-contrast ink-wash. Light and atmosphere do more than quality words: name the key source, direction, falloff and palette. Camera states shot size, angle, lens and depth of field. Close with a short negative list: extra fingers, merged hands, twisted weapons, text.",
+            "zh": "单帧七层：角色、动作、服装、渲染、光线、镜头、环境。角色块跨素材复用；渲染写明赛璐璐、厚涂、写实混合或水墨；结尾排除多余手指与文字。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Ratio: 4:5 or 1:1 key art, 16:9 environment and animation, 4:3 in-world artifact.",
+            "zh": "比例：主视觉 4:5，环境和动画 16:9。"
+          },
+          {
+            "en": "Stylisation: around 150–350 for character-led frames and 500–750 for painterly or cinematic environments.",
+            "zh": "风格化：角色 150–350，场景 500–750。"
+          },
+          {
+            "en": "Reference weight: high when matching the anchor, lower when the scene needs room.",
+            "zh": "参考权重：贴锚点调高，场景留白时调低。"
+          },
+          {
+            "en": "Seed: fix it with the character block while testing light and camera variations.",
+            "zh": "种子：固定角色块再测光线。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Stage 1 — key art: Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "阶段一：主视觉与角色锚点（17）"
+        },
+        "paragraphs": [
+          {
+            "en": "Hyperrealistic Anime Portrait in Spotlight (17) is the identity anchor. It commits to one light idea: a completely black background, a narrow beam spotlight on the centre of the face, sharp light edges and high falloff, so everything outside the beam drops into near-black. Long dark hair falls over the face and fades into shadow; one hand is raised near the lips; the character looks at the camera; a black knit sweater disappears into the dark. It is a dramatic portrait, not a neutral character sheet, and gives the model more to hold than “anime girl, dramatic lighting”.",
+            "zh": "该提示词是身份锚点：纯黑背景、窄光束只照脸部中心、边缘锐利衰减快；长黑发融入阴影，手抬至唇边。"
+          },
+          {
+            "en": "Use it as key art and the series anchor, not the template for every scene. Replace the sample traits with your original character's hair, build, outfit and accessory, keep the light logic, and keep the frame text-free. Generate a second, evenly lit neutral portrait from the same character block if later stages need a clearer reference; the spotlight hides too much. Do not add a real person's likeness or a franchise character, and keep the pose and costume appropriate for the audience.",
+            "zh": "适合封面与系列锚点，不是所有场景模板；换成原创角色特征，不加文字；需清晰参考时另出均匀光中性肖像，不加真人相似脸或现有 IP。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Stage 2 — medium translation: Chalkboard Anime Art Documentation",
+          "zh": "阶段二：材质转换（19）"
+        },
+        "paragraphs": [
+          {
+            "en": "The chalkboard piece is a deliberate style test: an original character rendered as a large chalk mural on a green classroom blackboard and photographed as a documentary image. Prompt 19 uses a JSON structure with intent, frame, subject and environment: 4:3, a centred medium shot, the teacher's desk in the foreground for scale, one character dominating the board, dusty matte chalk, visible hatching and hand-blended smudges, and a wooden desk with chalk. It translates a character into a new medium rather than inventing a new character.",
+            "zh": "黑板图是风格测试：原创角色被画成绿色教室黑板上的粉笔画，再以纪实照片呈现；模板写清 4:3、居中中景、前景讲台给比例与粉笔灰排线。"
+          },
+          {
+            "en": "Use it for an in-world artifact — a classroom story beat, a memory, a promotional insert — and change the medium cues, not the character anchors. Board writing is high-risk: vertical Japanese text is especially prone to malformed glyphs. For an English project, ask for a short horizontal title, or leave the area blank and set the words in a design tool. Do not write a known anime title or a real school's name on the board.",
+            "zh": "它适合做故事线索物：换材质不换角色锚点。板书文字风险高，竖排日文尤易坏；改短横排标题或留白后期排，不写现有作品名。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Stage 3 — motion: Mythical Wuxia Duel in Ink",
+          "zh": "阶段三：动态分镜（水墨武侠）"
+        },
+        "paragraphs": [
+          {
+            "en": "Mythical Wuxia Duel in Ink is a 15-second animation prompt built from three timed shots. Shot one, 0 to 5 seconds, is a low-angle tracking move as a young swordsman leaps, sleeves billowing, bamboo leaves scattering. Shot two, 5 to 10 seconds, is a macro fast zoom with handheld shake as the fighters clash mid-air and sparks fly. Shot three, 10 to 15 seconds, is a reverse zoom out as they land in a final pose while dust settles. The style is high-contrast ink-wash on white, with detailed clothing, a cold sword glint, bamboo leaves and Tyndall light.",
+            "zh": "水墨武侠是 15 秒三段式：低角度跟拍跃起、微距变焦加手持抖动、反向拉远落地定格；白底黑墨高反差，配剑光与竹叶。"
+          },
+          {
+            "en": "Treat each shot as its own clip: generate first and last frames, keep wardrobe, weapon, forest and light direction fixed across all three, and assemble in an editor. A single 15-second prompt cannot guarantee exact timing, so use it as a shot script, not a contract. Keep the action stylised and non-graphic — movement, impact and atmosphere, not injury — and keep both fighters original, not likenesses of real martial artists or a known film scene. The same three-shot structure works for a chase, a transformation or a product reveal.",
+            "zh": "每段当独立片段，各出首尾帧，固定服装、兵器与光向；单条提示词不能保证计时。动作写意不血腥，人物原创。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Stage 4 — world plate: Cyberpunk Night Cityscape",
+          "zh": "阶段四：世界背景（赛博夜景）"
+        },
+        "paragraphs": [
+          {
+            "en": "Cyberpunk Night Cityscape (1768754234466155) provides the world: a night cityscape with a cool blue-purple neon palette, low-angle strong perspective, neon streaks, out-of-focus foreground light spots, rain-wet streets reflecting light, towering skyscrapers, slight fog and strong light-dark contrast. It is a cinematic environment, not a character illustration: use it as an environment plate, title background or mood reference for the city arc. Pair it with a key art that shares the same accent colour and light direction; a warm vintage portrait will fight a neon city.",
+            "zh": "赛博夜景提供世界：蓝紫霓虹、低角度强透视、前景光斑、雨后反光与薄雾；可做环境底板，与主视觉共用点缀色与光向。"
+          },
+          {
+            "en": "Keep the city original: no recognisable franchise landmarks, real brand billboards or existing film compositions; ask for generic towers, wet asphalt and neon rather than a known skyline. Treat signage as a compositing problem: neon signs are the most likely place for garbled text, so ask for “no readable signage” or blank light panels and add signs later. For a vertical cover, re-stage the low-angle view for 9:16 instead of cropping the 16:9 plate; foreground bokeh and skyline will not survive.",
+            "zh": "城市要原创，不画可辨地标或真实品牌；霓虹招牌易乱码，要求无可读文字，后期加字。竖版按 9:16 重新构图。"
+          }
+        ],
+        "bullets": []
+      },
+      {
+        "heading": {
+          "en": "Before and after, failure fixes and the checklist",
+          "zh": "前后对比、失败修复与检查清单"
+        },
+        "paragraphs": [
+          {
+            "en": "Before: “anime girl, cyberpunk city, wuxia duel, ink wash, masterpiece, best quality, 4K, detailed, dramatic.” This is four assets and three styles in one prompt. Expect an inconsistent character, generic concept-art city, a blend that is neither anime nor ink-wash, and failed hands or weapons. Quality tokens do not repair a missing brief.",
+            "zh": "改前：“动漫女孩，赛博城市，武侠对决，水墨，杰作，最高质量，4K。”四个素材、三种风格挤在一起，角色不统一、风格混杂。"
+          },
+          {
+            "en": "After: pick one asset. For key art: “Hyperrealistic anime key visual of an original character, a young woman with a short black bob, one silver ear cuff and a charcoal technical jacket, standing against a pure black background. A narrow beam spotlight illuminates only the centre of her face; sharp light edges and rapid falloff; the ends of her hair fade into shadow. Direct gaze, calm expression, one hand resting at her collar, a black knit sweater merging into darkness. Dark, moody, high contrast within the lit area, 4:5, no text, no watermark.” That brief names character, light, crop and exclusions, so the model spends its effort on rendering, not guessing.",
+            "zh": "改后：一次一个素材。主视觉写清原创角色（短黑发、银耳骨夹、炭灰外套、纯黑背景）、窄光束只照脸部、发梢入影、直视镜头、4:5、无文字。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Fix style soup: split into one asset and one style kit; never mix ink-wash, neon cyberpunk and photographic anime.",
+            "zh": "修风格混杂：拆素材写风格包。"
+          },
+          {
+            "en": "Fix identity drift: repeat the character block verbatim, attach the key art anchor, change one variable.",
+            "zh": "修角色漂移：复述角色块并附锚点图。"
+          },
+          {
+            "en": "Fix hands or weapons: simplify the pose, describe the grip, add merged-limb exclusions.",
+            "zh": "修手与兵器：简化姿势、写明握法。"
+          },
+          {
+            "en": "Fix garbled signs or board text: use blank panels or short words, then typeset over the image.",
+            "zh": "修招牌乱码：留空白板后期叠字。"
+          },
+          {
+            "en": "Fix animation continuity: generate first and last frames per shot, reuse wardrobe and environment.",
+            "zh": "修动画不连戏：每段出首尾帧。"
+          },
+          {
+            "en": "Check originals: original characters and world; no celebrity likeness, franchise character, named studio or living artist style.",
+            "zh": "查原创：原创角色与世界，无名人、现有 IP 或画家风格。"
+          },
+          {
+            "en": "Check style kit: palette, rendering blend, line and detail level match across all four assets.",
+            "zh": "查风格：配色、渲染与细节量跨素材一致。"
+          },
+          {
+            "en": "Check text and content: no unverified lettering; action stylised and non-graphic; costumes fit the audience.",
+            "zh": "查文字与内容：无乱码字，动作不血腥，服装适龄。"
+          },
+          {
+            "en": "Check rights: model terms allow the use; references cleared; no fake credits.",
+            "zh": "查授权：模型条款允许用途，参考已清权。"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": {
+          "en": "What does “hyperrealistic anime” actually mean?",
+          "zh": "“超写实动漫”指什么？"
+        },
+        "a": {
+          "en": "It blends anime-style character design and proportions with realistic light, material and skin rendering: photographic falloff and detailed hair, while the face and eyes keep stylised anime proportions. The balance is a choice, not a default, and belongs in your style kit. It suits dramatic key art; a chalkboard artifact or an ink-wash duel needs another finish.",
+          "zh": "把动漫角色比例与写实光影、材质混合：脸与眼仍动漫，光线与发丝接近摄影。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I generate a known anime character or imitate a famous studio?",
+          "zh": "能生成知名角色或模仿名工作室吗？"
+        },
+        "a": {
+          "en": "Use original characters and worlds. Do not name a franchise character, a real person or a living artist or studio's style, and do not prompt for a lookalike; describe the visual properties you want — line weight, palette, era, rendering — and design your own. If you hold a licence, follow its terms. Original work also keeps a series coherent.",
+          "zh": "用原创角色与世界；不写现有作品、真人或工作室风格，也不做相似脸。"
+        }
+      },
+      {
+        "q": {
+          "en": "Why is a cyberpunk city linked to an anime workflow?",
+          "zh": "为什么链接赛博城市？"
+        },
+        "a": {
+          "en": "It supplies the environment plate for a city arc: perspective, neon palette and wet reflections. It is not character art and not an anime-specific template, so bridge it to your style kit through shared accent colour and light direction. Keep the city original, avoid recognisable landmarks and brand billboards, and composite readable signage afterwards.",
+          "zh": "它提供城市篇章的环境底板：透视、霓虹配色与雨后反光；用共用点缀色与光向接入，保持原创。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I put readable text or Japanese neon signs in the image?",
+          "zh": "画面能出现可读文字吗？"
+        },
+        "a": {
+          "en": "Avoid relying on it. Models treat lettering as texture, and signs, boards and speech bubbles on detailed backgrounds are among the least reliable places. Keep text out, use short words on flat, high-contrast surfaces, or leave the area blank and typeset it in a design tool. It matters most for neon signs and board notes.",
+          "zh": "别依赖。模型把字当纹理，招牌与板书最不可靠；留空、只写短词或后期排字。"
+        }
+      }
+    ],
+    "promptLinks": [
+      {
+        "id": "17",
+        "title": {
+          "en": "Hyperrealistic Anime Portrait in Spotlight",
+          "zh": "聚光灯下的超写实动漫肖像"
+        }
+      },
+      {
+        "id": "19",
+        "title": {
+          "en": "Chalkboard Anime Art Documentation",
+          "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "1768754234466156",
+        "title": {
+          "en": "Mythical Wuxia Duel in Ink",
+          "zh": "水墨武侠对决"
+        }
+      },
+      {
+        "id": "1768754234466155",
+        "title": {
+          "en": "Cyberpunk Night Cityscape",
+          "zh": "赛博朋克夜景城市景观"
+        }
+      }
+    ]
   }
 ];

@@ -1137,6 +1137,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-prompt-engineering-coach"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/guides/react-component-prompt-spec</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/react-component-prompt-spec"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/react-component-prompt-spec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/react-component-prompt-spec"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/react-component-prompt-spec</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/react-component-prompt-spec"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/react-component-prompt-spec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/react-component-prompt-spec"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/bilingual-technical-copy-editing-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/bilingual-technical-copy-editing-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/bilingual-technical-copy-editing-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/bilingual-technical-copy-editing-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/bilingual-technical-copy-editing-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/bilingual-technical-copy-editing-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/bilingual-technical-copy-editing-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/bilingual-technical-copy-editing-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/negative-space-product-ad-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/negative-space-product-ad-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/negative-space-product-ad-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/negative-space-product-ad-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/negative-space-product-ad-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/negative-space-product-ad-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/negative-space-product-ad-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/negative-space-product-ad-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/professional-headshot-business-photo-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/professional-headshot-business-photo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/professional-headshot-business-photo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/professional-headshot-business-photo-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/professional-headshot-business-photo-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/professional-headshot-business-photo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/professional-headshot-business-photo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/professional-headshot-business-photo-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/chalkboard-whiteboard-explainer-art-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/chalkboard-whiteboard-explainer-art-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/chalkboard-whiteboard-explainer-art-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/anime-illustration-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/anime-illustration-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/anime-illustration-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/anime-illustration-prompt-workflow"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/anime-illustration-prompt-workflow</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/anime-illustration-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/anime-illustration-prompt-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/anime-illustration-prompt-workflow"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/prompt/1</loc>
     <lastmod>2025-01-02</lastmod>
     <changefreq>monthly</changefreq>
