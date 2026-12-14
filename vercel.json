@@ -77,6 +77,16 @@
       ],
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/:path*",
+      "destination": "/zh/guides",
+      "statusCode": 301
     }
   ],
   "rewrites": [

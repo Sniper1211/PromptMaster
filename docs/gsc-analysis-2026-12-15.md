@@ -135,3 +135,79 @@ Observations:
 - Sitemaps: delete the `www` sitemap; screenshot the sitemap page after the next read.
 - Indexing → click **"重复网页，Google 选择的规范网页与用户指定的不同"** (810) → screenshot first 10 sample URLs; same for **"网页会自动重定向"** (778), **"软 404"** (13), **"已抓取 – 尚未编入索引"** (123).
 - Performance → Queries → sort by **展示次数** (impressions) descending; screenshot top 20 with clicks/impressions/CTR/position, or export CSV.
+
+---
+
+# Third GSC batch — queries sorted by impressions + example URLs (2026-12-15)
+
+## A. Queries sorted by impressions (28 days, top 25 shown)
+
+| Query | Clicks | Impressions |
+|---|---:|---:|
+| pentaprompt | 1 | 81 |
+| 我想让ai帮我检查我做的看板，我需要给他什么提示词 | 0 | 41 |
+| pata prompt | 0 | 19 |
+| how to write better ai prompts | 0 | 16 |
+| category,keyword/prompt | 0 | 12 |
+| on page seo prompt | 0 | 11 |
+| prompt-driven seo | 0 | 11 |
+| panda prompt | 1 | 10 |
+| 精修产品提示词 | 0 | 10 |
+| on page seo prompts | 0 | 9 |
+| taylor swift latex | 0 | 8 |
+| pandaprompt | 0 | 8 |
+| akshay kumar matrix | 0 | 6 |
+| seo prompts | 0 | 6 |
+| seo prompt engineering | 0 | 6 |
+| gojo vs sukuna ai animation | 0 | 5 |
+| panprompts | 1 | 4 |
+| 我想做一个记账本，他有以下功能…（长查询） | 0 | 4 |
+| seo content prompt | 0 | 4 |
+| panprompt | 2 | 3 |
+| 搜索 提问 发消息 指南 | 0 | 3 |
+| 预判用户下一步可能问什么并拟好回复 | 0 | 3 |
+| pan prompt | 0 | 2 |
+| taylor swift in latex | 0 | 2 |
+| 土豆姐提示词 | 0 | 2 |
+
+**Important data gap**: visible top-25 queries sum to only **286 impressions** (out of 27,800). The remaining ~27.5k impressions are not visible in these two screenshots — GSC either anonymises low-volume queries or they are on the next pages. Need the full export (CSV) or pages 2–3, and/or filter Performance by page `/zh/prompt/114` to see which queries drive its 4,663 weekly impressions.
+
+Observations:
+- **Brand**: `pentaprompt` + misspellings (`pata prompt`, `panda prompt`, `pandaprompt`, `panprompt`, `panprompts`, `pan prompt`) = ~129 impressions / ~7 clicks; brand demand exists, mostly for the homepage. Keep brand name consistent; do not keyword-stuff misspellings.
+- **Chinese content gaps**: dashboard review prompt (41), product retouching prompt (10), bookkeeping app prompt (4), "search/ask/message guide" (3), "predict next user question and draft reply" (3), "土豆姐提示词" (2). These are small but concrete; the dashboard one is the largest single non-brand query.
+- **SEO prompt cluster**: `category,keyword/prompt` (12), `on page seo prompt` (11), `prompt-driven seo` (11), `on page seo prompts` (9), `seo prompts` (6), `seo prompt engineering` (6), `seo content prompt` (4) = **59 impressions, 0 clicks**. Our `/guides/seo-prompts-that-convert` and prompt 9 exist but do not match "on page seo prompt"/"prompt-driven seo" wording or snippet.
+- **Entertainment/imported queries**: `taylor swift latex` (8), `taylor swift in latex` (2), `akshay kumar matrix` (6), `gojo vs sukuna ai animation` (5) = 21 impressions, 0 clicks; these are imported/noindex long-tail pages and should drop after recrawl.
+- `how to write better ai prompts` (16 impressions, 0 clicks) matches `/guides/how-to-write-better-ai-prompts`; need its average position (not in screenshot) to separate ranking from CTR.
+
+## B. Duplicate canonical sample URLs (9 shown)
+
+`/prompt/1768753839747692`, `/prompt/1768754097419600`, `/prompt/1768753726477550`, `/prompt/1768753928513750`, `/prompt/1768753756161877`, `/prompt/1768753907786602`, `/prompt/1768754127973529`, `/prompt/1768753711747579`, `/prompt/74` — all last crawled 2026-11-13 → 2026-11-23 (before Dec 14–15 changes).
+
+Current status of these 9:
+- 7 are now **noindex** (1768753726477550, 1768753839747692, 1768753756161877, 1768754097419600, 1768753928513750, 1768753907786602, 1768753711747579);
+- `/prompt/74` is imported VIDEO → noindex via `source_link`;
+- only `/prompt/1768754127973529` is a flagship page; it was thin when crawled in November and received 700+ words of editorial + hreflang/canonical on Dec 15.
+So the 810 duplicates are historical: mostly imported/thin pages crawled before noindex/editorial. They should drop after recrawl. If the flagship `1768754127973529` still shows "Google chose different canonical" after recrawl, run URL Inspection and tell us Google's selected canonical.
+
+## C. Redirect sample URLs (10 shown, 778 total)
+
+- Mostly legacy `?lng=en` / `?lng=zh` query URLs (`/prompt/34?lng=en`, `/prompt/7?lng=en`, `/privacy?lng=en`, `/prompt/118?lng=en`, `/prompt/1768753892087323?lng=zh`, etc.), plus `www.pentaprompt.com/prompt/...`.
+- `www` URLs are 308 → non-www; the old `www` sitemap (420 URLs) should be removed from GSC.
+- Cross-language `?lng=zh` now 301 → `/zh/*`; `?lng=en` on non-zh paths remains 200 with client-side normalization (Vercel preserves query strings on config redirects and trailing `?` does not strip them; we tested and removed a self-looping rule). These legacy URLs are crawled as "page with redirect" by Google due client normalization; they should fall out after recrawl.
+
+## D. Soft 404 sample URLs (10 of 13)
+
+- `/zh/prompt/414`, `/zh/prompt/501`, `/prompt/414`, `/prompt/501`: all now return 200 and exist in DB (imported VIDEO, noindex); GSC crawled them Nov 17–19 when they were missing/thin.
+- `www.pentaprompt.com/favicon.ico` and `pentaprompt.com/favicon.ico`: **fixed** — added `public/favicon.ico` (16/32/48 px); production now 200 `image/vnd.microsoft.icon`.
+- `/blog/how-to-write-blog-posts-with-pentaprompt/...`: old blog URL; added 301 for `/blog/:path*` → `/guides` (and `/zh/blog/:path*` → `/zh/guides`).
+
+## E. Crawled – currently not indexed sample URLs (10 of 123)
+
+`/zh/prompt/1768753810480226` (now flagship w/ editorial), `/zh/prompt/8` (flagship), `/prompt/33?lng=zh` (legacy/noindex), `/zh/prompt/12` (noindex), `/zh/guides/organizing-prompt-library` (expanded to 1500+), `/prompt/1768754057764426` (noindex), `/prompt/458` (noindex), `/prompt/1768754029304318` (noindex), `www.pentaprompt.com/?search=Commercial` (legacy), `/prompt/525` (noindex). Most were crawled Dec 6–13 before the new editorial/expansions; expect improvement after recrawl.
+
+## F. Next steps
+
+1. In GSC Sitemaps, **delete the www sitemap** (`https://www.pentaprompt.com/sitemap.xml`); keep non-www only.
+2. Export Performance → Queries CSV for 28 days (contains position) or screenshot pages 2–3; and filter by `/zh/prompt/114` to see its queries.
+3. For the remaining flagship duplicate example, inspect `https://pentaprompt.com/prompt/1768754127973529` → "Google 选择的规范网页" after recrawl.
+4. Content opportunities (can do next): Chinese dashboard-review prompt/guide; on-page SEO prompt guide/section; product retouching prompt; support "predict next question" prompt; brand spelling FAQ. Do not reapply AdSense until traffic/CTR data improves.
