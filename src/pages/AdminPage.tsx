@@ -1,21 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { usePrompts } from '../hooks/usePrompts';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../hooks/useLanguage';
 import { Search, Edit, Image as ImageIcon, CheckCircle, XCircle, Wand2, Save, LogOut, Plus, Globe } from 'lucide-react';
 import AddPromptModal from '../components/admin/AddPromptModal';
 
 const AdminPage: React.FC = () => {
   const { t, i18n } = useTranslation();
+  const { toggleLanguage } = useLanguage();
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
-  const toggleLanguage = () => {
-    const currentLang = i18n.language;
-    const isEnglish = currentLang.startsWith('en');
-    i18n.changeLanguage(isEnglish ? 'zh' : 'en');
-  };
 
   // Check auth on mount
   useEffect(() => {
@@ -104,6 +100,7 @@ const AdminPage: React.FC = () => {
 
 const AdminDashboard: React.FC<{ onLogout: () => void; adminToken: string }> = ({ onLogout, adminToken }) => {
   const { t, i18n } = useTranslation();
+  const { toggleLanguage } = useLanguage();
   const { prompts, loading: promptsLoading, nextId } = usePrompts(undefined, 'recent', 1000, undefined, {
     live: true,
     apiBase: '/api/admin-prompts',
@@ -141,11 +138,7 @@ const AdminDashboard: React.FC<{ onLogout: () => void; adminToken: string }> = (
         </div>
         <div className="flex items-center gap-4">
           <button
-            onClick={() => {
-              const currentLang = i18n.language;
-              const isEnglish = currentLang.startsWith('en');
-              i18n.changeLanguage(isEnglish ? 'zh' : 'en');
-            }}
+            onClick={toggleLanguage}
             className="flex items-center gap-2 bg-white text-black border-2 border-black px-4 py-2 font-black uppercase text-sm hover:bg-black hover:text-white transition-colors"
           >
             <Globe size={16} strokeWidth={2.5} /> {i18n.language.startsWith('zh') ? 'EN' : '中文'}

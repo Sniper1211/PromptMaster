@@ -28,14 +28,7 @@ const CollectionPage: React.FC = () => {
     const { t, i18n } = useTranslation();
     const { slug } = useParams<{ slug: string }>();
     const navigate = useNavigate();
-    const { localize } = useLanguage();
-
-    const toggleLanguage = () => {
-        const currentLang = i18n.language;
-        const isEnglish = currentLang.startsWith('en');
-        const newLang = isEnglish ? 'zh' : 'en';
-        i18n.changeLanguage(newLang);
-    };
+    const { localize, toggleLanguage } = useLanguage();
 
     const configs = useMemo<Record<string, CollectionConfig>>(
         () => ({
