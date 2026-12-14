@@ -1,6 +1,7 @@
 import { newGuides } from './guidesNew.js';
 import { expansionGuides } from './guidesExpansion.js';
 import { moreGuides } from './guidesMore.js';
+import { guideEnhancements } from './guideEnhancements.js';
 
 const l = (en, zh) => ({ en, zh });
 
@@ -532,7 +533,18 @@ const baseGuideArticles = [
   }
 ];
 
-export const guideArticles = [...baseGuideArticles, ...newGuides, ...expansionGuides, ...moreGuides];
+const enhanceGuide = (guide) => {
+  const enhancement = guideEnhancements?.[guide.slug];
+  if (!enhancement) return guide;
+  return {
+    ...guide,
+    sections: [...(guide.sections || []), ...(enhancement.extraSections || [])],
+    faqs: [...(guide.faqs || []), ...(enhancement.extraFaqs || [])],
+    promptLinks: [...(guide.promptLinks || []), ...(enhancement.promptLinks || [])]
+  };
+};
+
+export const guideArticles = [...baseGuideArticles, ...newGuides, ...expansionGuides, ...moreGuides].map(enhanceGuide);
 
 export const guidesBySlug = Object.fromEntries(
   guideArticles.map((guide) => [guide.slug, guide])
