@@ -293,3 +293,29 @@ What to check in GSC (URL Inspection, not just "page opens"):
 2. User: URL Inspection on the two Solarpunk URLs; optionally filter Performance by `/zh/prompt/160` and `/zh/prompt/114` to see if queries appear (likely hidden).
 3. Agent (next content sprint, on confirmation): Chinese "AI 看板审查" guide + prompt (41 imp, pos 7.4), "精修产品提示词" page (pos 2.3, 0 CTR, no matching content), on-page SEO / prompt-driven SEO guide (positions 49–75), and internal links from prompt pages to guides to lift guides out of positions 40–75.
 4. Consider whether to rewrite `/prompt/168` into a proper flagship video page to preserve its 14 clicks/54 impressions, or accept losing a thin imported page; do not do this just to chase clicks — only if editorial quality can be added.
+
+---
+
+# Fifth update — URL Inspection (2026-12-15 morning)
+
+User actions:
+- Deleted `https://www.pentaprompt.com/sitemap.xml` from GSC Sitemaps.
+- EN `https://pentaprompt.com/prompt/1768754127973529`: not yet indexed; user clicked Request Indexing (once).
+- ZH `https://pentaprompt.com/zh/prompt/1768754127973529`: indexed.
+
+ZH URL Inspection screenshot:
+- "网址已收录到 Google"; indexed.
+- 发现: 站点地图 = **临时处理错误**; 引荐来源网页 = `https://www.pentaprompt.com/sitemap.xml` → the ZH page was discovered via the stale www sitemap (which 308-redirects), explaining the error and much of the redirect/duplicate backlog.
+- 抓取: last crawl 2026-12-14 08:11:25; Googlebot smartphone; allowed; fetch success; indexable.
+- 规范: user-declared canonical = `https://pentaprompt.com/zh/prompt/1768754127973529`; Google-selected canonical = **所检查的网址** → self-canonical, no conflict on ZH.
+
+Interpretation:
+- Deleting the www sitemap was correct; the only sitemap should be non-www (now 242 URLs; EN + ZH flagship URLs included).
+- ZH page is healthy (indexed, self-canonical, hreflang, in sitemap, 1,786 Chinese chars).
+- EN page is technically correct (200, index, self-canonical, hreflang, in sitemap, 1,103 EN words, linked from splash guide) and was crawled Nov 16 as a thin page; it appeared in the "duplicate canonical" sample. Request Indexing was clicked; wait 1–2 weeks for recrawl.
+- Do not request indexing repeatedly. Next check: EN URL Inspection "发现/抓取/索引" details, especially Google-selected canonical; and non-www sitemap last-read count should update from 428 to 242. If EN remains excluded after recrawl, screenshot the exact status/reason and Google-selected canonical.
+- Expected: removing the www sitemap + non-www 242 sitemap + cross-language 301s should reduce "page with redirect" (www 420 + legacy), "duplicate" (historical imported/thin) and discovery errors; indexed count will fall toward the 242 intended URLs.
+
+## Production checks at this update
+- `www.pentaprompt.com/sitemap.xml` → 308 to `https://pentaprompt.com/sitemap.xml`.
+- Non-www sitemap includes both `/prompt/1768754127973529` and `/zh/prompt/1768754127973529`.
