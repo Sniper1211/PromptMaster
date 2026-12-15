@@ -1,6 +1,6 @@
 # PentaPrompt AdSense 整改计划（2026-12）
 
-状态：P0、P1、P2 与第二轮（20 篇旧指南扩写 + 示例图 + GSC/拒信分析）已完成并部署；P3 待 GSC 查询数/索引报告与再审。用户已授权自主推进，不提前重复申请 AdSense。
+状态：P0、P1、P2、第二轮（20 篇旧指南扩写 + 示例图 + GSC/拒信分析）与第三轮（GSC 驱动 3 篇新指南 + prompt→guide 内链）已完成并部署；P3 待重抓后的 GSC 数据与再审。用户已授权自主推进，不提前重复申请 AdSense。
 
 ## P0 — 信任页与风险控制（完成）
 
@@ -52,9 +52,9 @@
 
 已接入：`scripts/compile-guides.mjs`（新指南编译+词数/内链/ID 校验）、`scripts/compile-guide-expansions.mjs`（旧指南扩写合并，校验 baseline+extra ≥1550 词）。
 
-实际结果（第二轮后）：60 篇 guides 全部 ≥1500 英文词（min 1509, max 1760），每篇 3–5 个 prompt 内链；20 篇旧指南已扩写；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
+实际结果（第三轮后）：63 篇 guides 全部 ≥1500 英文词（min 1509, max 1760），每篇 3–5 个 prompt 内链；20 篇旧指南已扩写；3 篇 GSC 驱动新指南已上线；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
 
-薄页占比：**0/242 = 0%**（旧短指南已全部扩写）。
+薄页占比：**0/248 = 0%**（旧短指南已全部扩写）。
 
 工作量：约 20 篇新指南（33k 词）+ 20 篇扩写（18k 词）+ 5 篇 top-up，8 个并行批次；比“60–80 篇全新 + 全部 1500 词”省一半以上。
 
@@ -65,6 +65,13 @@
 - guides ≥60 篇且每篇 ≥1500 英文词，每篇 3–5 个 prompt 内链。
 - GSC：提交 sitemap、查看自然点击与收录；等 4 周以上，不反复申请。
 - 待用户提供：最新 AdSense 拒信原文、GSC 数据/截图。
+
+## 第三轮（2026-12-15 下午，GSC 查询驱动）
+
+- 新指南：`ai-dashboard-review-prompts`（看板审查，中文查询 41 展示/排名 7.41）、`product-retouching-prompts`（精修产品，10 展示/排名 2.30）、`on-page-seo-prompts`（On-Page SEO 词簇，59 展示/排名 49–75）。
+- 63 篇 guides 全部 ≥1500 词；示例图 126 张（复用现有封面）；sitemap 248 URL。
+- prompt → guide 反链：`getGuidesForPrompt` 新指南优先、最多 8 篇；prompt 9/4/1768754003597312 等已链到新指南。
+- 旧 www sitemap 已由用户删除；EN 旗舰页已点请求收录；ZH 旗舰页已收录且自指 canonical；详见 GSC 分析文档。
 
 ## 第二轮（2026-12-15，GSC 驱动）
 

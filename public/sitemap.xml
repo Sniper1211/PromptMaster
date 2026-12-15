@@ -1297,6 +1297,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ad-copy-compliance-prompts"/>
   </url>
   <url>
+    <loc>https://pentaprompt.com/guides/ai-dashboard-review-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/ai-dashboard-review-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/ai-dashboard-review-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-dashboard-review-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/ai-dashboard-review-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/ai-dashboard-review-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/ai-dashboard-review-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/ai-dashboard-review-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/product-retouching-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-retouching-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-retouching-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-retouching-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/product-retouching-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/product-retouching-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/product-retouching-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/product-retouching-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/guides/on-page-seo-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/on-page-seo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/on-page-seo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/on-page-seo-prompts"/>
+  </url>
+  <url>
+    <loc>https://pentaprompt.com/zh/guides/on-page-seo-prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pentaprompt.com/guides/on-page-seo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pentaprompt.com/zh/guides/on-page-seo-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pentaprompt.com/guides/on-page-seo-prompts"/>
+  </url>
+  <url>
     <loc>https://pentaprompt.com/prompt/1</loc>
     <lastmod>2025-01-02</lastmod>
     <changefreq>monthly</changefreq>

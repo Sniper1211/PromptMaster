@@ -319,3 +319,20 @@ Interpretation:
 ## Production checks at this update
 - `www.pentaprompt.com/sitemap.xml` → 308 to `https://pentaprompt.com/sitemap.xml`.
 - Non-www sitemap includes both `/prompt/1768754127973529` and `/zh/prompt/1768754127973529`.
+
+---
+
+# Sixth update — user actions + content sprint (2026-12-15 afternoon)
+
+- User deleted `www.pentaprompt.com/sitemap.xml` from GSC.
+- EN `https://pentaprompt.com/prompt/1768754127973529`: not indexed; user clicked Request Indexing once.
+- ZH `https://pentaprompt.com/zh/prompt/1768754127973529`: indexed; Google-selected canonical = self; crawled 2026-12-14 08:11; discovered via old www sitemap (临时处理错误). Deleting www sitemap was the correct fix; non-www sitemap (248 URLs now) contains both EN/ZH.
+- Content sprint shipped:
+  - `ai-dashboard-review-prompts` (targets 看板 query, pos 7.41, 41 imp; includes copyable CN/EN prompt template; 4 prompt links).
+  - `product-retouching-prompts` (targets 精修产品提示词, pos 2.30, 10 imp; 5 prompt links; QA/label-preservation focus).
+  - `on-page-seo-prompts` (targets on-page SEO cluster, 59 imp at positions 49–75; 5 prompt links; workflow + templates).
+  - Guides now 63; sitemap 248; examples 126; all guides ≥1500 words; prompt→guide internal links added (new guides prioritised, max 8 per prompt).
+- Pending/next:
+  - Wait 1–2 weeks for EN flagship recrawl; check GSC URL Inspection and non-www sitemap read (should show 248).
+  - Monitor whether `/prompt/168` (14 clicks/54 imp) should be rewritten as a flagship video page or left noindex.
+  - Re-run GSC export after recrawl before deciding on AdSense reapplication.

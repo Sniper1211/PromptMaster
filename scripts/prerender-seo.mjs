@@ -15,7 +15,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import pg from 'pg';
 import dotenv from 'dotenv';
-import { getPublishedGuides } from '../src/data/guides.js';
+import { getPublishedGuides, getGuidesForPrompt } from '../src/data/guides.js';
 import { categoryEditorial, categoryEditorialFallback, categoryTitle } from '../src/data/categoryEditorial.js';
 import { categoryHubs } from '../src/data/categoryHubs.js';
 import { guideExamples } from '../src/data/guideExamples.js';
@@ -108,6 +108,7 @@ const renderPromptBody = (row, lang, allPrompts) => {
     const related = allPrompts
         .filter((item) => String(item.id) !== String(row.id) && item.category === row.category)
         .slice(0, 6);
+    const promptGuides = getGuidesForPrompt(row.id).slice(0, 8);
     return bodyShell(`
 <nav style="font-size:13px;color:#6b7280;margin-bottom:18px">
   <a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${zh ? '首页' : 'Home'}</a> /
@@ -130,6 +131,7 @@ const renderPromptBody = (row, lang, allPrompts) => {
   <p style="font-size:15px;color:#374151">${esc(categoryContext(row.category, lang))}</p>
   ${source ? `<p style="font-size:13px;color:#6b7280;margin-top:20px">${zh ? '来源' : 'Source'}: <a href="${esc(source)}" rel="noreferrer nofollow">${esc(source)}</a></p>` : ''}
 </article>
+${promptGuides.length ? `<section style="margin-top:28px"><h2 style="font-size:20px">${zh ? '使用这条提示词的指南' : 'Guides using this prompt'}</h2><ul style="padding-left:20px">${promptGuides.map((guide) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/guides/${guide.slug}`)}">${esc(localized(lang, guide.title))}</a></li>`).join('')}</ul></section>` : ''}
 ${related.length ? `<section style="margin-top:28px"><h2 style="font-size:20px">${zh ? '相关提示词' : 'Related prompts'}</h2><ul style="padding-left:20px">${related.map((item) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${item.id}`)}">${esc(promptTitle(item, lang))}</a><div style="font-size:13px;color:#6b7280">${esc(promptDescription(item, lang))}</div></li>`).join('')}</ul></section>` : ''}
 <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280">
   <a href="${hrefFor(lang, '/')}" style="color:#111827">${zh ? '浏览全部提示词' : 'Browse all prompts'}</a> ·

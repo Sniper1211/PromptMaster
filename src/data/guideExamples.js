@@ -1559,5 +1559,83 @@ export const guideExamples = {
         "zh": "来自提示词的示例输出：小红书卡通信息图系列策划人"
       }
     }
+  ],
+  "ai-dashboard-review-prompts": [
+    {
+      "promptId": "9",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/9-d6e22e35.webp",
+      "title": {
+        "en": "AdSense Compliance and Technical Audit Expert",
+        "zh": "AdSense 审核合规与技术审计专家"
+      },
+      "alt": {
+        "en": "Example output from the prompt: AdSense Compliance and Technical Audit Expert",
+        "zh": "来自提示词的示例输出：AdSense 审核合规与技术审计专家"
+      }
+    },
+    {
+      "promptId": "5",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/5-5e19c879.webp",
+      "title": {
+        "en": "Python Data Cleaner",
+        "zh": "Python 数据清洗专家"
+      },
+      "alt": {
+        "en": "Example output from the prompt: Python Data Cleaner",
+        "zh": "来自提示词的示例输出：Python 数据清洗专家"
+      }
+    }
+  ],
+  "product-retouching-prompts": [
+    {
+      "promptId": "1768754003597312",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/1768754003597312-55c5bcc4.webp",
+      "title": {
+        "en": "Product Marketing - Luxury minimalist product photography based on a reference image",
+        "zh": "产品营销 - 基于参考图像的奢华简约产品摄影"
+      },
+      "alt": {
+        "en": "Example output from the prompt: Product Marketing - Luxury minimalist product photography based on a reference image",
+        "zh": "来自提示词的示例输出：产品营销 - 基于参考图像的奢华简约产品摄影"
+      }
+    },
+    {
+      "promptId": "1768754069650841",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/1768754069650841-79f13705.webp",
+      "title": {
+        "en": "E-commerce Main Image - Minimalist Chocolate Packaging Grid for New Flavors",
+        "zh": "电商主图——极简巧克力包装格子新口味"
+      },
+      "alt": {
+        "en": "Example output from the prompt: E-commerce Main Image - Minimalist Chocolate Packaging Grid for New Flavors",
+        "zh": "来自提示词的示例输出：电商主图——极简巧克力包装格子新口味"
+      }
+    }
+  ],
+  "on-page-seo-prompts": [
+    {
+      "promptId": "9",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/9-d6e22e35.webp",
+      "title": {
+        "en": "AdSense Compliance and Technical Audit Expert",
+        "zh": "AdSense 审核合规与技术审计专家"
+      },
+      "alt": {
+        "en": "Example output from the prompt: AdSense Compliance and Technical Audit Expert",
+        "zh": "来自提示词的示例输出：AdSense 审核合规与技术审计专家"
+      }
+    },
+    {
+      "promptId": "8",
+      "image": "https://img.ok9981.com/pentaprompt/prompts/8-588dc28f.webp",
+      "title": {
+        "en": "WeChat Official Account Cover Generator",
+        "zh": "公众号封面图生成提示词"
+      },
+      "alt": {
+        "en": "Example output from the prompt: WeChat Official Account Cover Generator",
+        "zh": "来自提示词的示例输出：公众号封面图生成提示词"
+      }
+    }
   ]
 };

@@ -83,13 +83,13 @@ add('P1 40 flagship pages >=800 EN words', promptIndexOk === 40, `${promptIndexO
     const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
     const promptLocs = locs.filter((u) => /\/prompt\//.test(u));
     const guideLocs = locs.filter((u) => /\/guides\//.test(u));
-    add('P2 sitemap total 242', locs.length === 242, `${locs.length} URLs`);
+    add('P2 sitemap total 248', locs.length === 248, `${locs.length} URLs`);
     add('P1 sitemap prompt URLs 80', promptLocs.length === 80, `${promptLocs.length} prompt URLs`);
-    add('P2 sitemap guide URLs 120', guideLocs.length === 120, `${guideLocs.length} guide URLs`);
+    add('P2 sitemap guide URLs 126', guideLocs.length === 126, `${guideLocs.length} guide URLs`);
 
     const guideLinks = [...page('/guides').matchAll(/href="\/guides\/([^"]+)"/g)].map((m) => m[1]);
-    add('P2 guides index lists 60', new Set(guideLinks).size === 60, `${new Set(guideLinks).size} unique guide links`);
-    add('P2 guideArticles count 60', guideArticles.length === 60, `${guideArticles.length} guides in data`);
+    add('P2 guides index lists 63', new Set(guideLinks).size === 63, `${new Set(guideLinks).size} unique guide links`);
+    add('P2 guideArticles count 63', guideArticles.length === 63, `${guideArticles.length} guides in data`);
 
     const deep = [];
     const thin = [];
@@ -107,7 +107,7 @@ add('P1 40 flagship pages >=800 EN words', promptIndexOk === 40, `${promptIndexO
             thin.push({ slug: guide.slug, words, promptLinks });
         }
     }
-    add('P2 60 guides: all 60 >=1500 EN words', deep.length === 60, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
+    add('P2 all 63 guides >=1500 EN words', deep.length === 63, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
     add('P2 all guides have 3-5 prompt links', badDeepLinks === 0, `${badDeepLinks} violations`);
     add('P2 no legacy thin guides remain', thin.length === 0, `${thin.length} guides (<1500)`);
     add('P2 all guide pages indexable', badRobots === 0, `${badRobots} non-index guides`);

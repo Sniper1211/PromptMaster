@@ -568,3 +568,11 @@ export const isGuidePublished = (guide, now = new Date()) => {
 
 export const getPublishedGuides = (now = new Date()) =>
   guideArticles.filter((guide) => isGuidePublished(guide, now));
+
+/** Guides that explicitly link to a given prompt (used for prompt -> guide internal links). Newer guides first. */
+export const getGuidesForPrompt = (promptId, now = new Date()) => {
+  const moreSlugs = new Set(moreGuides.map((guide) => guide.slug));
+  return getPublishedGuides(now)
+    .filter((guide) => (guide.promptLinks || []).some((link) => String(link.id) === String(promptId)))
+    .sort((a, b) => Number(moreSlugs.has(b.slug)) - Number(moreSlugs.has(a.slug)));
+};

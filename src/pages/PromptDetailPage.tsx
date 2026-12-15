@@ -17,6 +17,7 @@ import { Category, Prompt } from '../types';
 import { fetchStaticIndex, mapStaticToListPrompt } from '../lib/staticData';
 import { categoryEditorial, categoryEditorialFallback } from '../data/categoryEditorial';
 import promptEditorials from '../data/promptEditorials.json';
+import { getGuidesForPrompt } from '../data/guides.js';
 
 // Import-time provenance tags are not user-facing keywords.
 const PROVENANCE_TAG_BLOCKLIST = /^(imported|nano\s*banana|ai\s*art|video|ai-video|seedance[\s-]*2(\.0)?|seedance)$/i;
@@ -159,6 +160,7 @@ const PromptDetailPage: React.FC = () => {
     const tagSummary = safeTags.slice(0, 3).join(', ') || t('promptDetail.editorial.generalTagFallback');
     const promptEditorial = (promptEditorials.items as Array<{ id: string; en?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> }; zh?: { sections?: Array<{ heading: string; paragraphs?: string[]; steps?: string[]; bullets?: string[] }> } }>).find((item) => String(item.id) === String(prompt.id));
     const promptEditorialSections = (i18n.language.startsWith('zh') ? promptEditorial?.zh : promptEditorial?.en)?.sections || [];
+    const promptGuides = getGuidesForPrompt(prompt.id).slice(0, 8);
     const editorialSections: Array<{ key: 'scenario' | 'sampleInput' | 'sampleOutput'; content: string }> = [
         {
             key: 'scenario',
@@ -469,6 +471,29 @@ const PromptDetailPage: React.FC = () => {
                                                 </div>
                                             ))}
                                         </div>
+                                    </div>
+                                </section>
+                            )}
+
+                            {promptGuides.length > 0 && (
+                                <section className="mt-10">
+                                    <div className="bg-white border-[3px] border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                                        <h2 className="text-lg font-black uppercase tracking-tight">
+                                            {i18n.language.startsWith('zh') ? '使用这条提示词的指南' : 'Guides using this prompt'}
+                                        </h2>
+                                        <ul className="mt-4 space-y-3">
+                                            {promptGuides.map((guide) => (
+                                                <li key={guide.slug}>
+                                                    <Link
+                                                        to={`/guides/${guide.slug}`}
+                                                        className="inline-flex items-start gap-2 text-sm md:text-base font-black leading-snug hover:underline decoration-2 underline-offset-4"
+                                                    >
+                                                        <span>{i18n.language.startsWith('zh') ? guide.title.zh : guide.title.en}</span>
+                                                        <span aria-hidden="true">→</span>
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
                                 </section>
                             )}
