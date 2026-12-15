@@ -5911,6 +5911,13 @@ export const moreGuides = [
           "en": "SaaS Business Strategist",
           "zh": "SaaS 商业策略师"
         }
+      },
+      {
+        "id": "1797300000001",
+        "title": {
+          "en": "AI Dashboard Review Prompt: Audit Metrics, Charts and Data Quality",
+          "zh": "AI 看板审查提示词：让模型检查数据看板、指标与图表"
+        }
       }
     ]
   },
@@ -6217,6 +6224,13 @@ export const moreGuides = [
           "en": "Hyper-Realistic Commercial Product Photography (Splash Effect)",
           "zh": "超写实商业产品摄影（泼溅效果）"
         }
+      },
+      {
+        "id": "1797300000002",
+        "title": {
+          "en": "Product Retouching Prompt for E-commerce Packshots",
+          "zh": "精修产品提示词：电商产品图精修与质感提升"
+        }
       }
     ]
   },
@@ -6517,6 +6531,13 @@ export const moreGuides = [
         "title": {
           "en": "Negative-Space Product Ad",
           "zh": "负空间产品广告"
+        }
+      },
+      {
+        "id": "1797300000003",
+        "title": {
+          "en": "On-Page SEO Prompt: Audit and Rewrite Titles, Meta, Headings and Internal Links",
+          "zh": "On-Page SEO 提示词：标题、Meta、H 标签与内链审查改写"
         }
       }
     ]

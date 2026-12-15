@@ -64,9 +64,9 @@ const generateSitemap = async () => {
     categoryHubs.forEach((hub) => addEntry(`/categories/${hub.slug}`, null));
     getPublishedGuides().forEach((guide) => addEntry(`/guides/${guide.slug}`, null));
     promptRows.forEach((row) => {
-        if (row.source_link) return;
-        const tags = Array.isArray(row.tags) ? row.tags : [];
-        if (tags.some((tag) => String(tag || '').trim() === '__noindex')) return;
+        const tags = (Array.isArray(row.tags) ? row.tags : []).map((tag) => String(tag || '').trim());
+        if (tags.includes('__noindex')) return;
+        if (row.source_link && !tags.includes('__index')) return;
         const lastmod = row.created_at ? new Date(row.created_at).toISOString().slice(0, 10) : null;
         addEntry(`/prompt/${row.id}`, lastmod);
     });

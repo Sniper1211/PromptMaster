@@ -1,6 +1,6 @@
 # PentaPrompt AdSense Readiness Verification (2026-12-15, second pass)
 
-Command: `npm run verify:adsense` → **24/24 checks passed (0 failed)**.
+Command: `npm run verify:adsense` → **26/26 checks passed (0 failed)**.
 
 ## Local build audit (dist/ + public/sitemap.xml)
 
@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **24/24 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 40/40 |
-| Flagship pages ≥800 EN words | 40/40, min 805 |
+| Flagship editorials | 46/46 (40 flagship + 168 + 5 GSC-driven prompts) |
+| Flagship pages ≥800 EN words | 46/46, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 248 URLs: prompts 80, guides 126 |
+| Sitemap | 260 URLs: prompts 92, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/248 = 0.0% (<20%) |
+| Thin URL share | 0/260 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,19 @@ Command: `npm run verify:adsense` → **24/24 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Fourth sprint (2026-12-15 afternoon): query-driven prompt pages + 168 rewrite
+
+- New original prompt pages (all indexable, `source_link` null):
+  - `1797300000001` AI Dashboard Review Prompt — 1,235 EN words; links to `ai-dashboard-review-prompts`; preview reuses prompt 4 cover.
+  - `1797300000002` Product Retouching Prompt for E-commerce Packshots — 1,258 EN words; links to `product-retouching-prompts`.
+  - `1797300000003` On-Page SEO Prompt — 1,309 EN words; links to `on-page-seo-prompts`.
+  - `1797300000004` Shared Family Bookkeeping App Prompt — 1,244 EN words; links to `coding-prompts-spec-first`.
+  - `1797300000005` Support Reply Prompt: Predict the Next Question — 1,284 EN words; links to `customer-support-reply-prompts`.
+- Prompt 168 (`South Indian Movie Scene Prompt`): rewritten as an indexable flagship video page with original editorial (EN 979 words total, incl. 695-word editorial; ZH editorial 558 Han chars), keeping source attribution. Added reserved `__index` tag override for `source_link` imports; `__index` hidden from UI; sitemap includes 168; guide `video-continuity-mistakes` links to 168.
+- Guide prompt links updated: dashboard 5, retouch 6, on-page SEO 6; prompt→guide links automatically show the new prompt pages.
+- Sitemap: 260 URLs (prompts 92, guides 126, hubs 16, collections 10, static 16).
+- Candidate workflow: weekly discovery merged to monthly (1st 09:00); new daily shortlist task 08:30 runs `scripts/daily-prompt-picks.mjs`; discovery now exports `pool.csv` (684 safe candidates) and daily picks rotate 3/day with a state file (no repeats).
 
 ## Third content sprint (2026-12-15 afternoon)
 

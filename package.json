@@ -13,7 +13,8 @@
     "lint:prompts": "node scripts/lint-prompts.mjs",
     "image:seedream": "node scripts/generate-seedream-image.mjs",
     "clean:archive": "node scripts/clean-image-archive.mjs",
-    "verify:adsense": "node scripts/verify-adsense-readiness.mjs"
+    "verify:adsense": "node scripts/verify-adsense-readiness.mjs",
+    "picks:daily": "node scripts/daily-prompt-picks.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.969.0",

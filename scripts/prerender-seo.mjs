@@ -499,7 +499,7 @@ async function main() {
                 description: description || '',
                 image: row.preview_image_url || undefined,
                 type: 'article',
-                robots: (row.source_link || (Array.isArray(row.tags) && row.tags.some((tag) => String(tag || '').trim() === '__noindex'))) ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+                robots: ((row.source_link && !(Array.isArray(row.tags) && row.tags.some((tag) => String(tag || '').trim() === '__index'))) || (Array.isArray(row.tags) && row.tags.some((tag) => String(tag || '').trim() === '__noindex'))) ? 'noindex, follow' : 'index, follow, max-image-preview:large',
                 body: renderPromptBody(row, lang, prompts),
                 schemas: [
                     {

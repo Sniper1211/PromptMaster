@@ -1,6 +1,6 @@
 # PentaPrompt AdSense 整改计划（2026-12）
 
-状态：P0、P1、P2、第二轮（20 篇旧指南扩写 + 示例图 + GSC/拒信分析）与第三轮（GSC 驱动 3 篇新指南 + prompt→guide 内链）已完成并部署；P3 待重抓后的 GSC 数据与再审。用户已授权自主推进，不提前重复申请 AdSense。
+状态：P0、P1、P2、第二轮（20 篇旧指南扩写 + 示例图 + GSC/拒信分析）、第三轮（GSC 驱动 3 篇新指南 + prompt→guide 内链）与第四轮（5 个 GSC 驱动提示词页 + 168 旗舰视频页 + 月度/每日候选机制）已完成并部署；P3 待重抓后的 GSC 数据与再审。用户已授权自主推进，不提前重复申请 AdSense。
 
 ## P0 — 信任页与风险控制（完成）
 
@@ -52,9 +52,9 @@
 
 已接入：`scripts/compile-guides.mjs`（新指南编译+词数/内链/ID 校验）、`scripts/compile-guide-expansions.mjs`（旧指南扩写合并，校验 baseline+extra ≥1550 词）。
 
-实际结果（第三轮后）：63 篇 guides 全部 ≥1500 英文词（min 1509, max 1760），每篇 3–5 个 prompt 内链；20 篇旧指南已扩写；3 篇 GSC 驱动新指南已上线；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
+实际结果（第四轮后）：63 篇 guides 全部 ≥1500 英文词（min 1509, max 1760），每篇 3–6 个 prompt 内链；可索引提示词 46 条（40 旗舰 + 168 + 5 个 GSC 驱动提示词），全部 ≥800 英文词；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
 
-薄页占比：**0/248 = 0%**（旧短指南已全部扩写）。
+薄页占比：**0/260 = 0%**。
 
 工作量：约 20 篇新指南（33k 词）+ 20 篇扩写（18k 词）+ 5 篇 top-up，8 个并行批次；比“60–80 篇全新 + 全部 1500 词”省一半以上。
 
@@ -65,6 +65,19 @@
 - guides ≥60 篇且每篇 ≥1500 英文词，每篇 3–5 个 prompt 内链。
 - GSC：提交 sitemap、查看自然点击与收录；等 4 周以上，不反复申请。
 - 待用户提供：最新 AdSense 拒信原文、GSC 数据/截图。
+
+## 第四轮（2026-12-15 傍晚，提示词页面 + 168）
+
+- 新增 5 个原创提示词页（均 `source_link` 为空、index、sitemap）：
+  - `1797300000001` AI 看板审查提示词（1235 词）
+  - `1797300000002` 精修产品提示词（1258 词）
+  - `1797300000003` On-Page SEO 提示词（1309 词）
+  - `1797300000004` 共享记账本应用提示词（1244 词）
+  - `1797300000005` 客服预判下一问回复提示词（1284 词）
+- `/prompt/168` 保留 14 点击/54 展示的导入视频页，新增原创编辑内容（695 EN 词 + 558 中文字），用 `__index` 覆盖 `source_link` 的 noindex；保留来源署名；`video-continuity-mistakes` 链接到 168。
+- 新指南 `ai-dashboard-review-prompts` / `product-retouching-prompts` / `on-page-seo-prompts` 分别链接新提示词；新提示词页反向链接对应指南。
+- sitemap 260 URL（prompt 92、guides 126、hub 16、collection 10、static 16）；verify:adsense 26/26。
+- 候选任务：每周发现改为每月一次（每月 1 日 09:00）；新增每日 08:30 候选筛选（`scripts/daily-prompt-picks.mjs`，候选池 684 条，3 条/天轮换，状态去重，不自动入库）。
 
 ## 第三轮（2026-12-15 下午，GSC 查询驱动）
 

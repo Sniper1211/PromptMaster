@@ -23,9 +23,12 @@ import { getGuidesForPrompt } from '../data/guides.js';
 const PROVENANCE_TAG_BLOCKLIST = /^(imported|nano\s*banana|ai\s*art|video|ai-video|seedance[\s-]*2(\.0)?|seedance)$/i;
 const isDisplayTag = (tag: string) => {
     const value = String(tag || '').trim();
-    return value !== '__noindex' && !PROVENANCE_TAG_BLOCKLIST.test(value);
+    return value !== '__noindex' && value !== '__index' && !PROVENANCE_TAG_BLOCKLIST.test(value);
 };
-const isNoindexPrompt = (prompt: Prompt) => Boolean(prompt.sourceLink) || (Array.isArray(prompt.tags) && prompt.tags.some((tag) => String(tag || '').trim() === '__noindex'));
+const isNoindexPrompt = (prompt: Prompt) => {
+    const tags = Array.isArray(prompt.tags) ? prompt.tags.map((tag) => String(tag || '').trim()) : [];
+    return (Boolean(prompt.sourceLink) && !tags.includes('__index')) || tags.includes('__noindex');
+};
 
 const PromptDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();

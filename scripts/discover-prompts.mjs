@@ -312,6 +312,10 @@ for (const item of safe) (byCategory[item.suggested_category] ||= []).push(item)
 const balanced = [];
 for (const items of Object.values(byCategory)) balanced.push(...items.slice(0, 20));
 const fresh = balanced.sort((a, b) => b.score - a.score).slice(0, 100);
+// Larger safe pool for the daily shortlist rotation (top 80 per category).
+const poolBalanced = [];
+for (const items of Object.values(byCategory)) poolBalanced.push(...items.slice(0, 80));
+const safePool = poolBalanced.sort((a, b) => b.score - a.score);
 const needsReview = unique.filter((item) => item.dedupe === 'new' && item.risk_flags).slice(0, 50);
 const existingHits = unique.filter((item) => item.dedupe === 'existing').length;
 
@@ -324,6 +328,11 @@ for (const item of rows) {
 }
 fs.writeFileSync(path.join(OUT, `candidates-${TODAY}.csv`), `${lines.join('\n')}\n`);
 fs.writeFileSync(path.join(OUT, 'latest.csv'), `${lines.join('\n')}\n`);
+const poolLines = [headers.join(',')];
+for (const item of safePool) {
+    poolLines.push([item.source_type, item.source, item.title, item.source_url, item.suggested_category, item.score.toFixed(1), item.risk_flags, item.dedupe, item.raw_text].map(esc).join(','));
+}
+fs.writeFileSync(path.join(OUT, 'pool.csv'), `${poolLines.join('\n')}\n`);
 
 const bySource = {};
 for (const item of unique) bySource[item.source_type] = (bySource[item.source_type] || 0) + 1;
@@ -332,6 +341,7 @@ const summary = {
     sources: bySource,
     totalCandidates: unique.length,
     fresh: fresh.length,
+    pool: safePool.length,
     needsReview: needsReview.length,
     existingHits,
     errors,

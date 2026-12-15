@@ -2852,6 +2852,13 @@ export const guideEnhancements = {
           "en": "Python Data Cleaner",
           "zh": "Python 数据清洗专家"
         }
+      },
+      {
+        "id": "1797300000004",
+        "title": {
+          "en": "Shared Family Bookkeeping App Prompt: Spec, Data Model and Screens",
+          "zh": "共享记账本应用提示词：分类、共享账本与功能规格"
+        }
       }
     ]
   },
@@ -5195,7 +5202,7 @@ export const guideEnhancements = {
         },
         "paragraphs": [
           {
-            "en": "Imagine a small SaaS team building an assistant that reads support tickets, looks up help-center articles and drafts replies. The tempting version puts the ticket, policy docs, a billing tool and an email tool in one loop. A cleaner version splits the work: the model returns structured fields — intent, cited policy, reply body, proposed action — code validates them, and account changes wait for a person to approve. The assistant helps, but it cannot act on its own reading of a stranger message.",
+            "en": "Imagine a small SaaS team building an assistant that reads support tickets, looks up help-center articles and drafts replies. The tempting version puts the ticket, policy docs, a billing tool and an email tool in one loop. A cleaner version splits the work: the model returns structured fields — intent, cited policy, reply body, proposed action — code validates them, and account changes wait for a person to approve. The assistant helps, but it cannot act on its own reading of a stranger's message.",
             "zh": "客服助手拆成读取、起草、校验、批准：模型只交结构化草稿，代码校验，账户变更须人工批准。"
           },
           {
@@ -5332,7 +5339,7 @@ export const guideEnhancements = {
           },
           {
             "en": "Scaffold the review with report-shaped prompts, never with runtime guards: Smart Contract Security Review, AdSense Compliance and Technical Audit Expert and Modern React Component Architect are starting shapes, not proof.",
-            "zh": "报告型提示词可作脚手架：智能合约安全审查、AdSense 审核合规与技术审计专家、现代 React 组件架构师。"
+            "zh": "报告型提示词可作脚手架（非运行时护栏）：智能合约安全审查、AdSense 审核合规与技术审计专家、现代 React 组件架构师。"
           }
         ]
       }
@@ -5364,7 +5371,7 @@ export const guideEnhancements = {
           "zh": "怎样安全测试自己的助手？"
         },
         "a": {
-          "en": "Use a staging copy with synthetic tickets, files and accounts, and test your own guards: a marker string, a request for a forbidden action, an instruction hidden in a file field. Watch the logs, validator and approval screen, not only the final reply. Do not aim tests at third-party services, real inboxes or other people data; the point is to measure your controls and keep regression cases.",
+          "en": "Use a staging copy with synthetic tickets, files and accounts, and test your own guards: a marker string, a request for a forbidden action, an instruction hidden in a file field. Watch the logs, validator and approval screen, not only the final reply. Do not aim tests at third-party services, real inboxes or other people's data; the point is to measure your controls and keep regression cases.",
           "zh": "用预发副本与合成数据，只测自己的防线：标记串、越权动作、隐藏指令；看日志与审批页，不碰真实邮箱。"
         }
       }
@@ -5402,12 +5409,12 @@ export const guideEnhancements = {
         },
         "paragraphs": [
           {
-            "en": "Start with a prompt like Hyperrealistic Anime Portrait in Spotlight: one figure in a hard pool of light against a dark background. The first frames add a glossy plastic sheen to the skin, gold hoop earrings the brief never asked for and a faint signature in the corner. Generate a baseline with no negative prompt to see what the model adds by default. Add \"watermark, signature, stray text\": the corner clears and the face is unchanged. Add \"glossy skin, plastic texture\": the skin improves, but the frame goes flat.",
+            "en": "Suppose a prompt like Hyperrealistic Anime Portrait in Spotlight keeps adding a glossy plastic sheen to the skin, gold hoop earrings the brief never asked for and a faint signature in the corner. The scene is one figure in a hard pool of light against a dark background. Generate a baseline with no negative prompt to see what the model adds by default. Add \"watermark, signature, stray text\": the corner clears and the face is unchanged. Add \"glossy skin, plastic texture\": the skin improves, but the frame goes flat.",
             "zh": "首版皮肤泛油光、多出圈耳环、角落有签名。跑空负面；加“水印、签名”清角落；再加“油光、塑料”，皮肤好转却发平。"
           },
           {
-            "en": "The flatness is the lesson: \"glossy\", \"plastic\" and \"over-smoothed\" were all pushing the same direction. Remove the overlap, keep one term and restore the missing quality in the positive prompt: \"visible pores, matte skin with a soft specular roll-off, crisp spotlight edge, natural fabric texture\". Keep negatives for what still leaks: \"watermark, signature, hoop earrings, plastic sheen\". Then test the same list on Chalkboard Anime Art Documentation and Cyberpunk Night Cityscape: a broad \"text\" term may erase wanted chalk lettering, or strip the neon signage that carries the scene.",
-            "zh": "发平说明多项同向：删重叠，质感写回正面，负面只留残余项。换黑板或霓虹风格，“文字”会擦掉粉笔字或招牌，需重测。"
+            "en": "The flatness is the lesson: \"glossy\", \"plastic\" and \"over-smoothed\" were all pushing the same direction. Remove the overlap, keep one term and restore the missing quality in the positive prompt: \"visible pores, matte skin with a soft specular roll-off, crisp spotlight edge, natural fabric texture\". Keep negatives for what still leaks: \"watermark, signature, hoop earrings, plastic sheen\". Then test the same list on Chalkboard Anime Art Documentation and Cyberpunk Night Cityscape: a broad \"text\" term may erase wanted chalk lettering, or strip the neon signage that carries the scene. The same list is not portable: each style needs its own short additions.",
+            "zh": "发平说明多项同向：删重叠，质感写回正面，负面只留残余项。换黑板或霓虹风格，“文字”会擦掉粉笔字或招牌，需重测。同一份清单不能照搬，每种风格要各自增补。"
           }
         ],
         "bullets": [
@@ -5447,11 +5454,11 @@ export const guideEnhancements = {
         "bullets": [
           {
             "en": "Soft, grey or flat: entries push the same way; cut to one and rebuild texture.",
-            "zh": "发软发灰：多项同向或引导过高。"
+            "zh": "发软发灰：多项同向，减到一项并补质感。"
           },
           {
             "en": "Requested subject vanishes: positive and negative conflict; delete the term.",
-            "zh": "主体消失：正负冲突。"
+            "zh": "主体消失：正负冲突，删词。"
           },
           {
             "en": "Defect unchanged: the term is vague or ignored; name a visible failure.",
@@ -5459,7 +5466,7 @@ export const guideEnhancements = {
           },
           {
             "en": "New anatomy or text errors: over-pushing; test one term at a time.",
-            "zh": "冒畸形或禁物更显：换替代物。"
+            "zh": "新畸形或文字错：过度推动，逐词测试。"
           }
         ]
       },
@@ -5471,11 +5478,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Once the basic list works, most leverage sits outside the negative field. Positive replacement is strongest: instead of \"no gloss, no plastic\", write \"matte ceramic surface, soft diffuse reflection, fine paper grain\"; instead of \"no clutter\", reserve empty space in the composition clause. Staged lists come next: a project-wide base such as watermark, signature and border, plus one or two shot-specific terms such as hoop earrings or a crowd. Third, local fixes: when a defect lives in one area, inpaint or mask that area instead of a global negative.",
-            "zh": "清单跑通后，杠杆多在框外：正面替换（写“哑光陶瓷”而非“不要油光”）、分层清单、局部蒙版重绘，以及工具支持时的逐词权重。"
+            "zh": "清单跑通后，杠杆多在负面框外：正面替换（写“哑光陶瓷”而非“不要油光”）、分层清单、局部蒙版重绘，以及工具支持时的逐词权重。"
           },
           {
-            "en": "Per-term weights or separate negative guidance are worth using only if your tool exposes them; verify the syntax on your model before stacking it. There is also a time to leave the field empty: if the positive prompt already names materials, light and finish, a negative list can only subtract; if a reference image supplies the style, style negatives may fight it. Keep a per-model list and re-test after an update; for a series, lock the base list with the style block and let only shot terms change. A useful target is a list you can explain term by term.",
-            "zh": "正面已写清材质与表面时，负面只能做减法；参考图已给风格，风格负面会打架。清单按模型维护，升级后重测。"
+            "en": "Per-term weights or separate negative guidance are worth using only if your tool exposes them; verify the syntax on your model before stacking it. There is also a time to leave the field empty: if the positive prompt already names materials, light and finish, a negative list can only subtract; if a reference image supplies the style, style negatives may fight it. Keep a per-model list and re-test after an update; for a series, lock the base list with the style block and let only shot terms change. A useful target is a list you can explain term by term. \"This clears the signature; this keeps the skin from going plastic\" is the kind of note worth keeping.",
+            "zh": "正面已写清材质与表面时，负面只能做减法；参考图已给风格，风格负面会打架。清单按模型维护，升级后重测。好的清单能逐条解释：“这个清签名，这个防塑料皮”。"
           }
         ],
         "bullets": [
@@ -5493,45 +5500,7 @@ export const guideEnhancements = {
           },
           {
             "en": "Keep syntax minimal; per-term weights and negative guidance vary by tool.",
-            "zh": "语法从简，换模型就重测。"
-          }
-        ]
-      },
-      {
-        "heading": {
-          "en": "The negative-prompt log and pre-flight checklist",
-          "zh": "负面词记录与起飞前检查"
-        },
-        "paragraphs": [
-          {
-            "en": "Treat a negative term like a seed: give it a line in the log, keep it only if it earns its place, and re-check after any model update. Record model and version, prompt version, seed, the term added, the visible change and the verdict; compare at full size and at the smallest placement size.",
-            "zh": "负面词按种子记录：模型版本、提示词版本、种子、新增词、变化与结论；全尺寸和最小尺寸都看，升级后重查。"
-          }
-        ],
-        "bullets": [
-          {
-            "en": "Keep entries that visibly help; delete \"just in case\" terms.",
-            "zh": "只留可见有效的词。"
-          },
-          {
-            "en": "Check conflicts with requested lettering, neon and props.",
-            "zh": "查与文字、霓虹、道具冲突。"
-          },
-          {
-            "en": "One term per round; change one setting at a time.",
-            "zh": "一次只加一个词。"
-          },
-          {
-            "en": "Fix remaining text or marks in post, not with more terms.",
-            "zh": "残余文字后期处理。"
-          },
-          {
-            "en": "Revisit the list when the model, version or tool changes.",
-            "zh": "换模型或版本就重测。"
-          },
-          {
-            "en": "Start the next project from the short base, not the old long list.",
-            "zh": "下个项目从短清单重开。"
+            "zh": "语法从简，权重因工具而异。"
           }
         ]
       }
@@ -5564,7 +5533,7 @@ export const guideEnhancements = {
         },
         "a": {
           "en": "Only partly. They can reduce a recurring defect when the model already produces it, but a watermark planted in a reference image, a sign you asked for or an anatomy error may survive or return on the next seed. Treat the negative field as one adjustment among positive wording, structure, reference choice and post-production. For rights-bearing marks, use assets you are allowed to use and retouch only what you are entitled to edit.",
-          "zh": "部分有效，从不保证。参考图水印、点名要的招牌或解剖错误可能换种子又回来；涉他人权利标识别靠提示词去除。"
+          "zh": "部分有效，从不保证。参考图水印、点名要的招牌或解剖错误可能换种子又回来；涉他人权利的标识，别靠提示词去除。"
         }
       }
     ],
@@ -5602,7 +5571,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Suppose the brief is a 16:9 thumbnail for a video about a paper-craft workshop. Start from the YouTube Thumbnail - Pop-Up Book Diorama Generator Prompt and generate eight seeds with the same text. One keeps the diorama on the left and a dark, quiet wall on the right — room for a headline. Another is prettier but centers the diorama and leaves nowhere for text. Choose the first: you are locking structure, not polish. Lock that seed and change one thing per round: add clean empty space on the right third, simplify the background, strengthen the key light.",
-            "zh": "16:9 缩略图从弹出书西洋镜提示词跑八个种子：选主体在左、右侧留暗墙的那个，锁结构不锁精致。"
+            "zh": "16:9 缩略图从弹出书西洋镜提示词跑八个种子：选主体在左、右侧留暗墙的那个，锁结构不锁精致；固定种子，每轮只改一处。"
           },
           {
             "en": "Once the layout holds, sweep eight fresh seeds. The question changes from \"does this edit work?\" to \"does the prompt produce a usable layout range?\" If most seeds keep the subject left and the right side quiet, the prompt is doing its job; if several center the subject, the copy-space rule is too weak, so state it as its own clause and sweep again. View the frames at the size they will appear in a feed. Switching to the exploded food infographic or a spotlight portrait means a new structural seed, not the old one.",
@@ -5639,7 +5608,7 @@ export const guideEnhancements = {
             "zh": "同种子出不同图、每颗种子构图一样或整批崩坏，先核对模型版本、采样器、步数、分辨率、画幅与参考权重。"
           },
           {
-            "en": "The seed also cannot promise identity, hands or text. If a portrait face changes across seeds, the prompt may be underspecified or the reference too loose; another roll will not fix it. If one frame has clean hands and the next extra fingers, treat that as variance and test whether a clearer pose or hand description survives a sweep. A single lucky seed is fine to deliver with the log; it is not evidence that the prompt is reliable.",
+            "en": "The seed also cannot promise identity, hands or text. If a portrait face changes across seeds, the prompt may be underspecified or the reference too loose; another roll will not fix it. If one frame has clean hands and the next has extra fingers, treat that as variance and test whether a clearer pose or hand description survives a sweep. A single lucky seed is fine to deliver with the log; it is not evidence that the prompt is reliable.",
             "zh": "种子也保证不了身份、手指或文字。脸漂移多是提示词不具体或参考太松；单个幸运种子有记录可交付，但不证明提示词可靠。"
           }
         ],
@@ -5669,7 +5638,7 @@ export const guideEnhancements = {
         },
         "paragraphs": [
           {
-            "en": "Once the base prompt is stable, use a variation matrix instead of a pile of random rerolls. Decide what question you are asking and sweep only the variable that answers it: seeds for layout range, one prompt clause for wording, aspect ratio for format, reference weight for style adherence. Build a contact sheet with one cell per run at equal size and label each cell with the changed variable. Compare pairs — control seed against the edit — against three criteria set before you look: brief fit, structure and readability at delivery size.",
+            "en": "Once the base prompt is stable, use a variation matrix instead of a pile of random rerolls. Decide what question you are asking and sweep only the variable that answers it: seeds for layout range, one prompt clause for wording, aspect ratio for format, reference weight for style adherence. Build a contact sheet with one cell per run at equal size and label each cell with the changed variable. Compare pairs — control seed against the edit — using three criteria set before you look: brief fit, structure and readability at delivery size.",
             "zh": "基础稳定后用变量矩阵：种子看布局，措辞看一句，画幅看版式，参考权重看贴合；同尺寸联系表，按贴题、结构、小尺寸比较。"
           },
           {
@@ -5698,13 +5667,13 @@ export const guideEnhancements = {
       },
       {
         "heading": {
-          "en": "The run sheet and the pre-delivery review",
-          "zh": "运行表模板与验收清单"
+          "en": "Reproducibility template and pre-delivery review",
+          "zh": "复现模板与交付前验收"
         },
         "paragraphs": [
           {
-            "en": "A run sheet turns an image session into something a colleague can reproduce. Keep the fields short: date and run ID, prompt version and the one-line change, model and version, seed, ratio, steps, sampler, guidance, reference and weight, and a verdict with a reason.",
-            "zh": "运行表让出图可复现：日期、提示词版本与改动、模型版本、种子、画幅、参数、参考与权重、结论及理由。"
+            "en": "A one-page run sheet turns an image session into something a colleague can reproduce. Keep the fields short: date and run ID, prompt version and the one-line change, model and version, seed, ratio, steps, sampler, guidance, reference and weight, and a verdict with a reason.",
+            "zh": "一页运行表让出图可被同事复现：日期、提示词版本与改动、模型版本、种子、画幅、参数、参考与权重、结论及理由。"
           }
         ],
         "bullets": [
@@ -5713,8 +5682,8 @@ export const guideEnhancements = {
             "zh": "文件名带版本与种子。"
           },
           {
-            "en": "Prompt versions live in one file with a short change note.",
-            "zh": "版本单文件附改动。"
+            "en": "If a reference image was used, log its filename and weight with the seed.",
+            "zh": "用了参考图就记下文件名与权重。"
           },
           {
             "en": "Approved frames bind their exact prompt version and seed.",
@@ -5742,11 +5711,11 @@ export const guideEnhancements = {
     "extraFaqs": [
       {
         "q": {
-          "en": "Can I reuse a seed from someone else prompt or another model?",
+          "en": "Can I reuse a seed from someone else's prompt or another model?",
           "zh": "能复用别人模型里的种子吗？"
         },
         "a": {
-          "en": "Treat seeds as local to a model, version and settings. A number copied from another model or another person run usually produces unrelated starting noise, so the result will differ; it is not a magic constant. Borrow the prompt structure and test method instead, then find your own structural seeds. Within your own pipeline, a saved seed plus the full settings is what lets you reproduce a layout.",
+          "en": "Treat seeds as local to a model, version and settings. A number copied from another model or another person's run usually produces unrelated starting noise, so the result will differ; it is not a magic constant. Borrow the prompt structure and test method instead, then find your own structural seeds. Within your own pipeline, a saved seed plus the full settings is what lets you reproduce a layout.",
           "zh": "种子只属于某模型、版本与参数。抄来的数字多对应无关噪声；想借鉴就借结构与测试法，再找自己的种子。"
         }
       },
@@ -5808,7 +5777,7 @@ export const guideEnhancements = {
             "zh": "顾问更新头像：自拍只供身份，棚拍只供观感（柔主光、深灰背景），并书面同意 AI 修饰；图 1 取五官、图 2 取光线色调。"
           },
           {
-            "en": "First rounds surface the usual leaks. The jaw and nose drift toward the lighting reference model; describe the client own features in words and raise the subject weight while lowering the look weight, one change per round. Then a shoulder from image 2 appears; crop the look reference to light and backdrop, or add \"no second person, no furniture\". Review at full and small size against the real person. Professional Headshot Creator and One-Click Business Photo (Silicon Valley Style) show this selfie pattern; Luxury Product Photography applies it to owned or licensed product photos.",
+            "en": "First rounds surface the usual leaks. The jaw and nose drift toward the lighting reference's model; describe the client's own features in words and raise the subject weight while lowering the look weight, one change per round. Then a shoulder from image 2 appears; crop the look reference to light and backdrop, or add \"no second person, no furniture\". Review at full and small size against the real person. Professional Headshot Creator and One-Click Business Photo (Silicon Valley Style) show this selfie pattern; Luxury Product Photography applies it to owned or licensed product photos.",
             "zh": "泄漏两类：脸偏参考模特就写清特征并调权重；冒出第二人就裁参考或排除。全尺寸与小尺寸对照真人。"
           }
         ],
@@ -5838,30 +5807,30 @@ export const guideEnhancements = {
         },
         "paragraphs": [
           {
-            "en": "Consent comes before the upload. Your own selfie is yours to use; a colleague or client photo needs their permission, and a professional headshot needs written consent covering AI editing, the channels where the image will appear and how long it may be used. Name the specific job, not a general permission. Minors need a parent or guardian consent and no sensitive or suggestive context. If a client asks for a celebrity or public-figure lookalike, decline and offer a type, mood or lighting direction built from traits, not a named face.",
-            "zh": "同意先于上传：他人照片需本人许可，职业头像另需书面同意，覆盖 AI 编辑、渠道与期限；未成年人需监护人同意。"
+            "en": "Consent comes before the upload. Your own selfie is yours to use; a colleague's or client's photo needs their permission, and a professional headshot needs written consent covering AI editing, the channels where the image will appear and how long it may be used. Name the specific job, not a general permission. Minors need a parent's or guardian's consent and no sensitive or suggestive context. If a client asks for a celebrity or public-figure lookalike, decline and offer a type, mood or lighting direction built from traits, not a named face.",
+            "zh": "同意先于上传：他人照片需本人许可，职业头像另需书面同意，覆盖 AI 编辑、渠道与期限。"
           },
           {
-            "en": "Likeness is not only a face swap. References and prompts can imitate a distinctive look, styling or character; avoid naming living artists, protected characters or real people as targets, and do not use a public figure photo as a style reference when the result would read as that person. Keep references on a need-to-know basis and delete them after the project; check whether the tool retains uploads before sharing client assets. Label output as AI-generated or AI-edited where required; a synthetic face can still make a picture pass for a real event.",
-            "zh": "肖像不只在换脸：参考与提示词还可能模仿造型或角色。不点名在世艺术家、受保护角色或真人，也别拿公众人物照片当风格参考。"
+            "en": "Likeness is not only a face swap. References and prompts can imitate a distinctive look, styling or character; avoid naming living artists, protected characters or real people as targets, and do not use a public figure's photo as a style reference when the result would read as that person. Keep references on a need-to-know basis and delete them after the project; check whether the tool retains uploads before sharing client assets. Label output as AI-generated or AI-edited where required; a synthetic face can still make a picture pass for a real event.",
+            "zh": "肖像不只在换脸：参考与提示词还可能模仿造型或角色；也别拿公众人物照片当风格参考。"
           }
         ],
         "bullets": [
           {
             "en": "Own selfie is fine; other people need written permission covering AI editing, channels and duration.",
-            "zh": "不做明星或公众人物仿像。"
+            "zh": "自拍自用；他人照片须书面同意。"
           },
           {
             "en": "Minors need guardian consent; no sensitive use.",
-            "zh": "不点名艺术家或真人。"
+            "zh": "未成年人需监护人同意，不做敏感用途。"
           },
           {
             "en": "No celebrity or public-figure lookalikes; no named artists, characters or real people as targets.",
-            "zh": "他人照片须书面同意。"
+            "zh": "不做明星或公众人物仿像；不点名艺术家或真人。"
           },
           {
             "en": "Store references securely, delete after the job, disclose AI edits.",
-            "zh": "参考安全保存、用后删除。"
+            "zh": "参考安全保存、用后删除并披露。"
           }
         ]
       },
@@ -5876,7 +5845,7 @@ export const guideEnhancements = {
             "zh": "出图不对时，先对照参考与 brief。失败多属四种：赢了、输了、混了或本来不合适；先命名模式，再动一个杠杆。"
           },
           {
-            "en": "Two patterns need a different response. If a reference is a collage, a screenshot with text or a heavily compressed image, replace it before rewriting the prompt; the model can only borrow what the file shows clearly. If the same unwanted element keeps returning from a reference you cannot crop away — a distinctive character or a recognisable artwork — stop using that reference rather than pushing weights to fight it. A cleaner, less specific reference avoids the problem. If an output resembles a real person or protected character, stop.",
+            "en": "Two patterns need a different response. If a reference is a collage, a screenshot with text or a heavily compressed image, replace it before rewriting the prompt; the model can only borrow what the file shows clearly. If the same unwanted element keeps returning from a reference you cannot crop away — a distinctive character or a recognisable artwork — stop using that reference rather than pushing weights to fight it. A cleaner, less specific reference avoids the problem. If an output resembles a real person or a protected character, stop.",
             "zh": "两种情况换思路：拼贴、带字截图或压缩图先换图；裁不掉又反复出现的元素，别靠权重硬抗，换更干净的参考。像真人或受保护角色就停。"
           }
         ],
@@ -5910,8 +5879,8 @@ export const guideEnhancements = {
         },
         "paragraphs": [
           {
-            "en": "Before prompting, fill a short intake for each reference: source and rights, who is in it, intended dimension, weight, crop and what must not transfer. Clean the file, then vary one lever per round.",
-            "zh": "提示前为每张参考填短单：来源与权利、人物、维度、权重与裁切；清理后每轮只动一个杠杆。"
+            "en": "Before prompting, fill a short intake for each reference: source and rights, who is in it, intended dimension, weight, crop and what must not transfer. Clean the file, then vary one lever per round: weight, handoff wording or crop.",
+            "zh": "提示前为每张参考填短单：来源与权利、人物、维度、权重与裁切；清理后每轮只动一个杠杆（权重、措辞或裁切）。"
           }
         ],
         "bullets": [
@@ -5941,11 +5910,11 @@ export const guideEnhancements = {
           },
           {
             "en": "No celebrity, character or named-artist imitation in the prompt.",
-            "zh": "不做明星或艺术家模仿。"
+            "zh": "不做明星、角色或艺术家模仿。"
           },
           {
             "en": "Handoff: consent on file, rights clear, disclosure made, reference deleted.",
-            "zh": "交接：许可、披露与留存。"
+            "zh": "交接：许可存档、披露、参考删除。"
           }
         ]
       }
@@ -5957,7 +5926,7 @@ export const guideEnhancements = {
           "zh": "能用明星照片做参考吗？"
         },
         "a": {
-          "en": "Do not. A public figure face or a lookalike prompt aims at a recognisable identity without consent, which many platforms treat as impersonation or non-consensual synthetic media. The same caution applies to naming living artists, characters or real people as targets. For a similar feeling, describe a generic type, mood, lighting and wardrobe and use references you have rights to; decline explicit lookalike requests.",
+          "en": "Do not. A public figure's face or a lookalike prompt aims at a recognisable identity without consent, which many platforms treat as impersonation or non-consensual synthetic media. The same caution applies to naming living artists, characters or real people as targets. For a similar feeling, describe a generic type, mood, lighting and wardrobe and use references you have rights to; decline explicit lookalike requests.",
           "zh": "不要。公众人物的脸或仿像指向未经同意的身份；想要相似感觉就写类型、气质与光线，用有权的参考图。"
         }
       },
@@ -5977,7 +5946,7 @@ export const guideEnhancements = {
           "zh": "用客户照片做参考需要同意吗？"
         },
         "a": {
-          "en": "Yes, for any identifiable person other than yourself. Get written permission before uploading, covering AI editing, the project, channels and duration, and whether the result may be published; a parent or guardian signs for a minor. Keep the permission with the job record and delete the reference when the project ends. An employer approval is not consent, and a photo found online is not consent.",
+          "en": "Yes, for any identifiable person other than yourself. Get written permission before uploading, covering AI editing, the project, channels and duration, and whether the result may be published; a parent or guardian signs for a minor. Keep the permission with the job record and delete the reference when the project ends. An employer's approval is not consent, and a photo found online is not consent.",
           "zh": "需要。上传前拿书面许可，覆盖 AI 编辑、项目、渠道与期限；未成年人由监护人签。参考用后按政策删除；雇主批准不算同意。"
         }
       }
@@ -6950,6 +6919,13 @@ export const guideEnhancements = {
           "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
           "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
         }
+      },
+      {
+        "id": "168",
+        "title": {
+          "en": "South Indian Movie Scene Prompt",
+          "zh": "南印度电影场景提示词"
+        }
       }
     ]
   },
@@ -7154,11 +7130,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Consider an illustrative brief for a fictional neighborhood bike shop. Its January calendar is half empty, its mechanics are experienced, and its evidence file holds real repair invoices, the list of checks performed in a tune-up and a handful of customer comments. The goal is bookings for a winter tune-up; the audience is people who commute or ride at weekends within a few kilometers.",
-            "zh": "虚构社区车店：一月预约空了一半；证据是真实维修单、调校清单与顾客留言。目标是冬季保养预约，受众是附近骑行者。"
+            "zh": "虚构社区车店：一月预约空了一半；证据是维修单、调校清单与顾客留言。目标是冬季保养预约，受众是附近骑行者。"
           },
           {
             "en": "Four lenses each fill audience, tension, promise and proof. The objection lens targets riders who think their bike is fine: winter salt and grit wear chains and brake pads quietly, so a pre-commute check catches wear before a cold morning failure; proof is the printed check list and turnaround time. The moment lens starts on the first dark, wet commute; the process lens opens the bench; the community lens needs real quotes and permission. On relevance, distinctiveness, credibility, feasibility and channel fit, the objection angle wins narrowly and merges with the moment angle: a pre-winter check for riders who think nothing is wrong yet.",
-            "zh": "异议镜头面向“车还好好的”骑行者：盐粒磨损链条刹车，通勤前检查可提前发现，证据是清单与周转；时刻从湿冷夜骑开始；社区靠授权留言。"
+            "zh": "异议镜头面向“车还好好的”骑行者：盐粒磨损链条刹车，检查可提前发现，证据是清单与周转；时刻从湿冷夜骑开始；社区靠授权留言。"
           }
         ],
         "bullets": [
@@ -7214,11 +7190,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "The four-slot structure still works when the audience knows you. For retention, the tension is often “I am paying for features I do not use” or “renewal is coming and I cannot justify it”; the promise is a concrete next step, proof a verifiable usage fact or support process. For B2B, add stakeholders: user, budget owner and risk reviewer feel different tensions, so the promise turns on reduced risk and a clear implementation path. After a public failure, acknowledge the event, state only verified facts, and make the remedy checkable; do not minimize the past or promise it will never recur.",
-            "zh": "留存张力是“续费说不清价值”，承诺是下一步，证据是真实使用事实；B2B 分列用户、买家与风险审阅人；信任修复承认事件、只讲已核实内容并给补救。"
+            "zh": "留存张力是“续费说不清价值”，承诺是下一步，证据是使用事实；B2B 分列用户、买家与风险审阅人；信任修复承认事件、只讲核实内容并给补救。"
           },
           {
             "en": "Where the campaign points matters as much as the angle. If the destination is an ad-supported article, run AdSense Compliance and Technical Audit Expert (9) before buying traffic: it flags policy and technical issues that can waste an audience, and findings still need a human reviewer rather than being treated as approval. On Xiaohongshu, Xiaohongshu Cartoon Infographic Series Planner (40) can map one argument into cartoon panels with proof in each. For a WeChat article, WeChat Official Account Cover Generator (8) can make a cover matching the promise; check that it implies no unsupported offer or result.",
-            "zh": "广告变现的落地页先跑 AdSense 审核专家（9）查政策与技术问题，结论交人工；小红书用小红书卡通信息图（40）拆漫画格；公众号用封面图（8）做承诺一致的封面。"
+            "zh": "广告变现的落地页先跑 AdSense 审核专家（9）查政策与技术问题，结论交人工；小红书用卡通信息图（40）拆漫画格；公众号用封面图（8）做承诺一致的封面。"
           }
         ],
         "bullets": [
@@ -7248,7 +7224,7 @@ export const guideEnhancements = {
           },
           {
             "en": "Review assets with three tests: does this piece make the promise more believable; does every visible claim sit inside the approved list; and would a customer feel manipulated if they saw how it was made? If the third answer is yes, remove the pressure. When two assets disagree — a calm email and a shouty cover — the calmer one usually carries the proof, so bring the loud one back to the brief. The brief is also the handoff: a designer, writer or video editor should be able to produce a first draft from that page without a meeting, and any question they cannot answer from it marks a missing decision.",
-            "zh": "复核问三句：更可信吗？说法都在批准清单内吗？顾客会觉得被操纵吗？素材不一致时留更冷静、带证据的版；brief 也是交接单，同事应能只凭这页出初稿。"
+            "zh": "复核问三句：更可信吗？说法都在批准清单内吗？顾客会觉得被操纵吗？素材不一致时留更冷静、带证据的版；brief 是交接单，同事应能只凭这页出初稿。"
           }
         ],
         "bullets": [
@@ -7285,7 +7261,7 @@ export const guideEnhancements = {
         },
         "a": {
           "en": "Go back to the lens that produced it instead of polishing the wording. Sometimes the promise is too broad and needs narrowing to what the proof supports; sometimes the tension was too weak to move anyone. If existing evidence cannot fix either, run the next angle and record why the first failed.",
-          "zh": "回到产出它的镜头；承诺太宽就收窄到证据处；仍修不好就跑下一个角度。"
+          "zh": "回到产出它的镜头；承诺太宽就收窄到证据处；否则跑下一个角度。"
         }
       },
       {
@@ -7333,11 +7309,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Consider an illustrative case for a fictional language-learning subscription. The customer writes: “I was charged twice this month. I want a refund and a free month for the hassle. This is ridiculous.” The context gives the plan, billing dates, the confirmed duplicate charge, an earlier holding reply, and four policy lines: duplicate charges are refunded to the original payment method within five business days; an agent may refund a duplicate but not issue a credit; a goodwill credit needs a retention manager; legal or chargeback language goes to the billing specialist.",
-            "zh": "订阅工单：顾客被扣两次，要两笔都退并补一个月。政策：重复扣款五日内退回原支付方式；客服只能退重复扣款；补偿需经理。"
+            "zh": "订阅工单：顾客被扣两次，要两笔都退并补一个月。政策：重复扣款五日内退回原支付方式；客服只能退该笔；补偿需经理。"
           },
           {
             "en": "A first draft saying “I’m so sorry, I’ve refunded both charges and added a free month” breaks policy twice and promises a credit the agent cannot issue. A second draft saying only “per policy, duplicate charges are refunded within five business days” is compliant and cold. The better reply names the specific frustration, states what is confirmed and what will happen, keeps the policy citation in the internal note, explains the extra credit needs manager review, and ends with one next step. It uses the order reference, not the card number.",
-            "zh": "初稿承诺“两笔都退还补一个月”，违反政策；只写“按政策五日内退回”又太冷。更好的回复点明不满与已确认事实，政策引用放备注。"
+            "zh": "初稿承诺“两笔都退还补一个月”，违反政策；只写“按政策五日内退回”太冷。更好的回复点明不满与已确认事实，政策引用放备注。"
           }
         ],
         "bullets": [
@@ -7359,7 +7335,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "When a reply fails, match the symptom to the missing guardrail. Promises beyond policy mean the authority list is vague; add what the agent may offer, what needs a manager and what must escalate, and require each commitment to cite its policy line. A closed-door reply usually lacks de-escalation structure (acknowledgment, known facts, next action, owner, honest timeframe) or banned sorry so thoroughly that empathy vanished. An invented timeframe means unverified dates were not forbidden; require a verified timeline or a promise to confirm one.",
-            "zh": "承诺超出政策，是权限清单缺失：写明可自主提供、需经理与升级；像关门是缺降级结构；编造时限是没禁未核实日期。"
+            "zh": "承诺超出政策，是权限清单缺失：写明自主、经理与升级边界；像关门是缺降级结构；编造时限是没禁未核实日期。"
           },
           {
             "en": "Other symptoms have specific fixes. Echoed personal data means the redaction rule is absent; forbid repeating card, address or ID numbers and use the order reference, and check whether the customer’s message belongs in a secure channel. A missed escalation means triggers are buried; list them plainly: safety, legal threat or chargeback, vulnerable customer, repeated failure, policy exception. “We’ll look into it” means the next step lacks an owner or action. Add a “do not ask for what we already have” rule, and when one reply carries several issues, acknowledge each briefly first.",
@@ -7389,7 +7365,7 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "Channel changes the shape of the answer, not the facts. A chat reply should be short and concrete, with the next step in the first two lines; an email can carry explanation and the policy basis; a public reply never contains account details and moves the conversation to a private channel. A phone script needs short sentences, pauses and a summary afterward. For a long thread, ask for a two-line summary of prior promises and who made them before drafting.",
-            "zh": "渠道改变形状不改变事实：聊天短而具体，下一步放前两行；邮件可解释与引政策；公开回复无账户细节，请到私信。"
+            "zh": "渠道改形状不改事实：聊天短而具体，下一步放前两行；邮件可解释与引政策；公开回复无账户细节，请到私信。"
           },
           {
             "en": "Bilingual replies need more than translation. Bilingual Technical Copy Editor (1797224101057) edits and translates while keeping product names, identifiers and numbers intact, so order references and plan names survive; still have a human who reads the target language review policy or legal wording first. For recurring contacts, SaaS Business Strategist (4) can turn observed ticket patterns into a brief for the product or help-center team, using real counts, not invented ones. Cognitive Storyteller (2) is useful for anonymized training scenarios; it is not for adding emotional pressure to real replies, and scenarios must never use real customer data.",
@@ -7419,11 +7395,11 @@ export const guideEnhancements = {
         "paragraphs": [
           {
             "en": "A reliable workflow starts before drafting: collect the customer’s words, account facts, prior actions, exact policy excerpts, the agent’s authority and escalation triggers. Draft the reply plus an internal note citing the policy source for each commitment. Then run a pre-send pass checking promises, privacy, escalation, next step and tone, and rewrite any failing sentence. The reviewer owns the send decision; safety, legal risk, vulnerable customers or a policy exception goes to a person with authority before a draft is sent, and the model only summarizes facts for the handoff.",
-            "zh": "流程从起草前开始：收集原话、账户事实、已做处理、政策原文、权限与触发条件；起草回复与内部备注，注明政策来源；发送前检查承诺、隐私、升级与下一步。"
+            "zh": "流程先于起草：收集原话、账户事实、政策原文、权限与触发条件；起草回复与内部备注，注明政策来源；发送前检查承诺、隐私、升级与下一步。"
           },
           {
             "en": "Calibrate reviewers as well as prompts. Sample a few replies each week across channels and case types, score them against the same five checks, and compare where reviewers disagree. Disagreements usually reveal an ambiguous policy line or a missing authority boundary rather than a matter of writing taste, so fix the policy excerpt or the authority list instead of adding more tone adjectives. Keep the customer reply and its internal note in one review view so the citation can be checked against the text, and update prompt, macro and help-center article in the same pass; a stale prompt is worse than none because it looks authoritative.",
-            "zh": "也要校准审阅人：每周跨渠道抽几封，按同样五项打分并比对分歧；分歧多指向政策含糊或权限边界缺失，应改政策摘录或权限清单，而不是加语气形容词。回复与备注同屏复核引用；政策、提示词与帮助中心同步更新，过期提示词比没有更危险。"
+            "zh": "也要校准审阅人：每周跨渠道抽几封，按同样五项打分并比对分歧；分歧多指向政策含糊或权限不清，应改政策或权限清单，而不是加语气词。政策、提示词与帮助中心同步更新。"
           }
         ],
         "bullets": [
@@ -7450,7 +7426,7 @@ export const guideEnhancements = {
         },
         "a": {
           "en": "The safer pattern is to escalate first and let an authorized person respond. The model can summarize the timeline and policy lines, but it should not draft legal positions, admit liability or offer compensation to defuse a threat. If your process allows a holding reply, keep it factual: confirm receipt, name who will follow up and when.",
-          "zh": "先升级，由有权限的人处理；模型只整理时间线，不起草法律立场或承认责任。"
+          "zh": "先升级，由有权限者处理；模型只整理时间线，不起草法律立场或承认责任。"
         }
       },
       {
@@ -7470,7 +7446,7 @@ export const guideEnhancements = {
         },
         "a": {
           "en": "Include only what the reply needs: order reference, plan and dates, relevant status, and policy excerpts. Avoid full card numbers, passwords, government IDs, full addresses and health or family details. If a customer volunteers sensitive data, do not repeat it; move to a secure channel. Use approved tools only and follow your retention and privacy rules.",
-          "zh": "只放回复所需：订单引用号、套餐、日期与政策摘录；避免完整卡号、密码、证件号。"
+          "zh": "只放回复所需：订单引用号、套餐、日期与政策摘录；避免完整卡号、密码与证件号。"
         }
       }
     ],
@@ -7494,6 +7470,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Cognitive Storyteller",
           "zh": "认知心理学故事家"
+        }
+      },
+      {
+        "id": "1797300000005",
+        "title": {
+          "en": "Support Reply Prompt: Predict the Next Question and Draft a Reply",
+          "zh": "客服回复提示词：预判用户下一步问题并拟好回复"
         }
       }
     ]

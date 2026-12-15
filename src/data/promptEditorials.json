@@ -3651,6 +3651,565 @@
           }
         ]
       }
+    },
+    {
+      "id": "168",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is an imported prompt: the source post by @_arohan_ (x.com/_arohan_/status/2021480314254786608) stays visible on the page, and this editorial adds original guidance, not test results or guarantees. The prompt treats twenty seconds as a masala set piece with a cause-and-effect chain: slow-motion entrance, scooter catch and throw, shockwave, leap, spinning kick, held pose. The over-the-top tone licenses big gestures, yet each has an object and a reaction, so it reads as a fight, not noise.",
+              "The village fairground supplies depth and continuity: string lights and stalls in front, a crowd and clearing in the middle, a temple tower behind. Practical stunts and props — scooter, cart, smoke, lamps — carry weight effects rarely match. Low angles sell the size gap, whip pans mask cuts, warm sunset haze against cool visor glow separates hero and alien, and 'no text' protects the budget. Sound is implied; add one percussion or brass cue at beat changes."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Recast hero and alien as originals — flowing shirt, thick mustache, silver jointed alien — never real actors or copyrighted characters; give each a signature prop.",
+              "Layer any setting: stalls and lights near, clearing and crowd middle, temple far; keep the camera on one side. Swap locale and props, keep beat order.",
+              "Split 20 seconds into four to six beats: entrance, catch, throw and shockwave, kick, held pose. One camera move per beat; slow motion and whip pans only at transitions.",
+              "Write safety in: crowd clears the ring, combat is stylized and non-graphic, no injuries, abstract signage, no readable text.",
+              "If clips cap at five to ten seconds, generate beat by beat, reuse a layout still, regenerate only weak beats."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration and beats: twenty seconds fits five beats of three to four seconds; ten drops the counterattack, thirty needs a crowd reaction. One dominant action per beat; let the held pose breathe. Camera movement is a budget: one move per beat — low angle for scale, whip pan for transitions, push-in for the stare — never three stacked. VFX: visor glow, one shockwave and practical dust suffice; flare only when a light source is in frame.",
+              "Format and model: 16:9, 4K and 24fps are the defaults and suit crowd geography; 9:16 needs closer framing and fewer extras. The source expects a Seedance 2.0-class video model; if clips cap at five to ten seconds, stitch segments. Raise motion strength for throw and wave, lower it for entrance and pose, reuse a seed or layout still, add audio in post."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Muddy action: smoke and three moves at once hide catch, throw and kick. Fix: one motion per beat, thin smoke before contact, show the scooter first.",
+              "Unsafe or exploitative stunts: a cart flies at villagers, or the hero mimics a celebrity. Fix: clear the ring, non-graphic dust, no real-person likeness, fictional characters.",
+              "Inconsistent geography: the temple swaps sides and stalls multiply. Fix: name three fixed landmarks, one camera side, reuse a layout still.",
+              "Garbled on-screen text: banners sprout nonsense. Fix: require 'no readable text, no logos, no captions'; keep signage abstract.",
+              "Overdone VFX: flares wash faces and one shockwave becomes a beam barrage. Fix: cap effects at visor glow and one dust-grounded wave; let warm-cool light carry spectacle."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'South Indian action scene, hero fights a giant alien at a village fair, slow motion, 20 seconds.' The model invents cast, layout, attack order and camera, usually returning a muddy brawl with drifting landmarks and no ending.",
+              "After: '20-second over-the-top masala sci-fi action clip, 16:9, 4K, 24fps, dusk village fairground. Fixed map: stalls and string lights near, clearing and crowd center, temple far. Hero in flowing shirt and thick mustache; silver alien with extra joints and glowing visor. Beats: 0–3s low-angle slow-motion entrance through smoke; 3–7s catch and hurl a scooter; 7–12s alien answers with one shockwave lifting a food cart; 12–16s leap and spinning kick; 16–20s hero pose as alien stumbles. Whip pans between beats; push-in on the eyes. Warm haze, cool visor glow. Crowd clears the ring, no injuries, no readable text, no song-and-dance insert.' Timecodes, geography and one effect per beat make failures easy to locate."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "导入提示词：来源帖（作者 @_arohan_，链接 x.com/_arohan_/status/2021480314254786608）保留可见；以下为原创，非实测、不作保证。二十秒写成玛莎拉式高潮：慢镜登场、接车投掷、冲击波、回旋踢、定格；夸张语调有实物反应托底，像打斗而非乱晃。",
+              "集市兼顾质感、地理：串灯摊位、人群空地、庙塔分前中后；实物给重量，低角度拉开体型差，甩镜藏转场，暖夕照、冷面罩光，禁文字保预算；声音后期补。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "主角与外星人原创：衬衫、胡须、多关节银色外星人，不涉真人与现成角色。",
+              "固定三层：近处摊位串灯，中间空地人群，远处庙塔；换景换道具，机位一侧。",
+              "二十秒切四到六拍：登场、接车投掷、冲击波、回旋踢、定格；每拍一运镜，慢镜甩镜只作转场。",
+              "安全：人群让开，打斗不见血，招牌无可读文字；短段分段生成。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "时长：二十秒五拍各三到四秒；十秒删反击，三十秒加反应。每拍一动作、一运镜，低角度、甩镜、推近不叠加。特效只留面罩光、一次冲击波。",
+              "画幅与模型：16:9、4K、24fps 适合人群；9:16 收近景减群演。来源面向 Seedance 2.0 级模型，短段分段拼；投掷调高运动强度，登场、定格调低。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "动作糊：烟尘与同时运动盖住拍点；每拍一动作，接触前收烟。",
+              "危险/剥削特技：清场、尘土化撞击、不涉真人、角色虚构。",
+              "地理漂移：固定三地标、机位一侧，跨段复用静帧。",
+              "招牌乱码：无可读文字、无 Logo、无字幕，招牌抽象。",
+              "特效过火：只留面罩光、一次落尘冲击波，冷暖光分区。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“南印度动作戏，英雄打外星人，慢镜，二十秒”，人物、布局、镜头全靠猜。",
+              "改写后：二十秒玛莎拉科幻动作，16:9；固定集市；原创英雄、银色外星人；五拍：慢镜登场、接车投掷、冲击波掀车、回旋踢、定格；人群让开、不见血、无文字。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797300000001",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most dashboard review requests produce pleasant generalities: add a date filter, use a bar chart, check your data. The model is not lazy; it lacks definitions, grain, a sample, and a decision to protect. This prompt treats review as an evidence audit: [DASHBOARD_CONTEXT] and [METRICS] state what the dashboard claims to measure, [DATA_SAMPLE] gives it something concrete to interrogate, and [AUDIENCE] ties advice to a real decision. The honesty rules carry the weight—the model must admit it cannot see live data, label claims as observed, assumed, or needing verification, and ask for missing values instead of inventing them.",
+              "Separating data quality from chart critique matches how dashboards fail. A clean chart built on a duplicated join or a stale time zone is more dangerous than an ugly chart with correct numbers. The review therefore runs in layers: is the number trustworthy, does the visual communicate it, and does the metric set deserve to exist? The P0–P2 table forces triage. The prompt still cannot run queries, see rendered layout unless described, or judge freshness; those stay with you."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Build the packet: a screenshot or panel-by-panel description, metric definitions and formulas, a small anonymized sample or schema, and the decisions the dashboard supports.",
+              "Redact first. Replace names, emails, customer IDs, and confidential totals with aggregates, placeholders, or synthetic values; the model should flag any PII and skip it.",
+              "Fill all four placeholders. With only a screenshot, write \"no data sample\"; with only SQL or CSV, describe the layout or attach a screenshot description.",
+              "Start with packet inventory and assumptions. If the model gives advice before restating inputs, restart it; that catches most ghost findings.",
+              "Validate P0 findings in a read-only query or with the metric owner, then fix charts and accessibility, and prune metrics last. Re-run with the revised packet and compare."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Packet depth is the main dial. A screenshot and definitions support chart and definition critique; schema or a sample unlocks grain, join, outlier, and denominator checks. Audience changes the bar too: an executive weekly review needs one primary metric and guardrails, while an analyst workspace can tolerate density and drill-downs.",
+              "State tool constraints—Power BI, Looker, Tableau, Metabase, or a spreadsheet—including calculated fields and row-level security, so fixes are buildable. Define what makes an issue P0. Keep temperature low, roughly 0.2–0.4, for auditing; use a vision model when layout matters; prefer aggregated or synthetic samples over raw extracts."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Confident numbers never present in the packet. Demand [NEED: value] stubs and check every number against your inputs.",
+              "Generic chart advice detached from your panels. Require panel names quoted verbatim and an evidence column.",
+              "False certainty about freshness or pipeline health. Treat it as Needs verification and ask for refresh logs or row counts.",
+              "PII echoed back in findings. Pre-redact inputs, review outputs before sharing, and keep customer rows out.",
+              "Everything marked P0. Ask for severity, effort, and sequence; a wall of criticals usually means no triage.",
+              "Unrunnable SQL or metric cuts without decision context. Require stated assumptions and tie removals to [AUDIENCE]."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"I built a sales dashboard in Metabase. Review it and tell me what to improve.\" With no metrics, sample, or audience, the model returns a checklist that fits any dashboard.",
+              "After: \"Review this dashboard packet. [DASHBOARD_CONTEXT] Weekly revenue dashboard in Metabase for a subscription SaaS, refreshed daily; panels: KPI row, MRR trend, plan mix, churn table. [METRICS] MRR is billed revenue, not recognized; active accounts logged in within 30 days. [DATA_SAMPLE] 20 anonymized rows and the MRR SQL attached; no PII. [AUDIENCE] Leadership picks renewal plays every Monday. Return packet gaps, data-quality checks, chart critique, metric tree, and a P0–P2 action table; never invent baselines or promise lift.\" Now each finding can be traced to supplied evidence and a decision."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“帮我看下看板”常只换来通用建议：加筛选、换图表。模型缺口径、粒度、样本与决策；提示词把审查变成证据审计，四个占位符交代看板、指标、数据与读者，并要求声明看不到实时数据、缺数值只提问。审查按数据质量、图表、指标树分层，P0–P2 强制排序；查询与渲染仍需你验证。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "备齐材料：截图或面板说明、指标定义、脱敏样本或表结构、要支持的决策。",
+              "先脱敏：姓名、邮箱、客户 ID 改聚合值或占位。",
+              "四个占位符都填；只有截图写“未提供样本”，只有 SQL 补布局说明。",
+              "先要材料盘点与假设，再要 P0 行动表；没复述输入就开建议时让它重来。",
+              "P0 用只读查询核实，修订材料后重跑对比。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "材料深度是主旋钮：截图加定义点评图表与口径，补表结构或样本才查粒度、关联与分母。写清 BI 工具、计算字段与行级权限，并定义 P0 标准；审计温度 0.2 到 0.4，布局用能看图的模型，样本优先聚合或合成。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编数字或行业均值：缺值写 [需补充：数值]，逐个核对。",
+              "脱离面板的通用建议：要求原样引用面板名并附证据。",
+              "对刷新或管道打包票：标待验证，索要日志或行数。",
+              "个人信息被复述：先脱敏，客户明细不入包。",
+              "全标 P0 或乱砍指标：要严重度与顺序，砍指标对应 [AUDIENCE]。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“我用 Metabase 做了销售看板，帮我看看哪里要改。”缺指标、样本与读者，只得到通用清单。",
+              "改写后：“审查看板材料：[DASHBOARD_CONTEXT] 订阅制 SaaS 周营收看板；[METRICS] MRR 按开票收入；[DATA_SAMPLE] 附 20 行脱敏样本与 SQL；[AUDIENCE] 管理层周一决定续约。按材料缺口、数据质量、图表点评、指标树与 P0–P2 行动表输出，不编基线。”每条发现可追溯。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797300000002",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Product retouching requests fail in two predictable ways: they are too vague (\"make it look premium\") or they ask the model to improve the product rather than the photograph. The prompt separates three inputs usually mixed together: what is visible in [PRODUCT_IMAGE], what is true in [PRODUCT_FACTS], and what the client wants changed in [CHANGES]. That turns a one-line image request into an edit brief with a preservation list, so cleanup edits can proceed without touching the label, logo, proportions, or product identity.",
+              "The integrity clauses carry the commercial value. A \"cleaner\" label that drops an ingredient, invents a certification, adds an award badge, or borrows a competitor's packaging creates legal and marketplace risk; the prompt forbids it and asks the model to flag unreadable text instead of guessing. The output is hybrid—an edit brief plus a compact image-editing prompt—fitting a retoucher, Photoshop, or a generative editor. Limits: it cannot guarantee label fidelity, exact color matching, or platform approval; complex compositing still needs a human."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Upload the original packshot and a label close-up, or describe the image for text-only models; say whether it is raw, preview, or mockup.",
+              "Fill [PRODUCT_FACTS] from the artwork: net weight, ingredients, certifications, warnings, licensed logos, colors and materials; write \"not provided\" for gaps.",
+              "Fill [CHANGES] with scope and destination: cleanup, relight, background swap, crop, or re-render, plus dimensions and platform rules.",
+              "Read the image read and preservation checklist first; correct misread labels or invented details before accepting the brief.",
+              "Run the compact prompt on a copy if the model edits images; otherwise hand the brief to a retoucher and keep the layered original.",
+              "Verify at 100%: label spelling, color, glass highlights, shadow direction, edge halos, and channel specs against [PRODUCT_FACTS]."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Scope is the safety dial. Cleanup-only edits—dust, scratches, glare, wrinkles—carry the least risk; relighting and background extension alter the image; full re-render risks product drift. For regulated categories (supplements, cosmetics, food, medical devices), keep the product untouched and treat [PRODUCT_FACTS] as locked. Keep some imperfection: glass, fabric weave, and texture make a packshot credible; over-polishing reads as plastic.",
+              "Channel changes the brief: marketplace main images often demand pure white and no overlays; social crops can use copy space. Name aspect ratio and pixel size. References must be your own product or art direction, never a competitor's packshot or a named photographer's style. With an image model, keep structure preservation high and variation low; set dense label text in layout software."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented label text, ingredients, or certifications. Compare every character to [PRODUCT_FACTS]; flag unreadable text for layout fixes.",
+              "Product drift: shape, cap, or component count changes. Lower re-render strength; overlay the original at 50%.",
+              "Plastic skin or over-sharpened edges. Ask for restrained sharpening and preserved texture; reject halos.",
+              "Background remnants and wrong shadows: cut-out halos, floating products, inconsistent light. Check masks, contact shadows, and both light and dark backgrounds.",
+              "Brand or celebrity imitation, badges, awards, or endorsement props. Strip them; remove seals or badges absent from [PRODUCT_FACTS].",
+              "\"Premium\" but inaccurate: over-saturated label, shifted packaging color, illegible net weight. Compare with a neutral reference and the physical product.",
+              "Promise inflation: \"this retouch will lift conversion.\" Ignore it; test with your own storefront data."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"帮我把这张产品图精修得高级一点，背景干净，标签改好看点。\" Vague \"premium\" gives no target, \"标签改好看\" invites label edits, and no channel, facts, or preservation list are supplied.",
+              "After: \"Retouch this 50 ml amber glass serum packshot for a 1:1 marketplace main image (2000×2000, pure white background). [PRODUCT_FACTS] Label reads 'Hydrating Serum' and '30 ml'; no certifications; amber glass, black dropper cap, label text and layout must not change. [CHANGES] Remove dust and a fingerprint on the glass, soften a glare hotspot on the shoulder, clean the background to pure white, keep a soft contact shadow, correct the warm color cast, preserve proportions and label legibility; no badges, props, or new claims. Return image read, preservation checklist, edit brief, and paste-ready prompt.\" The rewrite names the channel, locks product truth, and turns \"premium\" into checkable edits."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "精修需求常败在“高级一点”和“把产品改好看”。提示词拆开图里可见、产品事实与修改目标，输出带保真清单的简报；红线禁止编造标签、成分、认证，禁止徽章与他牌、名人模仿。模型不能替代 100% 放大检查，也不保证过审。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "上传原图与标签特写；无图则详述。",
+              "包装逐字抄入 [PRODUCT_FACTS]：净含量、成分、认证、警示语、授权 logo、颜色材质。",
+              "[CHANGES] 写范围、渠道与尺寸。",
+              "先纠正读图与保真清单，再接受简报；能改图就在副本执行。",
+              "100% 放大核对标签、颜色与阴影。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "范围是安全旋钮：只清理风险最低，重布光与延展背景改变结构，整体重绘易走形；受监管品类保持产品不动。主图常要纯白无覆盖，社交可留文案位；写明比例与像素。参考图只用自有素材，密集标签留排版软件。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造或“修正”标签、成分、认证：逐字对照，看不清就标出。",
+              "产品走形：形状、瓶盖或比例变化；降重绘强度，叠加原图。",
+              "塑料感、白边：克制锐化，保留纹理。",
+              "背景残留、阴影方向错：查蒙版，深浅底都看。",
+              "模仿他牌或名人、私加徽章：删参考，事实没有的标不加。",
+              "“高级”却不准确：过饱和、偏色、净含量不清，对照实物。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“帮我精修得高级一点，背景干净，标签改好看点。”缺渠道、事实与保真清单，甚至诱导改字。",
+              "改写后：“精修这张 50 毫升琥珀玻璃精华图，用于 1:1 平台主图（2000×2000，纯白底）。[PRODUCT_FACTS] 标签为 Hydrating Serum 与 30 ml，无认证，文字与版式不可改。[CHANGES] 去灰尘指纹，柔化肩部高光，背景转纯白，保留接触阴影，校正暖偏色；不加徽章或新卖点；输出读图、保真清单、简报与提示词。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797300000003",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "On-page SEO prompts fail two ways: the model invents search volume, rankings, and competitor data to sound authoritative, or it offers generic advice (\"add the keyword to your H1\") without reading the page. This prompt makes evidence a gate: [PAGE_CONTEXT] fixes what is on the page, [TARGET_QUERY] demands real query and SERP input or an explicit \"not provided\", and [AUDIENCE] sets intent and next action. The audit table forces current titles and headings to be quoted, so advice attaches to real copy. A prompt-driven SEO workflow should be a review you can check, not an oracle.",
+              "The constraints matter as much as the asks. Search volume, rankings, and SERP features are not facts the model can know without your data, so fabricated metrics are banned; so are doorway pages, near-duplicate query-variant pages, keyword stuffing, and misleading snippets. Variants with reasons and risks let you choose; links restricted to your URLs prevent invented paths. Limits: the prompt does not fetch live SERPs or GSC, cannot verify your claims, and cannot guarantee rankings."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Copy the current title, meta description, headings, opening, and content summary from the live page or CMS; note page type, market, and CMS limits.",
+              "Attach real query data—GSC impressions, clicks, CTR, position; a dated keyword export; or SERP notes. If you have none, write \"not provided\".",
+              "List URLs available for internal linking and pages targeting the same query; add brand terms and claims that cannot change.",
+              "Run the audit first; check every \"current\" cell against your page and reject claims unsupported by the packet.",
+              "Choose one or two title and meta options, review the outline, and fill [CONTENT GAP] only where you can write accurate copy.",
+              "Ship one change set, record the date, and compare GSC and analytics after an agreed window; never judge one day."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Data depth is the main dial. Without query data, the model can still check intent fit, headings, duplication, and links, but must not rank keyword opportunities. A GSC export adds query coverage and CTR context; SERP notes add intent clues. For category pages, say whether products sit on the page or child URLs and whether filters create duplicates; for product pages, name the conversion action.",
+              "Character heuristics (about 50–60 for titles, 140–160 for meta) are display guidance, not ranking factors—adjust for locale. Name locked brand terms, slugs you cannot change, and pages you will not consolidate. Keep temperature low for auditing and moderate for title ideas; require quoted current copy. Do not let it browse unless you can verify live notes."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Fabricated volume, difficulty, rankings, or SERP features. Require \"not provided\" when data is absent; remove unverified metrics.",
+              "Generic advice detached from the page. Require quoted current text and evidence; reject rows that fit any page.",
+              "Keyword stuffing or awkward exact-match titles. Ask for natural phrasing, varied modifiers, and titles you can read aloud.",
+              "Doorway or near-duplicate pages for every query variant. Ask for consolidation notes and one page per intent.",
+              "Meta descriptions that overpromise. Verify against the offer; no fake urgency or invented guarantees.",
+              "Invented internal URLs or repetitive anchors. Restrict suggestions to your list; anchors must describe the destination.",
+              "Ranking promises or cherry-picked before/after stories. Request a measurement window and GSC fields; treat outcomes as uncertain."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"帮我写一个 on page SEO 提示词，把这个页面优化到谷歌第一，顺便多塞点关键词。\" No URL, content, query data, or audience; the goal is a ranking guarantee and the instruction invites stuffing.",
+              "After: \"Audit this category page /skincare/serums. [PAGE_CONTEXT] Current title 'Serums', meta 'Shop our serums', H1 'Serums', 320-word intro, 14 product links; US English; GSC export for 'hydrating serum' (impressions, clicks, CTR, position) attached. [TARGET_QUERY] 'hydrating serum', commercial intent; secondary 'best hydrating serum'. [AUDIENCE] First-time buyers comparing textures; next step is viewing the range. Return the audit table, title and meta variants, H1–H3 outline, internal links from the attached list, risks, and a measurement plan; do not invent volume or promise rankings.\" The rewrite supplies page evidence and real data, replacing an impossible promise with a measurable plan."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "On-Page SEO 提示词常走两个极端：编造搜索量与排名，或只给不看页面的通用建议。提示词把证据设为门槛：页面事实、真实查询与 SERP 数据（没有写“未提供”）、读者意图；审查表强制引用原文，规则禁止编造指标、doorway、近重复变体、堆砌与误导摘要。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "复制标题、Meta、H 标签与摘要，注明页面类型与市场。",
+              "附真实 GSC 数据或注明日期的 SERP 笔记；没有写“未提供”。",
+              "列出可用内链 URL 与可能抢同一查询的页面。",
+              "先核对审查表与证据，再选标题与 Meta 方案。",
+              "只上线一组改动并记日期，约定期限后对比 GSC 与分析数据。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "数据深度是主旋钮：无查询数据仍可查意图、标题、重复与内链，但不能评关键词机会。分类页说明产品在本页还是子页；产品页点明转化动作。50–60 与 140–160 字符只是展示参考，不是排名因素；写明锁定品牌词与不可改 slug。审计低温，想标题稍高，要求引用现有文案。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造搜索量、排名或 SERP 特色：缺数据写“未提供”，删未验证指标。",
+              "通用建议：要求引用现状并附证据，能套任何页的退掉。",
+              "堆砌或生硬标题：要自然表达，读得顺。",
+              "为每个变体开新页或 doorway：要求合并，一个意图一页。",
+              "Meta 过度承诺：对照页面，不要假紧迫或编保证。",
+              "编内链 URL 或重复锚文本：只用给定清单，锚文本说明目标。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“帮我写个 on page SEO 提示词，把页面优化到谷歌第一，顺便多塞点关键词。”缺页面与数据，还要排名保证。",
+              "改写后：“审查分类页 /skincare/serums。标题 Serums、Meta Shop our serums、H1 Serums、320 词导语；附 GSC 的 hydrating serum 导出与 SERP 笔记；目标查询 hydrating serum，商业意图；读者首次购买。输出审查表、标题与 Meta 方案、H1–H3 大纲、给定清单内链、风险与测量计划；不编搜索量、不保证排名。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797300000004",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A short brief like 'make a shared bookkeeping app' hides the decisions that make shared money trustworthy: who may edit whose entries, whether a transfer counts as spending, what happens when two people edit the same lunch offline, and what a departing member keeps. Asked to build the app, a model tends to jump straight to screens; this prompt makes it write the product decisions first, in the order a developer needs them.",
+              "The permission matrix turns 'sharing' into testable rules. Integer minor units, refunds offsetting the original expense and transfers excluded from spending protect the totals users notice first when they are wrong. The ban on invented bank connections, tax advice and compliance badges keeps a polished spec from smuggling in unverified claims; assumptions, open questions, MVP cuts and tests make the result a draft to review."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [APP_CONTEXT] with the household: users, who shares which costs, adults and children, currency, language, and whether phones lose signal. Use roles and invented examples, never real names or account details.",
+              "List behaviours in [FEATURES] with priorities: categories and tags, income and expense, refunds, transfers, splits, budgets, invites, export. Mark must-haves, nice-to-haves and what you do not want.",
+              "Set [PLATFORM] to iOS, Android, web or PWA and your stack, or 'no preference'. Say whether offline use matters and whether a backend exists; both change the sync section.",
+              "Run it, then read assumptions and permissions before screens. Correct wrong assumptions, answer open questions, and expand one section at a time, such as 'expand the data model only'.",
+              "Review with a developer before estimating: check money storage, timezone, invite security and the MVP boundary; if the draft grows too large, ask for an MVP-only version."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Scope and privacy are the first knobs: household size, roles, one ledger or several, private entries, currencies, link or code invites, offline access. Decide before running; they ripple through permissions, data model and tests. A family of four needs fewer roles than a shared flat with rotating housemates.",
+              "Stack and depth next: name the stack or leave it open, local-first or server-first, API sketches or none, tables over prose, and the reviewer. Then set boundaries: receipt OCR, investment tracking, tax reporting and bank feeds as non-goals; a bank integration must name its provider and sit in assumptions. Ask for exact CSV columns, and state any compliance requirement you actually have."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "UI-first spec: screens arrive before roles and data. Enforce section order and reject a draft without a permission matrix.",
+              "Scope creep: bank sync or receipt OCR arrives unrequested. Restate non-goals, require the MVP table, and mark integrations as assumptions.",
+              "Floating-point money or missing currency: require integer minor units, currency, timezone and rounding rules, then hand-check a refund.",
+              "Hand-waved sync: 'last write wins' with no conflict screen. Require revision, idempotency keys, an offline queue and a two-editor test.",
+              "Invite holes: no expiry, role change, revocation or ownership transfer. Ask for invite states and owner-exit behaviour.",
+              "Compliance theatre: 'GDPR-ready' with nothing behind it. Keep the supplied-facts boundary and list missing certifications as open questions.",
+              "Vague testing: 'test thoroughly' is not a checklist. Require named cases: viewer edit, expired invite, refund totals, member removal, export reconciliation."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: '我想做一个记账本，能记录生活中各类费用，做好分类，也可以共享，家人也能添加自己的消费。帮我设计一下。' The model gets a wish list and must invent the sharing model, data shape and screens; expect a generic feature list, no permission rules and no sync story.",
+              "After: [APP_CONTEXT] two adults and one teenager, CNY, shared ledger with optional private entries, phones used in the market, offline edits acceptable; [FEATURES] income and expense by category and tags, shared bills split by amount or share, refunds, monthly budgets, link invites, CSV export, with receipts and recurring entries deferred; [PLATFORM] mobile-first web/PWA, Postgres backend. The output now has a permission matrix (owner, adult, viewer), integer fen amounts with Asia/Shanghai dates, invite states and expiry, an offline conflict rule and screen, and a checklist naming the two-editor conflict and export reconciliation. Each clause removes a silent decision, so the spec can be reviewed and tested."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“做个共享记账本”藏着决定：谁能改谁的账、转账算不算支出、两人离线改同一笔如何合并。模型常先画页面；提示词按序先要权限、数据模型、记账规则、共享同步与测试。整数最小单位、退款冲减原支出、转账不计收支守住合计；禁止编造银行直连与合规认证。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "在 [APP_CONTEXT] 写清谁用、谁分担开销、币种、是否常离线。",
+              "在 [FEATURES] 列分类标签、收支、退款、分摊、预算、共享、邀请、导出；在 [PLATFORM] 写平台与栈、是否离线、是否已有后端。",
+              "先读假设与权限，再看页面；改错假设，再逐节扩写。",
+              "交给开发前复核金额、时区与 MVP 边界；太长就要 MVP 版。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "先调范围与隐私：人数、角色、账本数、私密账目、币种、离线要求。再调栈与深度：技术栈写死或开放、本地优先或服务端优先、谁评审。",
+              "最后列非目标：收据识别、投资跟踪、报税、银行直连；真要对接就写明服务商并标假设。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "先画页面：缺权限矩阵；按序输出。",
+              "范围蔓延或合规表演：多加银行同步，或自称符合 GDPR。",
+              "金额浮点：要求整数最小单位、币种与时区。",
+              "同步含糊：只写“后写覆盖”；要版本、幂等键与冲突界面。",
+              "邀请有洞：无过期、改角色或撤销；要邀请状态。",
+              "测试空泛：改成越权、过期邀请、退款合计、导出对账。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“我想做一个记账本，记录各类费用、做好分类、可以共享，家人也能添加消费。”模型只能自创共享与数据结构。",
+              "改写后：补上两位成人加一名青少年、人民币、账本可选私密账目、可离线；功能列分类标签收支、分摊、退款、月预算、链接邀请、CSV 导出；平台写 Web/PWA 加 Postgres。输出含权限矩阵、整数金额与时区、邀请状态、离线冲突界面与双人离线测试。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797300000005",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most support drafts answer the message and wait for the next one: 'How long?', 'Can I get a credit?', 'Can I talk to a manager?'. This prompt predicts those follow-ups before writing, so the draft can address the likeliest ones in proportion to policy. Prediction comes first because a reply written first tends to make the question list justify it.",
+              "Each predicted question carries a trigger from the customer's words and an answer status — fact-backed, partly, or needs confirmation — so guesses cannot become promises. Every commitment must trace to [POLICY_FACTS], and timeframes or owners appear only when the facts supply them. Missing facts go to a human-review list; the closing rules block invented policy, compensation, links or order details and keep card numbers, IDs and addresses out of the reply. Channel and tone change the shape, never the facts."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Collect the thread, not just the last message: earlier promises, holding replies, what the customer repeated. Paste a labelled summary for long threads. Mask card numbers, IDs, addresses and health details.",
+              "Fill [POLICY_FACTS] with verified text only: exact policy lines, account status, dates, authority limits, timeframes, escalation path and excerpt date; unconfirmed facts stay out.",
+              "Set [CHANNEL] (chat, email, public reply, phone) and [TONE] (warm and direct, formal, concise). Add an internal constraint outside the placeholders if needed, such as 'no credits today'.",
+              "Read the predicted questions before the draft. Cross-check each against the facts, delete unsupported commitments and confirm unknowns with the right team.",
+              "Use the pre-send list as a gate: commitments matched to facts, one clear next step, privacy checked, and escalation for legal threats, chargebacks or vulnerable customers. A human decides what is sent."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Prediction width: two questions suit a simple request; three or four fit a thread with money or delays. Ask for fewer if the reply must stay short. Policy and authority drive accuracy: paste exact wording and state where an agent's authority ends, which requests a supervisor must approve, and when to escalate. Thin facts make a draft hedge or over-promise; silent policy should become an open question.",
+              "Channel and tone shape the reply: chat puts the next step early; email can carry context and numbered actions; public replies stay generic and move to a private channel; phone scripts need short sentences. Tone adjectives work only with bans (no blame, no legal admissions, no guaranteed outcomes) and a length cap; for regulated topics, add human review."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented compensation: a full refund or free month with no fact behind it. Require a policy citation per commitment.",
+              "Generic predictions: 'When will it be fixed?' for every ticket. Demand a trigger from the message; allow 'no prediction' for simple requests.",
+              "FAQ dump: questions nobody asked, current answer buried. Answer first and fold pre-emption into natural sentences.",
+              "Privacy echo: a card number, address or ID repeated from the message. Use a reference and redact quoted text.",
+              "Missed escalation or liability: a chargeback threat gets an ordinary reply. List triggers and require a human before sending.",
+              "Borrowed timeframes or channel mismatch: an unverified 'within the hour', or an email-length chat reply. Allow timeframes only from facts and check channel format."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: '客户说上门保洁迟到还漏了厨房，很生气，要全额退款和免费一次。帮我回一下，再猜他接下来问什么。' With no policy facts, the model may grant both requests and predict generic questions.",
+              "After: an illustrative, fictional cleaning service and policy. [CUSTOMER_MESSAGE]: 'The cleaner arrived 50 minutes late and never touched the kitchen. I want a full refund and a free clean. This is the second time.' [POLICY_FACTS]: late arrival over 30 minutes earns a 20% credit; missed areas reported within 48 hours are re-cleaned free; full refunds only via billing; goodwill above standard needs a team lead; one earlier late arrival on record; case C-2081; excerpt dated this month. [CHANNEL]: email. [TONE]: warm and direct. The draft apologizes, explains the credit and free re-clean, says the refund and free visit need approval, and marks billing and team-lead review as pending. Predicted follow-ups — when the credit arrives, whether the same cleaner returns, what if more damage appears — each carry a trigger and an answer status."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“多久退款”“能否补偿”“能转主管吗”常是下一句。提示词先预测追问再起草，按政策范围提前回应；先写回复，问题清单易替它找理由。追问带原话触发点与回答状态；承诺落到 [POLICY_FACTS]，时限与负责人只在事实有时写；未知项交人工。禁编造政策、补偿与订单；隐私挡住卡号、证件号、地址。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "收完整对话，长对话贴摘要；隐去卡号、证件号、地址与健康信息。",
+              "在 [POLICY_FACTS] 只放核实过的政策、账户状态、日期、权限与时限；设 [CHANNEL] 与 [TONE]。",
+              "先读预判问题再看草稿，对照事实删无依据承诺，确认未知项。",
+              "发送前查承诺、下一步与隐私；法律威胁、拒付或弱势客户转人工。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "预测宽度：简单 2 个，复杂 3 到 4 个。政策与权限：贴原文，写明可批准、需主管与必须升级的边界；沉默列待确认。渠道：聊天下一步放前，邮件分背景与步骤，公开回复转私信；语气禁令含不指责、不承认责任、不保证结果。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造补偿：无依据的退款或赠送；承诺须引政策。",
+              "追问空泛：每单都问“何时修好”；要摘原话触发点。",
+              "复述隐私：重复卡号、地址或证件号；用编号并脱敏。",
+              "漏升级或时限无出处：拒付威胁当普通问题，或写无出处时限。",
+              "渠道错位：聊天写成长邮件，或公开回复带账户细节。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“保洁迟到还漏了厨房，要全额退款和免费一次。”无政策事实，模型多半都答应。",
+              "改写后：以虚构保洁单为例，政策只给 20% 抵扣与 48 小时内免费返工，全额退款归账单团队、超额补偿需主管；客户要全额退款加免费一次。草稿道歉、说明抵扣与返工，标记退款与补偿待审批；追问到账、换人、损坏处理，各带触发点与回答状态。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

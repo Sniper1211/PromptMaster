@@ -44,7 +44,7 @@ for (const file of files) {
         const zh = countZh(guide);
         const links = guide.promptLinks || [];
         const badLinks = links.filter((link) => !flagshipIds.has(String(link.id)));
-        if (existingSlugs.has(guide.slug) || seen.has(guide.slug) || en < 1500 || zh < 800 || links.length < 3 || links.length > 5 || badLinks.length) {
+        if (existingSlugs.has(guide.slug) || seen.has(guide.slug) || en < 1500 || zh < 800 || links.length < 3 || links.length > 6 || badLinks.length) {
             console.error(`REJECT ${file} ${guide.slug}: en=${en} zh=${zh} links=${links.length} badLinks=${badLinks.map((l) => l.id)}`);
             rejected++;
             continue;
