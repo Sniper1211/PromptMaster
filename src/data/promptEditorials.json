@@ -4210,6 +4210,98 @@
           }
         ]
       }
+    },
+    {
+      "id": "492",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is an imported prompt: the source post by Kiber Alla (x.com/Kiber_Alla/status/2024414230976270847) stays visible, and this editorial adds original guidance, not test results or guarantees. It reads as a shot list: kneeling warrior, sword in mud, shaking shoulders, lifted head, laugh, abrupt stand, lightning silhouette, sword point, silver eyes, rapid zoom into white flash and black. Each sentence adds one beat, one camera choice and one sound cue.",
+              "Order is the engine: the static opening and slow push buy stillness, so the abrupt stand and rapid zoom land as escalation, not noise. 'He's either crying or laughing' plants doubt; the close-up resolves it. Backlight lightning and a low angle give scale, the sword at camera makes the viewer the accuser, and silver eyes make the change readable without a costume swap or gore. Rain and thunder supply the bed; white flash into black gives a clean exit."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Keep source and author credited; cast an original fictional warrior, no real actors, celebrity likeness or franchise villains; keep the turn stylized and non-graphic. Fix cloak, hair, sword.",
+              "Beat sheet: 0–3s kneel, shaking shoulders, rain; 3–6s close-up, head lift, laugh; 6–8s rise and sword yank; 8–11s low angle, lightning; 11–14s sword point, silver eyes; 14–15s rapid zoom, white flash, black.",
+              "Pick a muddy clearing, ruined courtyard or storm-lit ridge; lock rain direction, sword placement and camera side. Swap locale and motive; keep beats.",
+              "Treat the lines as performance beats, not guaranteed audio: write them for mouth movement and timing, then record dialogue in post. Add 'no on-screen text'.",
+              "If clips cap at 5–10 seconds, split at the cuts: kneel, close-up, laugh; rise, low angle, lightning; sword point, eyes, zoom. Reuse a seed or start frame."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration and transformation timing: 12–15 seconds is comfortable; 10 works if you drop the opening push and shorten the laugh. Save the silver eyes for the final third — after the sword point, not the kneel — or the turn has nowhere to escalate. A fuller monster beat needs shadow or wind, not a morph.",
+              "Camera and VFX: stack no moves; slow push for grief, close-up for the turn, low angle for scale, rapid zoom for threat. Cap effects at three: lightning backlight, silver eye glow, white flash. 16:9 and 24fps suit the silhouette; 9:16 needs tighter framing to keep sword and eyes visible. The source targets a Seedance 2.0-class model; lock a seed or reference still, lower motion strength for the kneel, raise it for the rise and zoom. Post audio: rain-thunder bed, low strings under the push, a stinger on the eye glow, silence after black."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Unclear transformation: eyes flash once or he just changes clothes. Fix: order laugh, rise, sword point, eye glow; hold it before the zoom.",
+              "Overdone VFX: nonstop lightning, energy rings or full-body morph bury the face. Fix: cap at backlight, silver eyes and white flash.",
+              "Muddy action: sword yank, mud spray and rapid zoom blur. Fix: one motion per beat, hard cut to low angle, half-second settle before the zoom.",
+              "Wardrobe or geography drift: sword changes shape, rain reverses. Fix: lock two landmarks, one camera side, repeat the character and sword line.",
+              "Garbled speech or on-screen text: lines mangle or captions appear. Fix: short lines, voice in post, 'no readable text, no subtitles'."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Warrior kneels in rain, maniacal laugh, becomes villain, lightning, glowing silver eyes, cinematic, 10 seconds.' The model must invent order, camera and transformation, often returning a blurry costume swap and an arbitrary ending.",
+              "After: '15-second live-action sequence, 16:9, 24fps, stormy muddy courtyard. Original warrior, rain-soaked cloak, sword stuck in mud. 0–3s: static wide, kneels head down, shoulders shake, slow push in. 3–6s: cut to close-up, lifts head, rain streams, red-rimmed eyes, laughs and mouths 'You want me to be the villain? FINE!' 6–8s: abrupt rise, yanks sword out, mud flies. 8–11s: low angle, lightning behind him, silhouette, hair whips, points sword at camera, screams 'I'll give you a monster!' 11–13s: silver eyes glow, hold. 13–15s: rapid zoom into the eye, white flash, cut to black. Sound: rain, thunder, wind, laugh, blade. No on-screen text, no captions, no real-person likeness.' Timecodes and camera labels make the turn legible."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "导入提示词：来源帖（作者 Kiber Alla，链接 x.com/Kiber_Alla/status/2024414230976270847）保留可见；以下为原创建议，非实测、不作保证。提示已是分镜表：跪雨、剑插泥、肩颤、抬头狂笑、起身拔剑、仰拍闪电、剑指镜头、银眼、快推入眼、白闪切黑。",
+              "静与缓推压场，猛起、快推才像升级；“哭还是笑”埋悬念，特写给答案；仰拍背光给体积，剑指镜头让观众变指控者，银眼让蜕变可读；雨雷铺底，白闪切黑收尾。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "保留来源帖与署名；主角原创，不用真人与明星脸，不借现成角色，不见血。",
+              "节拍表：0–3 秒跪地肩颤，3–6 秒特写狂笑，6–8 秒猛起拔剑，8–11 秒仰拍闪电，11–14 秒剑指银眼，14–15 秒快推入眼、白闪切黑。",
+              "换泥地、废院或暴雨山脊，锁雨向、剑位与机位一侧；短段按切点拆，复用首帧。",
+              "两句台词作表演节拍、后期配音；加“无可读文字、无字幕”。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "时长与蜕变：十二到十五秒舒展，十秒删推近与笑段；银眼放后三分之一，剑指后再亮；怪物化加阴影或风，别全身变形。",
+              "运镜不叠；特效只留背光、银眼、白闪。16:9 适合剪影，9:16 保剑与眼。Seedance 2.0 级模型固定种子与参考帧，跪地降运动强度，起身推镜调高。后期补雨雷、低频、银眼重音，黑场留静默。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "蜕变不清：银眼一闪或换装；按笑、起身、剑指、亮眼排，停住再推。",
+              "特效过火：闪电、能量环、全身怪物化盖脸；只留背光、银眼、白闪。",
+              "动作糊：拔剑、泥浆与快推相撞；每拍一动作，起身与仰拍硬切。",
+              "服装兵器漂移：剑变样、雨向反转；固定地标与机位，每段重复。",
+              "台词乱码或字幕：短写、后期配音；标明无可读文字、无字幕。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：只写“战士跪雨，狂笑变反派，闪电，银眼，电影感，十秒”，拍序、机位、蜕变全凭模型。",
+              "改写后：十五秒实拍电影感，16:9，暴雨废院；原创战士，剑插泥。0–3 秒跪地肩颤、缓推；3–6 秒特写抬头狂笑；6–8 秒猛起拔剑；8–11 秒仰拍剪影、闪电、剑指镜头；11–13 秒银眼亮起；13–15 秒快推入眼、白闪切黑。后期补雨雷风，无字幕、无真人相似、不见血。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

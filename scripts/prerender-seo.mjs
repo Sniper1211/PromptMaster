@@ -15,10 +15,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import pg from 'pg';
 import dotenv from 'dotenv';
-import { getPublishedGuides, getGuidesForPrompt } from '../src/data/guides.js';
+import { getPublishedGuides, getGuidesForPrompt, guidesBySlug, isGuidePublished, featuredGuideSlugs } from '../src/data/guides.js';
 import { categoryEditorial, categoryEditorialFallback, categoryTitle } from '../src/data/categoryEditorial.js';
 import { categoryHubs } from '../src/data/categoryHubs.js';
 import { guideExamples } from '../src/data/guideExamples.js';
+import { hubGuides } from '../src/data/hubGuides.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -141,14 +142,16 @@ ${related.length ? `<section style="margin-top:28px"><h2 style="font-size:20px">
 `);
 };
 
-const renderListBody = (title, description, rows, lang) => {
+const renderListBody = (title, description, rows, lang, guideSlugs = null) => {
     const zh = lang === 'zh';
+    const guideList = (guideSlugs || []).map((slug) => guidesBySlug[slug]).filter((guide) => guide && isGuidePublished(guide));
     return bodyShell(`
 <nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${zh ? '首页' : 'Home'}</a></nav>
 <h1 style="font-size:30px;line-height:1.3;margin:0 0 12px">${esc(title)}</h1>
 <p style="font-size:16px;color:#374151;margin:0 0 22px">${esc(description)}</p>
 <h2 style="font-size:20px;margin:24px 0 10px">${zh ? '精选提示词' : 'Selected prompts'}</h2>
 <ul style="padding-left:20px">${rows.map((row) => `<li style="margin:10px 0"><a href="${hrefFor(lang, `/prompt/${row.id}`)}" style="color:#0f766e">${esc(promptTitle(row, lang))}</a><div style="font-size:13px;color:#6b7280">${esc(promptDescription(row, lang))}</div></li>`).join('')}</ul>
+${guideList.length ? `<h2 style="font-size:20px;margin:28px 0 10px">${zh ? '精选指南' : 'Featured guides'}</h2><ul style="padding-left:20px">${guideList.map((guide) => `<li style="margin:10px 0"><a href="${hrefFor(lang, `/guides/${guide.slug}`)}" style="color:#0f766e">${esc(localized(lang, guide.title))}</a><div style="font-size:13px;color:#6b7280">${esc(localized(lang, guide.description))}</div></li>`).join('')}</ul>` : ''}
 <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280">
   <a href="${hrefFor(lang, '/')}" style="color:#111827">${zh ? '浏览全部提示词' : 'Browse all prompts'}</a> ·
   <a href="${hrefFor(lang, '/guides')}" style="color:#111827">${zh ? '提示词指南' : 'Guides'}</a>
@@ -242,6 +245,7 @@ ${inner}
 
 const renderHubBody = (hub, lang, allPrompts) => {
     const zh = lang === 'zh';
+    const relatedHubGuides = (hubGuides[hub.slug] || []).map((slug) => guidesBySlug[slug]).filter((guide) => guide && isGuidePublished(guide));
     const title = localized(lang, hub.title);
     const description = localized(lang, hub.description);
     const related = allPrompts
@@ -253,6 +257,7 @@ const renderHubBody = (hub, lang, allPrompts) => {
 <p style="font-size:16px;color:#374151;margin:0 0 22px">${esc(description)}</p>
 ${(hub.intro || []).map((paragraph) => `<p style="font-size:16px;color:#374151;line-height:1.8;margin:12px 0">${esc(localized(lang, paragraph))}</p>`).join('')}
 ${(hub.sections || []).map((section) => `<section style="margin:24px 0"><h2 style="font-size:21px">${esc(localized(lang, section.heading))}</h2>${(section.paragraphs || []).map((paragraph) => `<p style="font-size:16px;color:#374151;line-height:1.8;margin:12px 0">${esc(localized(lang, paragraph))}</p>`).join('')}${(section.bullets || []).length ? `<ul style="padding-left:20px">${section.bullets.map((bullet) => `<li style="margin:6px 0">${esc(localized(lang, bullet))}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+${relatedHubGuides.length ? `<section style="margin:28px 0"><h2 style="font-size:21px">${zh ? '相关指南' : 'Related guides'}</h2><ul style="padding-left:20px">${relatedHubGuides.map((guide) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/guides/${guide.slug}`)}" style="color:#111827;font-weight:600">${esc(localized(lang, guide.title))}</a><div style="font-size:13px;color:#6b7280">${esc(localized(lang, guide.description))}</div></li>`).join('')}</ul></section>` : ''}
 ${related.length ? `<h2 style="font-size:21px;margin-top:28px">${zh ? '精选提示词' : 'Selected prompts'}</h2><ul style="padding-left:20px">${related.map((row) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${row.id}`)}">${esc(promptTitle(row, lang))}</a><div style="font-size:13px;color:#6b7280">${esc(promptDescription(row, lang))}</div></li>`).join('')}</ul>` : ''}
 <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280"><a href="${hrefFor(lang, '/')}" style="color:#111827">${zh ? '浏览全部提示词' : 'Browse all prompts'}</a> · <a href="${hrefFor(lang, '/guides')}" style="color:#111827">${zh ? '阅读指南' : 'Read guides'}</a></footer>
 `);
@@ -390,7 +395,7 @@ async function main() {
             const seo = L.seo?.[page.key] || {};
             const staticCopy = { title: seo.title || 'PentaPrompt', description: seo.description || '' };
             const staticBody = page.path === '/'
-                ? renderListBody(staticCopy.title, staticCopy.description, prompts.slice(0, 30), lang)
+                ? renderListBody(staticCopy.title, staticCopy.description, prompts.slice(0, 30), lang, featuredGuideSlugs)
                 : renderStaticBody(page, lang, staticCopy);
             pages.push({
                 path: page.path,

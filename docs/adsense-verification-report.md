@@ -1,6 +1,6 @@
 # PentaPrompt AdSense Readiness Verification (2026-12-15, second pass)
 
-Command: `npm run verify:adsense` → **26/26 checks passed (0 failed)**.
+Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 
 ## Local build audit (dist/ + public/sitemap.xml)
 
@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **26/26 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 46/46 (40 flagship + 168 + 5 GSC-driven prompts) |
-| Flagship pages ≥800 EN words | 46/46, min 805 |
+| Flagship editorials | 47/47 (40 flagship + 168 + 492 + 5 GSC-driven prompts) |
+| Flagship pages ≥800 EN words | 47/47, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 260 URLs: prompts 92, guides 126 |
+| Sitemap | 262 URLs: prompts 94, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/260 = 0.0% (<20%) |
+| Thin URL share | 0/262 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,15 @@ Command: `npm run verify:adsense` → **26/26 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Fifth sprint (2026-12-16): internal links, 492 rewrite, GSC audit tooling
+
+- `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, matches 24h query `maniacal transformation`): rewritten as indexable flagship video page with 695-word editorial (EN 979 words total, ZH editorial 558+ Han chars), `__index` override, source attribution; linked with `cinematic-storyboard-grid-prompts` (6 prompt links).
+- Internal links (prerendered, no-JS visible): homepage featured guides 6 (how-to, on-page SEO, dashboard, product retouch, SEO conversion, prompt engineering workflow); each of 8 category hubs links 4 related guides; home + 8 hubs now pass static links to guides.
+- `how-to-write-better-ai-prompts` gained an H2/FAQ targeting `how to structure prompts for better AI outputs` (1,724 EN words) and remains homepage-featured.
+- Added `npm run gsc:report` (`scripts/gsc-indexable-report.mjs`): splits a GSC Pages CSV into in-sitemap (indexable) vs legacy/noindex pages and computes indexable clicks/impressions/CTR.
+  - Baseline from 2026-12-15 28-day export against current sitemap: indexable pages = homepage 9 clicks + `/prompt/168` 14 clicks = **23 clicks / 253 impressions**; legacy/noindex pages = 13 clicks / 27,782 impressions; guides/new prompts = 0 clicks in that window (recrawl pending).
+- Submission: sitemap 262 (prompts 94, guides 126, hubs 16, collections 10, static 16); verify 29/29.
 
 ## Fourth sprint (2026-12-15 afternoon): query-driven prompt pages + 168 rewrite
 

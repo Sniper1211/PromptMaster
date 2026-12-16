@@ -149,6 +149,48 @@ export const guideEnhancements = {
             "zh": "交接：只给模板与需求，看同事能否独立完成。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "How to structure prompts for better AI outputs",
+          "zh": "如何组织提示词，获得更好的 AI 输出"
+        },
+        "paragraphs": [
+          {
+            "en": "If a prompt keeps producing vague answers, the problem is usually order rather than vocabulary. Structure a prompt as a short brief: state the outcome first, then the context the model cannot guess, then the constraints, then the output format. Each block answers a different question, so the model does not have to trade one off against another.",
+            "zh": "如果提示词总是给出空泛的回答，问题往往在结构顺序，而不在词汇。把提示词当成一份简短的任务书：先说结果，再给模型猜不到的上下文，然后是限制条件，最后是输出格式。每个部分回答不同的问题，模型就不必在它们之间来回猜测。"
+          },
+          {
+            "en": "A practical five-block order works for most tasks: (1) role and outcome, (2) audience and situation, (3) inputs and examples, (4) boundaries and things to avoid, (5) format and checks. Put examples near the format block they demonstrate, and put the most important constraint last so it stays salient in a long prompt.",
+            "zh": "大多数任务都适用一个五段顺序：（1）角色与目标；（2）受众与场景；（3）输入与示例；（4）边界与禁止项；（5）输出格式与检查项。示例放在它要示范的格式旁边，最重要的约束放在最后，让长提示词里的重点仍然醒目。"
+          },
+          {
+            "en": "Structure is not the same as length. A 120-word prompt with five clear blocks usually beats a 400-word paragraph that repeats the same request. After drafting, cut adjectives, merge duplicate instructions, and turn any sentence starting with “make sure” into a concrete check or an explicit output field.",
+            "zh": "结构不等于长度。五个清晰区块的 120 词提示词，通常胜过把同一句话重复三遍的 400 词段落。写完后删掉形容词、合并重复指令，把以“确保”开头的句子改成具体检查项或明确的输出字段。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Outcome first: finish with what a good answer must contain.",
+            "zh": "目标先行：先写清好答案必须包含什么。"
+          },
+          {
+            "en": "Context next: paste the real brief, data shape, or audience notes.",
+            "zh": "上下文其次：贴入真实任务简报、数据结构或受众说明。"
+          },
+          {
+            "en": "Constraints: name what to avoid and what must stay true.",
+            "zh": "限制：写明要避免什么、必须保持什么不变。"
+          },
+          {
+            "en": "Examples: show one good output instead of describing it twice.",
+            "zh": "示例：给一个合格样例，胜过反复形容。"
+          },
+          {
+            "en": "Format last: ask for sections, tables, or steps the answer should use.",
+            "zh": "格式最后：指定答案应使用的分节、表格或步骤。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -180,6 +222,16 @@ export const guideEnhancements = {
         "a": {
           "en": "Do not ask for figures or citations without supplying the source text, and say explicitly that unsupported claims must be marked rather than filled in. Ask for a short list of facts needing verification, then verify them yourself; no prompt guarantees zero fabrication.",
           "zh": "没给原文时不要要数字或引用；要求无依据必须标注并列待核实项。没有提示词能保证零编造。"
+        }
+      },
+      {
+        "q": {
+          "en": "Should I always use the same five blocks?",
+          "zh": "是否每次都要用这五段？"
+        },
+        "a": {
+          "en": "Use them as a checklist, not a template to fill blindly. Short factual questions need only outcome and format; complex briefs benefit from all five. If a block adds no information, remove it.",
+          "zh": "把它们当检查清单，而不是机械填空的模板。简短的事实问题只需要目标和格式；复杂任务才需要五段齐全。某个部分如果不增加信息，就删掉。"
         }
       }
     ],

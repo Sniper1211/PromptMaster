@@ -336,3 +336,61 @@ Interpretation:
   - Wait 1–2 weeks for EN flagship recrawl; check GSC URL Inspection and non-www sitemap read (should show 248).
   - Monitor whether `/prompt/168` (14 clicks/54 imp) should be rewritten as a flagship video page or left noindex.
   - Re-run GSC export after recrawl before deciding on AdSense reapplication.
+
+---
+
+# Seventh update — 2026-12-16 (24h queries, internal links, 492, GSC report tool)
+
+## A. User-confirmed GSC state
+
+- Non-www sitemap read **260** (before 492/new pages; now 262 after 492).
+- `https://pentaprompt.com/prompt/1768754127973529` is now **indexed**.
+- www sitemap deleted.
+- User asked how to read indexing report and indexable clicks; see sections C/D and `npm run gsc:report`.
+
+## B. 24h queries (user screenshot, sorted by impressions)
+
+`datenanalyse prompts` · `panprompts` · `how to structure prompts for better ai outputs` · `panprompt` · `pentaprompt` · `maniacal transformation` · `panda prompt` · `on page seo prompts` · `how to write better ai prompts` · `seo content prompt`
+
+Actions taken / assessment:
+
+| Query | Assessment / action |
+|---|---|
+| `maniacal transformation` | Matches DB `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, noindex). **Rewritten as indexable flagship video page**: 695-word editorial (979 EN words total), `__index`, source attribution, linked with `cinematic-storyboard-grid-prompts`; sitemap includes 492. |
+| `on page seo prompts` | New guide `/guides/on-page-seo-prompts` + prompt 1797300000003 exist; now linked from homepage featured + writing/commercial hubs + prompt pages; monitor indexing/ranking. |
+| `how to write better ai prompts` / `how to structure prompts for better ai outputs` | Existing guide `/guides/how-to-write-better-ai-prompts`; added a dedicated H2/FAQ "How to structure prompts for better AI outputs" (~1,724 EN words total) and kept homepage featured. |
+| `seo content prompt` | Covered by `/guides/seo-prompts-that-convert` + new on-page SEO guide; both homepage/hub linked. |
+| `datenanalyse prompts` | German "data analysis prompts"; existing `/guides/data-analysis-prompts` (EN/ZH). Low priority to localize into German; monitor. |
+| `panprompt`, `panprompts`, `pentaprompt`, `panda prompt` | Brand/misspelling searches → homepage; no content action needed. |
+
+## C. Internal links shipped (2026-12-16)
+
+- Homepage featured guides expanded from 3 → **6**, including new GSC-driven guides (dashboard, product retouching, on-page SEO); **prerendered** so links exist without JS.
+- All 8 category hubs now show **4 related guides** each (client + prerender); e.g. `/categories/video` links `video-prompt-timeline`, `cinematic-storyboard-grid-prompts`, `video-continuity-mistakes`, `first-last-frame-continuity`.
+- Prompt pages link to up to 8 guides using them (new guides prioritised); guides link to 3–6 prompts.
+- How-to guide gained the "How to structure prompts for better AI outputs" section/FAQ.
+
+## D. How to read indexable clicks (new tool)
+
+`npm run gsc:report -- --dir "<GSC export folder>"` (or `--csv path/to/网页.csv`):
+
+- Reads GSC `网页.csv` and `public/sitemap.xml`;
+- Classifies each row: in sitemap = indexable; www/query/not-in-sitemap = legacy/noindex;
+- Outputs total vs indexable vs legacy clicks/impressions/CTR + top lists; writes `~/dsh/PromptMaster-prompt-candidates/gsc-indexable-report-<date>.md`.
+
+Baseline from the 2026-12-15 28-day export (against current sitemap 262): **indexable 23 clicks / 253 impressions** (homepage 9 + prompt/168 14); **legacy/noindex 13 clicks / 27,782 impressions**; guides and other flagship prompts had 0 clicks in that window. Re-export Pages CSV after recrawl and run the script to compare.
+
+## E. Indexing report: how to read
+
+GSC → 编制索引 → 网页. Baseline (last updated 2026-12-11): **1,199 indexed / 2,321 not indexed**, reasons: 810 duplicate (Google chose different canonical), 778 page with redirect, 166 noindex, 86 alternate canonical, 13 soft 404, 123 crawled-not-indexed, 9 duplicate, 336 discovered-not-indexed.
+
+Expected after recrawl (check 2–4 weeks after 2026-12-15/16):
+
+- Indexed count falls from 1,199 toward the intended set (currently 262 sitemap URLs);
+- "Page with redirect" falls as www sitemap (420) and legacy URLs drop out;
+- "Excluded by noindex" rises (113 noindex prompts + imports) — intended;
+- "Duplicate / Google chose different canonical" falls as historical thin/imported pages are removed and 168/492/new pages have editorial + hreflang;
+- "Crawled/Discovered – not indexed" should include fewer of our new flagship/guide pages over time;
+- Soft 404 should drop after favicon + old blog 301 + existing prompt pages.
+
+How: click each reason row to see sample URLs; compare counts to the baseline above; no need to chase every historical URL.

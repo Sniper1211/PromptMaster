@@ -9,6 +9,8 @@ import Footer from '../components/layout/Footer';
 import PromptCard from '../components/PromptCard';
 import { usePrompts } from '../hooks/usePrompts';
 import { categoryHubs } from '../data/categoryHubs.js';
+import { guidesBySlug, isGuidePublished } from '../data/guides.js';
+import { hubGuides } from '../data/hubGuides.js';
 
 const CategoryHubPage: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -17,6 +19,10 @@ const CategoryHubPage: React.FC = () => {
     const hub = useMemo(() => categoryHubs.find((item: any) => item.slug === slug), [slug]);
 
     const { prompts, loading } = usePrompts(hub?.category, 'recent', 12);
+    const relatedGuides = useMemo(
+        () => (hub ? (hubGuides[hub.slug] || []).map((slug: string) => guidesBySlug[slug]).filter((guide: any) => guide && isGuidePublished(guide)) : []),
+        [hub]
+    );
 
     if (!hub) {
         return (
@@ -93,6 +99,31 @@ const CategoryHubPage: React.FC = () => {
                             </section>
                         ))}
                     </article>
+
+                    {relatedGuides.length > 0 && (
+                        <section className="mt-12 bg-white border-[3px] border-black p-6 md:p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                            <div className="flex items-end justify-between gap-4">
+                                <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight">{isZh ? '相关指南' : 'Related guides'}</h2>
+                                <Link to="/guides" className="text-xs font-black uppercase tracking-widest hover:underline">{isZh ? '全部指南' : 'All guides'}</Link>
+                            </div>
+                            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {relatedGuides.map((guide: any) => (
+                                    <article key={guide.slug} className="border-[2px] border-black bg-gray-50 p-4">
+                                        <p className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-500">{guide.readTime}</p>
+                                        <h3 className="mt-2 text-base font-black uppercase tracking-tight leading-snug">
+                                            {isZh ? guide.title.zh : guide.title.en}
+                                        </h3>
+                                        <p className="mt-2 text-sm text-slate-700 font-medium leading-relaxed">
+                                            {isZh ? guide.description.zh : guide.description.en}
+                                        </p>
+                                        <Link to={`/guides/${guide.slug}`} className="mt-3 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest hover:underline">
+                                            {isZh ? '阅读指南' : 'Read guide'} <ArrowRight size={13} strokeWidth={3} />
+                                        </Link>
+                                    </article>
+                                ))}
+                            </div>
+                        </section>
+                    )}
 
                     <section className="mt-12">
                         <div className="flex items-end justify-between gap-4">

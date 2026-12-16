@@ -4665,6 +4665,13 @@ export const moreGuides = [
           "en": "Hyper-Realistic Exploded Food Infographic",
           "zh": "超写实食物拆解信息图"
         }
+      },
+      {
+        "id": "492",
+        "title": {
+          "en": "Warrior's Maniacal Transformation into a Villain",
+          "zh": "战士癫狂蜕变成反派"
+        }
       }
     ]
   },

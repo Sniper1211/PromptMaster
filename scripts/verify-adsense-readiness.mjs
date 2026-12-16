@@ -55,7 +55,7 @@ for (const [name, route, min, needle] of pages) {
 // P1 — flagship prompts
 const flagship = JSON.parse(read(path.join(ROOT, 'local/content/flagship-input.json'))).ids.map(String);
 const editorials = JSON.parse(read(path.join(ROOT, 'src/data/promptEditorials.json'))).items;
-add('P1 editorials count', editorials.length === 46 && flagship.length === 46, `${editorials.length} editorials / ${flagship.length} flagship IDs`);
+add('P1 editorials count', editorials.length === 47 && flagship.length === 47, `${editorials.length} editorials / ${flagship.length} flagship IDs`);
 let minPromptWords = Infinity;
 let promptIndexOk = 0;
 for (const id of flagship) {
@@ -66,7 +66,7 @@ for (const id of flagship) {
     if (words >= 800) promptIndexOk++;
     if (!/^index/.test(robotsOf(html))) add(`P1 prompt/${id} robots`, false, robotsOf(html));
 }
-add('P1 46 flagship pages >=800 EN words', promptIndexOk === 46, `${promptIndexOk}/46, min=${minPromptWords}`);
+add('P1 47 flagship pages >=800 EN words', promptIndexOk === 47, `${promptIndexOk}/47, min=${minPromptWords}`);
 {
     const risky = ['10', '11', '12', '18', '13'];
     const states = risky.map((id) => [id, robotsOf(page(`/prompt/${id}`))]);
@@ -83,8 +83,8 @@ add('P1 46 flagship pages >=800 EN words', promptIndexOk === 46, `${promptIndexO
     const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
     const promptLocs = locs.filter((u) => /\/prompt\//.test(u));
     const guideLocs = locs.filter((u) => /\/guides\//.test(u));
-    add('P2 sitemap total 260', locs.length === 260, `${locs.length} URLs`);
-    add('P1 sitemap prompt URLs 92', promptLocs.length === 92, `${promptLocs.length} prompt URLs`);
+    add('P2 sitemap total 262', locs.length === 262, `${locs.length} URLs`);
+    add('P1 sitemap prompt URLs 94', promptLocs.length === 94, `${promptLocs.length} prompt URLs`);
     add('P2 sitemap guide URLs 126', guideLocs.length === 126, `${guideLocs.length} guide URLs`);
 
     const guideLinks = [...page('/guides').matchAll(/href="\/guides\/([^"]+)"/g)].map((m) => m[1]);
@@ -116,11 +116,18 @@ add('P1 46 flagship pages >=800 EN words', promptIndexOk === 46, `${promptIndexO
     add('P2 thin URL share <20%', ratio < 20, `${thinUrls}/${locs.length} = ${ratio.toFixed(1)}%`);
     const s168 = /\/prompt\/168<\/loc>/.test(sitemap);
     add('P1 168 in sitemap + indexable', s168 && /^index/.test(robotsOf(page('/prompt/168'))), `sitemap=${s168}, robots=${robotsOf(page('/prompt/168'))}`);
+    const s492 = /\/prompt\/492<\/loc>/.test(sitemap);
+    add('P1 492 in sitemap + indexable', s492 && /^index/.test(robotsOf(page('/prompt/492'))), `sitemap=${s492}, robots=${robotsOf(page('/prompt/492'))}`);
     const newIds = ['1797300000001', '1797300000002', '1797300000003', '1797300000004', '1797300000005'];
     const newOk = newIds.every((id) => /^index/.test(robotsOf(page(`/prompt/${id}`))) && sitemap.includes(`/prompt/${id}</loc>`));
     add('P1 5 new query prompts indexable + sitemap', newOk, `${newIds.filter((id) => /^index/.test(robotsOf(page(`/prompt/${id}`)))).length}/5 index`);
     const guideExampleHtml = page('/guides/seo-content-brief-prompts');
     add('P2 guide example images (reuse covers)', (guideExampleHtml.match(/<figure/g) || []).length >= 2, `${(guideExampleHtml.match(/<figure/g) || []).length} figures on sample guide`);
+    const homeHtml = page('/');
+    const homeGuideLinks = ['/guides/on-page-seo-prompts', '/guides/ai-dashboard-review-prompts', '/guides/product-retouching-prompts'].filter((path) => homeHtml.includes(path));
+    add('P2 internal links: homepage featured guides', homeGuideLinks.length === 3, `${homeGuideLinks.length}/3 new guides linked from prerendered homepage`);
+    const videoHub = page('/categories/video');
+    add('P2 internal links: category hub guides', ['/guides/cinematic-storyboard-grid-prompts', '/guides/video-continuity-mistakes', '/guides/video-prompt-timeline'].every((path) => videoHub.includes(path)), 'video hub links 4 guides');
 }
 
 // Summary

@@ -48,12 +48,14 @@ try {
         ]);
         console.log('upserted prompt', id, '|', item.title_en);
     }
-    // 168: rewritten imported video prompt, keep source attribution, allow indexing via __index
-    const row168 = (await client.query("SELECT tags FROM prompts WHERE id = '168'")).rows[0];
-    if (!row168) throw new Error('prompt 168 not found');
-    const tags168 = [...new Set([...(Array.isArray(row168.tags) ? row168.tags : []).map(String).filter((t) => t !== '__noindex'), '__index'])];
-    await client.query("UPDATE prompts SET tags = $1::jsonb WHERE id = '168'", [JSON.stringify(tags168)]);
-    console.log('168 tags ->', tags168.join(','));
+    // 168 + 492: rewritten imported video prompts, keep source attribution, allow indexing via __index
+    for (const id of ['168', '492']) {
+        const row = (await client.query('SELECT tags FROM prompts WHERE id = $1', [id])).rows[0];
+        if (!row) throw new Error(`prompt ${id} not found`);
+        const tags = [...new Set([...(Array.isArray(row.tags) ? row.tags : []).map(String).filter((t) => t !== '__noindex'), '__index'])];
+        await client.query('UPDATE prompts SET tags = $1::jsonb WHERE id = $2', [JSON.stringify(tags), id]);
+        console.log(`${id} tags ->`, tags.join(','));
+    }
     await client.query('COMMIT');
 
     // Merge editorials into src/data/promptEditorials.json
@@ -65,10 +67,11 @@ try {
             map.set(String(item.id), { id: String(item.id), en: item.editorial.en, zh: item.editorial.zh });
         }
     }
-    const file168 = path.join(ROOT, 'local/content/editorial-168.json');
-    if (fs.existsSync(file168)) {
-        const ed168 = JSON.parse(fs.readFileSync(file168, 'utf8'));
-        for (const entry of ed168.items || []) map.set(String(entry.id), entry);
+    for (const file of ['editorial-168.json', 'editorial-492.json']) {
+        const full = path.join(ROOT, 'local/content', file);
+        if (!fs.existsSync(full)) continue;
+        const extra = JSON.parse(fs.readFileSync(full, 'utf8'));
+        for (const entry of extra.items || []) map.set(String(entry.id), entry);
     }
     const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'local/content/flagship-input.json'), 'utf8')).ids.map(String);
     const sorted = [...map.values()].sort((a, b) => {

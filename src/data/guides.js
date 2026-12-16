@@ -552,6 +552,9 @@ export const guidesBySlug = Object.fromEntries(
 
 export const featuredGuideSlugs = [
   'how-to-write-better-ai-prompts',
+  'on-page-seo-prompts',
+  'ai-dashboard-review-prompts',
+  'product-retouching-prompts',
   'seo-prompts-that-convert',
   'prompt-engineering-workflow'
 ];
