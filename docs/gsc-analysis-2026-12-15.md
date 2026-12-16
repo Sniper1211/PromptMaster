@@ -356,7 +356,7 @@ Actions taken / assessment:
 
 | Query | Assessment / action |
 |---|---|
-| `maniacal transformation` | Matches DB `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, noindex). **Rewritten as indexable flagship video page**: 695-word editorial (979 EN words total), `__index`, source attribution, linked with `cinematic-storyboard-grid-prompts`; sitemap includes 492. |
+| `maniacal transformation` | Matches DB `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, noindex). **Rewritten as indexable flagship video page**: 689-word editorial (962 EN words total), `__index`, source attribution, linked with `cinematic-storyboard-grid-prompts`; sitemap includes 492. |
 | `on page seo prompts` | New guide `/guides/on-page-seo-prompts` + prompt 1797300000003 exist; now linked from homepage featured + writing/commercial hubs + prompt pages; monitor indexing/ranking. |
 | `how to write better ai prompts` / `how to structure prompts for better ai outputs` | Existing guide `/guides/how-to-write-better-ai-prompts`; added a dedicated H2/FAQ "How to structure prompts for better AI outputs" (~1,724 EN words total) and kept homepage featured. |
 | `seo content prompt` | Covered by `/guides/seo-prompts-that-convert` + new on-page SEO guide; both homepage/hub linked. |

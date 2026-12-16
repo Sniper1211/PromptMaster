@@ -74,7 +74,7 @@
   - `1797300000003` On-Page SEO 提示词（1309 词）
   - `1797300000004` 共享记账本应用提示词（1244 词）
   - `1797300000005` 客服预判下一问回复提示词（1284 词）
-- `/prompt/168` 保留 14 点击/54 展示的导入视频页，新增原创编辑内容（695 EN 词 + 558 中文字），用 `__index` 覆盖 `source_link` 的 noindex；保留来源署名；`video-continuity-mistakes` 链接到 168。
+- `/prompt/168` 保留 14 点击/54 展示的导入视频页，新增原创编辑内容（689 EN 词 + 558 中文字），用 `__index` 覆盖 `source_link` 的 noindex；保留来源署名；`video-continuity-mistakes` 链接到 168。
 - 新指南 `ai-dashboard-review-prompts` / `product-retouching-prompts` / `on-page-seo-prompts` 分别链接新提示词；新提示词页反向链接对应指南。
 - sitemap 260 URL（prompt 92、guides 126、hub 16、collection 10、static 16）；verify:adsense 26/26。
 - 候选任务：每周发现改为每月一次（每月 1 日 09:00）；新增每日 08:30 候选筛选（`scripts/daily-prompt-picks.mjs`，候选池 684 条，3 条/天轮换，状态去重，不自动入库）。

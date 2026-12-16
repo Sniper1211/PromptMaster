@@ -34,7 +34,7 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 
 ## Fifth sprint (2026-12-16): internal links, 492 rewrite, GSC audit tooling
 
-- `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, matches 24h query `maniacal transformation`): rewritten as indexable flagship video page with 695-word editorial (EN 979 words total, ZH editorial 558+ Han chars), `__index` override, source attribution; linked with `cinematic-storyboard-grid-prompts` (6 prompt links).
+- `/prompt/492` (Warrior's Maniacal Transformation into a Villain, imported video, matches 24h query `maniacal transformation`): rewritten as indexable flagship video page with 689-word editorial (EN 962 words total, ZH editorial 558+ Han chars), `__index` override, source attribution; linked with `cinematic-storyboard-grid-prompts` (6 prompt links).
 - Internal links (prerendered, no-JS visible): homepage featured guides 6 (how-to, on-page SEO, dashboard, product retouch, SEO conversion, prompt engineering workflow); each of 8 category hubs links 4 related guides; home + 8 hubs now pass static links to guides.
 - `how-to-write-better-ai-prompts` gained an H2/FAQ targeting `how to structure prompts for better AI outputs` (1,724 EN words) and remains homepage-featured.
 - Added `npm run gsc:report` (`scripts/gsc-indexable-report.mjs`): splits a GSC Pages CSV into in-sitemap (indexable) vs legacy/noindex pages and computes indexable clicks/impressions/CTR.
@@ -49,7 +49,7 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
   - `1797300000003` On-Page SEO Prompt — 1,309 EN words; links to `on-page-seo-prompts`.
   - `1797300000004` Shared Family Bookkeeping App Prompt — 1,244 EN words; links to `coding-prompts-spec-first`.
   - `1797300000005` Support Reply Prompt: Predict the Next Question — 1,284 EN words; links to `customer-support-reply-prompts`.
-- Prompt 168 (`South Indian Movie Scene Prompt`): rewritten as an indexable flagship video page with original editorial (EN 979 words total, incl. 695-word editorial; ZH editorial 558 Han chars), keeping source attribution. Added reserved `__index` tag override for `source_link` imports; `__index` hidden from UI; sitemap includes 168; guide `video-continuity-mistakes` links to 168.
+- Prompt 168 (`South Indian Movie Scene Prompt`): rewritten as an indexable flagship video page with original editorial (EN 962 words total, incl. 689-word editorial; ZH editorial 558 Han chars), keeping source attribution. Added reserved `__index` tag override for `source_link` imports; `__index` hidden from UI; sitemap includes 168; guide `video-continuity-mistakes` links to 168.
 - Guide prompt links updated: dashboard 5, retouch 6, on-page SEO 6; prompt→guide links automatically show the new prompt pages.
 - Sitemap: 260 URLs (prompts 92, guides 126, hubs 16, collections 10, static 16).
 - Candidate workflow: weekly discovery merged to monthly (1st 09:00); new daily shortlist task 08:30 runs `scripts/daily-prompt-picks.mjs`; discovery now exports `pool.csv` (684 safe candidates) and daily picks rotate 3/day with a state file (no repeats).
