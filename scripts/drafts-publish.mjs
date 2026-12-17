@@ -157,7 +157,7 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
                             id, created_at, title_zh, title_en, description_zh, description_en,
                             category, tags, content, chinese_content, expected_output, usage,
                             preview_image_url, base_count, real_copy_count, prompt_type, source_link, author_name
-                        ) VALUES ($1, NOW(), $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, NULL, 0, 0, $12, NULL, $13)
+                        ) VALUES ($1, NOW(), $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12, 0, 0, $13, NULL, 'PentaPrompt')
                     `, [
                         id,
                         item.titleZh || '',
@@ -170,8 +170,8 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
                         item.chinese_content || '',
                         item.expected_output || '',
                         item.usage || '',
-                        item.prompt_type || 'text',
-                        'PentaPrompt'
+                        item.previewImageUrl || null,
+                        item.prompt_type || 'text'
                     ]);
                     inserted.push({ draftId: item.id, id, title: item.title });
                     if (body.attachExisting) {
@@ -189,7 +189,36 @@ export const createDraftsPublisher = ({ root, token, authorized }) => {
                     state[entry.draftId] = { ...(state[entry.draftId] || {}), status: 'inserted', insertedId: entry.id, updatedAt: new Date().toISOString() };
                 }
                 writeState(state);
-                json(res, 200, { inserted, skipped, studioUrl: '/studio' });
+
+                // Merge editorial content for inserted drafts (so new pages are not thin/indexable without editorial).
+                const editorialPath = path.join(root, 'src/data/promptEditorials.json');
+                const flagshipPath = path.join(root, 'local/content/flagship-input.json');
+                let editorialMerged = false;
+                if (fs.existsSync(editorialPath) && fs.existsSync(flagshipPath)) {
+                    const editorial = JSON.parse(fs.readFileSync(editorialPath, 'utf8'));
+                    const flagship = JSON.parse(fs.readFileSync(flagshipPath, 'utf8'));
+                    const map = new Map((editorial.items || []).map((entry) => [String(entry.id), entry]));
+                    let changed = false;
+                    for (const entry of [...inserted, ...skipped]) {
+                        const draft = selected.find((item) => item.id === entry.draftId);
+                        if (draft?.editorial?.en?.sections && draft?.editorial?.zh?.sections) {
+                            map.set(String(entry.id), { id: String(entry.id), en: draft.editorial.en, zh: draft.editorial.zh });
+                            if (!flagship.ids.includes(String(entry.id))) flagship.ids.push(String(entry.id));
+                            changed = true;
+                        }
+                    }
+                    if (changed) {
+                        const order = flagship.ids.map(String);
+                        const sorted = [...map.values()].sort((a, b) => {
+                            const ia = order.indexOf(String(a.id)); const ib = order.indexOf(String(b.id));
+                            return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+                        });
+                        fs.writeFileSync(editorialPath, JSON.stringify({ items: sorted }, null, 2) + '\n');
+                        fs.writeFileSync(flagshipPath, JSON.stringify(flagship, null, 2) + '\n');
+                        editorialMerged = true;
+                    }
+                }
+                json(res, 200, { inserted, skipped, editorialMerged, needsDeploy: true, studioUrl: '/studio' });
             } catch (error) {
                 await client.query('ROLLBACK').catch(() => {});
                 json(res, 500, { error: error.message });

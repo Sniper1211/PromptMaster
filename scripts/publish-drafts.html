@@ -117,7 +117,7 @@ async function insertSelected() {
     const data = await api('/api/publish/insert', 'POST', { ids, attachExisting: $('#useExisting').checked });
     const box = $('#result');
     box.classList.add('show');
-    box.innerHTML = `<b>入库完成</b><br/>新增：${data.inserted.map((x)=>`${escapeHtml(x.title)}（${x.id}${x.file ? '，已关联图片' : ''}）`).join('、') || '无'}<br/>跳过（已存在）：${data.skipped.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 审核 →</button></a>`;
+    box.innerHTML = `<b>入库完成</b><br/>新增：${data.inserted.map((x)=>`${escapeHtml(x.title)}（${x.id}${x.file ? '，已关联图片' : ''}）`).join('、') || '无'}<br/>跳过（已存在）：${data.skipped.map((x)=>`${escapeHtml(x.title)}（${x.id}）`).join('、') || '无'}<br/><br/><span class="muted">本地入库不会自动上线；带封面与编辑内容的条目请让助手构建部署，缺封面则去 Studio 生成。</span><br/><br/><a href="/studio"><button type="button" class="primary">去 Studio 审核 →</button></a>`;
     await load();
   } catch (error) {
     alert(`入库失败：${error.message}`);

@@ -55,7 +55,7 @@ for (const [name, route, min, needle] of pages) {
 // P1 — flagship prompts
 const flagship = JSON.parse(read(path.join(ROOT, 'local/content/flagship-input.json'))).ids.map(String);
 const editorials = JSON.parse(read(path.join(ROOT, 'src/data/promptEditorials.json'))).items;
-add('P1 editorials count', editorials.length === 47 && flagship.length === 47, `${editorials.length} editorials / ${flagship.length} flagship IDs`);
+add('P1 editorials count', editorials.length === flagship.length, `${editorials.length} editorials / ${flagship.length} flagship IDs`);
 let minPromptWords = Infinity;
 let promptIndexOk = 0;
 for (const id of flagship) {
@@ -66,7 +66,7 @@ for (const id of flagship) {
     if (words >= 800) promptIndexOk++;
     if (!/^index/.test(robotsOf(html))) add(`P1 prompt/${id} robots`, false, robotsOf(html));
 }
-add('P1 47 flagship pages >=800 EN words', promptIndexOk === 47, `${promptIndexOk}/47, min=${minPromptWords}`);
+add(`P1 ${flagship.length} flagship pages >=800 EN words`, promptIndexOk === flagship.length, `${promptIndexOk}/${flagship.length}, min=${minPromptWords}`);
 {
     const risky = ['10', '11', '12', '18', '13'];
     const states = risky.map((id) => [id, robotsOf(page(`/prompt/${id}`))]);
@@ -81,15 +81,18 @@ add('P1 47 flagship pages >=800 EN words', promptIndexOk === 47, `${promptIndexO
 {
     const sitemap = read(path.join(ROOT, 'public/sitemap.xml'));
     const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    const expectedPromptUrls = flagship.length * 2;
+    const expectedGuideUrls = guideArticles.length * 2;
+    const expectedTotal = expectedPromptUrls + expectedGuideUrls + 42;
     const promptLocs = locs.filter((u) => /\/prompt\//.test(u));
     const guideLocs = locs.filter((u) => /\/guides\//.test(u));
-    add('P2 sitemap total 262', locs.length === 262, `${locs.length} URLs`);
-    add('P1 sitemap prompt URLs 94', promptLocs.length === 94, `${promptLocs.length} prompt URLs`);
-    add('P2 sitemap guide URLs 126', guideLocs.length === 126, `${guideLocs.length} guide URLs`);
+    add(`P2 sitemap total ${expectedTotal}`, locs.length === expectedTotal, `${locs.length} URLs`);
+    add(`P1 sitemap prompt URLs ${expectedPromptUrls}`, promptLocs.length === expectedPromptUrls, `${promptLocs.length} prompt URLs`);
+    add(`P2 sitemap guide URLs ${expectedGuideUrls}`, guideLocs.length === expectedGuideUrls, `${guideLocs.length} guide URLs`);
 
     const guideLinks = [...page('/guides').matchAll(/href="\/guides\/([^"]+)"/g)].map((m) => m[1]);
-    add('P2 guides index lists 63', new Set(guideLinks).size === 63, `${new Set(guideLinks).size} unique guide links`);
-    add('P2 guideArticles count 63', guideArticles.length === 63, `${guideArticles.length} guides in data`);
+    add(`P2 guides index lists ${guideArticles.length}`, new Set(guideLinks).size === guideArticles.length, `${new Set(guideLinks).size} unique guide links`);
+    add('P2 guideArticles count', guideArticles.length === 63, `${guideArticles.length} guides in data`);
 
     const deep = [];
     const thin = [];
@@ -107,7 +110,7 @@ add('P1 47 flagship pages >=800 EN words', promptIndexOk === 47, `${promptIndexO
             thin.push({ slug: guide.slug, words, promptLinks });
         }
     }
-    add('P2 all 63 guides >=1500 EN words', deep.length === 63, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
+    add(`P2 all ${guideArticles.length} guides >=1500 EN words`, deep.length === guideArticles.length, `${deep.length} deep, min=${Math.min(...deep.map((d) => d.words))}, max=${Math.max(...deep.map((d) => d.words))}`);
     add('P2 all guides have 3-6 prompt links', badDeepLinks === 0, `${badDeepLinks} violations`);
     add('P2 no legacy thin guides remain', thin.length === 0, `${thin.length} guides (<1500)`);
     add('P2 all guide pages indexable', badRobots === 0, `${badRobots} non-index guides`);
