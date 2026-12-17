@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import SEOHead from '../components/seo/SEOHead';
 import SiteHeader from '../components/layout/SiteHeader';
 import Footer from '../components/layout/Footer';
-import { getPublishedGuides, isGuidePublished, guidesBySlug } from '../data/guides.js';
+import { getPublishedGuides, isGuidePublished, guidesBySlug, getRelatedGuides } from '../data/guides.js';
 import { guideExamples } from '../data/guideExamples.js';
 
 const GuideArticlePage: React.FC = () => {
@@ -64,7 +64,7 @@ const GuideArticlePage: React.FC = () => {
         );
     }
 
-    const relatedGuides = getPublishedGuides().filter((item) => item.slug !== guide.slug).slice(0, 3);
+    const relatedGuides = getRelatedGuides(guide, 4);
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -276,7 +276,7 @@ const GuideArticlePage: React.FC = () => {
                                 {copy.backToGuides}
                             </Link>
                         </div>
-                        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {relatedGuides.map((item) => (
                                 <article key={item.slug} className="bg-white border-[3px] border-black p-5">
                                     <p className="text-[10px] font-black uppercase tracking-[0.28em] text-slate-500">

@@ -15,7 +15,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import pg from 'pg';
 import dotenv from 'dotenv';
-import { getPublishedGuides, getGuidesForPrompt, guidesBySlug, isGuidePublished, featuredGuideSlugs } from '../src/data/guides.js';
+import { getPublishedGuides, getGuidesForPrompt, guidesBySlug, isGuidePublished, featuredGuideSlugs, getRelatedGuides } from '../src/data/guides.js';
 import { categoryEditorial, categoryEditorialFallback, categoryTitle } from '../src/data/categoryEditorial.js';
 import { categoryHubs } from '../src/data/categoryHubs.js';
 import { guideExamples } from '../src/data/guideExamples.js';
@@ -177,7 +177,11 @@ const renderGuideArticleBody = (guide, lang) => {
     const promptLinks = (guide.promptLinks || []).length
         ? `<section style="margin:24px 0"><h2 style="font-size:21px">${lang === 'zh' ? '文中用到的提示词' : 'Prompts used in this guide'}</h2><ul style="padding-left:20px">${guide.promptLinks.map((item) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/prompt/${item.id}`)}" style="color:#0f766e">${esc(localized(lang, item.title))}</a></li>`).join('')}</ul></section>`
         : '';
-    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}${examplesHtml}${promptLinks}</article>`);
+    const relatedGuides = getRelatedGuides(guide, 4);
+    const relatedHtml = relatedGuides.length
+        ? `<section style="margin:24px 0"><h2 style="font-size:21px">${lang === 'zh' ? '继续阅读' : 'Continue reading'}</h2><ul style="padding-left:20px">${relatedGuides.map((item) => `<li style="margin:8px 0"><a href="${hrefFor(lang, `/guides/${item.slug}`)}" style="color:#0f766e">${esc(localized(lang, item.title))}</a><div style="font-size:13px;color:#6b7280">${esc(localized(lang, item.description))}</div></li>`).join('')}</ul></section>`
+        : '';
+    return bodyShell(`<nav style="font-size:13px;color:#6b7280;margin-bottom:18px"><a href="${hrefFor(lang, '/')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '首页' : 'Home'}</a> / <a href="${hrefFor(lang, '/guides')}" style="color:#111827;text-decoration:none">${lang === 'zh' ? '指南' : 'Guides'}</a></nav><article><p style="font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#6b7280">${esc(localized(lang, guide.kicker))}</p><h1 style="font-size:30px;line-height:1.3">${esc(localized(lang, guide.title))}</h1><p style="font-size:17px;color:#4b5563">${esc(localized(lang, guide.description))}</p>${intro}<h2 style="font-size:21px;margin-top:24px">${lang === 'zh' ? '关键要点' : 'Key takeaways'}</h2><ul style="padding-left:20px">${takeaways}</ul>${sections}${examplesHtml}${promptLinks}${relatedHtml}</article>`);
 };
 
 const LEGAL_CONTENT = JSON.parse(

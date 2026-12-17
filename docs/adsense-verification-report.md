@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 47/47 (40 flagship + 168 + 492 + 5 GSC-driven prompts) |
-| Flagship pages ≥800 EN words | 47/47, min 805 |
+| Flagship editorials | 48/48 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat) |
+| Flagship pages ≥800 EN words | 48/48, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 262 URLs: prompts 94, guides 126 |
+| Sitemap | 264 URLs: prompts 96, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/262 = 0.0% (<20%) |
+| Thin URL share | 0/264 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,13 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Sixth sprint (2026-12-17/18): Commentariat prompt, 7-day GSC review, related-guide relevance
+
+- New prompt `/prompt/1797520906937` (Industry News Opinion Column Prompt; WRITING) inserted via local publish-drafts, editorial merged; 1,335 EN words, indexable, in sitemap, linked from `writing-prompts-audience-tone`; sitemap 264, prompt URLs 96; flagship/editorials 48.
+- 7-day GSC (Dec 9–15): 8 clicks / 2,827 impressions; indexable pages 4 clicks / 427 impressions, legacy/noindex 4/2,400; `/zh/prompt/114` alone 2,050 impressions (72.5%, 0 clicks). Visible query rows only 2 clicks / 141 impressions (GSC anonymises). See `docs/gsc-indexable-report-2026-12-18.md` and `docs/gsc-queries-7day-2026-12-18.csv`.
+- Related guides: new `getRelatedGuides()` scores shared prompt links, collection and category; guide pages now prerender 4 relevant guide links (no JS needed), and `GuideArticlePage` uses the same helper.
+- `/guides/reference-image-prompting` optimised for its 7-day position-12 opportunity: title `Reference Image Prompts: Keep Style & Composition Consistent` (60 chars), description 153 chars; added to homepage featured (now 7) and photography hub (now 5 guides); 4 static related-guide links + prompt 16 backlink remain.
 
 ## Fifth sprint (2026-12-16): internal links, 492 rewrite, GSC audit tooling
 

@@ -394,3 +394,19 @@ Expected after recrawl (check 2–4 weeks after 2026-12-15/16):
 - Soft 404 should drop after favicon + old blog 301 + existing prompt pages.
 
 How: click each reason row to see sample URLs; compare counts to the baseline above; no need to chase every historical URL.
+
+
+---
+
+# Eighth update — 2026-12-18 (7-day GSC via Chrome, query-first review)
+
+Accessed GSC in Chrome (read-only), 7 days Dec 9–15, query tab sorted by impressions desc; exported full zip to `~/Downloads/pentaprompt.com-Performance-on-Search-2026-12-18.zip`; CSVs kept at `docs/gsc-queries-7day-2026-12-18.csv` and `docs/gsc-indexable-report-2026-12-18.md`.
+
+- 7-day overview: **8 clicks / 2,727 impressions**, CTR 0.3%, avg position 7.1. Pages CSV: 8 / 2,827 across 183 URLs. Query CSV: 41 rows but only **2 clicks / 141 impressions** — most queries are anonymised; directional only.
+- Indexable split (current sitemap 264): **4 clicks / 427 impressions (57 pages, CTR 0.94%)**; legacy/noindex: **4 / 2,400 (126 pages)**; `/zh/prompt/114` = 2,050 impressions (72.5%, 0 clicks).
+- Top visible queries: pentaprompt 45 (pos 14.71), how to write better ai prompts 12 (61.83), panprompts 7 (2.57, 2 clicks), datenanalyse prompts 7 (67.57), pata prompt 6 (10.33), pataprompt 5 (39.8), seo content prompt 5 (43.4), 记账本 long query 4 (pos 9), on page seo prompt 4 (54.75), 看板 query 3 (3.33), maniacal transformation 2 (6.0).
+- Page-side: homepage 3 clicks / 83 impressions (7.99); 168 1/8; 492 9 impressions 0 clicks (7.11); guides with impressions: reference-image-prompting 27 (12.44, 0 clicks), seo-prompts-that-convert 24 (63.83), prompt-engineering-workflow 20 (36.4), how-to 18 (46.94), image-aspect-ratio-composition 16 (7.88), text-rendering 14 (7.86).
+- Actions this round:
+  - Related guides now topic-relevant (`getRelatedGuides`: shared prompt links 4x, same collection 2x, same category 1x; 4 links, prerendered for all 63 guides); previously fixed first 3.
+  - `/guides/reference-image-prompting` (closest opportunity, pos 12.44) title → `Reference Image Prompts: Keep Style & Composition Consistent` (60 chars), description 153 chars; added to homepage featured (7) and photography hub (5); static related-guide links + prompts 16/14/26 retained.
+  - Verdict on remaining queries: no new pages for now; wait for recrawl; `how-to`/SEO cluster need rankings/links; brand `pentaprompt` position 14.71 watch; German `datenanalyse` low priority; Chinese dashboard/ledger wait for new pages indexing.

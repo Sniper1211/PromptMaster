@@ -556,7 +556,8 @@ export const featuredGuideSlugs = [
   'ai-dashboard-review-prompts',
   'product-retouching-prompts',
   'seo-prompts-that-convert',
-  'prompt-engineering-workflow'
+  'prompt-engineering-workflow',
+  'reference-image-prompting'
 ];
 
 /**
@@ -571,6 +572,29 @@ export const isGuidePublished = (guide, now = new Date()) => {
 
 export const getPublishedGuides = (now = new Date()) =>
   guideArticles.filter((guide) => isGuidePublished(guide, now));
+
+/** Topic-related guides for a guide page: shared prompt links, then collection, then category. */
+export const getRelatedGuides = (guide, limit = 4) => {
+  if (!guide) return [];
+  const basePrompts = new Set((guide.promptLinks || []).map((link) => String(link.id)));
+  const moreSlugs = new Set(moreGuides.map((item) => item.slug));
+  const scored = guideArticles
+    .filter((item) => item.slug !== guide.slug)
+    .map((item) => {
+      let score = 0;
+      const shared = (item.promptLinks || []).filter((link) => basePrompts.has(String(link.id))).length;
+      score += shared * 4;
+      if (guide.collectionSlug && item.collectionSlug === guide.collectionSlug) score += 2;
+      if (guide.libraryHref && item.libraryHref === guide.libraryHref) score += 1;
+      return { guide: item, score };
+    });
+  scored.sort((a, b) => b.score - a.score || Number(moreSlugs.has(b.guide.slug)) - Number(moreSlugs.has(a.guide.slug)));
+  const relevant = scored.filter((entry) => entry.score > 0).map((entry) => entry.guide);
+  if (relevant.length >= limit) return relevant.slice(0, limit);
+  const chosen = new Set(relevant.map((item) => item.slug));
+  const filler = [...moreGuides, ...guideArticles].filter((item) => item.slug !== guide.slug && !chosen.has(item.slug));
+  return [...relevant, ...filler].slice(0, limit);
+};
 
 /** Guides that explicitly link to a given prompt (used for prompt -> guide internal links). Newer guides first. */
 export const getGuidesForPrompt = (promptId, now = new Date()) => {

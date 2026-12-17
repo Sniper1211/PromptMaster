@@ -250,12 +250,12 @@ export const expansionGuides = [
     "readTime": "8 min",
     "libraryHref": "/?category=PHOTOGRAPHY",
     "title": {
-      "en": "Prompting with reference images: style, subject and composition",
-      "zh": "用参考图写提示词：风格、主体与构图"
+      "en": "Reference Image Prompts: Keep Style & Composition Consistent",
+      "zh": "参考图提示词：如何保持风格、主体与构图一致"
     },
     "description": {
-      "en": "How to split the work between a reference image and the text prompt, transfer only the dimension you need, and stop the reference from taking over the frame.",
-      "zh": "讲清参考图与文字提示词如何分工，只迁移你需要的那一维，并避免参考图接管整张画面。"
+      "en": "A practical workflow for reference-image prompts: what to copy from the image, what to write in words, and how to stop the reference hijacking the frame.",
+      "zh": "一套可复用的参考图提示词写法：哪些内容从参考图迁移、哪些用文字补足，以及如何避免参考图接管画面。"
     },
     "kicker": {
       "en": "Guide",
