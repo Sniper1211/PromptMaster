@@ -2678,6 +2678,13 @@ export const guideEnhancements = {
           "en": "Master Prompt Engineer Coach",
           "zh": "Prompt 工程师教练"
         }
+      },
+      {
+        "id": "1797520906937",
+        "title": {
+          "en": "Industry News Opinion Column Prompt: Structured Commentary from Verified Facts",
+          "zh": "行业新闻观点专栏提示词：基于事实的观点评论"
+        }
       }
     ]
   },

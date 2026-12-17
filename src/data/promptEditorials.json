@@ -4302,6 +4302,103 @@
           }
         ]
       }
+    },
+    {
+      "id": "1797520906937",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Industry opinion columns fail both ways: a take outruns the evidence, so quotes, numbers, or \"experts say\" get invented, or a pile of facts arrives with no argument. This prompt puts the fact ledger first and fences [VERIFIED_FACTS]: every factual claim traces to a supplied item, while [NEWS_EVENT] fixes the peg, [AUDIENCE] and [OUTLET_STYLE] set register, [WORD_COUNT] caps length, and [NOTE] carries angle or exclusions.",
+              "The structure follows a defensible column: headline options, a lede saying why now, a clear thesis, 2–3 arguments, the strongest counterargument plus response, and uncertainty with what to watch. Forcing the strongest counterargument—not a strawman—separates commentary from advocacy. The ethics block keeps allegations attributed, bans defamation and incitement, and treats predictions as claims about evidence, not promises about outcomes. Limits: the prompt cannot verify sources, read paywalled reporting, or replace legal review, and it guarantees no reach, accuracy, or foresight."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [NEWS_EVENT] with a dated, factual summary and a primary-source link; keep loaded framing out of the event line.",
+              "Write [VERIFIED_FACTS] as a numbered list: one checkable fact per item with source and date; put rumors in [NOTE] labeled unverified, or omit them.",
+              "Set [AUDIENCE], [OUTLET_STYLE], [WORD_COUNT], and [NOTE] for angle, deadline, or topics to avoid.",
+              "Read the fact ledger and missing-facts list before the draft; if gaps are critical, supply facts or ask for a shorter, caveated column.",
+              "Check every number, date, quote, and attribution against your sources; confirm assumptions and opinions are visibly labeled.",
+              "Give allegations, named parties, and predictions a separate legal or editorial read; the model's fact-check note is not sign-off."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Fact density is the main dial: two to four solid facts support a short, narrow column; ten or more support multi-argument analysis. [WORD_COUNT] excludes the ledger and fact-check note. [OUTLET_STYLE] decides \"I\" versus editorial \"we\" and how sharp the voice can be; if omitted, the model uses a measured register and says so. [NOTE] may set an angle but must not smuggle facts; if it contradicts [VERIFIED_FACTS], facts win and the conflict is flagged.",
+              "Set risk tolerance explicitly: require \"alleged\" or \"according to\" for disputed claims, and add \"no criminal allegations beyond the packet\" for sensitive stories. Keep five headline options; more invites clickbait. Put house style in [OUTLET_STYLE]. Use low temperature for ledger and structure, moderate for headlines; a fresh-context second pass that checks every claim against the packet beats one long run."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented quotes, statistics, polls, or \"experts say\" sourcing; require inline fact references and delete unmatched claims.",
+              "Real people quoted or accused beyond the packet; restrict quotes to supplied text and route allegations to legal review.",
+              "Opinion dressed as reporting; require visible opinion markers and an assumptions list, and reject blurred paragraphs.",
+              "Strawman counterargument; ask for the strongest opposing case and its best evidence before the response.",
+              "Gaps hidden by confident prose; require a missing-facts list and what evidence would change the conclusion.",
+              "Clickbait headlines, conclusions that add facts, or invented examples; tie headlines to the thesis, label examples fictional, and stay inside cited evidence.",
+              "Defamation, incitement, or harassment; ban allegations beyond the packet, dehumanizing language, and calls against groups."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Write a bold opinion column on the news that goes viral. Quote a few experts and throw in strong stats.\" No event, fact packet, audience, or outlet style; the request invites invented evidence and clickbait.",
+              "After (fictional example, not a real event): \"[NEWS_EVENT] A fictional city council voted 7–4 on 12 February to cut late-night buses from 1 March. [VERIFIED_FACTS] (1) Vote 7–4, meeting minutes; (2) 14 of 38 late routes end after 22:00, transit schedule; (3) 6,200 monthly riders, agency data; (4) no replacement funding in the approved plan. [AUDIENCE] Commuters and small businesses. [OUTLET_STYLE] Local op-ed, first person, plain. [WORD_COUNT] 650. [NOTE] Focus on who absorbs the cost; do not name officials or predict the next election; label assumptions.\" The rewrite fixes event, numbered sources, audience, voice, and guardrails, so every sentence is checkable and no real person or outlet is invented."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "行业观点专栏常败于两处：观点跑在证据前，或事实成堆却无论点。提示词先列事实清单，以 [VERIFIED_FACTS] 限定证据，再由占位符定由头、读者、语气与角度。",
+              "结构照可辩护的专栏搭：标题、导语、论点、论据、最强反方及回应、待观察项与结论；分开事实、假设与观点，禁止诽谤煽动，不承诺效果。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "事件与一手来源写进 [NEWS_EVENT]，保持中性。",
+              "事实编号进 [VERIFIED_FACTS]，附来源与日期；传闻放 [NOTE] 标注。",
+              "设定 [AUDIENCE]、[OUTLET_STYLE]、[WORD_COUNT] 与 [NOTE]。",
+              "先核对清单与缺失项；不足补料或改短评。",
+              "核对数字、引语与归属，确认观点与假设有标记。",
+              "指控、具名个人与预测另做编辑或法务复核。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "事实密度是主旋钮：2–4 条事实适合短评，10 条以上撑多论点分析。[WORD_COUNT] 不含清单与核查；[OUTLET_STYLE] 定人称与语气；[NOTE] 可定角度但不夹带事实，与 [VERIFIED_FACTS] 冲突以事实为准。争议主张用“据称”，敏感题材禁超材料指控；清单低温、标题稍高，并用新上下文复核。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造引语、统计或“专家说”：对不上就删。",
+              "超范围引用或指控真人：只用逐字材料，指控交法务。",
+              "观点当报道、反方当稻草人：标观点，先给最强反方。",
+              "用自信盖缺口：须列缺失项及会改结论的证据。",
+              "标题党、编例证或结论冒新事实：虚构要标明，只用已引证据。",
+              "诽谤、煽动或骚扰：禁止超材料指控与群体号召。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“写篇犀利的观点专栏，要爆，多引专家，甩硬数据。”缺事件、事实与读者，等于邀请编造。",
+              "改写后（虚构示例）：“[NEWS_EVENT] 某虚构城市议会 2 月 12 日通过夜间公交缩减方案。[VERIFIED_FACTS]（1）表决 7–4，会议纪要；（2）38 条夜线中 14 条 22:00 后停运；（3）月均乘客 6,200 人。[AUDIENCE] 通勤者与小商户。[OUTLET_STYLE] 本地报纸评论，第一人称、平实。[WORD_COUNT] 650。[NOTE] 聚焦成本由谁承担；不点名官员；假设要标注。”要素齐，可核对。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
