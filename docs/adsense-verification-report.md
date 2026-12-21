@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 48/48 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat) |
-| Flagship pages ≥800 EN words | 48/48, min 805 |
+| Flagship editorials | 51/51 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat + 3 auto-published weekly prompts) |
+| Flagship pages ≥800 EN words | 51/51, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 264 URLs: prompts 96, guides 126 |
+| Sitemap | 270 URLs: prompts 102, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/264 = 0.0% (<20%) |
+| Thin URL share | 0/270 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,18 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Seventh sprint (2026-12-21): first end-to-end automatic weekly publish
+
+- Cadence changed: daily 3 → **weekly 3** (Monday 08:30 Asia/Shanghai; next 2026-12-28). Monthly discovery text aligned.
+- 3 original prompts auto-published from the 2026-12-21 candidates (IDs, covers, editorial, guides, build, verify, deploy):
+  - `1797862556411` YouTube Transcript Analyst: Structure, Claims & Retention (VIDEO; 1,279 EN words; guides: evaluating-ai-output, prompt-engineering-workflow).
+  - `1797862556412` Mock Interview Coach Prompt: Role-Specific Questions & Scorecard (BUSINESS; 1,256 EN words; guides: writing-prompts-audience-tone, how-to-write-better-ai-prompts).
+  - `1797862556413` Vintage Botanical Illustration Prompt Generator (ART; 1,374 EN words; guides: image-prompt-anatomy, midjourney-prompt-structure).
+- 3 new Seedream 16:9 covers generated + uploaded to R2; 3 prompt insertions with source_link NULL; 3 editorials merged (51 total); 6 guide prompt links added; sitemap 270 (prompt 102).
+- New pipeline `scripts/auto-publish-prompts.mjs` (npm `publish:auto`): validate → DB upsert → editorial/flagship → guide links → compile → cover import/upload → build → verify:adsense → commit/push → production poll. Stops before commit on any validation/build/verify failure.
+- Failure found + fixed: compile-guide-expansions capped prompt links at 5 while verify allows 3–6 (3 guides got rejected to thin); cap aligned to 6. compile-guide-examples hit a transient DB disconnect; retried once successfully; script now retries once.
+- Final commit `7d6f28e` (after syncing the YouTube final wording; first 153b7bb). verify:adsense 29/29; sitemap 270.
 
 ## Sixth sprint (2026-12-17/18): Commentariat prompt, 7-day GSC review, related-guide relevance
 

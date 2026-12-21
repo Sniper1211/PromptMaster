@@ -216,7 +216,14 @@ try {
     for (const [file, data] of changedSources) writeJson(`local/content/${file}`, data);
     run('node', ['scripts/compile-guide-expansions.mjs']);
     run('node', ['scripts/compile-guides.mjs']);
-    run('node', ['scripts/compile-guide-examples.mjs']);
+    // compile-guide-examples opens its own DB pool; retry once on a transient DB disconnect.
+    try {
+        run('node', ['scripts/compile-guide-examples.mjs']);
+    } catch (error) {
+        console.log('compile-guide-examples failed once; retrying after 2s…');
+        await sleep(2000);
+        run('node', ['scripts/compile-guide-examples.mjs']);
+    }
 
     // ---------------------------------------------------------------- 5. covers (generate → import → upload → DB)
     if (!SKIP_COVERS) {
