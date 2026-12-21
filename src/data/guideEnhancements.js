@@ -270,6 +270,13 @@ export const guideEnhancements = {
           "en": "Bilingual Technical Copy Editor",
           "zh": "中英技术文案编辑"
         }
+      },
+      {
+        "id": "1797862556412",
+        "title": {
+          "en": "Mock Interview Coach Prompt: Role-Specific Questions & Scorecard",
+          "zh": "模拟面试教练提示词：岗位定制提问、追问与评分卡"
+        }
       }
     ]
   },
@@ -554,6 +561,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Cyberpunk Night Cityscape",
           "zh": "赛博朋克夜景城市景观"
+        }
+      },
+      {
+        "id": "1797862556413",
+        "title": {
+          "en": "Vintage Botanical Illustration Prompt Generator",
+          "zh": "复古植物图鉴插画提示词生成器"
         }
       }
     ]
@@ -1289,6 +1303,13 @@ export const guideEnhancements = {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
           "zh": "小红书卡通信息图系列策划人"
         }
+      },
+      {
+        "id": "1797862556411",
+        "title": {
+          "en": "YouTube Transcript Analyst: Structure, Claims & Retention",
+          "zh": "YouTube 文字稿分析师：结构、主张与留存钩子"
+        }
       }
     ]
   },
@@ -1478,6 +1499,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Pop-Up Book Diorama Generator",
           "zh": "弹出书西洋镜生成器"
+        }
+      },
+      {
+        "id": "1797862556413",
+        "title": {
+          "en": "Vintage Botanical Illustration Prompt Generator",
+          "zh": "复古植物图鉴插画提示词生成器"
         }
       }
     ]
@@ -2684,6 +2712,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Industry News Opinion Column Prompt: Structured Commentary from Verified Facts",
           "zh": "行业新闻观点专栏提示词：基于事实的观点评论"
+        }
+      },
+      {
+        "id": "1797862556412",
+        "title": {
+          "en": "Mock Interview Coach Prompt: Role-Specific Questions & Scorecard",
+          "zh": "模拟面试教练提示词：岗位定制提问、追问与评分卡"
         }
       }
     ]
@@ -5248,6 +5283,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Chalkboard Anime Art Documentation",
           "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "1797862556411",
+        "title": {
+          "en": "YouTube Transcript Analyst: Structure, Claims & Retention",
+          "zh": "YouTube 文字稿分析师：结构、主张与留存钩子"
         }
       }
     ]

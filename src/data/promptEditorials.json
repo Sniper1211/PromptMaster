@@ -4399,6 +4399,299 @@
           }
         ]
       }
+    },
+    {
+      "id": "1797862556411",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Most video-analysis prompts stop at a summary and treat the transcript as the truth. This one separates three jobs: saying what the video actually contains, testing what its claims rest on, and borrowing its structure for your own work. [TRANSCRIPT] is the only evidence allowed, [VIDEO_GOAL] sets purpose, [AUDIENCE] tunes recommendations, [DEPTH] controls granularity, and [OUTPUT_LANGUAGE] keeps the response in one language.",
+              "The output runs from comprehension to critique to creation: a 100-word overview, a timestamp-aware map, a claim→evidence table with an explicit status column, retention hooks and transitions, a beat-level outline, and open questions. Requiring each row to cite a quote — and allowing “not established in the transcript” — discourages invented quotes, statistics, or timestamps. The boundary rules block URL-fetching claims, scraping advice, voice cloning, and promises about views or ranking. Limits: a transcript shows words, not tone, visuals, editing, or audience response."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste the transcript into [TRANSCRIPT]; keep timestamps or section markers and note gaps or transcription doubts.",
+              "State [VIDEO_GOAL] in one line — critique, repurpose, or plan your own video.",
+              "Add [AUDIENCE], choose [DEPTH] (quick, standard, or deep), and set [OUTPUT_LANGUAGE].",
+              "If you only have a URL or video file, transcribe it with a trusted tool first; never ask the model to watch it.",
+              "Read the map and claim table first; decide whether each gap belongs to the video or the transcript.",
+              "Treat hooks and outline as hypotheses, test them on real viewers, and rephrase in your own words.",
+              "If a quoted line cannot be found in your transcript, discard it and rerun."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[DEPTH] is the main dial: quick gives a short map and only load-bearing claims; standard covers the full arc; deep audits every claim, transition, and gap. More depth means more rows, not more certainty. [VIDEO_GOAL] changes section 5 most; a critique and a plan-your-video request need different outlines. [AUDIENCE] changes vocabulary and assumed knowledge, not the evidence standard. [OUTPUT_LANGUAGE] covers the whole response; quoted transcript lines stay in their original language, with a translation if useful.",
+              "If the transcript lacks timestamps, ask for paragraph numbers rather than estimates. For long transcripts, analyze in chunks with the same status vocabulary and merge the tables. Use low temperature for extraction and the evidence table; a fresh-context pass that checks every quote against the transcript beats one long run. To compare two runs, compare claim designations, not prose."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented timestamps or quotes: require verbatim matches, anchor each to a supplied marker, and mark estimates as approximate.",
+              "External “fact-checking” presented as if from the video: record what the transcript offers, not what the model knows.",
+              "Summary drift: a confident 100-word overview that adds names, numbers, or context not in the transcript.",
+              "Generic retention advice (“use curiosity gaps”) not tied to a specific transition in this transcript.",
+              "A “reusable structure” that copies the creator’s phrasing, persona, or voice; demand fresh wording and structural borrowing only.",
+              "URL-fetch or scraping instructions: reject answers that claim to watch the video or explain how to pull transcripts.",
+              "Promise inflation: predictions of retention, watch time, or ranking; rewrite as hypotheses and a test plan."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Analyze this YouTube link and tell me why it went viral. Quote the best parts with timestamps and give me a viral hook.\" No transcript is supplied, so the only honest answers are guesses; the wording also invites invented quotes and outcome promises.",
+              "After (fictional example, not a real video): \"[TRANSCRIPT] 0:00–0:35: the speaker says most beginners quit guitar by week three… [VIDEO_GOAL] Plan my own six-minute beginner tutorial. [AUDIENCE] Adults who have never played. [DEPTH] standard. [OUTPUT_LANGUAGE] English.\" The rewrite supplies actual text, a purpose, an audience, and a language, so each claim can be anchored, marked as a claim, or listed as not established. The fix is not a longer prompt but evidence the analyst may use — and permission to say “the transcript does not establish that.”"
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "视频分析常止于摘要，还把文字稿当真。拆开三件事：视频说了什么、主张靠什么支撑、怎样借结构做自己的视频；[TRANSCRIPT] 是唯一证据，占位符定目的、观众、细度与语言。",
+              "输出从理解走向创作：概览、时间线、主张→证据表、留存钩子、节拍大纲与未决问题。引语须锚定原文，可写“文字稿未说明”；边界挡住抓取、声音克隆与效果承诺。局限：文字稿没有语气、画面和观众反应。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "文字稿贴入 [TRANSCRIPT]，留时间戳与缺口。",
+              "写明 [VIDEO_GOAL]：点评、再利用或策划视频。",
+              "设定 [AUDIENCE]、[DEPTH]、[OUTPUT_LANGUAGE]。",
+              "只有链接先转写，别让模型看视频。",
+              "先读时间线与主张表，判断缺口归属。",
+              "钩子与大纲当假设实测，换成自己的话。",
+              "找不到的引语就删掉重跑。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "[DEPTH] 是主旋钮：quick 短，standard 看全篇，deep 逐条审主张与缺口；更深不等于更确定。[VIDEO_GOAL] 主要影响第五部分；[AUDIENCE] 改词汇与预设知识。缺时间戳就要求段落编号；长稿分段后按同一套状态词合并。抽取用低温，用新上下文核对引语。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造时间戳或引语：逐字可检索、锚定所给标记。",
+              "把模型知识当视频证据：只记文字稿所给。",
+              "概览添了原文没有的数字或背景。",
+              "留存建议空泛：须指向具体钩子或转场。",
+              "照搬创作者措辞、人设或声音：只借结构；声称看过视频或教抓取转写：判失败。",
+              "承诺留存、完播或排名：改成假设与测试。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“分析这个 YouTube 链接为什么爆，引用片段和时间戳，再给个爆款钩子。”没给文字稿，只能猜，也易招来编造与结果承诺。",
+              "改写后（虚构示例，非真实视频）：“[TRANSCRIPT] 0:00–0:35：讲者说多数人第三周放弃学吉他……[VIDEO_GOAL] 6 分钟新手教程。[AUDIENCE] 零基础成人。[DEPTH] standard。[OUTPUT_LANGUAGE] 中文。”原文与目的齐备，每句可锚定或列为未说明。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797862556412",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Mock interviews often feel useful but produce little: canned questions, no follow-ups, vague encouragement. This prompt makes the model a consistent interviewer with an explicit role and level and a simple rhythm: ask one question, wait for the answer, then ask 2–3 evidence-based follow-ups. Seven placeholders—[ROLE], [SENIORITY], [INTERVIEW_TYPE], [JD_OR_FOCUS], [CANDIDATE_BACKGROUND], [LANGUAGE], [DURATION]—keep questions role-specific and the session the right size.",
+              "The scorecard is withheld until the end, so answers stay candid. Its five dimensions—relevance, evidence, depth, communication, risks—force feedback to cite what the candidate actually said; one improvement plus a practice plan turns diagnosis into a next step. Fairness rules bar protected-topic questions, salary history (unless lawful and role-relevant), invented company facts, and promises. It also states the limit: this is practice feedback, not a hiring decision, and cannot verify your stories or reproduce a real employer's process."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [ROLE], [SENIORITY], and [INTERVIEW_TYPE] from your target job; cut [JD_OR_FOCUS] to 4–6 duties or skills likely to be tested.",
+              "Write [CANDIDATE_BACKGROUND] from real experience: two or three projects, results, a gap to work on, and your goal. Set [LANGUAGE] and a realistic [DURATION], e.g. 20 minutes.",
+              "Paste the prompt and answer in first person and full sentences. Do not request questions upfront or a score before the end; use [END] or \"stop\" for the scorecard.",
+              "Treat each follow-up as the main event: situation, what you personally did, constraints, outcome, trade-off. Say \"I don't know\" when true, then reason aloud.",
+              "Do not accept a score without evidence; if a rating lacks a quoted answer, ask which moment it came from.",
+              "After the scorecard, rewrite one answer with the single improvement, then rerun that question type in a fresh chat."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[SENIORITY] sets the bar: junior interviews weigh fundamentals and potential; senior ones, scope, ambiguity, influence, and trade-offs. [INTERVIEW_TYPE] picks the format—behavioral, technical, case, screen, panel, or mixed—while [JD_OR_FOCUS] supplies the role-specific material. [DURATION] sets the question count: 15 minutes for a warm-up plus two or three questions. If you omit a placeholder, the model should ask rather than assume.",
+              "[CANDIDATE_BACKGROUND] supplies realism: factual projects, results, and gaps produce sharper probes than a job title alone. [LANGUAGE] governs both questions and feedback; ask for \"interview in English, feedback in Chinese\" if that matches your interview. Want scores earlier? Ask explicitly; otherwise they wait until the end. To add difficulty, raise [SENIORITY] or add a panel round—not vague instructions to \"be tough\"."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Generic questions: a thin [JD_OR_FOCUS] yields \"tell me about yourself\" and trivia. List concrete duties and tie every question to one.",
+              "The coach lectures or supplies model answers. Remind it to keep the interviewer persona, ask one question at a time, and wait.",
+              "Friendly follow-ups stop at \"what did you do?\". Demand evidence: metrics, constraints, alternatives, trade-offs, reflection.",
+              "A score without proof, or five indistinguishable ratings. Require a quoted answer or specific moment for every dimension.",
+              "Protected-topic or salary-history questions, invented company facts, hints of a promise. Stop and restate the fairness and limits block.",
+              "Scores leak mid-session, or the report turns into a hiring verdict. Remind the model this is practice feedback.",
+              "Rehearsed, invented stories. Use true background; label hypotheticals as fictional."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Act as a job interviewer and ask me tough questions for a software job. Don't go easy.\" No role level, interview type, focus, background, language, duration, rubric, or exit; expect generic questions and no usable feedback.",
+              "After (fictional example, not a real person or employer): \"Run a 25-minute mock interview for a fictional junior data analyst role, behavioral plus technical. [JD_OR_FOCUS] SQL joins, dashboard storytelling, and a stakeholder who disputes a number. [CANDIDATE_BACKGROUND] a fictional campus project: a churn dashboard from 5,000 survey rows, unsure how to define an active user. [LANGUAGE] English. Ask one question at a time with 2–3 evidence-based follow-ups; stop at [END] for a five-dimension scorecard and one improvement.\" The rewrite sets the level, evidence to probe, limits, and exit, so follow-ups have somewhere to go."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "模拟面试常沦为客套：题泛、不问、只夸。提示词固定面试官人设，用七个占位符定岗位、级别、类型、重点、背景、语言、时长；一次一题，等回答，再追问 2–3 次。",
+              "评分卡留到最后，按相关性、证据、深度、沟通、风险五维引原话，再给一个改进点与练习计划。公平条款禁越界问题与编造公司事实，并声明属练习反馈，非录用决定。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "填 [ROLE]、[SENIORITY]、[INTERVIEW_TYPE]；[JD_OR_FOCUS] 留 4–6 条职责或技能。",
+              "用真实经历写 [CANDIDATE_BACKGROUND]，设 [LANGUAGE] 与 [DURATION]。",
+              "第一人称完整作答；输入 [END] 或“stop”取评分卡。",
+              "追问讲情境、本人行动、限制、结果与取舍；相关处用 STAR。",
+              "评分须对得上原话；无依据就问出自哪段。",
+              "按唯一改进点重写一题，新会话重跑比较。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "级别定深度：[SENIORITY] 低看基础与潜力，高看范围与权衡；[INTERVIEW_TYPE] 选形式；[DURATION] 定题量，15 分钟约热身加两三题。缺占位符应让模型先问；想提前看分可明说；加难度调高级别或加群面，别只写“严厉”。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "题目泛泛：把职责写进 [JD_OR_FOCUS]，每题对应一项。",
+              "教练讲起答案：提醒它守住人设，一次一题并等待。",
+              "追问停在“做了什么”：要数字、限制、备选、反思。",
+              "评分无依据：每维须引原话；中途泄分则重述“结束才评”。",
+              "越界问题、编造公司事实或暗示录用：停下重述边界。",
+              "背稿或虚构：只用真实背景，虚构要标明。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“你当面试官，问我几个软件岗位的难题，别放水。”缺级别、类型、重点、背景、语言与标准，只得到泛泛的题。",
+              "改写后（虚构示例）：“为虚构的初级数据分析师岗位做 25 分钟模拟面试；[JD_OR_FOCUS] SQL、仪表盘叙事、应对质疑数据的业务方；[CANDIDATE_BACKGROUND] 虚构校园项目：5,000 条问卷的流失仪表盘；[LANGUAGE] 中文。一次一题、追问 2–3 次，输入 [END] 出五维评分卡。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1797862556413",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Vintage botanical plates are easy to make pretty and hard to make honest. Image models add invented Latin binomials, author citations, plate numbers, and authoritative-looking cross-sections. This prompt frames the task as a visual brief, not a botanical claim: the journal look, natural tones, cross-sections, sepia-ink annotations and aged paper are style targets, while six placeholders separate subject, part and stage, composition, label language, paper tone, and plate title. Allowing only user-supplied labels—and keeping fictional subjects fictional—blocks the commonest credibility leak.",
+              "The output structure plans the plate: a main image prompt, a layout note, a negative prompt, and two style variations, so label areas are accounted for. The guardrails target fake taxonomy, text-heavy pseudo-scientific layouts, real-person likeness, and named imitation of living artists. Because image models vary in text rendering, a legible label is a capability question: render only supplied text that stays legible, or leave label areas blank. Limits: this is not an identification tool, cannot guarantee botanical accuracy, and cannot make a text-weak model letter cleanly; inspect the result."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [PLANT_SUBJECT] with one plant, invented specimen, or hybrid; write \"fictional\" explicitly if it is invented.",
+              "Choose two to five features in [PLANT_PART_AND_STAGE]—habit, leaf, flower, fruit, root, a cross-section—and note the growth stage.",
+              "Set [COMPOSITION], [PAPER_TONE], a short [PLATE_TITLE], and [LABEL_LANGUAGE].",
+              "Generate the main prompt; for no lettering, leave [PLATE_TITLE] blank and say so.",
+              "Check every letter and apparent plant name; reroll, shorten the title, or blank label areas if text is garbled.",
+              "Use the negative prompt as written, then test a style variation and compare paper, line, and annotation density."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Label budget is the main dial. Keep lettering to the plate title plus two or three short annotations, and reserve blank corridors in [COMPOSITION] for them. [PLATE_TITLE] works best at two to six words; longer titles invite spelling errors and a poster look. [LABEL_LANGUAGE] sets the language for user-supplied text; it is not a request to translate or invent labels. [PAPER_TONE] controls warmth and age—pale cream reads archival, deeper sepia older—but avoid \"heavily stained, torn, burnt\", which swamps the specimen. Use [PLANT_PART_AND_STAGE] to limit how many structures appear.",
+              "Composition density should follow your model's label tolerance. A single-centred specimen is safest; exploded views and multiple insets cohere less often and leave less room for lettering. Use the two style variations to explore line-and-wash versus hand-colored moods, keeping label rules and accuracy guardrails unchanged. On models without reliable text, leave [PLATE_TITLE] blank and add \"reserve an empty cartouche lower right\" to [COMPOSITION]. Try a second seed before rewriting; failures are often sampling luck."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented Latin names, authorities, dates, or plate numbers: reject; add \"no taxonomy beyond the supplied title\" to the negative prompt.",
+              "Garbled or pseudo-script lettering: shorten [PLATE_TITLE], reroll, or blank label areas on models without text support.",
+              "Legends, paragraphs, or specimen keys: restate the label-only rule and keep [COMPOSITION] sparse.",
+              "A fictional subject presented as real: write \"invented specimen, not a real species\" in [PLANT_SUBJECT] and repeat it in the prompt.",
+              "Living-artist names, studio imitations, signatures, or real-person likeness: remove names and describe period techniques instead.",
+              "Nonsense cross-sections or inconsistent anatomy: request fewer sections and inspect before sharing.",
+              "Studio lighting, modern labels, or heavy fake-aging: use the negative prompt, trim aging adjectives, keep natural tones."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Make a vintage scientific botanical plate of a rare medicinal flower, sepia ink, cross-section, lots of labels, old paper.\" The subject is vague, labels are unbounded, and \"scientific\" invites invented Latin names and authoritative-looking text.",
+              "After (fictional example, not a real species): \"[PLANT_SUBJECT] A fictional moonbell herb (invented specimen, not a real species). [PLANT_PART_AND_STAGE] Whole habit, one leaf, one open flower, and a flower cross-section. [COMPOSITION] Centred specimen with two small inset details at right. [LABEL_LANGUAGE] English. [PAPER_TONE] Warm ivory, lightly foxed. [PLATE_TITLE] Moonbell, study I. Only this title and the words leaf, flower, and cross-section may be lettered; leave all other areas blank; no Latin names, dates, or measurements.\" The rewrite fixes subject status, bounds labels, reserves whitespace, and makes the fiction explicit: a designed plate, not a pseudo-identification."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "复古植物图版难在诚实：模型会补拉丁学名、版号与假剖面。提示词以旧期刊观感为风格目标，用六个占位符拆清输入，只许渲染用户标签，虚构种不冒称真实。",
+              "输出四部分：主图提示词、版式说明、负面提示词与两种变体；防假分类、堆字、真人人像与模仿在世艺术家；文字能力因模型而异：可读才写，否则留白。不保证准确，须人工核对。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "[PLANT_SUBJECT] 写植物或虚构标本；虚构须注明。",
+              "[PLANT_PART_AND_STAGE] 选 2–5 个部位并注明阶段。",
+              "设 [COMPOSITION]、[PAPER_TONE]、[PLATE_TITLE] 与 [LABEL_LANGUAGE]。",
+              "生成主图；不要文字就留空 [PLATE_TITLE]。",
+              "核对标签与学名；乱码就重抽、缩短标题或留白。",
+              "照用负面提示词，再试一种风格变体。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "标签量是主旋钮：标题加两三条短批注，在 [COMPOSITION] 留空位；[PLATE_TITLE] 宜 2–6 词；[LABEL_LANGUAGE] 只定语种，不是翻译或补标签；[PAPER_TONE] 控制做旧，别叠加“污渍、撕裂、烧焦”。构图越复杂，标签空间越小。两种变体可试墨线淡彩与暖调上色；弱文字模型留空标题、预留题签。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造拉丁名、版号：拒绝，负面词加“只许给定标题”。",
+              "标签乱码：缩短 [PLATE_TITLE]、重抽或留白。",
+              "图例、段落堆字：重申只许标签。",
+              "虚构种说成真实种：写明“想象标本，非真实物种”。",
+              "在世艺术家名、签名、真人人像：删名，改述时期工艺。",
+              "剖面乱画、过度做旧：减少剖面、删做旧词并检查。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“做复古植物图版，稀有药用花，赭墨，剖面，很多标签，旧纸。”主题含糊、标签无上限，“科学”招来假学名。",
+              "改写后（虚构）：“[PLANT_SUBJECT] 虚构月铃草（非真实物种）。[PLANT_PART_AND_STAGE] 整株、叶、花、花部剖面。[COMPOSITION] 居中，右两幅嵌图。[LABEL_LANGUAGE] 英文。[PAPER_TONE] 暖象牙，微霉斑。[PLATE_TITLE] Moonbell, study I。只许写此标题及 leaf、flower、cross-section，余处留白，无拉丁名、日期或尺寸。”补明虚构、限定标签、预留空白：是设计图版，非伪鉴定。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

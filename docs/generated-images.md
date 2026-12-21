@@ -208,3 +208,6 @@ Convention:
 | 2026-12-14 | 1797224101056 | CODING | https://img.ok9981.com/pentaprompt/prompts/1797224101056-99b4baa8.webp | generated with 即梦, published via publish script |
 | 2026-12-14 | 1797224101057 | WRITING | https://img.ok9981.com/pentaprompt/prompts/1797224101057-2688ad8a.webp | generated with 即梦, published via publish script |
 | 2026-12-14 | 1797224402442 | COMMERCIAL | https://img.ok9981.com/pentaprompt/prompts/1797224402442-61d5c795.webp | generated with 即梦, published via publish script |
+| 2026-12-21 | 1797862556411 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/1797862556411-bbd82f87.webp | generated with 即梦, published via publish script |
+| 2026-12-21 | 1797862556412 | BUSINESS | https://img.ok9981.com/pentaprompt/prompts/1797862556412-ed1228a8.webp | generated with 即梦, published via publish script |
+| 2026-12-21 | 1797862556413 | ART | https://img.ok9981.com/pentaprompt/prompts/1797862556413-a4a19122.webp | generated with 即梦, published via publish script |

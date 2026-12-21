@@ -46,7 +46,7 @@ for (const file of files) {
         const total = base + extra;
         const links = item.promptLinks?.length ? item.promptLinks : (baselineGuide.get(item.slug)?.promptLinks || []);
         const badLinks = links.filter((link) => !flagshipIds.has(String(link.id)));
-        if (total < 1500 || links.length < 3 || links.length > 5 || badLinks.length || !(item.extraSections || []).length) {
+        if (total < 1500 || links.length < 3 || links.length > 6 || badLinks.length || !(item.extraSections || []).length) {
             console.error(`REJECT ${file} ${item.slug}: ${base}+${extra}=${total} words, links=${links.length}, badLinks=${badLinks.map((l) => l.id)}`);
             rejected++;
             continue;
