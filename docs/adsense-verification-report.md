@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 51/51 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat + 3 auto-published weekly prompts) |
-| Flagship pages ≥800 EN words | 51/51, min 805 |
+| Flagship editorials | 57/57 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat + 3 auto-published + 6 rewritten legacy video prompts) |
+| Flagship pages ≥800 EN words | 57/57, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 270 URLs: prompts 102, guides 126 |
+| Sitemap | 282 URLs: prompts 114, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/270 = 0.0% (<20%) |
+| Thin URL share | 0/282 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,14 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Eighth sprint (2026-12-26): rewrite 6 legacy video prompts + near-page-one guide targeting
+
+- Rewrote and indexed: 319 John Wick Style Action Scene, 259 Live-Action Anime Battle, 515 Supernatural Teacher vs Demon, 463 ASCII Art Prompt, 523 Epic Cinematic Ninja Fight Scene, 262 Grok Imagine Image-to-Video. All now `index`, with 5-section bilingual editorial, source_link attribution kept, 2 guide links each; EN pages 1,224–1,415 words; sitemap 282, prompt URLs 114, editorials/flagship 57.
+- Covers: Seedream returned 429 (account usage limit); did not reuse legacy IP covers. Five original typographic covers generated locally with Pillow and uploaded replacing old covers (259/515/262/319/523); 463 kept its abstract line-art cover. No new Seedream cost.
+- Near-page-one targeting: `seo-content-brief-prompts` title/desc now lead with “What Prompts Create Strong SEO Briefs?”, new H2 + FAQ with exact phrase, homepage featured (8); `product-retouching-prompts` zh description + FAQ “精修产品提示词怎么写？”, `ai-dashboard-review-prompts` exact full Chinese query in FAQ + added FAQ. 
+- GSC: requested indexing for 1797862556412 (Mock Interview; discovered); 168 still awaiting recrawl (last crawl 12/13, noindex snapshot); 1797300000003 now indexed.
+- Commits: `ac164e8` (rewrites + near-page targeting + covers); verify:adsense 29/29 after changes.
 
 ## Seventh sprint (2026-12-21): first end-to-end automatic weekly publish
 

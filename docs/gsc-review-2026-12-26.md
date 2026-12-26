@@ -115,3 +115,11 @@ New auto-published prompts have **0 impressions so far** (published Dec 21; wind
 4. **Next content opportunity — legacy video prompts still getting clicks**: `/prompt/319` (4c, 31i), `/prompt/259` (3c, 32i), `/prompt/463` (ASCII art, 1c, 16i), `/prompt/523` (1c, 11i), `/prompt/262` (Grok Imagine, 1c, 7i), `/prompt/515` (1c, www 1c) are imported and noindex but still get clicks. Rewriting the top 2–3 as original editorial flagship pages (same approach as 168/492) could capture existing demand; or leave them noindex and accept losing clicks after deindex.
 5. Near-page-one watchlist: `精修产品提示词` (19i pos 13.95), `看板` (16i pos 11.75), `what prompts create strong seo briefs?` (11i pos 7.45), `photography p` (7i pos 9.14), `panoramic character` (8i pos 6.5), `ascii art prompt` (7i pos 5.86). `pentaprompt` at pos 1.83 with 0 clicks suggests brand result is shown but not clicked (or AI overview); not a content problem.
 6. Index report still shows 946 indexed and 658 noindex; continue monitoring; next update may include the Dec 21 auto-published pages.
+
+
+## 7. Actions taken after this review (same day)
+
+- GSC: clicked **请求编入索引** for `/prompt/1797862556412` (Mock Interview); GSC now shows 已请求编入索引.
+- Rewrote 6 legacy video prompts with clicks into indexable flagship pages (commit `ac164e8`): 319, 259, 515, 463, 523, 262. All `index`, sitemap 282, 57 flagships; see ADS verification report.
+- Replacement covers: Seedream 429 usage limit; generated five original typographic covers locally (Pillow) and replaced 259/515/262/319/523 covers; 463 cover kept.
+- Near-page-one: `seo-content-brief-prompts` retitled “What Prompts Create Strong SEO Briefs? A Prompt Workflow”, added exact-phrase H2/FAQ and homepage featured; product-retouching & AI-dashboard got exact-phrase FAQs/descriptions.
