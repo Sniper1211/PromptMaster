@@ -33,3 +33,10 @@ Trigger: GSC 7d (Dec 18–24) still showed 14 of 25 clicks going to legacy/noind
 - Retried: **429 SetLimitExceeded** — account 2101920480 reached the set usage limit for `doubao-seedream-5-0-flash`; message says the model service is paused and asks to adjust/close "Safe Experience Mode" in Model Activation.
 - `.env` ARK_IMAGE_MODEL switched to `doubao-seedream-5-0-flash-260915` (was 4.0).
 - No image generated yet; typographic covers remain live. After quota is adjusted, generate 5 photoreal covers (259/515/262/319/523), review, replace and verify.
+
+## Update — Seedream 5.0 Flash covers generated & replaced (2026-12-26 20:06)
+
+- After access/quota fix: direct REST with `doubao-seedream-5-0-flash-260915` succeeded for all 5 covers (259/515/262/319/523), 2K 16:9, `watermark=false`, 0.5–0.7 MB jpg.
+- Local: `local/seedream5-covers/<id>.jpg`, `contact-sheet.jpg`; metadata JSON alongside.
+- Ark CLI note: `arkcli resources list --modality image` shows only endpoint `ep-20261212222448-54mkx` (seedream-4-0-ep). `arkcli +gen --model doubao-seedream-5-0-flash-260915` is rejected on platform profile because it requires an ep-* endpoint; no 5.0 Flash endpoint exists. Generation therefore used the direct model-ID REST path after confirming model supports 2K / not sequential generation.
+- Replaced live covers via `publish-generated-images --apply --replace --dir local/seedream5-covers`: 5/5 uploaded, production og:image verified, commit `38644a7`.
