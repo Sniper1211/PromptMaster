@@ -17,3 +17,12 @@ Trigger: GSC 7d (Dec 18–24) still showed 14 of 25 clicks going to legacy/noind
 - Commit `ac164e8`. Near-page-one guide changes were included in the same commit/total.
 - GSC: requested indexing for 1797862556412; 168 still old crawl 12/13 noindex; 1797300000003 indexed.
 - Script: `scripts/rewrite-legacy-prompts.mjs` (idempotent-ish: re-run same batching is safe for DB/editorial/guide links; asserts no duplicate titles).
+
+## Update — Seedream 5.0 Flash retry (2026-12-26 13:45)
+
+- User reported activating Seedream 5.0 Flash. Listed Ark models: `doubao-seedream-5-0-flash-260915` is Published.
+- Tried `--model doubao-seedream-5-0-flash-260915` twice (30s apart): **403 AccessDenied** ("The request failed because you do not have access to the requested resource"), NOT 429. Alias `doubao-seedream-5-0-flash` → 404 InvalidEndpointOrModel.NotFound.
+- Current `ARK_API_KEY` account from the earlier 429 message: **2101920480**; `.env` ARK_IMAGE_MODEL is still `doubao-seedream-4-0-20260415` (left unchanged).
+- Need user to confirm: 5.0 Flash activated on the **same account (2101920480)**, **same project**, **cn-beijing region**, and the API key belongs to that project. After access is fixed, regenerate 5 photoreal covers (259/515/262/319/523) and replace the typographic fallback.
+- Local typographic covers remain in `local/legacy-covers-2026-12-26/` (259.jpg, 515.jpg, 262.jpg, 319.jpg, 523.jpg, contact-sheet.jpg); currently live on the 5 rewritten pages.
+- Weekly auto-publish on 2026-12-28 needs a working cover path: fix 5.0 Flash access, or accept local typographic fallback / reused covers.
