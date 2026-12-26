@@ -4086,6 +4086,13 @@ export const moreGuides = [
           "en": "Hand-Drawn Photo Annotations",
           "zh": "手绘照片标注指南"
         }
+      },
+      {
+        "id": "463",
+        "title": {
+          "en": "ASCII Art Prompt: Turn Any Subject into Clean Monospaced Art",
+          "zh": "ASCII 艺术提示词：把任意主题变成整齐的字符画"
+        }
       }
     ]
   },
@@ -5852,11 +5859,11 @@ export const moreGuides = [
       {
         "q": {
           "en": "What prompt should I give an AI to check the dashboard I built?",
-          "zh": "给 AI 什么提示词？"
+          "zh": "我想让ai帮我检查我做的看板，我需要给他什么提示词？"
         },
         "a": {
           "en": "Use the template above: fill role, context and audience, metric definitions with formula and denominator, materials and checks. State that the model cannot see live data and must write “not provided”; with screenshots only, start with one tab and flag unreadable items.",
-          "zh": "用文中模板：角色、背景、指标定义（含公式与分母）、材料、要查项与输出；声明看不到实时数据。"
+          "zh": "这个问题可以拆成一份四段式提示词：看板背景与读者、指标定义与口径、脱敏数据样本、期望输出与限制。把链接里的中英文模板直接复制后替换占位内容即可；没有数据样本时，让模型先列检查清单而不是编造结论。"
         }
       },
       {
@@ -5887,6 +5894,16 @@ export const moreGuides = [
         "a": {
           "en": "No. Prompt 9 is an AdSense-oriented site audit checklist, prompt 5 generates a pandas cleaning script, prompt 3 summarises a source with methodology, findings and limitations, and prompt 4 frames a 30-day go-to-market plan. None verifies live data or signs off a metric definition; an analyst or owner still confirms definitions and owns the decision. For financial, legal or safety-critical reporting, involve the qualified reviewer.",
           "zh": "不能。9 是审计清单，5 清洗 CSV，3 总结来源，4 给 30 天框架；都不验证数据或替口径，负责人仍需定口径。"
+        }
+      },
+      {
+        "q": {
+          "en": "What should an AI dashboard review prompt include?",
+          "zh": "AI 看板审查提示词要包含哪些内容？"
+        },
+        "a": {
+          "en": "Include the dashboard audience and decision, metric definitions and denominators, a de-identified data sample or schema, the time range, the exact output sections you want, and explicit limits (no invented numbers, list missing data). Ask for priorities and verification steps, not just observations.",
+          "zh": "写清看板读者与用途、指标定义与分母、脱敏数据样本或字段说明、时间范围、想要的输出结构，以及限制（不得编造数字、列出缺失数据）。要求给出优先级和核验步骤，而不只是观察。"
         }
       }
     ],
@@ -5939,7 +5956,7 @@ export const moreGuides = [
     },
     "description": {
       "en": "Copyable retouching prompts for e-commerce product photos: clean dust, glare and clutter, relight and enhance materials, keep labels and proportions faithful, and run human QA before publishing.",
-      "zh": "精修产品提示词：可复制模板清理灰尘、划痕、反光与背景，重布光、增强材质，守住标签与真实产品，附人工质检。"
+      "zh": "精修产品提示词怎么写？可复制模板清理灰尘、划痕、反光与背景，重布光、增强材质，守住标签与真实产品，附人工质检。"
     },
     "kicker": {
       "en": "Guide",
@@ -6193,6 +6210,16 @@ export const moreGuides = [
         "a": {
           "en": "It depends on platform, market, category and how much changed. Some channels require AI or ad disclosure; check current rules and keep records. This guide is not legal advice.",
           "zh": "看平台与改动程度；查规则并留档。非法律意见。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I write a product retouching prompt?",
+          "zh": "精修产品提示词怎么写？"
+        },
+        "a": {
+          "en": "Write it in four moves: name the exact defect to fix, state what must stay unchanged (label, logo, shape, color, proportions), describe the smallest edit that fixes it, and ask for a short QA checklist. Always keep a human review step before publishing.",
+          "zh": "按四步写：先指出要修的具体瑕疵，再写必须保持不变的产品信息（标签、logo、形状、颜色、比例），然后描述最小幅度的修改，最后要求输出一份简短质检清单。发布前仍要人工复核。"
         }
       }
     ],

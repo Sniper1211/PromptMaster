@@ -4692,6 +4692,578 @@
           }
         ]
       }
+    },
+    {
+      "id": "319",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "An original rewrite of an imported corridor-fight idea, with the source credited and no source sentence reused. The design gain is causal staging. [HERO_REFERENCE] fixes the hero, [SETTING] the corridor, glass wall and far double doors, and [THREAT] the robots' shells, chest lights and two-abreast spacing. The retreat draws them in; both boots load the glass; the push-off bends it; the heel meets the lead robot's neck joint; the falling body blocks the lane; an elbow and shoulder clear the route to the hall.",
+              "Five timecoded beats set the order: low wide establishing shot, chest-height backward track, shoulder-height side track at the wall, whip-pan into a low-angle hit, low rear follow, slow dolly-out into the hall. Light and sound have fixed jobs: cool strips, window light, amber chest lights, one unmarked red exit light, shoe squeak, servo whine, glass creak, buckling metal. 'John Wick-style' is a genre pointer only; actor likeness, franchise characters, readable text, logos and gore are banned. It cannot guarantee every beat or usable audio; review each take."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Attach an original hero image as [HERO_REFERENCE]; keep face, hair, build and clothing consistent.",
+              "Fill [SETTING]: corridor width, glass-wall side, floor, far double doors and hall layout.",
+              "Define [THREAT]: robot type, shell, chest-light colour and count — two abreast by default.",
+              "Set [DURATION] to 15 seconds and [ASPECT_RATIO] to 16:9; scale timecodes if duration changes.",
+              "Generate the wall-launch kick first. If clips cap at 5–10 seconds, cut at beat turns and pass the last frame forward.",
+              "Review for identity drift, screen direction, text and gore; regenerate the failing beat. Add foley in post if audio is thin."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[DURATION] sets density: 15 seconds fits five beats; 10 drops the elbow-and-sprint beat; 20–30 seconds adds one exchange. Add one beat at a time and keep one dominant action per beat; if contact blurs, cut camera moves, not beats. [ASPECT_RATIO]: 16:9 keeps corridor depth; 9:16 needs one robot abreast and closer framing. [THREAT] count is difficulty: two read clearly; four strain identity. [SETTING] can become a service passage if the glass wall and far doorway survive.",
+              "Fix glass side, amber chest lights, unmarked red exit light and light direction before generating. Ask for practical foley, not a soundtrack. Where available, lower motion strength for the standoff and hold, raise it for launch and landing, and reuse a seed or still per beat. No setting guarantees a usable take."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Style label without staging: swagger, no place. Add corridor, wall side, doorway and robot count up front.",
+              "Teleporting kick: no wall load. Show both boots on glass, glass flex and a hard cut at release.",
+              "Weightless impact: the heel lands, nothing reacts. Hit the neck joint, kink the head, add sparks, block the second robot.",
+              "Identity drift: face or coat changes. Hold [HERO_REFERENCE] strictly; regenerate the beat.",
+              "Broken geography: doors switch sides. Keep camera-left as the glass side and name the doorway.",
+              "Unwanted text or gore: captions, logos, exit signs, blood. Use an unmarked red exit light; mechanical damage only."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before (fictional example): 'John Wick style action, hero fights robots in a hallway, kicks one in mid-air, runs into an office. Cinematic, 15 seconds, cool lighting.' Mood and plot, but no reference image, geometry, robot count, camera plan, sound or limits; the model invents staging and loses why the kick is possible.",
+              "After (fictional example, not a real shoot): '[HERO_REFERENCE] an original adult fighter; [SETTING] a 2.2-metre office corridor, glass wall camera-left, double doors opening onto a hall; [THREAT] two matte-black humanoid robots with amber chest lights; [DURATION] 15; [ASPECT_RATIO] 16:9. 0–3s low wide; 3–6s side track, boots on glass; 6–9s whip-pan to low angle, heel meets neck joint, sparks, body blocks the second robot; 9–12s low rear follow, elbow to chest plate; 12–15s shoulder through doors, slow dolly-out, hold. Cool strips, amber chest lights, unmarked red exit light; shoe squeak, servo whine, glass creak, metal crunch; no readable text, logos or gore.' The rewrite supplies a referent, a map, timed causes, camera choices and limits; it still proves nothing about a model's output."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "原创重写保留署名、不复用原句。因果是骨架：[HERO_REFERENCE] 定主角，[SETTING] 定窄走廊、玻璃墙与尽头双开门，[THREAT] 定机器人外壳与并排数；后撤、蹬墙、命中颈部、机体堵路。",
+              "镜头：广角、低位后跟、侧跟、甩镜命中、缓拉入厅；灯带、窗光、胸灯、无字红灯，加鞋底、伺服、玻璃、金属声。John Wick 只作类型参照，禁真人相貌、既有角色、可读文字与血腥；不保证每拍或音频可用。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "上传原创主角图作 [HERO_REFERENCE]，固定脸与衣装。",
+              "[SETTING] 写走廊宽度、玻璃墙侧、地面与双开门。",
+              "[THREAT] 定机器人外壳、胸灯与并排数量，默认两台。",
+              "[DURATION] 15 秒、[ASPECT_RATIO] 16:9；改时长缩放时间码。",
+              "先做蹬墙回旋踢；短段按拍切分，末帧接下一段。",
+              "查换脸、越轴、文字与血；重生成失败拍点，音频弱则补拟音。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "时长决定密度：15 秒五拍；10 秒删肘击段；20–30 秒加攻防。每拍一个主导动作，糊了减运镜。16:9 保纵深，9:16 每排一台。两台机器人最清楚，四台易乱身份。固定玻璃墙侧、胸灯与无字红灯；对峙与定格降强度，蹬墙与落地调高。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "只有风格没空间：补走廊、墙侧、门位与机器人数量。",
+              "回旋踢瞬移：要双脚贴玻璃、玻璃弯响、瞬间硬切。",
+              "撞击没重量：脚跟中颈部、溅火花、机体堵路。",
+              "换脸换装：严格引用参考图，重生成拍点。",
+              "文字、血或空间错位：用无字红灯并固定机位。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前（虚构示例）：“John Wick 风格动作戏，主角走廊打机器人，腾空踢一个，跑进办公室，15 秒。”缺参考图、空间、镜头与因果。",
+              "改写后（虚构示例，非真实拍摄）：“[HERO_REFERENCE] 原创格斗者；[SETTING] 玻璃墙在左侧的办公走廊，尽头双开门通大厅；[THREAT] 两台哑光黑机器人，胸亮灯；[DURATION] 15；[ASPECT_RATIO] 16:9。0–3 秒低广角；3–6 秒侧跟、双脚蹬玻璃；6–9 秒甩镜接低角度、脚跟中颈部、机体堵路；12–15 秒肩撞门定格。”补全参考、空间与镜头。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "259",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This page reworks a short community idea credited to Mark Gadala-Maria (source below) into a new fictional sequence prompt. The legacy one-liner borrowed an existing anime property; this version replaces it with two original adult martial artists: a calm hero with a blue-white aura, a proud rival with a crimson aura. The idea stays credited; characters, setting, and wording are original. This is editorial guidance, not a test result or a guarantee.",
+              "The prompt works as a shot list with a spine: stance, dash, wall-run, mid-air exchange, shockwave, standoff. Each beat pairs one action with one camera instruction, so the model does not invent choreography and lens language at once. Slow motion appears only at two key impacts; speed holds elsewhere. Local damage, no gore, no real people, no existing characters, and no on-screen text keep the result usable and fictional."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Prepare [HERO_REFERENCE] and [RIVAL_REFERENCE] from original designs—not real actors, existing anime characters, or recognizable costumes—and reuse them across every beat.",
+              "Fill [SETTING] with surfaces and light: 'wet dusk courtyard, stone paving, weathered concrete wall, warm practical lamps.' Set [DURATION] (12–15 seconds suits six beats) and [ASPECT_RATIO] (16:9 or 9:16).",
+              "Generate as written; review beat by beat and rewrite only the beat that fails.",
+              "If clip limits are shorter than [DURATION], split into stance–dash, wall-run–exchange, and shockwave–standoff; reuse seed, camera side, and references.",
+              "Check hands, faces, aura colors, screen direction, and stray text. Regenerate or trim the weak beat; keep damage local, non-graphic, and both characters fictional."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration is the main dial: 12–15 seconds fits six beats; 8–10 seconds needs a shorter hold and standoff. Keep the order for escalation. In vertical [ASPECT_RATIO], move closer and let the wall-run climb through frame; in widescreen, give dash, wall-run, and shockwave room. Blue-white stays near the hero, crimson trails the rival: the aura becomes a tracking cue through fast cuts.",
+              "Keep camera and effects lean: one motivated move per beat, no stacked zooms, slow motion only at first contact and the last clash. Cap destruction at dust, leaves, puddle spray, hairline cracks, and grit. Lower motion strength for stance and standoff, raise it for dash and exchange. With Seedance 2.0-class models, fixed seeds and references matter more than adjectives. Add 'no readable text' and 'no captions'."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Beats blur: dash, wall-run, and exchange smear together. Fix: name all six beats; cut on the action.",
+              "Aura colors swap or flicker. Fix: assign blue-white to the hero, crimson to the rival at start and standoff; check each beat.",
+              "Nonstop slow motion kills momentum. Fix: allow it only at first block and last mid-air clash, for a fraction of a second.",
+              "Damage escalates to collapses or injuries. Fix: limit it to shallow cracks, dust, leaves, and puddle spray; no collapse or blood.",
+              "Real likenesses, existing characters, or text sneak in. Fix: use original references; ban logos, captions, watermarks."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before (weak prompt): 'Live-action anime battle, calm blue-aura hero versus crimson rival, dash, wall-run, air fight, shockwave, final stare, cinematic.' No references, setting, beat order, camera plan, or limits; the model guesses pacing, invents destruction, and may borrow faces or moves from existing shows.",
+              "After (fictional example): 'Original fictional sequence, 16:9, 15 seconds. [HERO_REFERENCE]: calm adult martial artist, blue-white aura; [RIVAL_REFERENCE]: original rival, crimson aura. [SETTING]: wet dusk courtyard, concrete wall. 0–2s: wide, slow crane down; hero's open-palm stance. 2–4s: rival dashes, hero blocks; half-second slow motion at contact. 4–7s: wall-run and vault; side track, tilt up. 7–9s: three mid-air strikes, 120-degree arc, slow motion only on the last clash. 9–12s: dual landing, shallow shockwave, local cracks. 12–15s: mirrored standoff, slow push-in, cut before a winner. One camera move per beat; no blood, gore, real people, existing anime characters, logos, or text. This is a generated fictional sequence.' Each added phrase settles a choice the model would otherwise make."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "本页据 Mark Gadala-Maria 的创意（来源见下）重写。本版改为两位原创虚构武术家：沉静主角配蓝白气焰，对手配赤红气焰。署名保留，不作保证。",
+              "六拍为骨：起势、突进、蹬墙、空中交手、落地震波、最终对峙。每拍动作配镜头指令，模型不必同时猜招式与运镜；慢动作只落两次撞击，破坏局部，无血腥、真人、既有角色或文字。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "备原创参考图，填入 [HERO_REFERENCE]、[RIVAL_REFERENCE]；避开真人、既有动漫角色与现成服装。",
+              "写清 [SETTING] 的表面与光，定 [DURATION]（12–15 秒）与 [ASPECT_RATIO]（16:9 或 9:16）。",
+              "逐拍检查，只改失灵那拍；时长不足就按起势—突进、蹬墙—空中、震波—对峙拆段，复用种子。",
+              "查手、脸、气焰颜色；破坏局部、不见血。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "12–15 秒容六拍；8–10 秒缩起势与对峙。顺序即升级。竖屏近景让蹬墙穿画，横屏留出空间。蓝白贴主角，赤红拖对手。",
+              "运镜宜少：每拍一运动；慢动作只放首次碰撞与最后一记空中相撞，破坏止于尘土与细裂。Seedance 2.0 级模型固定种子与参考图。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "六拍糊成一团：每拍一动作，在动作上剪。",
+              "气焰换色：首尾都锁定蓝白对主角、赤红对对手。",
+              "全程慢动作：只放首次格挡与最后一记空战相撞。",
+              "破坏失控：只留浅裂、尘土、水花，禁倒塌、路人与流血。",
+              "真人脸、既有角色或文字：用原创参考图，加无标志、字幕、水印。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“真人动漫风战斗，沉静主角蓝气焰对赤红对手，冲刺、蹬墙、空中打斗、冲击波、最后对视，电影感。”缺参考、场景、节拍与限制，模型只能猜。",
+              "改写后（虚构示例）：“原创虚构片段，16:9，15 秒；[HERO_REFERENCE] 蓝白气焰，[RIVAL_REFERENCE] 赤红气焰，[SETTING] 黄昏湿院。0–2 秒摊掌起势；2–4 秒突进格挡，慢放半秒；4–7 秒蹬墙翻跃；7–9 秒空中三击，最后一撞才慢放；9–12 秒落地震波；12–15 秒对峙缓推。无血、无真人、无既有角色、无标志文字。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "515",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is a rewritten legacy prompt: the source post by Yaseen Khan Gul (x.com/YaseenK7212/status/2024504794748997965) stays credited; the prompt below is an original PentaPrompt rewrite, not test results or a guarantee. The source gave only 'a supernatural teacher vs a demon'; the rewrite adds two original designs, a fixed ruined courtyard, six bound beats and a closed effects budget.",
+              "The beats escalate: wide standoff, eye close-up, hand-sign shield, demon charge, shockwave clash, teacher's counter. Each carries one action, one camera choice and one dominant light source, so the model never solves two problems at once. Landmarks — fountain, clock tower, classroom row — plus one camera side keep geography legible across cuts. The particle list stays short (dust, sparks, leaves, paper) to protect faces and the gold eye glow. No existing character, costume or signature move is borrowed: the look stands on its own."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste the prompt into Seedance 2.0 and replace [TEACHER_REFERENCE] and [DEMON_REFERENCE] with one clean reference image each, reused in every shot.",
+              "Set [SETTING], [ASPECT_RATIO] and [DURATION]; the beat percentages scale to any length. Keep the landmarks and record the camera side.",
+              "Approve both designs on a still, then lock a seed or start frame for the eye close-up and the hand-sign shield.",
+              "If clips cap at 5–10 seconds, split at the cuts (beats 1–2, 3–4, 5–6) and reuse the last frame as the next clip's first.",
+              "Check continuity first — coat lining, gloves, eye glow, horn chip, fountain and tower — then the effects list: remove extra beams, rings or smoke.",
+              "Do not request dialogue, captions or title cards; keep it silent or add music in post."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration and density: 12–15 seconds lets six beats breathe; at 8–10 seconds, shorten the standoff or drop the eye close-up instead of merging charge and clash. For a longer cut, repeat standoff and counter, not shockwave. 16:9 holds both figures and tower; 9:16 needs a taller composition, demon high and teacher low.",
+              "Keep warm gold on eye, shield and final arc; ambient stays cool blue. Raise motion for the charge and counter, lower it for standoff and close-up. Fix a seed or chain last frame to first frame to hold wardrobe and geography; settings vary by model and plan, so judge each clip yourself. Sound belongs in post: wind, cracking stone, a low shield hum, then silence."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Wardrobe drift: lining fades, gloves switch hands, horn count changes. Fix: repeat character lines every clip, reuse references, cut on action.",
+              "Shield inflation: new rings, beams or runes each shot. Fix: one amber frosted disc at a time, a closed particle list.",
+              "Graphic contact: sparks cut skin or the demon bleeds. Fix: keep contact at the shield rim, write 'no gore, no blood, no bodies', discard those frames.",
+              "Scrambled geography: fountain and clock tower swap sides. Fix: name landmarks and screen positions, keep one camera side, sketch a floor plan.",
+              "Charge becomes a blur: dust and shake swallow the silhouette. Fix: one motion per beat, hard cut to low angle, half-second settle.",
+              "The eye loses its glow: extra particles wash out the gold. Fix: reserve warm gold for eye, shield and final arc.",
+              "Text or logos appear: a school sign or watermark. Fix: keep 'no readable text, no logos'; crop or regenerate."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before (legacy source): 'a supernatural teacher vs a demon the battle we all have been waiting for'. Cast, setting, shot order, lighting and an ending are all blank, so every generation invents a different fight.",
+              "After (fictional example, not a real generation): 'Original 2D anime, 16:9, 15 seconds, ruined school courtyard at blue hour. [TEACHER_REFERENCE]: silver-haired mentor, charcoal coat, blue lining, one gold-glowing eye. [DEMON_REFERENCE]: towering horned demon, umber skin, ember forearms, one chipped horn. 0–2s wide standoff; 2–4s eye close-up; 4–6s hand sign, amber shield; 6–9s low-angle charge and impact; 9–11s shockwave, slow-motion dust and leaves; 11–15s palm-strike counter, demon skids to the fountain. Cool dusk; warm gold only from eye, shield and arc. Dust, sparks, leaves, paper only; no gore, text, logos or real-person likeness.' The rewrite adds cast, setting, shot order, lighting and a closed effects list."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "改写说明：来源帖保留署名（Yaseen Khan Gul，x.com/YaseenK7212/status/2024504794748997965）；提示词与编辑为 PentaPrompt 原创改写，不保证效果。原帖只写“超自然教师对决恶魔”；本页补上原创角色、固定废院、六拍与特效预算：六拍各一动作、一机位、一主光，地标与机位不越轴，粒子只列尘、火星、叶、纸。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "将 [TEACHER_REFERENCE]、[DEMON_REFERENCE] 换成干净参考图，全片共用；设定 [SETTING]、[ASPECT_RATIO]、[DURATION]，节拍按比例缩放。",
+              "静帧确认角色后锁种子或首帧，重点看眼部特写与结印；记下机位一侧。",
+              "限 5–10 秒就按第 1–2、3–4、5–6 拍拆，末帧接首帧。",
+              "先查里衬、手套、眼光、断角与地标，再删多余光束、光环与烟。",
+              "不加台词、字幕、标题卡；音乐后期加。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "时长：12–15 秒够六拍舒展；8–10 秒删特写或缩短对峙。16:9 容两人与钟楼，9:16 需竖构图，恶魔在上、教师在下。",
+              "暖金只留眼、盾与最后光弧，环境保持冷蓝；冲锋与反击调高强度，对峙与特写调低。固定种子或末帧接首帧，稳住服装与方位；参数逐条自测。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "服装漂移：里衬褪色、手套换手、角数变化；重复描写，沿用参考图。",
+              "护盾失控或见血：只写一面琥珀圆盾，粒子写死；接触点守盾沿，写明无血腥。",
+              "方位错乱：喷泉钟楼互换；标明落位，机位固定一侧。",
+              "冲锋糊掉：尘土震动吞没剪影；一拍一动作，硬切仰拍。",
+              "出现文字校徽：写明无可读文字，出现就裁掉。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前（来源帖）：“超自然教师 vs 恶魔，我们一直在等的那场战斗。”角色、场景、镜序与收尾全空白。",
+              "改写后（虚构示例，非真实生成）：“原创 2D 动画，16:9，15 秒，废弃校园庭院；银发教师配金瞳，巨型角魔断角。0–2 秒远景对峙；2–4 秒眼部特写；4–6 秒结印护盾；6–9 秒冲锋撞盾；9–11 秒冲击波慢镜；11–15 秒掌击反击，恶魔滑回喷泉。冷蓝暮色，暖金只给眼、盾与光弧；无血腥、文字与真人。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "463",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Prompt 463's legacy record held a Unicode/braille art string attributed to @tomagomi — not a usable prompt. This rewrite keeps the source link and attribution but replaces the string with an original method: fixed-width grid, stated columns, printable-ASCII rules, one ramp, fenced code block. ASCII art fails at these seams: one emoji breaks alignment, a line three characters short shifts everything below it, and shading before shape turns a subject into texture.",
+              "The build order is the point: grid, silhouette, structure, shading, cleanup. Silhouette first makes the outline read before detail arrives; shading last assigns the ramp \" .:-=+*#%@\" to volume instead of decorating noise. A caption and two labeled variants make answers comparable. Limits: no guarantee of recognition or perfect lines; results vary by model, subject, and width, so inspect the reply in a monospace font. The source post is context, not proof."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [SUBJECT] with a subject, pose, view, and two or three identifying features — e.g. 'lighthouse on a cliff, three-quarter view, striped tower.' Avoid real people, logos, or copyrighted characters.",
+              "Set [WIDTH] (40 for icons, 64 typical, 80 for detail), [DENSITY], and [STYLE]. Set [BACKGROUND]: blank, a flat character field, or a low-contrast backdrop.",
+              "Run the full prompt: text models suffice; image-capable models must answer in text. Expect a caption and three fenced blocks: main art, Variant A, Variant B.",
+              "Check in a monospace editor: every art line exactly [WIDTH] characters, all ASCII 32–126, no tabs, emoji, braille or box-drawing glyphs.",
+              "If the silhouette fails, change one dial: lower [DENSITY], use minimal line art, widen [WIDTH], or simplify [SUBJECT]. Texture cannot rescue an unclear shape.",
+              "Compare variants by their labels, then rerun with one new value. Keep the attribution when reusing the art."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[WIDTH] is the main dial. Forty columns suit icons, avatars, and small inserts; 64 is the default; 80 buys detail but exposes every gap and stray mark. [DENSITY] controls how much ramp you spend: light reads cleanly at small sizes; rich can turn a face or landscape into texture. Raise density only after the silhouette works at the chosen width.",
+              "[STYLE] changes construction, not decoration. Minimal line art relies on connected contour marks and is safest at 40 columns; shaded spends the full ramp on volume; typographic builds tone from repeated glyphs or a short word and needs 64–80 columns. Keep [BACKGROUND] quieter than the subject: blank or a flat, light field. Use low temperature for strict formatting; compare variants by what changed, not by which looks more detailed."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Ragged right edge: short lines, tabs, stripped padding. Require space padding and count line lengths.",
+              "Broken contours: missed joins at /, \\, |, _, or -, plus stray dots. Repair the outline or simplify.",
+              "Unicode leakage: emoji, braille, box-drawing, smart quotes, full-width spaces. Reject anything outside ASCII 32–126.",
+              "Shading that erases form: @, %, and # with no readable outline. Lower [DENSITY], use minimal line art, or widen.",
+              "Three identical blocks: variants renamed but unchanged. Ask for a different crop, emphasis, or detail level with a label.",
+              "Protected subjects: cartoon character, brand logo, celebrity likeness. Substitute an original generic subject and say so.",
+              "Accuracy theater: 'pixel-perfect' or 'guaranteed' claims. The prompt forbids them; keep them out of captions and verify by eye."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: 'Make ASCII art of a fox. Use cool symbols.' The request gives no width, density, style, background, or format, so the model can return emoji, Unicode box art, uneven lines, or one picture with no comparison. It sets no limits on likeness or logos.",
+              "After (fictional example, not a measured result): [SUBJECT] a sleeping fox curled on a rock, side view, pointed ears and curled tail; [WIDTH] 64; [DENSITY] medium; [STYLE] shaded; [BACKGROUND] blank. The filled prompt asks for a one-line caption, a 64-column code block built by grid → silhouette → structure → shading → cleanup with the ramp \" .:-=+*#%@\", and two labeled variants. Nothing guarantees a recognizable fox or accurate output; a failed reply points to a dial — width, density, style, or subject — instead of another guess."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "463 旧记录是 Unicode／盲文图案（来源 @tomagomi），不是可用提示词。本次保留来源与归属，改为原创方法：定宽网格、明确列数、可打印 ASCII、单一阶梯、围栏代码块。",
+              "关键在顺序：网格→剪影→结构→明暗→清理。先定轮廓，最后用 \" .:-=+*#%@\" 塑体积；一句说明加两个变体，便于比较。限度：不保证可辨或不断线；效果随模型、题材、宽度而变，须用等宽字体自查。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "填 [SUBJECT]：主题、姿态、视角、2–3 个特征；勿用真人、Logo、版权角色。",
+              "设 [WIDTH]（40／64／80）、[DENSITY]、[STYLE]、[BACKGROUND]。",
+              "整段运行；应得一行说明与三个围栏块：主图、Variant A、B。",
+              "等宽核验：每行恰 [WIDTH] 字符，仅 ASCII 32–126，无 Tab、emoji、盲文、制表线。",
+              "剪影不成立就一次改一项：降密度、改线稿、加宽或简化主题。",
+              "按标签比较变体，一次换一个新值重跑。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "[WIDTH] 是主旋钮：40 列合图标、头像；64 列通用；80 列细节多，缺口也更显眼。[DENSITY] 决定阶梯用量：light 清爽，rich 可把风景变纹理；先立剪影再加密。",
+              "[STYLE] 改画法：线稿靠连续轮廓，40 列最稳；明暗用满阶梯；字体化靠重复字形或短词，宜 64–80 列。背景取空白或平铺浅底，安静于主体。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "右缘参差：行短、Tab、空格补位丢失；要求补齐并数长度。",
+              "断线、浮点：/ \\ | _ 没接上；修轮廓或简化。",
+              "Unicode 混入：emoji、盲文、制表线；只留 ASCII 32–126。",
+              "阴影吞形：满屏 @ # % 无轮廓；降密度、改线稿或加宽。",
+              "三块雷同：变体只改名；换取景、重点或细节层级，加短标签。",
+              "受保护题材改原创通用主题并说明；不得宣称准确，自己验。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“用酷符号画一只狐狸。”无宽度、密度、风格、背景或格式；可能回 emoji、方框画、歪行，无变体，也未提版权。",
+              "改写后（虚构示例，未实测）：[SUBJECT] 石上睡狐，侧视，尖耳卷尾；[WIDTH] 64；[DENSITY] medium；[STYLE] shaded；[BACKGROUND] 空白。要求一行说明、64 列代码块（网格→剪影→结构→明暗→清理，用 \" .:-=+*#%@\" 阶梯）与两个带标签变体。不保证可辨或准确。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "523",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "A one-line ninja fight leaves the model to choose shots, camera, geography and ending. This prompt gives six ordered beats — wide establishing, footwork close-ups, blade clash, vertical leap, clean disarm, ending standoff — plus fixed landmarks, screen sides (White left, Black right until the disarm), rain-washed bamboo, blue-grey dawn light and a sound list.",
+              "Slow motion goes to two key impacts only — the blade clash and the disarm — while the leap stays real time. White wins by wrist control, not extra strikes, so the disarm is clean and the standoff holds as a picture. Costume, blade, damage and text limits keep it safe: white wrap against ink black, plain blades, no gore, no readable text. The placeholders are the only variables; both ninjas are original, with no real-person likeness or existing IP. This is an original rewrite of a legacy idea credited to Manz Al Ghozi; the source link stays for provenance, and this is not a test report or a guarantee."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [WHITE_NINJA_REFERENCE], [BLACK_NINJA_REFERENCE] and [FOREST_SETTING] with two original ninja designs and one grove; no real actor or existing character.",
+              "Set [DURATION] and [ASPECT_RATIO]; 15–20 seconds at 16:9 fits six beats. If clips are short, pair adjacent beats and reuse references, seed and grade.",
+              "Use the first/last-frame continuity guide to make the wide opening and locked standoff your bookends, or at least a wide anchor.",
+              "Keep White frame-left; check the camera movement vocabulary guide before swapping the whip-pan or tilt.",
+              "Inspect: two slow-motion impacts only, a real-time leap, a clean disarm, a held ending, two fighters, no readable text or logos, no gore."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration is the main dial. The shares suit a 15–20 second edit: opening and footwork are brief; clash and leap build; disarm and standoff hold longest. At 10 seconds, merge establishing with footwork and shorten the standoff. Keep slow motion to the two impacts; more flattens the leap and dilutes the ending. [ASPECT_RATIO] changes what the grove can show: 16:9 carries lateral footwork; 9:16 needs tighter frames, with the upward tilt carrying the leap.",
+              "Keep one camera move per beat; if the tilt or whip-pan fails, simplify to dolly or locked-off frames. Thicken mist but keep eyes readable; lower the warm rim if White's jacket blows out. Use native sound or add wind, wet footfalls and blade rings in post. Tune reference strength before wording: matched costumes and landmarks beat extra adjectives."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Action soup: three moves and a spinning camera in one beat. Fix: one action, one move, clear start and end pose.",
+              "Geography drift: grove shape changes or fighters swap sides. Fix: name the three landmarks and hold screen direction.",
+              "Slow motion everywhere: the leap and dolly drift. Fix: keep it for the clash and disarm.",
+              "Costume or blade swap: a red sash appears, blades change length. Fix: lock references and repeat invariant phrases.",
+              "Gore or extra fighter: blood on contact, or a third ninja. Fix: parried or air-cutting strikes, no injury, two fighters.",
+              "Text or likeness: gibberish signs, or a mask reads as a known character. Fix: no readable text, logos or watermarks; original designs.",
+              "Soft ending: Black keeps attacking or the shot cuts early. Fix: hold the collar point, freeze both, hard cut."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before (fictional example, not a real brief): “Epic ninja fight in a bamboo forest, White Ninja vs Black Ninja, slow motion, cinematic, make it cool.” No shot order, geography, camera, sound, damage limit or ending — so the model invents a blur of strikes that never resolves.",
+              "After (fictional example, not a real shoot): “Six-shot duel for [DURATION], [ASPECT_RATIO]: White left, Black right; puddle right, stone center, leaning bamboo left. 1) Wide establishing, slow dolly-in. 2) Ankle-height tracking on footwork. 3) Blade clash, lateral whip-pan, first slow-motion impact. 4) Real-time vertical leap, tilt up and down. 5) Wrist-lock disarm into stone, second slow-motion impact. 6) Held standoff at the collar, hard cut. Sound: wind, wet steps, blade ring, breath. No gore, dialogue or readable text.” Every open decision now has a line, so a drifting landmark is easy to locate."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "旧稿只有“电影感”“慢动作”，镜头、地理、胜负全靠模型。改写拆成六拍：远景、步法、相击、纵跃、缴械、对峙；三地标与白左黑右锁住地理和轴线。",
+              "慢动作只给相击与缴械，纵跃实时；白忍者扣腕缴械，不补刀。白衣对墨黑、素刃、无血、无可读文字。人物原创，不涉真人或既有 IP；来源署名 Manz Al Ghozi，链接保留；非实测，不作保证。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "用原创忍者与竹林参考填 [WHITE_NINJA_REFERENCE]、[BLACK_NINJA_REFERENCE]、[FOREST_SETTING]；不用真人或现成角色。",
+              "设 [DURATION]、[ASPECT_RATIO]；15–20 秒、16:9 最稳；短段就相邻两拍一组，沿用种子。",
+              "按《首尾帧连续性》指南，以开场远景与结尾定格为首尾帧。",
+              "白忍者始终画左；换运镜先查《镜头运动词汇》指南。",
+              "核对：慢镜两次、纵跃实时、缴械干净、结尾定格、只两人、无字标、无血。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "10 秒合并建立与步法、压缩对峙；25–30 秒在相击前与落叶后留白。16:9 容横向步法与蹬竹；9:16 收紧，靠上摇交代纵跃。",
+              "每拍只留一个运镜；上摇、甩镜无效改推轨或固定。雾可厚而眼要清；白衣过曝压暗轮廓光。后期补风、湿脚步、刀鸣；别加配乐对白。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "动作大杂烩 → 一拍一动作一运镜。",
+              "地理漂移、两人换边 → 锁三地标与屏幕方向。",
+              "慢镜泛滥 → 只留相击与缴械。",
+              "造型串戏或撞脸 → 锁参考、只用原创；无字无标。",
+              "见血或多人 → 全格挡、无伤、只两人。",
+              "收尾发虚 → 刀尖抵领、定住、硬切。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前（虚构示例）：“竹林忍者大战，白对黑，慢动作，电影感，要酷。”镜头、地理、运镜、声音、限度与收尾全缺，模型只能自编乱拳。",
+              "改写后（虚构示例）：“[DURATION]、[ASPECT_RATIO] 六镜：白左黑右；右水洼、中青石、左斜竹。远景缓推 → 贴踝跟拍步法 → 相击甩镜＋第一次慢镜 → 实时纵跃 → 扣腕缴械＋第二次慢镜 → 刀尖抵领定格。声：风、湿脚步、刀鸣、呼吸；无血、无对白、无字。”"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "262",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "This is an original, non-graphic action prompt for Grok Imagine 1.0 image-to-video. [START_IMAGE] fixes the two original agents, their wardrobe and the garage-to-market geography before motion begins — the split described in the image-to-video vs text-to-video guide: text-to-video searches for a frame, while image-to-video executes inside one you approved. One attack and one answer per beat (sprint, low kick blocked, high kick ducked, sweep hopped, guard) replace the vague word 'fight' with footwork and weight shifts. Kestrel and Vale are fictional adults with distinct anchors; the prompt bans real-person likeness, readable text, logos, weapons, gore and graphic injury. The settled guard ending echoes the first/last-frame continuity guide's advice to finish on a deliberate state. Results depend on the supplied start frame and the model run; this is direction, not a guarantee."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Build [START_IMAGE] first: both agents full-body or knees-up, faces and wardrobe clear, a parking column and the neon market entrance behind.",
+              "Match the still and prompt anchors — Kestrel's copper crop and moss-green jacket; Vale's grey crop and charcoal bomber — and update both if you redesign a character.",
+              "Fill [DURATION] and [ASPECT_RATIO] with values your workflow accepts, e.g. 8 seconds at 16:9, and attach [START_IMAGE] as the first frame.",
+              "If duration changes, rescale the beats, keep their order and leave half a second for the held guard pose.",
+              "Compare several takes on faces, hands, feet, the barrier and market gate; keep the one that holds geography and anchors, not the wildest motion.",
+              "If a last frame is supported, supply a clean guard-pose still; otherwise let the model choose the end. Use fictional adults and no real logos or readable signs."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "Duration sets beat density. Six seconds can hold chase, block and reset; eight fits the four-beat exchange; ten to twelve allows one extra feint, though longer action risks tangled limbs. Never compress two strikes into one beat; hold the final guard 0.5–1 second and trim trailing drift in the edit. For [ASPECT_RATIO], 16:9 shows the route and barrier, while 9:16 favors a tight vertical chase with fewer columns.",
+              "'Brisk handheld' can range from light sway to shoulder-mounted urgency; keep one camera, one continuous take. If the model keeps inventing cuts, cut a beat rather than adding camera words. Match prompt lighting to the start image: cool ceiling strips plus magenta and teal neon rim light is a starting point, not a rule. Keep a fixed seed and [START_IMAGE] while comparing small changes."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Identity drift: faces, hair or jacket colors change. Fix: 2–3 concrete anchors per character, matched to [START_IMAGE]; reroll.",
+              "Tangled limbs: feet pass through legs when techniques overlap. Fix: one attack per beat, short windups, explicit block and back-step weight shift.",
+              "Teleporting geography: barriers multiply or the gate moves. Fix: name three landmarks, stay on one camera side, avoid crossing the line.",
+              "Invented cuts or losing an agent. Fix: repeat 'one continuous handheld take, no cuts' and remove a beat.",
+              "Readable neon or logos: say 'abstract, out of focus' and paint signs into soft color blocks in [START_IMAGE].",
+              "Graphic contact or real-person likeness: fictional adults only; no blood, gore, wounds or weapons; contact stops short or lands on forearms."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before (fictional example): 'Two agents fight in a parking garage, cool kicks, handheld camera, cinematic.' No start frame, cast anchors, beat order, geography or safety fence: the model decides who fights, where walls sit and how far contact goes.",
+              "After (fictional example): 'Use [START_IMAGE] as frame one. Kestrel (copper crop, moss-green jacket) and Vale (grey crop, charcoal bomber) chase from a bright garage toward a neon market lane. 8 seconds, 16:9, one brisk handheld take, no cuts. 0–1.5 s chase; 1.5–3.5 s low kick blocked; 3.5–5.5 s high roundhouse, duck and block; 5.5–8 s sweep hopped, circle, held guard pose. Faces and wardrobe locked; abstract neon; no readable text, no dialogue, no blood, no gore.' The rewrite adds a locked cast, first frame, timed cause and effect, camera rule, safety fence and end pose. Both examples are fictional; results depend on the supplied start frame and the model run."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "提示词为 Grok Imagine 1.0 图生视频而写：[START_IMAGE] 锁定两位原创特工的脸、服装与车库到市集路线，让模型在认可的帧里运动，避开暴力与真人影射。",
+              "节拍按一攻一防写，用脚步与前臂代替“打斗”；虚构成年人、无真人相似、无血腥伤害。结尾的戒备姿势也呼应首尾帧连贯性指南；效果取决于首帧与当次生成，不是保证。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "先定 [START_IMAGE]：两位原创特工同框，脸与服装清楚。",
+              "图文共用特征：Kestrel 铜发、苔绿夹克；Vale 灰发、黑夹克。",
+              "填 [DURATION]、[ASPECT_RATIO] 为支持的值，附上首帧。",
+              "改时长就重排节拍，结尾留半秒戒备。",
+              "多生成几条，比较脸、手与入口，选稳的。",
+              "有尾帧就补戒备静帧；只用虚构成年人。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "时长决定节拍：六秒够追逐、格挡与回防，八秒容四拍；加佯攻易打结。别把两招压进一拍，结尾定格留半秒。16:9 交代路线，9:16 适合竖屏。",
+              "“轻快手摇”可轻可重，但保持单机、一镜到底；爱切镜就删一拍。光线随首帧；固定种子就同图对比。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "人物漂移：脸或夹克变色。修正：2–3 个锚点对齐首帧。",
+              "四肢打结：两招重叠。修正：一拍一攻，写清格挡。",
+              "场景瞬移：护栏变多、入口换边。修正：点名三处地标。",
+              "擅自切镜或丢人。修正：强调一镜到底，删一拍。",
+              "霓虹出字或标志。修正：写“抽象、失焦”。",
+              "动作血腥或像真人。修正：只用虚构人物，禁血与武器。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前（虚构示例）：“两个特工在车库打斗，招式很酷，手持镜头。”缺首帧、节拍、场景与安全边界。",
+              "改写后（虚构示例）：“以 [START_IMAGE] 为首帧，Kestrel（铜发、苔绿夹克）与 Vale（灰发、炭黑夹克）从车库追向市集。8 秒，16:9，一镜到底的手摇：追逐、低踢被挡、高踢与闪避、跃过低扫、停于戒备。固定脸与服装，抽象霓虹，无文字、无对白、无血腥。”改写补上演员、首帧、时序、边界与收势。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

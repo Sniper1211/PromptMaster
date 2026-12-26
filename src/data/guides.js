@@ -557,7 +557,8 @@ export const featuredGuideSlugs = [
   'product-retouching-prompts',
   'seo-prompts-that-convert',
   'prompt-engineering-workflow',
-  'reference-image-prompting'
+  'reference-image-prompting',
+  'seo-content-brief-prompts'
 ];
 
 /**

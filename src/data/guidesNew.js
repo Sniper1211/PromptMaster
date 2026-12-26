@@ -1074,11 +1074,11 @@ export const newGuides = [
     "readTime": "8 min",
     "libraryHref": "/?category=SEO",
     "title": {
-      "en": "Using prompts to build SEO content briefs",
+      "en": "What Prompts Create Strong SEO Briefs? A Prompt Workflow",
       "zh": "用提示词搭出可执行的 SEO 内容简报"
     },
     "description": {
-      "en": "How to feed a model real search evidence, ask for decisions instead of prose, and pressure-test a content brief before the writer starts.",
+      "en": "What prompts create strong SEO briefs? This workflow uses real search evidence, asks for decisions over prose, and pressure-tests the brief before drafting.",
       "zh": "先把真实的搜索证据交给模型，再让它产出决策而不是文章，最后在写作前对简报做压力测试。"
     },
     "kicker": {

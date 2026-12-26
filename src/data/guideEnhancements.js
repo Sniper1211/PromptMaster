@@ -1697,6 +1697,20 @@ export const guideEnhancements = {
           "en": "Mythical Wuxia Duel in Ink",
           "zh": "水墨武侠对决"
         }
+      },
+      {
+        "id": "319",
+        "title": {
+          "en": "John Wick Style Action Scene Prompt",
+          "zh": "John Wick 风格动作场景提示词"
+        }
+      },
+      {
+        "id": "259",
+        "title": {
+          "en": "Live-Action Anime Battle Prompt: Cinematic Combat Sequence",
+          "zh": "真人版动漫战斗场景提示词"
+        }
       }
     ]
   },
@@ -2273,6 +2287,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Chalkboard Anime Art Documentation",
           "zh": "黑板动漫艺术记录"
+        }
+      },
+      {
+        "id": "515",
+        "title": {
+          "en": "Supernatural Teacher vs Demon Animation Prompt (Seedance 2)",
+          "zh": "超自然教师 vs 恶魔动画提示词（Seedance 2）"
         }
       }
     ]
@@ -3813,6 +3834,20 @@ export const guideEnhancements = {
           "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
           "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
         }
+      },
+      {
+        "id": "319",
+        "title": {
+          "en": "John Wick Style Action Scene Prompt",
+          "zh": "John Wick 风格动作场景提示词"
+        }
+      },
+      {
+        "id": "523",
+        "title": {
+          "en": "Epic Cinematic Ninja Fight Scene",
+          "zh": "史诗电影感忍者打斗场景"
+        }
       }
     ]
   },
@@ -4220,6 +4255,13 @@ export const guideEnhancements = {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
           "zh": "小红书卡通信息图系列策划人"
         }
+      },
+      {
+        "id": "463",
+        "title": {
+          "en": "ASCII Art Prompt: Turn Any Subject into Clean Monospaced Art",
+          "zh": "ASCII 艺术提示词：把任意主题变成整齐的字符画"
+        }
       }
     ]
   },
@@ -4596,6 +4638,40 @@ export const guideEnhancements = {
             "zh": "重叠：一个 URL 负责；非目标先列。"
           }
         ]
+      },
+      {
+        "heading": {
+          "en": "What prompts create strong SEO briefs?",
+          "zh": "什么样的提示词能写出更强的 SEO 简报？"
+        },
+        "paragraphs": [
+          {
+            "en": "A strong brief prompt does not start with “write me a content brief.” It starts with evidence and makes the model take positions: which query intent the page serves, which claims it must support, which sources are usable, and what the page will deliberately not cover. That decision-first structure is what separates a brief from an outline.",
+            "zh": "强简报提示词不是从“帮我写一份内容简报”开始的，而是从证据开始，让模型做选择：页面服务哪种搜索意图、必须支持哪些主张、哪些来源可用、哪些内容明确不写。先做决定，再列大纲，才能把简报和大纲区分开。"
+          },
+          {
+            "en": "Use three prompts in sequence: an evidence extractor that turns search results and customer questions into a fact table; a decision brief that converts that table into reader, angle, proof and non-goals; and a red-team prompt that looks for overlap, unsupported claims and missing intent. Keep each output short and structured so the next prompt can check it instead of rewriting it.",
+            "zh": "按顺序用三个提示词：证据提取器把搜索结果与用户问题整理成事实表；决策简报把事实表转成读者、角度、论据与不写项；红队提示词专门查重叠、无依据主张和意图缺口。每一步只输出短而结构化的结果，下一步才能检查它，而不是重写它。"
+          }
+        ],
+        "bullets": [
+          {
+            "en": "Start with 5–10 real search results or customer questions — never invented data.",
+            "zh": "先放 5–10 条真实搜索结果或用户问题，不要编造数据。"
+          },
+          {
+            "en": "Ask for a claim → evidence → source table before asking for headings.",
+            "zh": "先要“主张 → 证据 → 来源”表，再要标题结构。"
+          },
+          {
+            "en": "Require non-goals and a differentiation note so the page is not a rewrite of result #1.",
+            "zh": "要求写明不写项与差异点，避免把第 1 条结果换个说法。"
+          },
+          {
+            "en": "Finish with a red-team pass: overlap, unsupported claims, missing questions, vague actions.",
+            "zh": "最后做红队检查：重叠、无依据说法、漏掉的问题、含糊的行动项。"
+          }
+        ]
       }
     ],
     "extraFaqs": [
@@ -4627,6 +4703,16 @@ export const guideEnhancements = {
         "a": {
           "en": "Reuse the angle, evidence and non-goals, not the page outline. A WeChat article or Xiaohongshu carousel has a different reader moment and format; copying an H2 outline usually produces a page-shaped post. Write a short channel note that keeps the same claims and links, then give it to the relevant linked prompt, such as the cover generator or infographic planner. Any new claim added for the channel must be verified before publishing.",
           "zh": "复用角度、证据与非目标，别复用页面大纲；另写渠道要点交给对应提示词，新增说法仍要核实。"
+        }
+      },
+      {
+        "q": {
+          "en": "What prompts create strong SEO briefs?",
+          "zh": "什么提示词能写出更强的 SEO 简报？"
+        },
+        "a": {
+          "en": "A three-pass sequence works best: an evidence-extraction prompt that builds a sourced fact table from real results, a decision-brief prompt that turns it into audience, angle, proof and non-goals, and a red-team prompt that checks overlap and unsupported claims before drafting.",
+          "zh": "建议三遍提示词：证据提取（把真实结果整理成有来源的事实表）、决策简报（转成读者、角度、论据与不写项）、红队审查（查重叠与无依据主张），然后再写。"
         }
       }
     ],
@@ -6664,6 +6750,20 @@ export const guideEnhancements = {
           "en": "Comic / Storyboard - Surreal Forced Perspective Composite Prompt for Nano Banana Pro",
           "zh": "漫画/故事板 - Nano Banana Pro 的超现实强制透视复合提示"
         }
+      },
+      {
+        "id": "523",
+        "title": {
+          "en": "Epic Cinematic Ninja Fight Scene",
+          "zh": "史诗电影感忍者打斗场景"
+        }
+      },
+      {
+        "id": "262",
+        "title": {
+          "en": "Grok Imagine Image-to-Video Prompt: Handheld Fight Scene",
+          "zh": "Grok Imagine 图生视频提示词：手持打斗场景"
+        }
       }
     ]
   },
@@ -6840,6 +6940,13 @@ export const guideEnhancements = {
         "title": {
           "en": "YouTube Thumbnail - Candid Night Snapshot in a Retro Cinema Lobby",
           "zh": "YouTube 缩略图 - 复古电影院大厅的夜景快照"
+        }
+      },
+      {
+        "id": "262",
+        "title": {
+          "en": "Grok Imagine Image-to-Video Prompt: Handheld Fight Scene",
+          "zh": "Grok Imagine 图生视频提示词：手持打斗场景"
         }
       }
     ]
@@ -7026,6 +7133,20 @@ export const guideEnhancements = {
         "title": {
           "en": "South Indian Movie Scene Prompt",
           "zh": "南印度电影场景提示词"
+        }
+      },
+      {
+        "id": "259",
+        "title": {
+          "en": "Live-Action Anime Battle Prompt: Cinematic Combat Sequence",
+          "zh": "真人版动漫战斗场景提示词"
+        }
+      },
+      {
+        "id": "515",
+        "title": {
+          "en": "Supernatural Teacher vs Demon Animation Prompt (Seedance 2)",
+          "zh": "超自然教师 vs 恶魔动画提示词（Seedance 2）"
         }
       }
     ]
