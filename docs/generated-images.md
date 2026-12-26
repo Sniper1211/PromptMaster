@@ -216,3 +216,8 @@ Convention:
 | 2026-12-26 | 259 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/259-8a9fd140.webp | generated with 即梦, published via publish script |
 | 2026-12-26 | 515 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/515-6d77db49.webp | generated with 即梦, published via publish script |
 | 2026-12-26 | 523 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/523-c169479c.webp | generated with 即梦, published via publish script |
+| 2026-12-26 | 262 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/262-61bb923c.webp | generated with 即梦, published via publish script |
+| 2026-12-26 | 259 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/259-608af253.webp | generated with 即梦, published via publish script |
+| 2026-12-26 | 319 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/319-7dc13257.webp | generated with 即梦, published via publish script |
+| 2026-12-26 | 523 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/523-6753dfc6.webp | generated with 即梦, published via publish script |
+| 2026-12-26 | 515 | VIDEO | https://img.ok9981.com/pentaprompt/prompts/515-f42daea3.webp | generated with 即梦, published via publish script |
