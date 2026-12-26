@@ -20,7 +20,7 @@ Saved CSVs: `docs/gsc-queries-7day-2026-12-26.csv`, `docs/gsc-pages-7day-2026-12
 
 ## 2. Indexing report (GSC, last updated 2026/12/21)
 
-Totals: **946 indexed** (was 1,199 on Dec 11), **2,516 not indexed** (was 2,321).
+Totals: **946 indexed** (was 1,199 on Dec 11), **2,520 not indexed** (was 2,321; GSC top count; the 9 reason rows below sum to 2,516 — a 4-row discrepancy in GSC's own display).
 
 | Reason (not indexed) | Dec 11 | Dec 21 | Δ |
 |---|---:|---:|---:|
@@ -34,7 +34,7 @@ Totals: **946 indexed** (was 1,199 on Dec 11), **2,516 not indexed** (was 2,321)
 | Duplicate, Google chose different canonical | 9 | 5 | −4 |
 | Redirect error | 0 | 0 | 0 |
 | Discovered – not indexed | 336 | **20** | **−316** |
-| **Total** | **2,321** | **2,516** | +195 |
+| **Total** | **2,321** | **2,516** (header 2,520) | +195 |
 
 Reading: indexed count falling from 1,199 toward the intended set (sitemap 270) is expected; noindex exclusion rising is the old thin/imported URLs being recrawled and correctly excluded; "discovered – not indexed" collapsed 336 → 20, so the sitemap is being processed. Indexed 946 is still far above 270 — cleanup is in progress, not finished. Recheck after the next index report update (watch the "last updated" date).
 
