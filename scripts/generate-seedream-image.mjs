@@ -62,13 +62,15 @@ if (!model) {
 }
 
 const aspectHint = `\n\nOutput aspect ratio: ${aspect}.`;
+// Seedream 5.0 Flash rejects sequential_image_generation (unknown param); older families accept it.
+const supportsSequential = !/seedream-5-0-flash/i.test(model);
 const buildBody = (useSize) => ({
     model,
     prompt: prompt.includes('aspect ratio') ? prompt : `${prompt}${aspectHint}`,
     size: useSize,
     response_format: 'url',
     watermark: false,
-    sequential_image_generation: 'disabled'
+    ...(supportsSequential ? { sequential_image_generation: 'disabled' } : {})
 });
 
 const requestPreview = {

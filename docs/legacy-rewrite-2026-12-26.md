@@ -26,3 +26,10 @@ Trigger: GSC 7d (Dec 18–24) still showed 14 of 25 clicks going to legacy/noind
 - Need user to confirm: 5.0 Flash activated on the **same account (2101920480)**, **same project**, **cn-beijing region**, and the API key belongs to that project. After access is fixed, regenerate 5 photoreal covers (259/515/262/319/523) and replace the typographic fallback.
 - Local typographic covers remain in `local/legacy-covers-2026-12-26/` (259.jpg, 515.jpg, 262.jpg, 319.jpg, 523.jpg, contact-sheet.jpg); currently live on the 5 rewritten pages.
 - Weekly auto-publish on 2026-12-28 needs a working cover path: fix 5.0 Flash access, or accept local typographic fallback / reused covers.
+
+## Update — Seedream 5.0 Flash access fixed; now 429 Safe Experience limit (2026-12-26 14:05)
+
+- User fixed access. `doubao-seedream-5-0-flash-260915` now returns 400 only for `sequential_image_generation` (parameter unsupported by 5.0 Flash); patched `scripts/generate-seedream-image.mjs` to omit that parameter for Flash models.
+- Retried: **429 SetLimitExceeded** — account 2101920480 reached the set usage limit for `doubao-seedream-5-0-flash`; message says the model service is paused and asks to adjust/close "Safe Experience Mode" in Model Activation.
+- `.env` ARK_IMAGE_MODEL switched to `doubao-seedream-5-0-flash-260915` (was 4.0).
+- No image generated yet; typographic covers remain live. After quota is adjusted, generate 5 photoreal covers (259/515/262/319/523), review, replace and verify.
