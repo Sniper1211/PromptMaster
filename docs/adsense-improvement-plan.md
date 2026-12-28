@@ -52,9 +52,9 @@
 
 已接入：`scripts/compile-guides.mjs`（新指南编译+词数/内链/ID 校验）、`scripts/compile-guide-expansions.mjs`（旧指南扩写合并，校验 baseline+extra ≥1550 词）。
 
-实际结果（第八轮后）：63 篇 guides 全部 ≥1500 英文词（min 1662, max 1919），每篇 3–6 个 prompt 内链；可索引提示词 57 条（51 + 6 条 2026-12-26 改写旧视频页），全部 ≥800 英文词；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
+实际结果（第九轮后）：63 篇 guides 全部 ≥1500 英文词（min 1662, max 1919），每篇 3–6 个 prompt 内链；可索引提示词 60 条（57 + 3 条 2026-12-28 周更），全部 ≥800 英文词；新指南 1582–2005 词（article 口径），扩写后 1605–1718 词。sitemap 242 URL：prompt 80、guides 120、hub 16、collection 10、static 16。
 
-薄页占比：**0/282 = 0%**。
+薄页占比：**0/288 = 0%**。
 
 工作量：约 20 篇新指南（33k 词）+ 20 篇扩写（18k 词）+ 5 篇 top-up，8 个并行批次；比“60–80 篇全新 + 全部 1500 词”省一半以上。
 

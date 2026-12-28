@@ -10,17 +10,17 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 | Privacy AdSense/cookie disclosure | present |
 | Contact email visible | `mailto:busivaa+pentaprompt@gmail.com` present |
 | About who/why/source | present |
-| Flagship editorials | 57/57 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat + 3 auto-published + 6 rewritten legacy video prompts) |
-| Flagship pages ≥800 EN words | 57/57, min 805 |
+| Flagship editorials | 60/60 (40 flagship + 168 + 492 + 5 GSC-driven prompts + Commentariat + 6 auto-published + 6 rewritten legacy video prompts) |
+| Flagship pages ≥800 EN words | 60/60, min 805 |
 | Risky/non-flagship samples noindex | 10, 11, 12, 18, 13 all noindex |
 | `/zh` not blanket noindex | `/zh/prompt/34` = index |
-| Sitemap | 282 URLs: prompts 114, guides 126 |
+| Sitemap | 288 URLs: prompts 120, guides 126 |
 | Guides index | 63 unique links |
 | Deep guides ≥1500 EN words | **63/63**, min 1509, max 1760 |
 | Guides with 3–5 prompt links | 63/63 (min 3) |
 | Legacy thin guides | 0 |
 | All guide pages indexable | 0 non-index |
-| Thin URL share | 0/282 = 0.0% (<20%) |
+| Thin URL share | 0/288 = 0.0% (<20%) |
 | Guide example images | 126 figures across 63 guides (2 each, reused covers, no new generation) |
 
 ## Production spot checks (https://pentaprompt.com)
@@ -31,6 +31,16 @@ Command: `npm run verify:adsense` → **29/29 checks passed (0 failed)**.
 - Guide examples live on `/guides/*` (2 `<figure>` each, external cover images 200).
 - Legacy `?lng=` cross-language 301s live: `/prompt/292?lng=zh` → `/zh/prompt/292?lng=zh` (200, one hop); `/?lng=zh` → `/zh?lng=zh` (200, one hop); `/zh/prompt/34?lng=en` → `/prompt/34?lng=en` (200). No redirect loop.
 - ads.txt 200 (59 bytes); robots.txt 200 with AdsBot/Mediapartners Allow.
+
+## Ninth sprint (2026-12-28): weekly auto-publish #2
+
+- Ran weekly auto-publish; 3 original bilingual prompts published (commit `6f961f4`):
+  - `1798417858060` Hip-Hop Verse Writing Prompt: Story, Rhyme and Performance (FUN; 1,377 EN words; guides prompt-engineering-workflow, art-direction-prompts).
+  - `1798417858061` Lyrics-to-Melody Composer Prompt: Chords, Form and Hook (ART; 1,302 EN words; guides prompt-iteration-debugging, evaluating-ai-output).
+  - `1798417858062` SaaS Landing Page Builder Prompt: Copy, Structure and CTAs (BUSINESS; 1,342 EN words; guides saas-landing-page-copy-prompts, marketing-campaign-angles).
+- Original candidates were generic role prompts with misclassified categories (Rapper→MARKETING, Composer→PHOTOGRAPHY, SaaS→SEO); rewritten into concrete task prompts and re-categorized. `source_link` NULL; 5-section EN/ZH editorial; 3 new Seedream 5.0 Flash 16:9 covers; 6 guide prompt links; sitemap 288 (prompt 120); flagships 60; verify 29/29.
+- Fixed auto-publish prompt-link scanner to read `guides` arrays (guides-batch files), enabling saas-landing-page-copy-prompts/marketing-campaign-angles backlinks.
+- GSC request indexing not automated; sitemap updated.
 
 ## Eighth sprint (2026-12-26): rewrite 6 legacy video prompts + near-page-one guide targeting
 
