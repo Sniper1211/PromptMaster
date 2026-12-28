@@ -128,7 +128,7 @@ const guideFiles = fs.readdirSync(rootPath('local/content')).filter((file) => /^
 const guideSources = new Map();
 for (const file of guideFiles) {
     const data = readJson(`local/content/${file}`);
-    for (const guide of data.items || []) {
+    for (const guide of data.items || data.guides || []) {
         if (!guideSources.has(guide.slug)) guideSources.set(guide.slug, []);
         guideSources.get(guide.slug).push({ file, guide, data });
     }

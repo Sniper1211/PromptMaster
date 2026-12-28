@@ -1383,6 +1383,13 @@ export const moreGuides = [
           "en": "Negative-Space Product Ad",
           "zh": "负空间产品广告"
         }
+      },
+      {
+        "id": "1798417858062",
+        "title": {
+          "en": "SaaS Landing Page Builder Prompt: Copy, Structure and CTAs",
+          "zh": "SaaS 落地页构建提示词：文案、结构与 CTA"
+        }
       }
     ]
   },

@@ -1310,6 +1310,13 @@ export const guideEnhancements = {
           "en": "YouTube Transcript Analyst: Structure, Claims & Retention",
           "zh": "YouTube 文字稿分析师：结构、主张与留存钩子"
         }
+      },
+      {
+        "id": "1798417858060",
+        "title": {
+          "en": "Hip-Hop Verse Writing Prompt: Story, Rhyme and Performance",
+          "zh": "说唱歌词创作提示词：故事、押韵与表演提示"
+        }
       }
     ]
   },
@@ -3199,6 +3206,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Exploded-View Taco Visualization & Commercial Food Photography",
           "zh": "爆炸视图 Taco 与商业美食"
+        }
+      },
+      {
+        "id": "1798417858061",
+        "title": {
+          "en": "Lyrics-to-Melody Composer Prompt: Chords, Form and Hook",
+          "zh": "歌词谱曲提示词：和弦、结构与记忆点"
         }
       }
     ]
@@ -5377,6 +5391,13 @@ export const guideEnhancements = {
           "en": "YouTube Transcript Analyst: Structure, Claims & Retention",
           "zh": "YouTube 文字稿分析师：结构、主张与留存钩子"
         }
+      },
+      {
+        "id": "1798417858061",
+        "title": {
+          "en": "Lyrics-to-Melody Composer Prompt: Chords, Form and Hook",
+          "zh": "歌词谱曲提示词：和弦、结构与记忆点"
+        }
       }
     ]
   },
@@ -7518,6 +7539,13 @@ export const guideEnhancements = {
           "en": "Xiaohongshu Cartoon Infographic Series Planner",
           "zh": "小红书卡通信息图系列策划人"
         }
+      },
+      {
+        "id": "1798417858062",
+        "title": {
+          "en": "SaaS Landing Page Builder Prompt: Copy, Structure and CTAs",
+          "zh": "SaaS 落地页构建提示词：文案、结构与 CTA"
+        }
       }
     ]
   },
@@ -8288,6 +8316,13 @@ export const guideEnhancements = {
         "title": {
           "en": "Comic / Storyboard - Surreal Forced Perspective Composite Prompt for Nano Banana Pro",
           "zh": "漫画/故事板 - Nano Banana Pro 的超现实强制透视复合提示"
+        }
+      },
+      {
+        "id": "1798417858060",
+        "title": {
+          "en": "Hip-Hop Verse Writing Prompt: Story, Rhyme and Performance",
+          "zh": "说唱歌词创作提示词：故事、押韵与表演提示"
         }
       }
     ]

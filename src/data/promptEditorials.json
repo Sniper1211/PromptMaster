@@ -5264,6 +5264,300 @@
           }
         ]
       }
+    },
+    {
+      "id": "1798417858060",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "\"Act as a rapper\" produces vibe, not craft: a few swaggering lines, no structure, nothing to check. This prompt turns the request into a verse-writing brief: an 8-bar hook, a story-driven verse, a rhyme map with syllable counts, performance notes, two alternate hooks, and a revision list. Seven placeholders pin down the theme, narrator, tempo, mood, bar count, content setting, and language.",
+              "The meta-deliverables are the point. Rhyme letters and syllable counts make craft inspectable: the writer sees which rhymes are exact, slant, or stretched, and where lines run too dense for the tempo. The story-arc requirement blocks a pile of boasts, and limiting performance notes to [BEAT_BPM] and [MOOD] stops the model inventing drums or melodies it cannot hear. Rules bar imitation of living artists, lifted lines, real-person disses, and slurs; the draft label and no-guarantee rule keep expectations honest. Limits: counts are estimates, and only rehearsal against the real beat settles flow."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Put a concrete situation in [THEME] — a decision, conflict, or memory — not a broad topic like \"ambition\".",
+              "Make [PERSONA] a fictional narrator with a stake in it, separate from yourself and real artists.",
+              "Set [BEAT_BPM] and [MOOD] from the beat you have or want; [BAR_COUNT] 16 for one verse, 8 for two.",
+              "Pick [CLEAN_OR_EXPLICIT] and [LANGUAGE], run the prompt, and check all six deliverables are present.",
+              "Read the verse aloud, then check the rhyme table against the lines; recount anything that feels off.",
+              "Try both alternate hooks on the same verse, keep the one that sharpens [THEME], and edit from the revision note.",
+              "Rehearse against the real beat or a metronome, adjust pauses, and verify no line echoes an existing song."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[BAR_COUNT] is the main dial: 16 lets one narrator move through setup, turn, and landing; 8 gives two shorter verses that can split a story before and after. A specific [THEME] yields concrete images; [PERSONA] controls distance; [MOOD] changes diction; [BEAT_BPM] changes pacing — slower tempos invite space, faster ones demand tighter lines. [CLEAN_OR_EXPLICIT] changes vocabulary, not quality; [LANGUAGE] sets rhyme and syllable conventions.",
+              "Two alternate hooks is the useful default; more become repetitive. If your beat has an unusual structure, say so in [THEME], but never ask the model to describe the instrumental — it cannot hear it. Cap syllables per bar for a stricter exercise. Verify rhymes and counts yourself, and never prompt for a living artist's style as a shortcut: it breaks the rules and produces imitation."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Artist cosplay: a famous flow, catchphrase, or lifted lyric. Reject, restate originality, and remove artist names.",
+              "Filler boasts with no story. Demand the arc summary and a concrete scene; cut interchangeable lines.",
+              "A rhyme table that misses the lyrics: loose letters, padded counts. Recount, and label slant rhymes honestly.",
+              "Beat hallucination: samples, melodies, 808s, drops. Only [BEAT_BPM] and [MOOD] are known; ask for tempo-relative options.",
+              "Content drift: clean turning explicit, or explicit turning gratuitous with slurs or real-person disses. Regenerate and trim.",
+              "Alternate hooks that merely reword the first. Require two distinct angles on [THEME], each with a one-line note.",
+              "Vague revision notes or hit promises. Ask for line-specific fixes and keep the no-guarantee rule."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Act as a rapper and write a fire rap about my life. Make the hook catchy and the flow sound like a famous artist. This will be a hit.\" No theme, narrator, tempo, mood, length, content setting, or language; it invites imitation, empty boasts, and a success promise.",
+              "After (fictional example, not a real song): \"[THEME] A fictional night-shift baker must decide whether to sell their late grandmother's recipe to a chain. [PERSONA] The baker, speaking to a younger sibling. [BEAT_BPM] 88. [MOOD] Wistful but fed up. [BAR_COUNT] 16. [CLEAN_OR_EXPLICIT] clean. [LANGUAGE] English. Write the draft: title, 8-bar hook, 16-bar verse with arc summary, rhyme/syllable table, performance notes, two alternate hooks, and a revision list.\" The rewrite supplies a story that can turn, rhymes that can be checked, pacing tied to 88 BPM, alternatives to compare, and revision targets, with no real artist imitated."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "“扮演说唱歌手”只给气氛：几句狠话，没有结构。提示词改为歌词写作简报，以七个占位符定题材、叙述者、速度、情绪、小节数、尺度与语言。",
+              "押韵图与音节数能看出近韵或硬凑；故事弧线挡住空泛炫技；演唱提示只依 BPM 与情绪，不编造鼓点与旋律。草案标记与不承诺走红让预期诚实；音节数只是估算，仍要对伴奏试唱。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "[THEME] 写具体情境（抉择或冲突），别只写“梦想”。",
+              "[PERSONA] 设为虚构叙述者，别用自己或真人。",
+              "[BEAT_BPM] 与 [MOOD] 按伴奏设定；[BAR_COUNT] 16 写一段，8 写两段。",
+              "填 [CLEAN_OR_EXPLICIT]、[LANGUAGE] 后运行，核对六项产出。",
+              "朗读后查押韵表；近韵标注，音节不对重数。",
+              "同一段主歌试两个备选副歌，按修改提示改。",
+              "对伴奏试唱，调停顿，确认没撞上已有歌曲。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "[BAR_COUNT] 是主旋钮：16 走完铺垫、转折、落点，8 可拆两段。[THEME] 越具体，意象越扎实；[PERSONA] 定视角；[MOOD] 改措辞与能量；[BEAT_BPM] 改节奏建议：慢速留白，快速求紧凑。[CLEAN_OR_EXPLICIT] 改词汇不改质量；[LANGUAGE] 定押韵与音节规则。别点名歌手或让模型描写伴奏；修改提示逐条试。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "模仿真实歌手：有标志性唱腔或名句，删名重写。",
+              "空泛炫技：先要弧线与场景，删掉万能句。",
+              "押韵表对不上：逐行重数，近韵如实标注。",
+              "虚构伴奏：只知 BPM 与情绪，别写采样或鼓点。",
+              "尺度漂移：clean 冒脏话，explicit 变猎奇或真人 diss；重跑删改。",
+              "备选副歌只换词、修改提示空泛或承诺爆款：要新角度与逐行建议。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“你当说唱歌手，写首燃的，唱腔像大明星，肯定能火。”缺主题、叙述者、速度、情绪、尺度与语言，只招来模仿。",
+              "改写后（虚构示例）：“[THEME] 虚构夜班面包师纠结是否卖掉外婆的配方。[PERSONA] 面包师，对弟弟说话。[BEAT_BPM] 88。[MOOD] 怅惘但不甘。[BAR_COUNT] 16。[CLEAN_OR_EXPLICIT] clean。[LANGUAGE] 中文。”情境与约束齐备，歌词可核对、可修改，不模仿真人。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1798417858061",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Lyrics-to-melody requests often produce vague encouragement (\"make it catchy\") or a full song with invented notation the model cannot hear. This prompt turns the job into a structured composition brief: the lyrics stay fixed, while key, tempo, genre, mood, instruments, and skill level set the sandbox. Each deliverable maps to a real songwriting decision — form, harmony, hook, groove, variation, listening checks — so the result can be tested in a DAW, not trusted as finished.",
+              "The boundary block matters as much as the structure. A text model cannot listen, generate audio, or verify how a progression sounds; calling the output a draft lead sheet prevents false claims of exact notation or engraving. Banning identifiable songs and artist signatures keeps the brief original, and the cliché rule requires transformation, not a copy-paste progression. Limits: this is a starting hypothesis, not a hit prediction; a human must confirm singability, range, and feel by ear."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Paste the full lyrics into [LYRICS], with verse and chorus labels and any stress notes; mark unfinished sections explicitly.",
+              "Set [GENRE], [TEMPO_BPM], [KEY], and [MOOD] as concrete choices or tight ranges, not \"whatever fits.\"",
+              "List must-have sounds in [INSTRUMENTS] and use [SKILL_LEVEL] to cap chord density and arrangement layers.",
+              "Read assumptions first; if [KEY] or [TEMPO_BPM] was missing, confirm or replace the model's choice before judging the chart.",
+              "Check bar counts against the lyrics and play each chord and hook idea on a keyboard or in a DAW; fix awkward syllabic placements before arranging.",
+              "Work through the human check list, then develop one style variation; keep only changes that survive an actual play-through."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[SKILL_LEVEL] is the complexity dial: beginner gets open triads, a narrow range, and few layers; advanced can take inversions, secondary dominants, and counter-lines. [TEMPO_BPM] and [MOOD] describe feel, not just speed — a slow ballad can still build to a belt. [INSTRUMENTS] constrains the palette; if it conflicts with [GENRE], say which wins.",
+              "[KEY] affects range and brightness, so check it against the singer's comfort, not only the chart. For long lyrics, ask for one strong hook return instead of repeating every chorus identically. For a full arrangement draft, add a second pass that converts the brief into a DAW checklist; for a quick sketch, shorten the form and leave the bridge optional. Keep two variations so the comparison stays useful."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Generic advice (\"write a memorable chorus\") instead of bar counts, Roman numerals, and concrete contours; reject sections without decisions.",
+              "Invented notation or claims of having played the song; remind the model it cannot listen and must frame judgments as hypotheses.",
+              "Progressions or hooks lifted nearly whole from familiar songs; require naming the cliché and changing one element.",
+              "Lyrics rewritten, truncated, or padded to fit the form; keep the original and use explicit placeholders.",
+              "Chords that ignore [KEY] or fight [MOOD]; check Roman numerals against the stated key and energy arc.",
+              "Hook descriptions too abstract to sing; require an anchor phrase, syllable placement, and one call-and-response point.",
+              "Hit or virality promises; strip outcome claims and replace them with by-ear checks and a small test plan."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"You're a composer. Turn these lyrics into a hit song with chords and a catchy melody.\" The role is generic, priorities are undefined, and the model is invited to improvise notation and promise success it cannot verify.",
+              "After (fictional example, not a real song): \"[LYRICS] Verse 1: four lines about a last train home… [GENRE] Indie folk with a synth undertone. [TEMPO_BPM] 96–102. [KEY] D major. [MOOD] Wistful, then resolute. [INSTRUMENTS] Fingerpicked acoustic, soft pad, brushed kit; bass optional. [SKILL_LEVEL] Intermediate. Give me the form map, chord chart, hook and groove brief, two variations, and human check list; mark the unfinished second verse [to be written]; do not quote existing songs.\" The rewrite supplies fixed material, constraints, deliverables, and boundaries, so the result can be checked against the lyrics and played in a DAW."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "歌词谱曲常得到空话或无法试听的“完整乐谱”。提示词改为作曲简报：歌词固定，占位符定曲风、速度、调性、情绪、乐器与熟练度，六项交付覆盖曲式、和声、钩子、律动、变体与核查。",
+              "模型不能听或验证声音，故称草稿 lead sheet，不伪装精确记谱；禁抄既有歌曲与艺人风格，套路口进须点明再改写。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "歌词贴入 [LYRICS]，标段落与未完成处。",
+              "具体设 [GENRE]、[TEMPO_BPM]、[KEY]、[MOOD]。",
+              "用 [INSTRUMENTS] 定音色，[SKILL_LEVEL] 控复杂度。",
+              "先看假设行，确认或替换自选的调性与速度。",
+              "核对小节与歌词，逐段试和弦与钩子。",
+              "跑人耳清单，再选一个变体试听。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "[SKILL_LEVEL] 是复杂度旋钮：初级给开放三和弦与少层次，熟练加转位、副属和弦与对位线。[TEMPO_BPM] 与 [MOOD] 定体感；[INSTRUMENTS] 与 [GENRE] 冲突时说明以谁为准；[KEY] 要贴合音域。长歌词保留一次强钩子回归；速写可压缩曲式、桥段可选。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "只给“抓耳副歌”的空话：每段须有罗马数字与走向。",
+              "编造记谱或声称试听：重申不能听，判断皆假设。",
+              "套路照搬：点明和声或钩子出处，并改至少一个元素。",
+              "擅自改写歌词：保留原文，缺口标“[待填词]”。",
+              "和弦脱离 [KEY] 或与 [MOOD] 冲突：核对级数与能量。",
+              "钩子抽象到唱不出：给锚句与音节落点；承诺爆红则删去，换成试听检查。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“你是作曲家，把歌词写成爆款歌，配好和弦和抓耳旋律。”角色空泛，还诱导编造乐谱与承诺成功。",
+              "改写后（虚构示例）：“[LYRICS] 主歌一写末班车回家……[GENRE] 独立民谣带合成器底色。[TEMPO_BPM] 96–102。[KEY] D 大调。[MOOD] 惆怅转坚定。[INSTRUMENTS] 指弹木吉他、柔和铺底、刷奏鼓组，贝斯可选。[SKILL_LEVEL] 进阶。给出曲式表、和弦表、钩子与律动说明、两个变体和检查清单；主歌二标“[待填词]”；不得引用既有歌曲。”素材与边界齐全，可核验并试奏。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1798417858062",
+      "en": {
+        "sections": [
+          {
+            "heading": "Why this prompt works",
+            "paragraphs": [
+              "Generic \"SaaS landing page builder\" prompts ask for a high-converting page and get a feature list, invented proof, vague CTAs, and pressure tactics. This prompt replaces roleplay with a seven-input build brief: [PRODUCT], [AUDIENCE], and [CORE_PAIN] start from the buyer's problem; [DIFFERENTIATOR] must name a mechanism; [PRICE_MODEL], [PROOF], and [PRIMARY_CTA] fix commercial facts before any headline.",
+              "The evidence rule is the backbone: [PROOF] is the only permitted source, so a missing logo or metric becomes a \"MISSING PROOF\" line. The seven parts follow the visitor's reading order—hierarchy, hero, 5–7 sections from problem to final CTA—plus an objection map, proof inventory, CTA variants, two A/B hypotheses, and a claim/compliance checklist. Assumptions must be tagged, urgency and outcome promises are banned, and claims route to legal or permission review. Limits: it cannot verify assets or test the market; it produces a brief to validate, not a guaranteed converter."
+            ]
+          },
+          {
+            "heading": "How to use it",
+            "steps": [
+              "Fill [PRODUCT], [AUDIENCE], and [CORE_PAIN] from customer language: what breaks, how often, and what it costs.",
+              "State [DIFFERENTIATOR] as a mechanism—\"syncs three calendars into one view,\" not \"powerful and intuitive.\"",
+              "Write [PRICE_MODEL] as sold; use \"unknown\" if undecided and expect two options, not invented prices.",
+              "Put only showable, permitted assets in [PROOF]; \"none yet\" is valid. Never pad with industry statistics.",
+              "Choose one [PRIMARY_CTA] and destination; demote any competing action to a low-emphasis link.",
+              "Read the proof inventory and missing-proof list before the copy; supply the asset or accept the gap.",
+              "Before publishing, check each claim in the compliance checklist against its source and route revenue, security, or named-customer items to the right reviewer."
+            ]
+          },
+          {
+            "heading": "Parameters to tune",
+            "paragraphs": [
+              "[PROOF] is the highest-leverage field: first-party evidence turns the proof section, objection map, and FAQ from assertions into verified answers. [PRICE_MODEL] decides whether pricing gets its own section or a comparison table; trial limits shape risk-reversal copy. [PRIMARY_CTA] anchors every button—switching from \"Book a demo\" to \"Start free trial\" changes friction and which objections need answers. [DIFFERENTIATOR] sets the balance between \"why this product\" and \"why this category.\"",
+              "Five sections suit a focused page and short buying cycle; six or seven make room for pricing tiers or compliance questions. Put tone and mobile-first notes in the brief or [PRODUCT]. Run evidence and compliance at low temperature, headlines slightly warmer, then ask for a fresh pass flagging every claim not traceable to [PROOF]."
+            ]
+          },
+          {
+            "heading": "Common failure modes",
+            "bullets": [
+              "Invented social proof—logos, testimonials, user counts—appears from an empty [PROOF]. Delete unsourced assets and list the gap.",
+              "Feature dump: sections list capabilities without tying each to [CORE_PAIN]. Require each purpose line to name the question it answers.",
+              "Hype and guarantees: outcome promises and countdowns. Reject claims about revenue, traffic, or lift; restate the no-urgency rule.",
+              "Placeholders leak: brackets or \"unknown\" appear in public copy. Keep unknowns in the brief and offer two options.",
+              "Assumptions pass as facts. Require [ASSUMPTION] tags and keep unverified claims out of public copy.",
+              "Weak A/B tests change several variables or name no metric. Require one variable, one hypothesis, one metric.",
+              "The pricing objection section invents discounts or limited-time offers. Clarify what each tier includes instead."
+            ]
+          },
+          {
+            "heading": "Before/after rewrites",
+            "paragraphs": [
+              "Before: \"Act as a SaaS landing page builder and write a high-converting landing page for my startup. Make it punchy, add social proof, pricing, FAQs, and lots of CTAs.\" With no product, audience, pain, price, evidence, or primary action, the model fills the vacuum with invented trust signals.",
+              "After (fictional example): \"[PRODUCT] A fictional scheduling tool for small dental clinics that refills cancelled appointments from a waitlist. [AUDIENCE] Practice managers at 2–10 chair clinics. [CORE_PAIN] The front desk phones waitlisted patients after every cancellation and still leaves chairs empty. [DIFFERENTIATOR] The waitlist ranks patients by treatment urgency and sends a one-tap rebook link when a slot opens. [PRICE_MODEL] Three monthly tiers, 14-day trial; prices unknown. [PROOF] None yet: a fictional design-partner clinic gave verbal feedback but no written quote or naming permission. [PRIMARY_CTA] Book a 20-minute demo.\" The rewrite leaves no room to manufacture trust: testimonials and metrics must be marked missing, with two pricing options and one CTA."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "sections": [
+          {
+            "heading": "为什么这样写",
+            "paragraphs": [
+              "通用“SaaS 落地页生成器”提示词常产出功能清单、编造的社会证明与紧迫话术。本提示词改为受七项输入约束的建站简报，先立事实再写文案。",
+              "核心是证据纪律：[PROOF] 为唯一来源，缺失处标“MISSING PROOF”并写明缺口；假设须标注，禁虚假紧迫与结果承诺。"
+            ]
+          },
+          {
+            "heading": "使用步骤",
+            "steps": [
+              "填 [PRODUCT]、[AUDIENCE]、[CORE_PAIN]：用客户原话说清问题与代价。",
+              "[DIFFERENTIATOR] 写机制不写形容词。",
+              "[PRICE_MODEL] 按实际售卖写；未定填“未知”。",
+              "[PROOF] 只放可展示且获授权的材料，没有写“暂无”。",
+              "[PRIMARY_CTA] 只留一个动作，其余降为次要链接。",
+              "先读证据清单与缺失项；发布前核对主张，交法务或客户授权复核。"
+            ]
+          },
+          {
+            "heading": "可调参数",
+            "paragraphs": [
+              "[PROOF] 最值得调：一手证据会同时改写证据段、异议表与 FAQ。[PRICE_MODEL] 决定定价独立成节还是对比表；[PRIMARY_CTA] 锚定按钮，换成“开始试用”或“预约演示”会改变摩擦与待答异议。5 段适合短决策，多套餐或合规问题用 6–7 段；二轮自查每条事实能否对回 [PROOF]。"
+            ]
+          },
+          {
+            "heading": "常见失败与修正",
+            "bullets": [
+              "编造标识、评价或用户数：删无依据内容，改列缺失证据。",
+              "功能堆砌：每段须写明回答访客哪个问题。",
+              "夸大承诺或倒计时：撤回承诺，重申禁虚假紧迫。",
+              "假设当事实或“未知”进文案：标 [ASSUMPTION]，未知只留简报。",
+              "A/B 一次改多处或无指标：一个变量、一个假设、一个指标。",
+              "定价异议段编折扣或限时优惠：讲清价值与包含项。"
+            ]
+          },
+          {
+            "heading": "改写前后对比",
+            "paragraphs": [
+              "改写前：“你当 SaaS 落地页生成器，写一版高转化落地页，要冲击力，加社会证明、定价、FAQ 和很多 CTA。”缺产品、受众、痛点、证据与主行动。",
+              "改写后（虚构示例）：“[PRODUCT] 虚构牙科诊所排程工具；[AUDIENCE] 诊所前台主管；[CORE_PAIN] 取消后逐个电话候补，诊椅仍空；[DIFFERENTIATOR] 候补按紧急度排序并发送一键改约链接；[PRICE_MODEL] 三档月付、14 天试用，价格未知；[PROOF] 暂无；[PRIMARY_CTA] 预约 20 分钟演示。”模型只能列缺口、给定价选项、守单一 CTA。"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
